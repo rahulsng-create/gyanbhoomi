@@ -642,6 +642,7 @@ body.gb-night .meta,body.gb-night footer{color:#b3c8bd}
   a{color:inherit;text-decoration:underline}
 }
 </style>
+<link rel="stylesheet" href="${SITE_URL}/assets/gb-responsive-experience.css?v=1">
 </head>
 <body>
 <header><div class="wrap header-actions">
