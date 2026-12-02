@@ -1,0 +1,177 @@
+/* GyanBhoomi homepage polish — additive, scoped visual refinements */
+:root{
+  --gb-polish-gold:#f0cc7b;
+  --gb-polish-border:rgba(226,196,119,.34);
+  --gb-polish-glow:rgba(37,139,119,.18);
+}
+.gb-header{
+  position:relative;
+  isolation:isolate;
+}
+.gb-header:after{
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(240,204,123,.75),transparent);
+  pointer-events:none;
+}
+.gb-home-hero{
+  border-radius:28px;
+  box-shadow:0 20px 48px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.gb-home-hero:focus-within{
+  outline:1px solid rgba(240,204,123,.45);
+  outline-offset:3px;
+}
+.gb-hero-copy p{
+  text-wrap:pretty;
+}
+.gb-search-wrap{
+  margin-bottom:26px;
+}
+.gb-global-search{
+  min-height:62px;
+  border-width:1px;
+  box-shadow:0 12px 30px rgba(0,0,0,.28),0 0 0 5px rgba(240,204,123,.055);
+  transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.gb-global-search:focus-within{
+  border-color:#f5d88f;
+  box-shadow:0 14px 34px rgba(0,0,0,.3),0 0 0 4px rgba(240,204,123,.16);
+}
+.gb-global-search input{
+  font-size:16px;
+}
+.gb-global-search button,
+.gb-language-picker>button,
+.gb-dict-promo-copy button{
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.gb-global-search button:hover,
+.gb-language-picker>button:hover,
+.gb-dict-promo-copy button:hover{
+  transform:translateY(-1px);
+  filter:brightness(1.06);
+  box-shadow:0 8px 18px rgba(0,0,0,.22);
+}
+.gb-dictionary-promo{
+  border-radius:24px;
+  box-shadow:0 16px 36px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.category-section,
+.gb-resource-section,
+.featured-area{
+  scroll-margin-top:18px;
+}
+.section-heading h2,
+.library-toolbar h2{
+  letter-spacing:-.35px;
+}
+.category-tile{
+  min-height:76px;
+  border-radius:17px;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.category-tile:hover,
+.category-tile:focus-visible{
+  transform:translateY(-2px);
+  border-color:rgba(240,204,123,.72);
+  box-shadow:0 10px 24px rgba(0,0,0,.2);
+}
+.article-card{
+  border-radius:19px;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.article-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(240,204,123,.55);
+  box-shadow:0 16px 32px rgba(0,0,0,.27);
+}
+.article-thumb{
+  background-color:#0a302e;
+}
+.article-card-content{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+.article-card .excerpt{
+  flex:1;
+}
+.article-card .read-btn{
+  border:1px solid rgba(240,204,123,.55);
+}
+.gb-menu-toggle,
+.gb-account-icon{
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.gb-menu-toggle:hover,
+.gb-account-icon:hover{
+  transform:translateY(-1px);
+  border-color:#f5d88f;
+  box-shadow:0 0 18px rgba(240,204,123,.2);
+}
+.gb-menu-panel .gb-drawer-links button{
+  transition:background .16s ease,border-color .16s ease,transform .16s ease;
+}
+.gb-menu-panel .gb-drawer-links button:active,
+.category-tile:active,
+.article-card .read-btn:active{
+  transform:scale(.985);
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible{
+  outline:2px solid var(--gb-polish-gold);
+  outline-offset:3px;
+}
+img{
+  content-visibility:auto;
+}
+@media(min-width:900px){
+  .gb-home-hero{
+    padding-top:42px;
+    padding-bottom:42px;
+  }
+  .category-tiles{
+    gap:13px;
+  }
+  .article-grid{
+    gap:18px;
+  }
+}
+@media(max-width:760px){
+  .gb-home-hero{
+    border-radius:21px;
+    box-shadow:0 14px 30px rgba(0,0,0,.3);
+  }
+  .gb-global-search{
+    min-height:54px;
+  }
+  .category-tile{
+    min-height:66px;
+  }
+  .article-card{
+    border-radius:16px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .gb-global-search,
+  .gb-global-search button,
+  .gb-language-picker>button,
+  .gb-dict-promo-copy button,
+  .category-tile,
+  .article-card,
+  .gb-menu-toggle,
+  .gb-account-icon{
+    transition:none!important;
+  }
+  .category-tile:hover,
+  .article-card:hover,
+  .gb-global-search button:hover{
+    transform:none!important;
+  }
+}
