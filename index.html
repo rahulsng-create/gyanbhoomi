@@ -2098,7 +2098,7 @@ body:has(#jobseekers:not(.hidden)) main{padding-top:12px!important}
   <button type="button" id="languageToggle" class="hidden" aria-hidden="true" tabindex="-1">हिन्दी</button>
  </div>
  <div class="gb-menu-backdrop hidden" id="gbMenuBackdrop" aria-hidden="true"></div>
- <aside class="gb-menu-panel hidden" id="gbMenuPanel" aria-label="Main menu" aria-modal="true" role="dialog">
+ <aside class="gb-menu-panel gb-settings-collapsed hidden" id="gbMenuPanel" aria-label="Main menu" aria-modal="true" role="dialog">
   <div class="gb-drawer-head">
    <div class="gb-drawer-brand"><span class="gb-drawer-mark" aria-hidden="true"><img src="assets/gyanbhoomi-symbol.svg?v=3" alt=""></span><span>Gyan<span>Bhoomi</span></span></div>
    <button type="button" class="gb-drawer-close" id="gbMenuClose" aria-label="Close menu">×</button>
@@ -2115,7 +2115,7 @@ body:has(#jobseekers:not(.hidden)) main{padding-top:12px!important}
    <button data-tab="admin" id="adminMenuButton" class="hidden" aria-hidden="true" tabindex="-1"><span class="gb-drawer-icon">♙</span><span>Admin</span></button>
   </nav>
   <section class="gb-drawer-settings" aria-label="Settings">
-   <button type="button" class="gb-drawer-section-title gb-settings-toggle" id="gbSettingsToggle" aria-expanded="true" aria-controls="gbSettingsContent"><span class="gb-settings-gear" id="gbSettingsGear" aria-hidden="true">⚙</span> <span>Settings</span><span class="gb-settings-chevron" aria-hidden="true">⌄</span></button>
+   <button type="button" class="gb-drawer-section-title gb-settings-toggle" id="gbSettingsToggle" aria-expanded="false" aria-controls="gbSettingsContent"><span class="gb-settings-gear" id="gbSettingsGear" aria-hidden="true">⚙</span> <span>Settings</span><span class="gb-settings-chevron" aria-hidden="true">⌄</span></button>
    <div id="gbSettingsContent" class="gb-settings-content">
    <button type="button" class="gb-theme-toggle" id="gbThemeToggle" aria-pressed="false">
     <span class="gb-theme-icon" id="gbThemeIcon" aria-hidden="true">☾</span>
@@ -5625,7 +5625,7 @@ if(window.gbApplyLanguage)window.gbApplyLanguage();
 @media(prefers-reduced-motion:reduce){#gbMenuPanel .gb-settings-content,#gbMenuPanel .gb-settings-gear,#gbMenuPanel .gb-settings-chevron{transition:none}}
 </style>
 <script id="gb-settings-accordion-script">
-(()=>{const panel=document.getElementById('gbMenuPanel');const toggle=document.getElementById('gbSettingsToggle');if(!panel||!toggle)return;toggle.addEventListener('click',()=>{const collapsed=panel.classList.toggle('gb-settings-collapsed');toggle.setAttribute('aria-expanded',String(!collapsed));});})();
+(()=>{const panel=document.getElementById('gbMenuPanel');const toggle=document.getElementById('gbSettingsToggle');if(!panel||!toggle)return;panel.classList.add('gb-settings-collapsed');toggle.setAttribute('aria-expanded','false');toggle.addEventListener('click',()=>{const collapsed=panel.classList.toggle('gb-settings-collapsed');toggle.setAttribute('aria-expanded',String(!collapsed));});})();
 </script>
 
 <style id="gb-settings-sticky-header-fix">
