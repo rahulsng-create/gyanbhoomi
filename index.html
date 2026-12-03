@@ -6813,6 +6813,33 @@ setTimeout(()=>observer.disconnect(),10000);
   z-index:13!important;
  }
 }
+
+/* Expanded Settings: restore normal document flow so Logout follows all controls. */
+@media(max-width:760px){
+ #gbMenuPanel:not(.gb-settings-collapsed){
+  padding-bottom:max(24px,env(safe-area-inset-bottom))!important;
+ }
+ #gbMenuPanel:not(.gb-settings-collapsed) .gb-drawer-foot{
+  position:static!important;
+  left:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  width:auto!important;
+  margin:18px 0 0!important;
+  padding:12px 8px 4px!important;
+  text-align:center!important;
+  z-index:auto!important;
+ }
+ #gbMenuPanel:not(.gb-settings-collapsed) #gbDrawerLogout{
+  position:static!important;
+  left:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  width:100%!important;
+  margin:12px 0 max(0px,env(safe-area-inset-bottom))!important;
+  z-index:auto!important;
+ }
+}
 </style>
 
 </body>
