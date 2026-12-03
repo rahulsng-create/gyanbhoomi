@@ -157,3 +157,23 @@ button,a,input,select,textarea{touch-action:manipulation}
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Navigation drawer: keep every menu destination in one readable full-width column. */
+#gbMenuPanel .gb-drawer-links{
+ display:flex!important;
+ flex-direction:column!important;
+ grid-template-columns:none!important;
+ align-items:stretch!important;
+ width:100%!important;
+}
+#gbMenuPanel .gb-drawer-links>*{
+ display:flex!important;
+ box-sizing:border-box!important;
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+}
+#gbMenuPanel .gb-drawer-links>* span:not(.gb-drawer-icon):not(.gb-quiz-arrow){
+ min-width:0;
+ overflow-wrap:anywhere;
+}
