@@ -944,8 +944,19 @@ for (const item of articleIndex) {
   }
 }
 
-// Generate crawlable dictionary word pages from the live dictionary_entries table.
+// Generate dictionary pages for every published word, but index only entries
+// with enough original explanatory value to be useful as standalone search results.
+function isIndexableDictionaryEntry(translation, meaning, example) {
+  const clean = value => String(value || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/\s+/g, " ").trim();
+  const translated = clean(translation);
+  const definition = clean(meaning);
+  const usage = clean(example);
+  return translated.length >= 2 &&
+    (definition.length >= 80 || (definition.length >= 45 && usage.length >= 35));
+}
+
 const dictionaryIndex = [];
+const indexableDictionaryUrls = new Set();
 let dictionaryOffset = 0;
 const dictionaryPageSize = 1000;
 while (true) {
@@ -965,8 +976,9 @@ while (true) {
     const wordDescription = shortDescription(`${word}. ${meaning || translation || "Explore this word in the GyanBhoomi dictionary."} ${translation}`, word);
     await fs.mkdir(wordFolder, { recursive: true });
     const termLd = { "@context": "https://schema.org", "@type": "DefinedTerm", name: word, description: meaning || translation || wordDescription, inDefinedTermSet: `${SITE_URL}/#dictionary`, url: wordUrl, inLanguage: entry.language || "en" };
-    const wordHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(word)} — Meaning &amp; Translation | GyanBhoomi</title><meta name="description" content="${esc(wordDescription)}"><meta name="keywords" content="${esc([word,translation,...wordKeywords].filter(Boolean).join(", "))}"><meta name="robots" content="index,follow"><link rel="canonical" href="${esc(wordUrl)}"><meta property="og:site_name" content="GyanBhoomi"><meta property="og:title" content="${esc(word)} — GyanBhoomi Dictionary"><meta property="og:description" content="${esc(wordDescription)}"><script type="application/ld+json">${JSON.stringify(termLd).replace(/</g,"\\u003c")}</script><style>*{box-sizing:border-box}body{margin:0;background:#f3f1e7;color:#183d35;font:17px/1.75 system-ui,Arial,sans-serif}.top{background:linear-gradient(120deg,#0d332e,#155447);color:#f8e8bd;padding:22px}.wrap{max-width:850px;margin:auto}main{max-width:850px;margin:32px auto;padding:0 16px}.panel{background:#fffdf6;border:1px solid #d8bd78;border-radius:20px;padding:clamp(22px,5vw,42px)}h1{font-size:clamp(32px,6vw,48px);margin:6px 0;color:#17483d}.eyebrow{color:#a67b2f;font-weight:800;letter-spacing:.12em}.translation{font-size:25px;color:#9a7027;font-weight:700}.back{display:inline-block;margin-top:22px;padding:10px 16px;border:1px solid #d8bd78;border-radius:999px;color:#17483d;text-decoration:none;font-weight:700}footer{text-align:center;padding:28px;color:#63766c;font-size:13px}</style></head><body><header class="top"><div class="wrap"><strong>GyanBhoomi · Universal Dictionary</strong></div></header><main><article class="panel"><div class="eyebrow">GYANBHOOMI WORD LIBRARY</div><h1>${esc(word)}</h1>${entry.part_of_speech ? `<p><b>${esc(entry.part_of_speech)}</b></p>` : ""}${translation ? `<p class="translation">${esc(translation)}</p>` : ""}${meaning ? `<h2>Meaning</h2><p>${esc(meaning)}</p>` : ""}${example ? `<h2>Example</h2><p>${esc(example)}</p>` : ""}${entry.pronunciation ? `<p><b>Pronunciation:</b> ${esc(entry.pronunciation)}</p>` : ""}<a class="back" href="${SITE_URL}/#dictionary">Explore more words in GyanBhoomi</a></article></main><footer>© ${new Date().getFullYear()} GyanBhoomi · ज्ञान सबके लिए</footer></body></html>`;
+    const wordHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(word)} — Meaning &amp; Translation | GyanBhoomi</title><meta name="description" content="${esc(wordDescription)}"><meta name="keywords" content="${esc([word,translation,...wordKeywords].filter(Boolean).join(", "))}"><meta name="robots" content="${isIndexableDictionaryEntry(translation, meaning, example) ? "index,follow" : "noindex,follow"}"><link rel="canonical" href="${esc(wordUrl)}"><meta property="og:site_name" content="GyanBhoomi"><meta property="og:title" content="${esc(word)} — GyanBhoomi Dictionary"><meta property="og:description" content="${esc(wordDescription)}"><script type="application/ld+json">${JSON.stringify(termLd).replace(/</g,"\\u003c")}</script><style>*{box-sizing:border-box}body{margin:0;background:#f3f1e7;color:#183d35;font:17px/1.75 system-ui,Arial,sans-serif}.top{background:linear-gradient(120deg,#0d332e,#155447);color:#f8e8bd;padding:22px}.wrap{max-width:850px;margin:auto}main{max-width:850px;margin:32px auto;padding:0 16px}.panel{background:#fffdf6;border:1px solid #d8bd78;border-radius:20px;padding:clamp(22px,5vw,42px)}h1{font-size:clamp(32px,6vw,48px);margin:6px 0;color:#17483d}.eyebrow{color:#a67b2f;font-weight:800;letter-spacing:.12em}.translation{font-size:25px;color:#9a7027;font-weight:700}.back{display:inline-block;margin-top:22px;padding:10px 16px;border:1px solid #d8bd78;border-radius:999px;color:#17483d;text-decoration:none;font-weight:700}footer{text-align:center;padding:28px;color:#63766c;font-size:13px}</style></head><body><header class="top"><div class="wrap"><strong>GyanBhoomi · Universal Dictionary</strong></div></header><main><article class="panel"><div class="eyebrow">GYANBHOOMI WORD LIBRARY</div><h1>${esc(word)}</h1>${entry.part_of_speech ? `<p><b>${esc(entry.part_of_speech)}</b></p>` : ""}${translation ? `<p class="translation">${esc(translation)}</p>` : ""}${meaning ? `<h2>Meaning</h2><p>${esc(meaning)}</p>` : ""}${example ? `<h2>Example</h2><p>${esc(example)}</p>` : ""}${entry.pronunciation ? `<p><b>Pronunciation:</b> ${esc(entry.pronunciation)}</p>` : ""}<a class="back" href="${SITE_URL}/#dictionary">Explore more words in GyanBhoomi</a></article></main><footer>© ${new Date().getFullYear()} GyanBhoomi · ज्ञान सबके लिए</footer></body></html>`;
     await fs.writeFile(path.join(wordFolder, "index.html"), wordHtml, "utf8");
+    if (isIndexableDictionaryEntry(translation, meaning, example)) indexableDictionaryUrls.add(wordUrl);
     dictionaryIndex.push({ word, language: entry.language || "", translation, meaning, url: wordUrl, keywords: cleanWordKeywords });
   }
   if (words.length < dictionaryPageSize) break;
@@ -976,7 +988,7 @@ while (true) {
 // Publish fresh searchable indexes on every build; only approved articles and published dictionary rows are included.
 const keywordIndex = articleIndex.map(item => ({ title: item.title, url: item.url, category: item.category, keywords: item.keywords }));
 await fs.writeFile(path.join(OUT, "keyword-index.json"), JSON.stringify({ generatedAt: new Date().toISOString(), articleCount: keywordIndex.length, articles: keywordIndex, dictionaryCount: dictionaryIndex.length, dictionary: dictionaryIndex }, null, 2), "utf8");
-for (const entry of dictionaryIndex) urls.push(entry.url);
+for (const entry of dictionaryIndex) if (indexableDictionaryUrls.has(entry.url)) urls.push(entry.url);
 
 // Add every standalone public HTML page copied into the build, not only generated articles.
 const excludedPath = /(?:^|\/)(?:admin|login|logout|private|drafts|preview|_site|node_modules)(?:\/|$)/i;
@@ -1057,7 +1069,7 @@ if (!home.includes('name="robots"')) home = home.replace("</head>", '<meta name=
 if (!home.includes('sitemap.xml')) home = home.replace("</head>", `<link rel="sitemap" type="application/xml" href="${SITE_URL}/sitemap.xml">\n</head>`);
 await fs.writeFile(homePath, home, "utf8");
 
-console.log(`Generated ${articleIndex.length} approved article pages and ${dictionaryIndex.length} dictionary pages; sitemap contains ${publicUrls.length} URLs.`);
+console.log(`Generated ${articleIndex.length} approved article pages and ${dictionaryIndex.length} dictionary pages (${indexableDictionaryUrls.size} eligible for indexing); sitemap contains ${publicUrls.length} URLs.`);
 
 // Rebuild trigger: restore pre-Health-article rendering and publish Sleep Science with image elements.
 
