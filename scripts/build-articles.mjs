@@ -268,27 +268,55 @@ async function readDatabaseSnapshot() {
   }
 }
 
+async function fetchSupabasePage(url, label, headers, maxAttempts = 4) {
+  let lastError;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const response = await fetch(url, { headers, signal: AbortSignal.timeout(45000) });
+      if (response.ok) {
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error(`Supabase returned an unexpected ${label} response.`);
+        return data;
+      }
+      const detail = await response.text();
+      lastError = new Error(`Supabase ${label} fetch failed (${response.status}): ${detail}`);
+      // Retry transient gateway/server errors and Postgres statement timeouts.
+      if (![408, 429, 500, 502, 503, 504].includes(response.status)) throw lastError;
+    } catch (error) {
+      lastError = error;
+      if (attempt === maxAttempts) break;
+    }
+    if (attempt < maxAttempts) {
+      const delay = Math.min(1000 * (2 ** (attempt - 1)), 8000);
+      console.warn(`Supabase ${label} request attempt ${attempt} failed; retrying in ${delay}ms:`, lastError.message);
+      await new Promise(resolve => setTimeout(resolve, delay));
+    }
+  }
+  throw lastError || new Error(`Supabase ${label} fetch failed.`);
+}
+
 async function fetchDatabaseSnapshot() {
   const headers = { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` };
-  const articleUrl = `${SUPABASE_URL}/rest/v1/articles?select=id,title,author_name,category,content,created_at&status=eq.approved&order=created_at.desc`;
-  const articleResponse = await fetch(articleUrl, { headers });
-  if (!articleResponse.ok) {
-    throw new Error(`Supabase article fetch failed (${articleResponse.status}): ${await articleResponse.text()}`);
+
+  // Fetch article bodies in small, stable batches. The previous unbounded request
+  // could exceed Supabase's statement timeout when several large articles were returned.
+  const articles = [];
+  const articlePageSize = 3;
+  for (let offset = 0; ; offset += articlePageSize) {
+    const articleUrl = `${SUPABASE_URL}/rest/v1/articles?select=id,title,author_name,category,content,created_at&status=eq.approved&order=created_at.desc,id.asc&limit=${articlePageSize}&offset=${offset}`;
+    const page = await fetchSupabasePage(articleUrl, "article", headers);
+    articles.push(...page);
+    console.log(`Fetched ${articles.length} approved articles from Supabase.`);
+    if (page.length < articlePageSize) break;
   }
-  const articles = await articleResponse.json();
-  if (!Array.isArray(articles)) throw new Error("Supabase returned an unexpected article response.");
 
   const dictionaryEntries = [];
-  const pageSize = 1000;
+  const pageSize = 500;
   for (let offset = 0; ; offset += pageSize) {
-    const dictionaryUrl = `${SUPABASE_URL}/rest/v1/dictionary_entries?select=id,word,language,translation,meaning,part_of_speech,example,pronunciation&order=word.asc&limit=${pageSize}&offset=${offset}`;
-    const response = await fetch(dictionaryUrl, { headers });
-    if (!response.ok) {
-      throw new Error(`Supabase dictionary fetch failed (${response.status}): ${await response.text()}`);
-    }
-    const page = await response.json();
-    if (!Array.isArray(page)) throw new Error("Supabase returned an unexpected dictionary response.");
+    const dictionaryUrl = `${SUPABASE_URL}/rest/v1/dictionary_entries?select=id,word,language,translation,meaning,part_of_speech,example,pronunciation&order=word.asc,id.asc&limit=${pageSize}&offset=${offset}`;
+    const page = await fetchSupabasePage(dictionaryUrl, "dictionary", headers);
     dictionaryEntries.push(...page);
+    console.log(`Fetched ${dictionaryEntries.length} dictionary entries from Supabase.`);
     if (page.length < pageSize) break;
   }
 
