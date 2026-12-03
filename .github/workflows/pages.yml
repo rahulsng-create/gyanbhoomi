@@ -33,8 +33,8 @@ jobs:
         with:
           path: .build-cache
           key: gyanbhoomi-db-snapshot-main-${{ github.run_id }}
-          restore-keys: |
-            gyanbhoomi-db-snapshot-main-
+          # Deliberately do not restore an older snapshot: every deployment must
+          # fetch the current approved article set from Supabase.
 
       - name: Build static article pages
         id: build
