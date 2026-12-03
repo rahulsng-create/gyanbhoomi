@@ -4493,6 +4493,25 @@ if(window.gbApplyLanguage)window.gbApplyLanguage();
       section.classList.toggle("hidden", section.id !== name);
     });
 
+    // Give each workspace its own identity instead of reusing the homepage brand heading.
+    const sectionHeaders = {
+      library: ["GyanBhoomi", "The Universal Knowledge Library", "Learn · Explore · Discover · In Your Language"],
+      dictionary: ["Universal Dictionary", "Definitions · Meanings · Vocabulary", "Explore words, language and their origins"],
+      ask: ["Ask GyanBhoomi", "Your knowledge companion", "Find answers from the GyanBhoomi knowledge library"],
+      contribute: ["Knowledge Contribution", "Share what you know", "Create and submit knowledge for community review"],
+      jobseekers: ["Career & Opportunities", "Job Seekers", "Explore government and private career opportunities"],
+      admin: ["Admin Dashboard", "GyanBhoomi Control Centre", "Manage content, contributions and platform updates"]
+    };
+    const headerInfo = sectionHeaders[name] || sectionHeaders.library;
+    const brandTitle = document.querySelector(".gb-brand h1");
+    const brandTagline = document.querySelector(".gb-brand .gb-tagline");
+    const brandMotto = document.querySelector(".gb-brand .gb-motto");
+    if (brandTitle) brandTitle.textContent = headerInfo[0];
+    if (brandTagline) brandTagline.textContent = headerInfo[1];
+    if (brandMotto) brandMotto.textContent = headerInfo[2];
+    const topHeader = document.querySelector(".gb-header");
+    if (topHeader) topHeader.dataset.activeSection = name;
+
     document.querySelectorAll("#gbMenuPanel [data-tab]").forEach(button => {
       button.classList.toggle("active", button.dataset.tab === name);
       if (button.dataset.tab === name) button.setAttribute("aria-current", "page");
@@ -6839,6 +6858,22 @@ setTimeout(()=>observer.disconnect(),10000);
   margin:12px 0 max(0px,env(safe-area-inset-bottom))!important;
   z-index:auto!important;
  }
+}
+</style>
+
+
+<style id="gb-section-specific-brand-header">
+/* Contextual section identity in the shared top bar; retain menu and account controls. */
+.gb-header[data-active-section]:not([data-active-section="library"]) .gb-brand{min-width:0}
+.gb-header[data-active-section]:not([data-active-section="library"]) .gb-brand-stack{align-items:flex-start;text-align:left;gap:10px}
+.gb-header[data-active-section]:not([data-active-section="library"]) .gb-brand h1{font-family:inherit;font-size:clamp(20px,3vw,30px);line-height:1.12;letter-spacing:-.45px;text-shadow:none}
+.gb-header[data-active-section]:not([data-active-section="library"]) .gb-tagline{font-size:12px;letter-spacing:.35px}
+.gb-header[data-active-section]:not([data-active-section="library"]) .gb-motto{font-size:11px;opacity:.82}
+@media(max-width:760px){
+ .gb-header[data-active-section]:not([data-active-section="library"]) .gb-brand-stack{gap:7px}
+ .gb-header[data-active-section]:not([data-active-section="library"]) .gb-brand h1{font-size:clamp(17px,4.8vw,24px)}
+ .gb-header[data-active-section]:not([data-active-section="library"]) .gb-tagline{font-size:10px}
+ .gb-header[data-active-section]:not([data-active-section="library"]) .gb-motto{font-size:9px}
 }
 </style>
 
