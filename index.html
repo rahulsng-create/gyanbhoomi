@@ -6877,5 +6877,54 @@ setTimeout(()=>observer.disconnect(),10000);
 }
 </style>
 
+
+<style id="gb-mobile-drawer-flow-fix-20261203">
+/* Mobile drawer overlap fix: keep navigation, tagline and Logout in one
+   scrollable column. Never pin footer controls over the menu links. */
+@media(max-width:760px){
+  #gbMenuPanel{
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:flex-start!important;
+    height:100dvh!important;
+    max-height:100dvh!important;
+    min-height:0!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+    padding-bottom:max(20px,env(safe-area-inset-bottom))!important;
+  }
+  #gbMenuPanel .gb-drawer-head,
+  #gbMenuPanel .gb-drawer-links,
+  #gbMenuPanel .gb-drawer-settings{
+    position:static!important;
+    flex:0 0 auto!important;
+  }
+  #gbMenuPanel .gb-drawer-foot{
+    position:static!important;
+    inset:auto!important;
+    width:auto!important;
+    margin:18px 15px 0!important;
+    padding:12px 8px 4px!important;
+    box-sizing:border-box!important;
+    background:transparent!important;
+    z-index:auto!important;
+    flex:0 0 auto!important;
+    text-align:center!important;
+  }
+  #gbMenuPanel #gbDrawerLogout:not(.hidden){
+    display:flex!important;
+    position:static!important;
+    inset:auto!important;
+    width:calc(100% - 30px)!important;
+    align-self:stretch!important;
+    margin:12px 15px 8px!important;
+    box-sizing:border-box!important;
+    z-index:auto!important;
+    flex:0 0 auto!important;
+  }
+}
+</style>
+
 </body>
 </html>
