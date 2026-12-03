@@ -3528,6 +3528,32 @@ html[data-gb-palette="classic"]{color-scheme:light;--gb-bg:#f5f7f3;--gb-surface:
 }
 </style>
 
+
+<style id="gb-drawer-initial-footer-visibility-fix">
+/* Keep the tagline and signed-in Logout in the first drawer view when Settings is collapsed. */
+#gbMenuPanel.gb-settings-collapsed{
+ display:flex!important;
+ flex-direction:column!important;
+}
+#gbMenuPanel.gb-settings-collapsed .gb-drawer-head,
+#gbMenuPanel.gb-settings-collapsed .gb-drawer-links,
+#gbMenuPanel.gb-settings-collapsed .gb-drawer-settings{
+ flex:0 0 auto!important;
+}
+#gbMenuPanel.gb-settings-collapsed .gb-drawer-foot{
+ display:block!important;
+ flex:0 0 auto!important;
+ margin-top:auto!important;
+ padding-top:16px!important;
+}
+#gbMenuPanel.gb-settings-collapsed #gbDrawerLogout:not(.hidden){
+ display:flex!important;
+ flex:0 0 auto!important;
+ width:100%!important;
+ margin:12px 0 max(0px,env(safe-area-inset-bottom))!important;
+}
+</style>
+
 </body>
  </html>`);
  printWindow.onload=()=>{
