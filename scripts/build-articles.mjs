@@ -947,7 +947,7 @@ for (const item of articleIndex) {
 // Generate dictionary pages for every published word, but index only entries
 // with a distinct, useful definition and a known part of speech.
 function isIndexableDictionaryEntry(translation, meaning, partOfSpeech) {
-  const clean = value => String(value || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/\\s+/g, " ").trim();
+  const clean = value => String(value || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/\s+/g, " ").trim();
   const translated = clean(translation);
   const definition = clean(meaning);
   const pos = clean(partOfSpeech);
