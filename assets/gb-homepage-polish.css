@@ -6,7 +6,6 @@
 }
 .gb-header{
   position:relative;
-  isolation:isolate;
 }
 .gb-header:after{
   content:"";
