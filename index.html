@@ -6782,5 +6782,38 @@ setTimeout(()=>observer.disconnect(),10000);
   margin-top:18px!important;
 }
 </style>
+
+<style id="gb-drawer-pinned-footer-final">
+/* Keep drawer tagline and signed-in Logout visible without requiring a scroll. */
+@media(max-width:760px){
+ #gbMenuPanel{
+  position:fixed!important;
+  padding-bottom:178px!important;
+ }
+ #gbMenuPanel .gb-drawer-foot{
+  position:absolute!important;
+  left:15px!important;
+  right:15px!important;
+  bottom:102px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:12px 6px 8px!important;
+  background:linear-gradient(180deg,rgba(9,47,44,0),#0b3934 22%)!important;
+  z-index:12!important;
+  text-align:center!important;
+ }
+ #gbMenuPanel #gbDrawerLogout:not(.hidden){
+  display:flex!important;
+  position:absolute!important;
+  left:15px!important;
+  right:15px!important;
+  bottom:16px!important;
+  width:calc(100% - 30px)!important;
+  margin:0!important;
+  z-index:13!important;
+ }
+}
+</style>
+
 </body>
 </html>
