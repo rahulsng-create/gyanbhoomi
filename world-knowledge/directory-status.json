@@ -3,7 +3,9 @@
   "country_count": 195,
   "published": [
     "india",
-    "pakistan"
+    "pakistan",
+    "russia",
+    "united-states"
   ],
   "coming_soon": [
     "afghanistan",
@@ -189,7 +191,6 @@
     "ukraine",
     "united-arab-emirates",
     "united-kingdom",
-    "united-states",
     "uruguay",
     "uzbekistan",
     "vanuatu",
@@ -209,5 +210,5 @@
     "cream": "#f7f5ef"
   },
   "homepage_change_required": false,
-  "note": "India and Pakistan country encyclopedias are published. Preserve root index.html and all current site features."
+  "note": "India, Pakistan, Russia and United States country encyclopedias are published. Preserve root index.html and all current site features."
 }
