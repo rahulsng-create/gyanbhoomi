@@ -6,7 +6,7 @@
   "article_file": "USA-Country-Encyclopedia.md",
   "cover": "images/usa-illustrated-cover.jpg",
   "research_edition": "2026-12-04",
-  "status": "Published country encyclopedia; facts use dated official and international sources",
+  "status": "Expanded national article plus a published 50-state atlas; illustrated edition still in progress",
   "sections": [
     "Country overview and identity",
     "Geography, climate and ecosystems",
@@ -29,7 +29,8 @@
     "60-fact GK bank",
     "30-question quiz with explanations",
     "Glossary",
-    "Sources and update policy"
+    "Sources and update policy",
+    "50-state historical atlas with individual state profiles"
   ],
   "quiz_count": 30,
   "gk_fact_count": 60,
@@ -51,5 +52,9 @@
     "The country comprises 50 states and the federal District of Columbia; territories are treated separately.",
     "Area figures vary by source and by whether inland/coastal waters and territories are included; the stated 9,833,517 km² is the UN surface-area figure.",
     "Current officeholders and rapidly changing statistics should be dated and refreshed separately."
-  ]
+  ],
+  "state_atlas_file": "state-atlas.md",
+  "state_atlas_page": "state-atlas.html",
+  "state_count": 50,
+  "state_atlas_word_count": 13337
 }
