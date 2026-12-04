@@ -22,7 +22,7 @@ async function loadState(name,heading){
  files.forEach(x=>grid.appendChild(card(x,name)));status.textContent=files.length?'Photographs · '+files.length+' sourced image(s) · Wikimedia Commons credits shown':'No suitable photograph returned for this state yet.';
  }catch(e){status.textContent='Photographs could not load in this browser session. Check the Commons connection and reload.';}
 }
-function start(){const headings=[...document.querySelectorAll('.content h3')].filter(h=>/^\d+\. /.test(h.textContent.trim()));if(headings.length!==50)return;headings.forEach((h,i)=>loadState(states[i],h));}
+function start(){const headings=[...document.querySelectorAll('.content h3')].filter(h=>/^\d+\. /.test(h.textContent.trim()));if(headings.length!==50)return;let next=0;const workers=Array.from({length:4},async()=>{while(next<headings.length){const i=next++;await loadState(states[i],headings[i]);}});Promise.all(workers);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script></body></html>
