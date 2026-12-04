@@ -6,7 +6,7 @@
   "article_file": "USA-Country-Encyclopedia.md",
   "cover": "images/usa-illustrated-cover.jpg",
   "research_edition": "2026-12-04",
-  "status": "Expanded national article plus a published 50-state atlas; illustrated edition still in progress",
+  "status": "National article expanded beyond 7,000 words; Wikimedia Commons inline photograph galleries added to state atlas and national sections; awaiting deployment and browser verification.",
   "sections": [
     "Country overview and identity",
     "Geography, climate and ecosystems",
@@ -56,5 +56,17 @@
   "state_atlas_file": "state-atlas.md",
   "state_atlas_page": "state-atlas.html",
   "state_count": 50,
-  "state_atlas_word_count": 13337
+  "state_atlas_word_count": 13337,
+  "national_encyclopedia_word_count": 7627,
+  "national_encyclopedia_minimum_target": 7000,
+  "photograph_plan": {
+    "state_atlas_target": 150,
+    "per_state": 3,
+    "source": "Wikimedia Commons API search results",
+    "display": "Inline galleries below each state profile",
+    "attribution": "Image file page, author and licence displayed under each photograph",
+    "national_article_target": 32,
+    "display_national": "Inline galleries beside relevant national encyclopedia sections"
+  },
+  "cover_image": "images/usa-illustrated-cover.svg"
 }
