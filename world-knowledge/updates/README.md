@@ -26,3 +26,13 @@ Only country pages already published in `directory-status.json` are monitored. A
 - `review-queue.md`: human-readable admin review checklist.
 
 GDELT source attribution: https://www.gdeltproject.org/
+
+## Admin review console
+
+Private administrator route: `/world-knowledge/admin-updates/`
+
+The console uses the existing GyanBhoomi Supabase sign-in and restricts access to the configured administrator email. It displays the latest candidate feed after the weekly review-queue pull request has been merged.
+
+Administrators can filter by country/status, open source reports, add a primary verification URL, record evidence notes, write an encyclopedia revision, approve/reject/reset candidates, and export/import review packets.
+
+**Persistence note:** review decisions are currently stored in the administrator's browser local storage and should be exported as a JSON packet for backup or transfer. The console does not write directly to the production encyclopedia. Approved drafts still require a GitHub editorial pull request and merge before publication.
