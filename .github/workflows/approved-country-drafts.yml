@@ -1,0 +1,51 @@
+name: Approved Country Drafts — Editorial Pull Request
+
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: approved-country-drafts-pr
+  cancel-in-progress: false
+
+jobs:
+  prepare-review-pr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Export approved drafts from Supabase
+        env:
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: node scripts/export-approved-country-drafts.mjs
+      - name: Open or update editorial pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ github.token }}
+          branch: automation/approved-country-encyclopedia-drafts
+          delete-branch: false
+          commit-message: 'docs: prepare admin-approved country encyclopedia drafts'
+          title: 'Editorial review: admin-approved country encyclopedia updates'
+          body: |
+            ## Final editorial review required
+
+            These draft revisions were approved in the private GyanBhoomi admin console and exported from Supabase.
+
+            - This PR does not automatically edit existing country encyclopedia pages.
+            - Verify citations, dates, factual accuracy, neutrality and the correct insertion point.
+            - Apply suitable edits to the relevant country page only after final editorial review.
+            - Merge only when the final review is complete.
+
+            Source and primary verification links, admin evidence notes and proposed text are included in each draft file.
