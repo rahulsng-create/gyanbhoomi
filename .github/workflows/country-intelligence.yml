@@ -47,6 +47,3 @@ jobs:
             - Merge this pull request only after approving the proposed content.
 
             Sources are discovery leads, not proof. GDELT coverage is not exhaustive.
-          labels: |
-            country-intelligence
-            needs-admin-review
