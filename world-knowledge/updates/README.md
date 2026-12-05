@@ -36,3 +36,13 @@ The console uses the existing GyanBhoomi Supabase sign-in and restricts access t
 Administrators can filter by country/status, open source reports, add a primary verification URL, record evidence notes, write an encyclopedia revision, approve/reject/reset candidates, and export/import review packets.
 
 **Persistence note:** review decisions are currently stored in the administrator's browser local storage and should be exported as a JSON packet for backup or transfer. The console does not write directly to the production encyclopedia. Approved drafts still require a GitHub editorial pull request and merge before publication.
+## Approved drafts → GitHub editorial pull request
+
+The workflow `.github/workflows/approved-country-drafts.yml` checks hourly and on manual dispatch. It reads **only approved** rows from the Supabase RPC `get_approved_country_intelligence_drafts()`, exports each approved item into `world-knowledge/updates/approved-drafts/`, and opens or updates a single draft editorial PR using the workflow's short-lived `GITHUB_TOKEN`.
+
+### One-time repository setup
+Add a repository Actions secret named `SUPABASE_PUBLISHABLE_KEY` containing the existing Supabase publishable key used by the GyanBhoomi site. In GitHub, open **Settings → Secrets and variables → Actions → New repository secret**. Do not put a service-role key or GitHub personal access token in the website or repository files.
+
+Also ensure **Settings → Actions → General → Workflow permissions** allows GitHub Actions to read and write repository contents and pull requests. The workflow declares the required permissions in YAML.
+
+The export RPC intentionally exposes only admin-approved drafts that include a verification URL, evidence notes and proposed text. It does not expose pending/rejected records. It does not update live country article pages; the PR is a final editorial handoff.
