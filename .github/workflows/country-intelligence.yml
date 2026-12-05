@@ -1,0 +1,52 @@
+name: Country Intelligence — Weekly Admin Review
+
+on:
+  schedule:
+    - cron: '23 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: country-intelligence-review
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Discover country developments
+        run: node scripts/country-intelligence-monitor.mjs
+      - name: Open or update admin review pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ github.token }}
+          branch: automation/country-intelligence-review
+          delete-branch: false
+          commit-message: 'chore: refresh country intelligence review queue'
+          title: 'Country intelligence: weekly developments awaiting admin review'
+          body: |
+            ## Admin approval required
+
+            This pull request contains unverified news-discovery leads for currently published country encyclopedias.
+
+            - No country encyclopedia article has been changed.
+            - Verify every important claim against official or primary sources.
+            - Edit country pages only after editorial review.
+            - Merge this pull request only after approving the proposed content.
+
+            Sources are discovery leads, not proof. GDELT coverage is not exhaustive.
+          labels: |
+            country-intelligence
+            needs-admin-review
