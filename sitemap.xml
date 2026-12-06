@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://rahulsng-create.github.io/gyanbhoomi/</loc>
-  </url>
+  <url><loc>https://rahulsng-create.github.io/gyanbhoomi/</loc></url>
+  <url><loc>https://rahulsng-create.github.io/gyanbhoomi/world-knowledge/</loc></url>
+  <url><loc>https://rahulsng-create.github.io/gyanbhoomi/world-knowledge/india/</loc></url>
+  <url><loc>https://rahulsng-create.github.io/gyanbhoomi/world-knowledge/pakistan/</loc></url>
+  <url><loc>https://rahulsng-create.github.io/gyanbhoomi/world-knowledge/russia/</loc></url>
+  <url><loc>https://rahulsng-create.github.io/gyanbhoomi/world-knowledge/united-states/</loc></url>
+  <url><loc>https://rahulsng-create.github.io/gyanbhoomi/world-knowledge/united-states/state-atlas.html</loc></url>
+  <url><loc>https://rahulsng-create.github.io/gyanbhoomi/kids/</loc></url>
+  <url><loc>https://rahulsng-create.github.io/gyanbhoomi/quiz-arena/</loc></url>
+  <url><loc>https://rahulsng-create.github.io/gyanbhoomi/translator/</loc></url>
+  <url><loc>https://rahulsng-create.github.io/gyanbhoomi/privacy-policy.html</loc></url>
+  <url><loc>https://rahulsng-create.github.io/gyanbhoomi/terms-of-service.html</loc></url>
 </urlset>
