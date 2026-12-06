@@ -407,6 +407,17 @@ for (const article of articles) {
   const coverImage = body.match(/<img\b[^>]*src=["']([^"']+)["']/i)?.[1] || "";
   const keywords = extractKeywords(title, String(article.content || ""), article.category);
   articleIndex.push({ id, title, author: article.author_name || "GyanBhoomi", category: article.category || "Knowledge", url: pageUrl, description, keywords });
+  // This long-form cybersecurity feature has its own responsive media, licensed-photo loader,
+  // vector illustrations and interactive quiz. Preserve its reviewed source page instead of
+  // replacing it with the generic sanitized article template. Keep the DB record in search/index.
+  if (id === "1063e1c9-7a28-4228-b9fa-78e130029b60") {
+    const customPage = path.join(OUT, "articles", slug, "index.html");
+    try {
+      await fs.access(customPage);
+      console.log("Preserving custom cybersecurity article page:", pageUrl);
+      continue;
+    } catch {}
+  }
   const published = dateText(article.created_at);
   const folder = path.join(OUT, "articles", slug);
   await fs.mkdir(folder, { recursive: true });
