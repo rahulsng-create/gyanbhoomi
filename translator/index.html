@@ -26,6 +26,24 @@ a{color:inherit;text-decoration:none}.top{max-width:1080px;margin:auto;padding:2
 .gb-translator-header-label{margin-left:auto;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.1px;text-align:right}
 @media(max-width:600px){.top{padding:14px 15px;gap:9px}.gb-translator-brand{gap:8px}.gb-translator-brand-icon{width:39px;height:39px}.gb-translator-brand-copy strong{font-size:18px}.gb-translator-brand-copy small{font-size:7px;letter-spacing:.7px}.gb-translator-header-label{font-size:8px;letter-spacing:.5px;max-width:115px}}
 </style>
+<style id="gb-translator-seo-content-v1">
+.gb-translator-guide{max-width:1000px;margin:26px auto 56px;padding:0 18px;color:#263a33}
+.gb-translator-guide .guide-shell{background:#fffefa;border:1px solid #e1e8df;border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 10px 28px rgba(37,79,69,.05)}
+.gb-translator-guide .guide-eyebrow{color:#9b7c47;font-size:10px;font-weight:850;letter-spacing:1.8px}
+.gb-translator-guide h2{font:700 clamp(25px,4vw,34px)/1.2 Georgia,serif;color:#315e50;margin:8px 0 12px}
+.gb-translator-guide .guide-intro{max-width:780px;color:#65776d;font-size:15px;margin:0 0 22px}
+.gb-translator-guide .guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gb-translator-guide .guide-card{padding:17px;border:1px solid #e4eae2;border-radius:15px;background:#fbfcf9}
+.gb-translator-guide h3{font-size:16px;color:#315e50;margin:0 0 7px}
+.gb-translator-guide p,.gb-translator-guide li{font-size:14px;line-height:1.65;color:#65776d}
+.gb-translator-guide p{margin:0}.gb-translator-guide ul{margin:8px 0 0;padding-left:19px}
+.gb-translator-guide .guide-faq{margin-top:25px}.gb-translator-guide details{padding:14px 0;border-bottom:1px solid #e6ebe4}
+.gb-translator-guide summary{cursor:pointer;color:#315e50;font-weight:750;font-size:14px}
+.gb-translator-guide details p{padding:9px 2px 0}
+.gb-translator-guide .guide-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.gb-translator-guide .guide-links a{display:inline-flex;padding:10px 14px;border:1px solid #dce7dd;border-radius:12px;background:#edf3ed;color:#315e50;font-size:13px;font-weight:750}
+@media(max-width:650px){.gb-translator-guide .guide-grid{grid-template-columns:1fr}.gb-translator-guide{margin-top:20px}}
+</style>
 <link rel="stylesheet" href="../assets/gb-responsive-experience.css?v=1">
 </head>
 <body>
@@ -54,6 +72,31 @@ a{color:inherit;text-decoration:none}.top{max-width:1080px;margin:auto;padding:2
 <article><b>🌐 Broad language choice</b><p>Choose from a wide list of world languages, including regional languages and major scripts.</p></article>
 <article><b>📴 Offline phrasebook</b><p>Useful everyday phrases remain available without an internet connection.</p></article>
 <article><b>🔒 Your text</b><p>Online translations are sent to the selected translation service. Avoid entering passwords or sensitive information.</p></article>
+</section>
+
+<section class="gb-translator-guide" aria-labelledby="translator-guide-title">
+ <div class="guide-shell">
+  <span class="guide-eyebrow">LANGUAGE · LEARNING · DISCOVERY</span>
+  <h2 id="translator-guide-title">A practical guide to the GyanBhoomi Universal Translator</h2>
+  <p class="guide-intro">The GyanBhoomi Universal Translator helps you understand text and spoken language across cultures. Choose a source language, select the language you want to read or hear, and use the translation tools above. Language-pair availability and browser support can vary, so always review important translations before relying on them.</p>
+  <div class="guide-grid">
+   <article class="guide-card"><h3>How text translation works</h3><p>Choose the language of your original text, or use Detect language where available. Select a target language, enter up to 5,000 characters, and tap Translate text. The page checks for supported on-device translation first when available, then attempts its online translation service. An error message is shown if a usable result cannot be returned.</p></article>
+   <article class="guide-card"><h3>Indian and international languages</h3><p>The language selector includes many languages and writing systems. It includes Indian languages such as Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Sanskrit, Tamil, Telugu and Urdu, alongside languages from around the world. Not every source-and-target combination is guaranteed to work.</p></article>
+   <article class="guide-card"><h3>Voice translation and speech</h3><p>On supported browsers, tap Start speaking and allow microphone access when prompted. The browser converts speech into text, then the page attempts to translate it into your selected target language. Choose Text + voice to request spoken playback as well. Microphone recognition and speech voices depend on your device, browser and installed language support.</p></article>
+   <article class="guide-card"><h3>Offline phrasebook limitations</h3><p>The Offline phrasebook contains a small collection of common phrases for selected language pairs. It is not a full offline translation engine and cannot translate arbitrary sentences. If a phrase is not in the local phrase list, connect to the internet and use the online translation option.</p></article>
+   <article class="guide-card"><h3>Privacy and responsible use</h3><p>Online translations send the text you enter to the external translation service used by this page. Avoid entering passwords, financial details, private messages or other sensitive information. For legal, medical, official or safety-critical material, use a qualified human translator and verify the result.</p></article>
+   <article class="guide-card"><h3>Improve translation quality</h3><p>Use clear, complete sentences and check names, dates, numbers and technical terms after translation. When possible, select the correct source language instead of relying on automatic detection. Short idioms, slang and context-dependent expressions may not translate exactly.</p></article>
+  </div>
+  <div class="guide-faq">
+   <h2>Frequently asked questions</h2>
+   <details><summary>Is every language pair supported?</summary><p>No. A language appearing in the selector does not guarantee that every pair is available through the online service or on-device translator. Availability can vary by language pair and device.</p></details>
+   <details><summary>Can I translate without an internet connection?</summary><p>Only the listed offline phrasebook entries work without internet access. General text translation normally needs a supported on-device translation model or an internet connection.</p></details>
+   <details><summary>Why does voice translation ask for microphone permission?</summary><p>Your browser needs microphone access to recognize speech after you tap Start speaking. You can deny permission and use text translation instead.</p></details>
+   <details><summary>Can I use translations for official documents?</summary><p>Use this tool for general understanding, not as a certified translation. Have official, legal, medical or other high-stakes documents checked by a qualified translator.</p></details>
+   <details><summary>Is my text private?</summary><p>Text sent for online translation is processed by the external translation service. Do not submit sensitive or confidential information. On-device translation, when supported and available, follows the browser's own implementation.</p></details>
+  </div>
+  <nav class="guide-links" aria-label="Explore more on GyanBhoomi"><a href="../">Explore GyanBhoomi Home</a><a href="../world-knowledge/">Explore World Knowledge</a><a href="../quiz-arena/">Visit Quiz Arena</a></nav>
+ </div>
 </section>
 </main>
 <script>
