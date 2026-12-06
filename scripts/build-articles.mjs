@@ -1020,7 +1020,7 @@ await fs.writeFile(path.join(OUT, "keyword-index.json"), JSON.stringify({ genera
 for (const entry of dictionaryIndex) if (indexableDictionaryUrls.has(entry.url)) urls.push(entry.url);
 
 // Add every standalone public HTML page copied into the build, not only generated articles.
-const excludedPath = /(?:^|\/)(?:admin|login|logout|private|drafts|preview|_site|node_modules)(?:\/|$)/i;
+const excludedPath = /(?:^|\/)(?:admin(?:\.html)?|login|logout|private|drafts|preview|_site|node_modules)(?:\/|$)/i;
 const duplicateExportPath = /^downloads\/sleep-science-(?:contribute-ready|original)\.html$/i;
 async function addPublicHtmlPages(directory, relative = "") {
   const children = await fs.readdir(directory, { withFileTypes: true });
