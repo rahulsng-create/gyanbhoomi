@@ -45,25 +45,7 @@
     begin();
     window.addEventListener("load",end,{once:true});
   }
-  if(typeof window.fetch==="function"){
-    const nativeFetch=window.fetch;
-    window.fetch=function(...args){
-      begin();
-      let result;
-      try{result=nativeFetch.apply(this,args)}catch(error){end();throw error}
-      return Promise.resolve(result).finally(end);
-    };
-  }
-  if(window.XMLHttpRequest){
-    const nativeSend=XMLHttpRequest.prototype.send;
-    XMLHttpRequest.prototype.send=function(...args){
-      begin();
-      let finished=false;
-      const finish=()=>{if(!finished){finished=true;end()}};
-      this.addEventListener("loadend",finish,{once:true});
-      try{return nativeSend.apply(this,args)}catch(error){finish();throw error}
-    };
-  }
+  // Background network requests should not trigger a full-screen blocking overlay.
   document.addEventListener("DOMContentLoaded",paint,{once:true});
 })();
 </script>
@@ -2669,7 +2651,7 @@ if(typeof supabaseFactory!=="function"){
  window.gyanBhoomiDB=null;
  throw new Error("GyanBhoomi sign-in could not start because the Supabase library did not load. Check the network/CDN connection and reload.");
 }
-let db;try{db=supabaseFactory(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.gyanBhoomiDB=db;window.gyanBhoomiInitError="";}catch(error){window.gyanBhoomiDB=null;window.gyanBhoomiInitError=String(error?.message||error||"Unknown Supabase initialization error");console.error("GyanBhoomi Supabase initialization failed:",error);throw new Error("GyanBhoomi Supabase initialization failed: "+window.gyanBhoomiInitError);}const $=id=>document.getElementById(id);let approvedArticles=[];let gbArticlesLoaded=false;let gbArticlesLoadPromise=null;let gbArticlesLoadError="";
+let db;try{db=supabaseFactory(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.gyanBhoomiDB=db;window.gyanBhoomiInitError="";}catch(error){window.gyanBhoomiDB=null;window.gyanBhoomiInitError=String(error?.message||error||"Unknown Supabase initialization error");console.error("GyanBhoomi Supabase initialization failed:",error);throw new Error("GyanBhoomi Supabase initialization failed: "+window.gyanBhoomiInitError);}const $=id=>document.getElementById(id);let approvedArticles=[];let gbArticlesLoaded=false;let gbArticlesLoadPromise=null;let gbFullArticlesLoaded=false;let gbFullArticlesLoadPromise=null;let gbArticlesLoadError="";
 const ADMIN_EMAIL="rsngh6934@gmail.com";
 function isAuthorizedAdmin(user){return String(user?.email||"").trim().toLowerCase()===ADMIN_EMAIL;}
 function setAdminVisibility(allowed){const button=$("adminMenuButton");if(button){button.classList.toggle("hidden",!allowed);button.setAttribute("aria-hidden",String(!allowed));button.tabIndex=allowed?0:-1;}}
@@ -2855,7 +2837,7 @@ $("htmlArticleFile").addEventListener("change",async()=>{
 });
 $("content").addEventListener("input",()=>{if(importedArticleHTML){importedArticleHTML="";$("htmlImportStatus").textContent="Manual text editing selected; imported HTML formatting will not be used.";}});
 
-document.querySelectorAll("#gbMenuPanel button[data-tab]").forEach(b=>b.onclick=()=>{if(b.dataset.tab==="admin"){db.auth.getSession().then(({data})=>{if(!isAuthorizedAdmin(data?.session?.user)){setAdminVisibility(false);alert("Admin access is restricted.");return;}});if($("adminMenuButton").classList.contains("hidden"))return;}document.querySelectorAll("#gbMenuPanel button[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab));if(b.dataset.tab==="library")loadArticles()});
+document.querySelectorAll("#gbMenuPanel button[data-tab]").forEach(b=>b.onclick=()=>{if(b.dataset.tab==="admin"){db.auth.getSession().then(({data})=>{if(!isAuthorizedAdmin(data?.session?.user)){setAdminVisibility(false);alert("Admin access is restricted.");return;}});if($("adminMenuButton").classList.contains("hidden"))return;}document.querySelectorAll("#gbMenuPanel button[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab));if(b.dataset.tab==="library")loadFullArticles();if(b.dataset.tab==="dictionary")loadDictionaryExplorer()});
 function categoryIcon(category){
  const icons={"Science":"🔬","Technology":"💻","History":"🏛️","Education":"📚","Health & Lifestyle":"🌿","Arts & Culture":"🎨","Environment":"🌍","Other":"✨"};
  return icons[category]||"📖";
@@ -2887,6 +2869,24 @@ function articleView(a){
  articleViewCache.set(a,cached);
  return cached;
 }
+ async function loadFullArticles(){
+  if(gbFullArticlesLoaded)return approvedArticles;
+  if(gbFullArticlesLoadPromise)return gbFullArticlesLoadPromise;
+  gbFullArticlesLoadPromise=(async()=>{
+   try{
+    const {data,error}=await db.from("articles")
+     .select("id,title,author_name,category,content,created_at")
+     .eq("status","approved").order("created_at",{ascending:false});
+    if(error)throw error;
+    approvedArticles=data||[];gbArticlesLoaded=true;gbFullArticlesLoaded=true;gbArticlesLoadError="";
+    renderArticles();return approvedArticles;
+   }catch(error){
+    gbArticlesLoadError=String(error?.message||error||"Article service unavailable");
+    console.warn("GyanBhoomi full article library could not load:",error);return null;
+   }finally{gbFullArticlesLoadPromise=null;}
+  })();
+  return gbFullArticlesLoadPromise;
+ }
  async function loadArticles(){
   if(gbArticlesLoadPromise)return gbArticlesLoadPromise;
   const box=$("articles");
@@ -2895,7 +2895,7 @@ function articleView(a){
    try{
     const {data,error}=await db.from("articles")
      .select("id,title,author_name,category,content,created_at")
-     .eq("status","approved").order("created_at",{ascending:false});
+     .eq("status","approved").order("created_at",{ascending:false}).limit(6);
     if(error)throw error;
     approvedArticles=data||[];
     gbArticlesLoaded=true;
@@ -3011,21 +3011,10 @@ async function askGyanBhoomi(){
  const button=$("askButton");
  results.innerHTML="";
  if(!question){msg(status,gbText("askEmpty"));return}
- if(!approvedArticles.length){
-  msg(status,"Loading published articles…");
-  try{
-   const {data,error}=await db.from("articles")
-    .select("id,title,author_name,category,content,created_at")
-    .eq("status","approved")
-    .order("created_at",{ascending:false});
-   if(error) throw error;
-   approvedArticles=data||[];
-   renderArticles();
-  }catch(loadError){
-   console.warn("Could not load published articles:",loadError);
-   msg(status,"Could not load published articles. Please refresh and try again.");
-   return;
-  }
+ if(!gbFullArticlesLoaded){
+  msg(status,"Loading the full knowledge library…");
+  const full=await loadFullArticles();
+  if(!full){msg(status,"Could not load published articles. Please check your connection and try again.");return;}
  }
  if(!approvedArticles.length){
   msg(status,"No published articles are available yet.");
@@ -4191,7 +4180,7 @@ if(window.gbApplyLanguage)window.gbApplyLanguage();
   $("dictAlphaLetters").innerHTML=letters.map(l=>`<button type="button" class="${l===selected?"active":""}">${l}</button>`).join("");
   $("dictAlphaLetters").querySelectorAll("button").forEach(b=>b.onclick=()=>showLetter(b.textContent));showLetter(selected);
  }
- loadDictionaryExplorer();
+ // Dictionary index loading is deferred until the Dictionary tab is opened.
  $("dictSearchBtn").addEventListener("click",search);
  $("dictSearch").addEventListener("keydown",e=>{if(e.key==="Enter")search();});
  document.querySelectorAll("[data-word]").forEach(b=>b.addEventListener("click",()=>{$("dictSearch").value=b.dataset.word;$("dictMode").value="auto";search();}));
