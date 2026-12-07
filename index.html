@@ -2897,7 +2897,7 @@ function articleView(a){
      .select("id,title,author_name,category,content,created_at")
      .eq("status","approved").order("created_at",{ascending:false}).limit(6);
     if(error)throw error;
-    approvedArticles=data||[];
+    if(!gbFullArticlesLoaded)approvedArticles=data||[];
     gbArticlesLoaded=true;
     gbArticlesLoadError="";
     renderArticles();
@@ -4193,7 +4193,7 @@ if(window.gbApplyLanguage)window.gbApplyLanguage();
  const menu=document.getElementById("gbMenuPanel"),toggle=document.getElementById("gbMenuToggle");
  toggle?.addEventListener("click",()=>{const open=menu.classList.toggle("hidden")===false;toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"✕":"☰";});
  document.querySelectorAll("#gbMenuPanel [data-tab]").forEach(b=>b.addEventListener("click",()=>{menu.classList.add("hidden");toggle.setAttribute("aria-expanded","false");toggle.textContent="☰";}));
- document.querySelectorAll("[data-open-tab]").forEach(b=>b.addEventListener("click",()=>{const target=b.dataset.openTab;if(target==="admin"&&$("adminMenuButton").classList.contains("hidden")){alert("Admin access is restricted.");return;}document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("hidden",x.id!==target));document.querySelectorAll("#gbMenuPanel [data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===target));menu.classList.add("hidden");toggle.setAttribute("aria-expanded","false");toggle.textContent="☰";if(target==="library")loadArticles();}));
+ document.querySelectorAll("[data-open-tab]").forEach(b=>b.addEventListener("click",()=>{const target=b.dataset.openTab;if(target==="admin"&&$("adminMenuButton").classList.contains("hidden")){alert("Admin access is restricted.");return;}document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("hidden",x.id!==target));document.querySelectorAll("#gbMenuPanel [data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===target));menu.classList.add("hidden");toggle.setAttribute("aria-expanded","false");toggle.textContent="☰";if(target==="library")loadFullArticles();if(target==="dictionary")loadDictionaryExplorer();}));
  const browse=document.getElementById("gbBrowseLanguage"),langMenu=document.getElementById("gbLanguageMenu");
  browse?.addEventListener("click",()=>{const open=langMenu.classList.toggle("hidden")===false;browse.setAttribute("aria-expanded",String(open));});
  langMenu?.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{const code=b.dataset.lang;if(["en","hi","gu","mr","bn","kn"].includes(code)){window.gbSetLanguage?.(code);}else{alert("This language is planned for a future GyanBhoomi release. English, Hindi, Gujarati, Marathi, Bengali and Kannada are currently available.");}langMenu.classList.add("hidden");browse.setAttribute("aria-expanded","false");}));
