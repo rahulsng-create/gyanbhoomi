@@ -72,6 +72,13 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px;border-t
 .globe-stage canvas{display:block;width:100%;height:100%;overflow:hidden}
 @media(max-width:760px){.nav{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;min-height:68px;padding:9px 18px}.nav .brand{font-size:19px}.nav .brand small{font-size:8px}.globe-stage{width:min(100%,390px);margin:4px auto 0}}
 @media(max-width:380px){.nav{padding:8px 14px;gap:8px}.nav .brand{font-size:17px}.nav .brand small{font-size:7px;letter-spacing:.7px}.home-icon-link{width:39px;height:39px}}
+
+/* Keep the brand immediately beside the home control */
+.nav{justify-content:flex-start!important;gap:14px!important}
+.nav .navlinks{flex:0 0 44px!important;margin:0!important}
+.nav .brand{flex:0 1 auto!important;margin:0!important;text-align:left!important}
+.nav .brand small{text-align:left!important}
+@media(max-width:760px){.nav{justify-content:flex-start!important;gap:12px!important}.nav .brand{margin:0!important;text-align:left!important}}
 </style>
 <link rel="stylesheet" href="../assets/gb-responsive-experience.css?v=1">
 </head>
@@ -164,36 +171,47 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  const loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');loader.load('https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;earth.material.map=t;earth.material.needsUpdate=true;},undefined,()=>earth.material.color.set(0x4c9b80));
  const resize=()=>{const w=Math.max(1,host.clientWidth),height=Math.max(1,host.clientHeight);renderer.setSize(w,height,false);camera.aspect=w/height;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(host);resize();
  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),targets=[];
- function point(lat,lon,r=radius*1.012){const a=lat*Math.PI/180,b=lon*Math.PI/180;return new THREE.Vector3(-r*Math.cos(a)*Math.sin(b),r*Math.sin(a),r*Math.cos(a)*Math.cos(b));}
- function addDot(name,lat,lon,url=null,published=false){
-  const obj=new THREE.Mesh(new THREE.SphereGeometry(published?.025:.018,10,8),new THREE.MeshBasicMaterial({color:published?0xffd98c:0xe4eee7,transparent:true,opacity:published?1:.85}));
-  obj.position.copy(point(lat,lon,radius*1.014));obj.userData={name,url,published};group.add(obj);targets.push(obj);
-
+ const published=new Set(['india','pakistan','russia','united-states','north-korea']);
+ function point(lat,lon,r=radius*1.014){const a=lat*Math.PI/180,b=lon*Math.PI/180;return new THREE.Vector3(-r*Math.cos(a)*Math.sin(b),r*Math.sin(a),r*Math.cos(a)*Math.cos(b));}
+ function addCountry(c,lat,lon){
+  const live=published.has(c.slug),dot=new THREE.Mesh(new THREE.SphereGeometry(live?.026:.017,12,8),new THREE.MeshBasicMaterial({color:live?0xffd28a:0xe1eee6,transparent:true,opacity:live?1:.82}));
+  dot.position.copy(point(lat,lon));dot.userData={name:c.name,slug:c.slug,live};group.add(dot);targets.push(dot);
  }
- const publishedCoords={'United States':[39,-98],'Russia':[58,90],'India':[21,79],'Pakistan':[30,69],'North Korea':[40,127]};
  const geoUrl='https://raw.githubusercontent.com/deldesierto/countries-geojson/master/countries.geojson';
- const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
- function centroid(poly){let pts=poly[0]||[];if(!pts.length)return null;let lon=0,lat=0,n=0;for(const p of pts){lon+=p[0];lat+=p[1];n++;}return n? [lat/n,lon/n]:null;}
- fetch('countries.json').then(r=>r.json()).then(countries=>fetch(geoUrl).then(r=>r.json()).then(geo=>{
-  const byName=new Map(countries.map(c=>[norm(c.name),c]));
-  const nameMap={'united states of america':'united states','russian federation':'russia','democratic people s republic of korea':'north korea','republic of korea':'south korea','iran islamic republic of':'iran','syrian arab republic':'syria','lao peoples democratic republic':'laos','viet nam':'vietnam','bolivia plurinational state of':'bolivia','venezuela bolivarian republic of':'venezuela','tanzania united republic of':'tanzania','moldova republic of':'moldova','brunei darussalam':'brunei','czechia':'czech republic','north macedonia':'north macedonia','eswatini':'eswatini','cabo verde':'cape verde'};
-  for(const feature of geo.features||[]){
-   const raw=feature.properties?.name||feature.properties?.ADMIN||feature.properties?.admin||feature.properties?.name_en;
-   if(!raw)continue;const mapped=nameMap[norm(raw)]||raw;const c=byName.get(norm(mapped));if(!c)continue;
-   const geom=feature.geometry;let center=null;
-   if(geom?.type==='Polygon')center=centroid(geom.coordinates);
-   else if(geom?.type==='MultiPolygon'){const all=geom.coordinates.map(centroid).filter(Boolean);if(all.length)center=all.reduce((acc,p)=>[acc[0]+p[0]/all.length,acc[1]+p[1]/all.length],[0,0]);}
-   if(!center)continue;const isPublished=!!publishedCoords[c.name];const coords=publishedCoords[c.name]||center;
-   addDot(c.name,coords[0],coords[1],c.slug+'/',isPublished);
+ const norm=s=>String(s||'').trim().toUpperCase();
+ function centerOfPolygon(poly){
+  const ring=poly?.[0];if(!ring?.length)return null;
+  let area=0,cx=0,cy=0;
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+   const x1=ring[j][0],y1=ring[j][1],x2=ring[i][0],y2=ring[i][1],cross=x1*y2-x2*y1;
+   area+=cross;cx+=(x1+x2)*cross;cy+=(y1+y2)*cross;
   }
- })).catch(()=>{Object.entries(publishedCoords).forEach(([name,p])=>{const c=name.toLowerCase().replace(/ /g,'-');addDot(name,p[0],p[1],c+'/',true);});});
+  if(Math.abs(area)<1e-8){let x=0,y=0;ring.forEach(p=>{x+=p[0];y+=p[1];});return [y/ring.length,x/ring.length];}
+  return [cy/(3*area),cx/(3*area)];
+ }
+ fetch('countries.json').then(r=>{if(!r.ok)throw Error('Directory unavailable');return r.json();}).then(countries=>
+  fetch(geoUrl).then(r=>{if(!r.ok)throw Error('Map data unavailable');return r.json();}).then(geo=>{
+   const byIso=new Map(countries.map(c=>[norm(c.iso2),c]));
+   const nameToIso={'KOS':'XK','-99':'','XKX':'XK'};
+   for(const feature of geo.features||[]){
+    const p=feature.properties||{};
+    let iso=norm(p.ISO_A2||p.iso_a2||p.ISO2||p.iso2||p['ISO3166-1-Alpha-2']||p.ISO_A2_EH||'');
+    if(!iso||iso==='-99')continue;
+    const c=byIso.get(iso);if(!c)continue;
+    const g=feature.geometry;let latlon=null;
+    if(g?.type==='Polygon')latlon=centerOfPolygon(g.coordinates);
+    else if(g?.type==='MultiPolygon'){
+     const polys=g.coordinates.map(poly=>({center:centerOfPolygon(poly),size:Math.abs(poly?.[0]?.length||0)})).filter(x=>x.center).sort((x,y)=>y.size-x.size);
+     latlon=polys[0]?.center||null;
+    }
+    if(latlon&&Number.isFinite(latlon[0])&&Number.isFinite(latlon[1]))addCountry(c,latlon[0],latlon[1]);
+   }
+  })
+ ).catch(()=>{});
  let dragging=false,lastX=0,lastY=0,velocity=0,lastTime=0,moved=false;
  const down=e=>{dragging=true;moved=false;lastX=e.clientX;lastY=e.clientY;lastTime=performance.now();velocity=0;canvas.setPointerCapture?.(e.pointerId);};
  const move=e=>{if(!dragging)return;const now=performance.now(),dt=Math.max(8,now-lastTime),dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>2)moved=true;group.rotation.y+=dx*.008;group.rotation.x=Math.max(-.45,Math.min(.45,group.rotation.x+dy*.004));velocity=dx/dt*.06;lastX=e.clientX;lastY=e.clientY;lastTime=now;};
- const up=async e=>{if(!dragging)return;dragging=false;if(moved)return;const rect=canvas.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(targets,false)[0];if(!hit)return;const d=hit.object.userData;if(!d.name)return;
-  if(d.url){const url=new URL(d.url,location.href);try{const res=await fetch(url.href,{method:'HEAD'});if(res.ok){location.href=url.href;return;}}catch(_){}}
-  location.href='./?q='+encodeURIComponent(d.name)+'#country-directory';
- };
+ const up=e=>{if(!dragging)return;dragging=false;if(moved)return;const rect=canvas.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(targets,false)[0];if(!hit)return;const c=hit.object.userData;if(c.live){location.href=c.slug+'/';return;}location.href='./?q='+encodeURIComponent(c.name)+'#country-directory';};
  canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',()=>dragging=false);canvas.addEventListener('lostpointercapture',()=>dragging=false);
  canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){group.rotation.y+=(e.key==='ArrowLeft'?.18:-.18);e.preventDefault();}});
  const clock=new THREE.Clock();const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);if(!dragging){group.rotation.y+=reduced?0:.075*dt+velocity;velocity*=Math.pow(.94,dt*60);if(Math.abs(velocity)<.00004)velocity=0;}renderer.render(scene,camera);};animate();
