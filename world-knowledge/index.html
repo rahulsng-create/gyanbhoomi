@@ -142,52 +142,50 @@ const anchor=document.querySelector('.section-head');if(anchor)anchor.insertAdja
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 (()=>{
  const host=document.getElementById('worldGlobe'),canvas=document.getElementById('worldGlobeCanvas');if(!host||!canvas)return;
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.z=5.15;
- const group=new THREE.Group();scene.add(group);
- const radius=1.22,earth=new THREE.Mesh(new THREE.SphereGeometry(radius,64,48),new THREE.MeshPhongMaterial({color:0xffffff,specular:new THREE.Color('#345b53'),shininess:13}));group.add(earth);
- const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(radius*1.025,48,36),new THREE.MeshBasicMaterial({color:0x6bb9a2,transparent:true,opacity:.085,side:THREE.BackSide}));group.add(atmosphere);
- scene.add(new THREE.AmbientLight(0xffffff,1.5));
- const key=new THREE.DirectionalLight(0xffedc8,2.0);key.position.set(-3,2,4);scene.add(key);
- const fill=new THREE.DirectionalLight(0x6bb7a5,.7);fill.position.set(3,-1,-3);scene.add(fill);
- const loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');
- loader.load('https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;earth.material.map=t;earth.material.needsUpdate=true;},undefined,()=>{earth.material.color.set(0x4c9b80);});
+ const group=new THREE.Group();scene.add(group);const radius=1.22;
+ const earth=new THREE.Mesh(new THREE.SphereGeometry(radius,64,48),new THREE.MeshPhongMaterial({color:0xffffff,specular:new THREE.Color('#345b53'),shininess:13}));group.add(earth);
+ group.add(new THREE.Mesh(new THREE.SphereGeometry(radius*1.025,48,36),new THREE.MeshBasicMaterial({color:0x6bb9a2,transparent:true,opacity:.085,side:THREE.BackSide})));
+ scene.add(new THREE.AmbientLight(0xffffff,1.5));const key=new THREE.DirectionalLight(0xffedc8,2);key.position.set(-3,2,4);scene.add(key);const fill=new THREE.DirectionalLight(0x6bb7a5,.7);fill.position.set(3,-1,-3);scene.add(fill);
+ const loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');loader.load('https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;earth.material.map=t;earth.material.needsUpdate=true;},undefined,()=>earth.material.color.set(0x4c9b80));
  const resize=()=>{const w=Math.max(1,host.clientWidth),height=Math.max(1,host.clientHeight);renderer.setSize(w,height,false);camera.aspect=w/height;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(host);resize();
- const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),interactive=[];
- const makeLabel=(name,lat,lon,{url=null,region=false}={})=>{
-  const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=region?512:420;c.height=region?112:104;
-  ctx.font=region?'bold 38px Arial':'bold 34px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
-  const w=c.width,h=c.height;ctx.fillStyle=region?'rgba(9,45,40,.72)':'rgba(232,182,91,.94)';
-  const radiusBox=region?22:24;ctx.beginPath();ctx.roundRect(4,4,w-8,h-8,radiusBox);ctx.fill();
-  ctx.strokeStyle=region?'rgba(238,210,148,.7)':'rgba(255,248,225,.9)';ctx.lineWidth=region?3:4;ctx.stroke();
-  ctx.fillStyle=region?'#f7e5b8':'#123b35';ctx.fillText(name,w/2,h/2);
-  const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;
-  const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthTest:true,depthWrite:false}));
-  const a=lat*Math.PI/180,b=lon*Math.PI/180;
-  sprite.position.set(-radius*Math.cos(a)*Math.sin(b),radius*Math.sin(a),radius*Math.cos(a)*Math.cos(b));
-  sprite.scale.set(region?1.08:.77,region?.24:.19,1);sprite.userData={url,name,region};
-  group.add(sprite);interactive.push(sprite);return sprite;
- };
- // Continent labels sit on the globe surface and rotate with it.
- makeLabel('NORTH AMERICA',42,-105,{region:true});
- makeLabel('SOUTH AMERICA',-18,-60,{region:true});
- makeLabel('EUROPE',52,18,{region:true});
- makeLabel('AFRICA',4,20,{region:true});
- makeLabel('ASIA',38,92,{region:true});
- makeLabel('OCEANIA',-25,135,{region:true});
- // Published encyclopedias are directly selectable from their geographic positions.
- makeLabel('UNITED STATES',39,-98,{url:'united-states/'});
- makeLabel('RUSSIA',58,90,{url:'russia/'});
- makeLabel('INDIA',21,79,{url:'india/'});
- makeLabel('PAKISTAN',30,69,{url:'pakistan/'});
- makeLabel('NORTH KOREA',40,127,{url:'north-korea/'});
- let dragging=false,lastX=0,lastY=0,velocity=0.0015,lastTime=0,moved=false;
+ const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),targets=[];
+ function point(lat,lon,r=radius*1.012){const a=lat*Math.PI/180,b=lon*Math.PI/180;return new THREE.Vector3(-r*Math.cos(a)*Math.sin(b),r*Math.sin(a),r*Math.cos(a)*Math.cos(b));}
+ function addDot(name,lat,lon,url=null,published=false){
+  const obj=new THREE.Mesh(new THREE.SphereGeometry(published?.023:.012,8,6),new THREE.MeshBasicMaterial({color:published?0xffd98c:0xd8e8d8,transparent:true,opacity:published?1:.7}));
+  obj.position.copy(point(lat,lon,radius*1.014));obj.userData={name,url,published};group.add(obj);targets.push(obj);
+  if(published){const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=360;c.height=88;ctx.font='bold 30px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='rgba(232,182,91,.94)';ctx.beginPath();ctx.roundRect(3,3,354,82,18);ctx.fill();ctx.fillStyle='#123b35';ctx.fillText(name,180,44);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:true,depthWrite:false}));sprite.position.copy(point(lat,lon,radius*1.035));sprite.scale.set(.64,.16,1);sprite.userData={name,url,published:true};group.add(sprite);targets.push(sprite);}
+ }
+ // Familiar continent labels remain part of the globe.
+ function region(name,lat,lon){const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=480;c.height=100;ctx.font='bold 34px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='rgba(9,45,40,.76)';ctx.beginPath();ctx.roundRect(3,3,474,94,22);ctx.fill();ctx.strokeStyle='rgba(238,210,148,.7)';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#f7e5b8';ctx.fillText(name,240,50);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:true,depthWrite:false}));sp.position.copy(point(lat,lon,radius*1.02));sp.scale.set(.9,.19,1);group.add(sp);}
+ region('NORTH AMERICA',42,-105);region('SOUTH AMERICA',-18,-60);region('EUROPE',52,18);region('AFRICA',4,20);region('ASIA',38,92);region('OCEANIA',-25,135);
+ const publishedCoords={'United States':[39,-98],'Russia':[58,90],'India':[21,79],'Pakistan':[30,69],'North Korea':[40,127]};
+ const geoUrl='https://raw.githubusercontent.com/deldesierto/countries-geojson/master/countries.geojson';
+ const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
+ function centroid(poly){let pts=poly[0]||[];if(!pts.length)return null;let lon=0,lat=0,n=0;for(const p of pts){lon+=p[0];lat+=p[1];n++;}return n? [lat/n,lon/n]:null;}
+ fetch('countries.json').then(r=>r.json()).then(countries=>fetch(geoUrl).then(r=>r.json()).then(geo=>{
+  const byName=new Map(countries.map(c=>[norm(c.name),c]));
+  const nameMap={'united states of america':'united states','russian federation':'russia','democratic people s republic of korea':'north korea','republic of korea':'south korea','iran islamic republic of':'iran','syrian arab republic':'syria','lao peoples democratic republic':'laos','viet nam':'vietnam','bolivia plurinational state of':'bolivia','venezuela bolivarian republic of':'venezuela','tanzania united republic of':'tanzania','moldova republic of':'moldova','brunei darussalam':'brunei','czechia':'czech republic','north macedonia':'north macedonia','eswatini':'eswatini','cabo verde':'cape verde'};
+  for(const feature of geo.features||[]){
+   const raw=feature.properties?.name||feature.properties?.ADMIN||feature.properties?.admin||feature.properties?.name_en;
+   if(!raw)continue;const mapped=nameMap[norm(raw)]||raw;const c=byName.get(norm(mapped));if(!c)continue;
+   const geom=feature.geometry;let center=null;
+   if(geom?.type==='Polygon')center=centroid(geom.coordinates);
+   else if(geom?.type==='MultiPolygon'){const all=geom.coordinates.map(centroid).filter(Boolean);if(all.length)center=all.reduce((acc,p)=>[acc[0]+p[0]/all.length,acc[1]+p[1]/all.length],[0,0]);}
+   if(!center)continue;const isPublished=!!publishedCoords[c.name];const coords=publishedCoords[c.name]||center;
+   addDot(c.name,coords[0],coords[1],c.slug+'/',isPublished);
+  }
+ })).catch(()=>{Object.entries(publishedCoords).forEach(([name,p])=>{const c=name.toLowerCase().replace(/ /g,'-');addDot(name,p[0],p[1],c+'/',true);});});
+ let dragging=false,lastX=0,lastY=0,velocity=0,lastTime=0,moved=false;
  const down=e=>{dragging=true;moved=false;lastX=e.clientX;lastY=e.clientY;lastTime=performance.now();velocity=0;canvas.setPointerCapture?.(e.pointerId);};
- const move=e=>{if(!dragging)return;const now=performance.now(),dt=Math.max(8,now-lastTime),dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>2)moved=true;group.rotation.y+=dx*.008;group.rotation.x=Math.max(-.45,Math.min(.45,group.rotation.x+dy*.004));velocity=(dx/dt)*.06;lastX=e.clientX;lastY=e.clientY;lastTime=now;};
- const up=e=>{if(!dragging)return;dragging=false;if(!moved){const rect=canvas.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(interactive,false).find(x=>x.object.userData.url);if(hit){window.location.href=new URL(hit.object.userData.url,location.href).href;}}};
- canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',()=>{dragging=false;});canvas.addEventListener('lostpointercapture',()=>{dragging=false;});
+ const move=e=>{if(!dragging)return;const now=performance.now(),dt=Math.max(8,now-lastTime),dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>2)moved=true;group.rotation.y+=dx*.008;group.rotation.x=Math.max(-.45,Math.min(.45,group.rotation.x+dy*.004));velocity=dx/dt*.06;lastX=e.clientX;lastY=e.clientY;lastTime=now;};
+ const up=async e=>{if(!dragging)return;dragging=false;if(moved)return;const rect=canvas.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(targets,false)[0];if(!hit)return;const d=hit.object.userData;if(!d.name)return;
+  if(d.url){const url=new URL(d.url,location.href);try{const res=await fetch(url.href,{method:'HEAD'});if(res.ok){location.href=url.href;return;}}catch(_){}}
+  location.href='./?q='+encodeURIComponent(d.name)+'#country-directory';
+ };
+ canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',()=>dragging=false);canvas.addEventListener('lostpointercapture',()=>dragging=false);
  canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){group.rotation.y+=(e.key==='ArrowLeft'?.18:-.18);e.preventDefault();}});
  const clock=new THREE.Clock();const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);if(!dragging){group.rotation.y+=reduced?0:.075*dt+velocity;velocity*=Math.pow(.94,dt*60);if(Math.abs(velocity)<.00004)velocity=0;}renderer.render(scene,camera);};animate();
 })();
