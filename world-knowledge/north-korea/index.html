@@ -525,4 +525,16 @@ function answer(btn,correct){const root=btn.parentElement;root.querySelectorAll(
   if(status)status.textContent='Loaded '+count+' additional North Korea landscape photographs into relevant geography, climate, heritage and environment chapters. Individual captions link to creator and licence details. Availability depends on Wikimedia Commons.';
  }catch(e){if(status)status.textContent+=' Landscape media service could not be reached; contextual topic photographs remain available where loaded.';}
 })();
+</script><script id="gb-animated-gif-references">
+(async()=>{
+ const target=document.getElementById('culture');if(!target)return;
+ try{
+  const api='https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:North_Korea&gcmtype=file&gcmlimit=200&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=720&format=json&origin=*';
+  const r=await fetch(api);if(!r.ok)throw Error('Commons unavailable');const j=await r.json();
+  const gifs=Object.values(j.query?.pages||{}).filter(p=>p.imageinfo?.[0]&&((p.imageinfo[0].mime||'')==='image/gif'||/\.gif$/i.test(p.title))).slice(0,6);
+  if(!gifs.length)return;
+  const heading=document.createElement('h3');heading.textContent='Animated visual records';target.append(heading);
+  gifs.forEach(p=>{const info=p.imageinfo[0],meta=info.extmetadata||{},fig=document.createElement('figure');fig.className='inline-visual';const a=document.createElement('a');a.href='https://commons.wikimedia.org/wiki/'+encodeURIComponent(p.title.replace(/ /g,'_'));a.target='_blank';a.rel='noopener';const img=document.createElement('img');img.loading='lazy';img.src=info.thumburl||info.url;img.alt=p.title.replace(/^File:/,'').replace(/_/g,' ');const cap=document.createElement('figcaption');cap.textContent='Animated media · '+String(meta.LicenseShortName?.value||'See file page').replace(/<[^>]*>/g,'')+' · ';const credit=document.createElement('a');credit.href=a.href;credit.target='_blank';credit.rel='noopener';credit.textContent='Creator and licence';cap.append(credit);a.append(img);fig.append(a,cap);target.append(fig);});
+ }catch(e){}
+})();
 </script></body></html>
