@@ -60,6 +60,18 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px;border-t
 .globe-hint{position:absolute;top:2%;left:0;right:0;text-align:center;color:#dce9df;font-size:10px;letter-spacing:.6px;pointer-events:none}
 @media(max-width:760px){.nav{padding:12px 18px;min-height:74px}.nav .brand{font-size:19px}.nav .brand small{font-size:8px}.globe-stage{width:min(100%,430px);margin:6px auto 0}.hero-inner{overflow:visible}}
 @media(max-width:380px){.nav .brand{font-size:17px}.nav .brand small{font-size:7px;letter-spacing:.7px}}
+
+/* Compact, balanced brand bar */
+.nav{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px;min-height:68px;padding:10px 24px}
+.nav .navlinks{display:flex!important;flex:0 0 44px;order:0;margin:0}
+.nav .brand{display:block!important;flex:1 1 auto;order:1;margin:0!important;text-align:right!important;white-space:normal;font-size:20px;line-height:1.15}
+.nav .brand small{display:block;font-size:8px;letter-spacing:1.1px;white-space:normal}
+.home-icon-link{width:42px;height:42px}
+.globe-hint{display:none!important}
+.globe-stage{width:min(100%,430px);aspect-ratio:1;margin:4px auto 0;overflow:hidden}
+.globe-stage canvas{display:block;width:100%;height:100%;overflow:hidden}
+@media(max-width:760px){.nav{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;min-height:68px;padding:9px 18px}.nav .brand{font-size:19px}.nav .brand small{font-size:8px}.globe-stage{width:min(100%,390px);margin:4px auto 0}}
+@media(max-width:380px){.nav{padding:8px 14px;gap:8px}.nav .brand{font-size:17px}.nav .brand small{font-size:7px;letter-spacing:.7px}.home-icon-link{width:39px;height:39px}}
 </style>
 <link rel="stylesheet" href="../assets/gb-responsive-experience.css?v=1">
 </head>
@@ -72,7 +84,7 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px;border-t
  <div class="hero-tags"><span>📚 Detailed country profiles</span><span>🧠 GK facts & quizzes</span><span>🗺️ Maps & illustrations</span></div></div>
  <div class="globe-stage" id="worldGlobe" aria-label="Interactive rotating globe. Drag to rotate faster." role="group" aria-label="Interactive Earth globe with continent labels and links to published country encyclopedias">
  <canvas id="worldGlobeCanvas" tabindex="0" aria-label="Interactive 3D Earth globe. Drag or swipe to rotate. Select a country label to open its encyclopedia."></canvas>
- <div class="globe-hint">CONTINENTS · SELECT A COUNTRY TO EXPLORE</div><div class="globe-caption">GYANBHOOMI · EXPLORE THE WORLD</div>
+ <div class="globe-caption">GYANBHOOMI · EXPLORE THE WORLD</div>
 </div>
 </div></section>
 <section class="stats">
@@ -154,13 +166,10 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),targets=[];
  function point(lat,lon,r=radius*1.012){const a=lat*Math.PI/180,b=lon*Math.PI/180;return new THREE.Vector3(-r*Math.cos(a)*Math.sin(b),r*Math.sin(a),r*Math.cos(a)*Math.cos(b));}
  function addDot(name,lat,lon,url=null,published=false){
-  const obj=new THREE.Mesh(new THREE.SphereGeometry(published?.023:.012,8,6),new THREE.MeshBasicMaterial({color:published?0xffd98c:0xd8e8d8,transparent:true,opacity:published?1:.7}));
+  const obj=new THREE.Mesh(new THREE.SphereGeometry(published?.025:.018,10,8),new THREE.MeshBasicMaterial({color:published?0xffd98c:0xe4eee7,transparent:true,opacity:published?1:.85}));
   obj.position.copy(point(lat,lon,radius*1.014));obj.userData={name,url,published};group.add(obj);targets.push(obj);
-  if(published){const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=360;c.height=88;ctx.font='bold 30px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='rgba(232,182,91,.94)';ctx.beginPath();ctx.roundRect(3,3,354,82,18);ctx.fill();ctx.fillStyle='#123b35';ctx.fillText(name,180,44);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:true,depthWrite:false}));sprite.position.copy(point(lat,lon,radius*1.035));sprite.scale.set(.64,.16,1);sprite.userData={name,url,published:true};group.add(sprite);targets.push(sprite);}
+
  }
- // Familiar continent labels remain part of the globe.
- function region(name,lat,lon){const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=480;c.height=100;ctx.font='bold 34px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='rgba(9,45,40,.76)';ctx.beginPath();ctx.roundRect(3,3,474,94,22);ctx.fill();ctx.strokeStyle='rgba(238,210,148,.7)';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#f7e5b8';ctx.fillText(name,240,50);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:true,depthWrite:false}));sp.position.copy(point(lat,lon,radius*1.02));sp.scale.set(.9,.19,1);group.add(sp);}
- region('NORTH AMERICA',42,-105);region('SOUTH AMERICA',-18,-60);region('EUROPE',52,18);region('AFRICA',4,20);region('ASIA',38,92);region('OCEANIA',-25,135);
  const publishedCoords={'United States':[39,-98],'Russia':[58,90],'India':[21,79],'Pakistan':[30,69],'North Korea':[40,127]};
  const geoUrl='https://raw.githubusercontent.com/deldesierto/countries-geojson/master/countries.geojson';
  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
