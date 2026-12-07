@@ -2919,7 +2919,11 @@ function articleView(a){
   return gbArticlesLoadPromise;
 }
 
-$("searchInput").addEventListener("input",renderArticles);
+$("searchInput").addEventListener("input",()=>{
+ const term=$("searchInput").value.trim();
+ if(term.length>=2&&!gbFullArticlesLoaded)loadFullArticles();
+ renderArticles();
+});
 $("categoryFilter").addEventListener("change",renderArticles);
 
 $("categoryTiles").querySelectorAll("[data-category]").forEach(button=>{
