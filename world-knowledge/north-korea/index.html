@@ -488,7 +488,7 @@ function answer(btn,correct){const root=btn.parentElement;root.querySelectorAll(
  const root=document.getElementById('visual-record');if(!root)return;
  const note=document.createElement('p');note.className='gallery-note';note.textContent='Selected moving-image material is loaded from Wikimedia Commons when licensed media is available.';root.append(note);
  try{
-  const api='https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:North_Korea&gcmtype=file&gcmlimit=100&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=720&format=json&origin=*';
+  const api='https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Videos_from_North_Korea&gcmtype=file&gcmlimit=100&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=720&format=json&origin=*';
   const response=await fetch(api);if(!response.ok)throw Error('Commons media unavailable');const data=await response.json();
   const files=Object.values(data.query?.pages||{}).map(p=>({title:p.title,info:p.imageinfo?.[0]})).filter(x=>x.info?.url);
   const videos=files.filter(x=>/^video\//i.test(x.info.mime||'')||/\.(webm|ogv|mp4)$/i.test(x.info.url)).slice(0,3);
@@ -498,5 +498,31 @@ function answer(btn,correct){const root=btn.parentElement;root.querySelectorAll(
   if(gifs.length){const heading=document.createElement('h3');heading.textContent='Animated visual references';root.append(heading);gifs.forEach(file=>{const box=document.createElement('figure');box.className='inline-visual';const img=document.createElement('img');img.loading='lazy';img.src=file.info.thumburl||file.info.url;img.alt=file.title.replace(/^File:/,'').replace(/_/g,' ');box.append(img,makeCredit(file));root.append(box);});}
   if(!videos.length&&!gifs.length){note.textContent='No suitable video or GIF file was returned by the North Korea Commons category at this time. The article does not substitute unrelated clips; additional media can be added when verified files are available.';}
  }catch(e){note.textContent='Wikimedia Commons moving-image media could not be reached. The page retains its contextual photographs and source links.';}
+})();
+</script><script id="gb-100-contextual-landscapes">
+(async()=>{
+ const sections=['geography','regional-geography','water-climate','tourism','tourism-heritage-detail','environment','environmental-governance'];
+ const anchors=sections.map(id=>document.getElementById(id)).filter(Boolean);
+ const status=document.getElementById('inlineMediaStatus');if(!anchors.length)return;
+ try{
+  const api='https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Landscapes_of_North_Korea&gcmtype=file&gcmlimit=200&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=900&format=json&origin=*';
+  const res=await fetch(api);if(!res.ok)throw Error('Commons unavailable');const data=await res.json();
+  const pages=Object.values(data.query?.pages||{}).filter(p=>p.imageinfo?.[0]?.thumburl&&!/\.(svg|pdf)$/i.test(p.title)).sort((a,b)=>a.title.localeCompare(b.title));
+  const used=new Set([...document.querySelectorAll('.inline-visual a')].map(a=>a.href));
+  const candidates=pages.filter(p=>!used.has('https://commons.wikimedia.org/wiki/'+encodeURIComponent(p.title.replace(/ /g,'_'))));
+  const take=candidates.slice(0,100);let count=0;
+  take.forEach((p,i)=>{
+   const info=p.imageinfo[0],meta=info.extmetadata||{},clean=v=>String(v||'').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').trim();
+   const fig=document.createElement('figure');fig.className='inline-visual';
+   const a=document.createElement('a');a.href='https://commons.wikimedia.org/wiki/'+encodeURIComponent(p.title.replace(/ /g,'_'));a.target='_blank';a.rel='noopener';
+   const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.src=info.thumburl;img.alt=clean(meta.ImageDescription?.value)||p.title.replace(/^File:/,'').replace(/_/g,' ');
+   const cap=document.createElement('figcaption');cap.textContent='North Korean landscape · '+(clean(meta.Artist?.value)||'Creator credited on Commons')+' · '+(clean(meta.LicenseShortName?.value)||'See file page')+' · ';
+   const credit=document.createElement('a');credit.href=a.href;credit.target='_blank';credit.rel='noopener';credit.textContent='Source and licence';cap.append(credit);a.append(img);fig.append(a,cap);
+   const section=anchors[i%anchors.length],paras=[...section.querySelectorAll('p')].filter(p=>p.textContent.trim().length>80);
+   const target=paras.length?paras[Math.floor((i%Math.max(1,paras.length)))] : section.querySelector('h2');
+   if(target)target.insertAdjacentElement('afterend',fig);count++;
+  });
+  if(status)status.textContent='Loaded '+count+' additional North Korea landscape photographs into relevant geography, climate, heritage and environment chapters. Individual captions link to creator and licence details. Availability depends on Wikimedia Commons.';
+ }catch(e){if(status)status.textContent+=' Landscape media service could not be reached; contextual topic photographs remain available where loaded.';}
 })();
 </script></body></html>
