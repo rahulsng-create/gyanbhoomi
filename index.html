@@ -1261,6 +1261,19 @@ html.gb-gate-open #gbWelcomeSplash{display:none!important;visibility:hidden!impo
 
 /* On This Day — isolated homepage feature */
 .gb-on-this-day{margin:0 0 26px;padding:21px;border:1px solid #e4d9bd;border-radius:20px;background:linear-gradient(125deg,#fffdf7 0%,#f6f0df 100%);box-shadow:0 9px 24px #5c48200b}.gb-on-this-day-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.gb-on-this-day-head h2{margin:3px 0 2px;color:#24483c;font-size:22px}.gb-on-this-day-date{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid #e5d5ad;border-radius:999px;background:#fffaf0;color:#725522;font-size:12px;font-weight:800;white-space:nowrap}.gb-history-events{display:grid;gap:10px}.gb-history-event{display:grid;grid-template-columns:76px 1fr;gap:13px;align-items:start;padding:13px 14px;border:1px solid #eee5d2;border-radius:13px;background:#fff}.gb-history-year{color:#936b25;font-size:18px;font-weight:900;letter-spacing:-.4px}.gb-history-copy{margin:0;color:#43544c;font-size:14px;line-height:1.55}.gb-history-status{margin:10px 0 0;color:#7a8178;font-size:11px}@media(max-width:650px){.gb-on-this-day{padding:16px}.gb-on-this-day-head{align-items:flex-start;flex-direction:column}.gb-on-this-day-head h2{font-size:20px}.gb-history-event{grid-template-columns:62px 1fr;gap:9px;padding:11px}.gb-history-year{font-size:16px}}
+
+/* Dictionary workspace header: home shortcut replaces menu; hide account shortcut */
+.gb-header[data-active-section="dictionary"] .gb-topbar{grid-template-columns:56px minmax(0,1fr) 0!important;gap:10px!important;align-items:center}
+.gb-header[data-active-section="dictionary"] .gb-menu-toggle{font-size:0!important;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#ffffff10;border:1px solid #e8c87988;box-shadow:none}
+.gb-header[data-active-section="dictionary"] .gb-menu-toggle:before{content:"";width:23px;height:23px;display:block;background:#f8e6bd;clip-path:polygon(50% 5%,95% 43%,87% 43%,87% 94%,59% 94%,59% 64%,41% 64%,41% 94%,13% 94%,13% 43%,5% 43%)}
+.gb-header[data-active-section="dictionary"] .gb-account-icon,.gb-header[data-active-section="dictionary"] .gb-actions{display:none!important}
+.gb-header[data-active-section="dictionary"] .gb-brand{grid-column:2;justify-content:center;text-align:center;min-width:0}
+.gb-header[data-active-section="dictionary"] .gb-brand-stack{display:flex;flex-direction:column;align-items:center;gap:5px}
+.gb-header[data-active-section="dictionary"] .gb-globe-mark{width:58px;height:58px}
+.gb-header[data-active-section="dictionary"] .gb-brand h1{font-family:system-ui,sans-serif;font-size:clamp(25px,5vw,34px);letter-spacing:-.6px}
+.gb-header[data-active-section="dictionary"] .gb-tagline{font-size:12px}
+.gb-header[data-active-section="dictionary"] .gb-motto{display:none}
+@media(max-width:720px){.gb-header[data-active-section="dictionary"] .gb-topbar{grid-template-columns:48px minmax(0,1fr) 0!important;gap:8px!important}.gb-header[data-active-section="dictionary"] .gb-menu-toggle{width:46px;height:46px}.gb-header[data-active-section="dictionary"] .gb-globe-mark{width:54px;height:54px}}
 </style><style id="gb-entry-auth-enhancements">
 .gb-password-guidance{margin:5px 0 8px;color:#f7dda0;font-size:11px;line-height:1.45}
 .gb-password-meter{display:grid;gap:6px;margin:-5px 0 10px;color:#e8d5a0;font-size:11px;font-weight:700}
@@ -3589,7 +3602,11 @@ html[data-gb-palette="classic"]{color-scheme:light;--gb-bg:#f5f7f3;--gb-surface:
 }
 </style>
 
-</body>
+<script id="gb-dictionary-home-shortcut">
+(()=>{const header=document.querySelector('.gb-header'),button=document.getElementById('gbMenuToggle');if(!header||!button)return;
+ button.addEventListener('click',e=>{if(header.dataset.activeSection!=='dictionary')return;e.preventDefault();e.stopImmediatePropagation();if(typeof window.gyanBhoomiNavigate==='function')window.gyanBhoomiNavigate('library');else location.hash='library';},true);
+})();
+</script></body>
  </html>`);
  printWindow.onload=()=>{
  printWindow.focus();
