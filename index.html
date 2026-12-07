@@ -2003,6 +2003,13 @@ body:has(#jobseekers:not(.hidden)) main{padding-top:12px!important}
 <meta name="google-site-verification" content="7J297AT1bD0CfqznFFw_KIC0MqMWEVBN8KaPe1zi4pU" />
 <link rel="stylesheet" href="assets/gb-responsive-experience.css?v=1">
   <link rel="stylesheet" href="assets/gb-homepage-polish.css?v=1">
+<style id="gb-homepage-load-more-v1">
+.gb-load-more-wrap{display:flex;justify-content:center;padding:22px 0 8px}
+.gb-load-more-button{min-width:150px;padding:12px 25px!important;border:1px solid #c9a45e!important;border-radius:999px!important;background:linear-gradient(120deg,#103d36,#1d6253)!important;color:#fff!important;font-weight:800!important;box-shadow:0 7px 18px rgba(16,61,54,.13)!important}
+.gb-load-more-button:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(16,61,54,.18)!important}
+.gb-load-more-button[hidden]{display:none!important}
+.gb-load-more-button:disabled{opacity:.7;cursor:wait}
+</style>
 </head><body>
 <div id="gbGlobalLoadingOverlay" aria-hidden="true"><div class="gb-global-loader-mark" role="status" aria-label="GyanBhoomi is loading"><span class="gb-global-loader-ring" aria-hidden="true"></span><img src="assets/gyanbhoomi-symbol.svg?v=5" alt=""></div></div>
 <div id="gbNetProgress" aria-hidden="true"></div><div id="gbNetNotice" role="status" aria-live="polite"><span class="gb-net-dot" aria-hidden="true"></span><span id="gbNetNoticeText">Checking internet connection…</span></div>
@@ -2276,7 +2283,7 @@ body:has(#jobseekers:not(.hidden)) main{padding-top:12px!important}
   <a class="gb-resource-card gb-resource-card-link" href="world-knowledge/"><span>🌍</span><b>World General Knowledge</b><small>Explore countries, country profiles and GK learning quizzes</small><i>Explore the world →</i></a>
  </div>
 </section>
-<div class="card"><div class="library-toolbar"><div><span class="eyebrow">THE KNOWLEDGE LIBRARY</span><h2>Latest articles</h2></div><button id="refreshBtn">Refresh</button></div><div class="row"><h2>Published articles</h2><button id="refreshBtnSecondary" type="button">Refresh</button></div><label for="searchInput">Search the knowledge library</label><input id="searchInput" type="search" placeholder="Search by title, author, category or words in an article…"><label for="categoryFilter">Filter by category</label><select id="categoryFilter"><option value="">All categories</option><option value="Science">Science</option><option value="Technology">Technology</option><option value="History">History</option><option value="Education">Education</option><option value="Health & Lifestyle">Health & Lifestyle</option><option value="Arts & Culture">Arts & Culture</option><option value="Environment">Environment</option><option value="Other">Other</option></select><p id="searchCount" class="muted" aria-live="polite"></p><div id="articles" class="muted">Loading articles…</div></div></section>
+<div class="card"><div class="library-toolbar"><div><span class="eyebrow">THE KNOWLEDGE LIBRARY</span><h2>Latest articles</h2></div><button id="refreshBtn">Refresh</button></div><div class="row"><h2>Published articles</h2><button id="refreshBtnSecondary" type="button">Refresh</button></div><label for="searchInput">Search the knowledge library</label><input id="searchInput" type="search" placeholder="Search by title, author, category or words in an article…"><label for="categoryFilter">Filter by category</label><select id="categoryFilter"><option value="">All categories</option><option value="Science">Science</option><option value="Technology">Technology</option><option value="History">History</option><option value="Education">Education</option><option value="Health & Lifestyle">Health & Lifestyle</option><option value="Arts & Culture">Arts & Culture</option><option value="Environment">Environment</option><option value="Other">Other</option></select><p id="searchCount" class="muted" aria-live="polite"></p><div id="articles" class="muted">Loading articles…</div><div class="gb-load-more-wrap"><button id="loadMoreArticles" class="gb-load-more-button" type="button" hidden>Load more</button></div></div></section>
 
 <section id="jobseekers" class="tab hidden">
  <div class="gb-jobs-pagebar">
@@ -2651,7 +2658,7 @@ if(typeof supabaseFactory!=="function"){
  window.gyanBhoomiDB=null;
  throw new Error("GyanBhoomi sign-in could not start because the Supabase library did not load. Check the network/CDN connection and reload.");
 }
-let db;try{db=supabaseFactory(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.gyanBhoomiDB=db;window.gyanBhoomiInitError="";}catch(error){window.gyanBhoomiDB=null;window.gyanBhoomiInitError=String(error?.message||error||"Unknown Supabase initialization error");console.error("GyanBhoomi Supabase initialization failed:",error);throw new Error("GyanBhoomi Supabase initialization failed: "+window.gyanBhoomiInitError);}const $=id=>document.getElementById(id);let approvedArticles=[];let gbArticlesLoaded=false;let gbArticlesLoadPromise=null;let gbFullArticlesLoaded=false;let gbFullArticlesLoadPromise=null;let gbArticlesLoadError="";
+let db;try{db=supabaseFactory(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.gyanBhoomiDB=db;window.gyanBhoomiInitError="";}catch(error){window.gyanBhoomiDB=null;window.gyanBhoomiInitError=String(error?.message||error||"Unknown Supabase initialization error");console.error("GyanBhoomi Supabase initialization failed:",error);throw new Error("GyanBhoomi Supabase initialization failed: "+window.gyanBhoomiInitError);}const $=id=>document.getElementById(id);let approvedArticles=[];let gbArticlesLoaded=false;let gbArticlesLoadPromise=null;let gbFullArticlesLoaded=false;let gbFullArticlesLoadPromise=null;let gbArticlesLoadError="";let gbArticlesHasMore=false;let gbArticlesLoadingMore=false;
 const ADMIN_EMAIL="rsngh6934@gmail.com";
 function isAuthorizedAdmin(user){return String(user?.email||"").trim().toLowerCase()===ADMIN_EMAIL;}
 function setAdminVisibility(allowed){const button=$("adminMenuButton");if(button){button.classList.toggle("hidden",!allowed);button.setAttribute("aria-hidden",String(!allowed));button.tabIndex=allowed?0:-1;}}
@@ -2878,7 +2885,7 @@ function articleView(a){
      .select("id,title,author_name,category,content,created_at")
      .eq("status","approved").order("created_at",{ascending:false});
     if(error)throw error;
-    approvedArticles=data||[];gbArticlesLoaded=true;gbFullArticlesLoaded=true;gbArticlesLoadError="";
+    approvedArticles=data||[];gbArticlesLoaded=true;gbFullArticlesLoaded=true;gbArticlesHasMore=false;gbArticlesLoadError="";
     renderArticles();return approvedArticles;
    }catch(error){
     gbArticlesLoadError=String(error?.message||error||"Article service unavailable");
@@ -2897,7 +2904,7 @@ function articleView(a){
      .select("id,title,author_name,category,content,created_at")
      .eq("status","approved").order("created_at",{ascending:false}).limit(6);
     if(error)throw error;
-    if(!gbFullArticlesLoaded)approvedArticles=data||[];
+    if(!gbFullArticlesLoaded){approvedArticles=data||[];gbArticlesHasMore=(data||[]).length===6;}
     gbArticlesLoaded=true;
     gbArticlesLoadError="";
     renderArticles();
@@ -2918,6 +2925,39 @@ function articleView(a){
   })();
   return gbArticlesLoadPromise;
 }
+
+async function loadMoreArticles(){
+ const button=$("loadMoreArticles");
+ if(gbArticlesLoadingMore||gbFullArticlesLoaded||!gbArticlesHasMore)return;
+ gbArticlesLoadingMore=true;
+ if(button){button.disabled=true;button.textContent="Loading…";}
+ try{
+  const start=approvedArticles.length;
+  const {data,error}=await db.from("articles")
+   .select("id,title,author_name,category,content,created_at")
+   .eq("status","approved").order("created_at",{ascending:false})
+   .range(start,start+5);
+  if(error)throw error;
+  const existing=new Set(approvedArticles.map(a=>String(a.id)));
+  const next=(data||[]).filter(a=>!existing.has(String(a.id)));
+  approvedArticles.push(...next);
+  gbArticlesHasMore=(data||[]).length===6;
+  gbArticlesLoadError="";
+  renderArticles();
+ }catch(error){
+  gbArticlesLoadError=String(error?.message||error||"Could not load more articles");
+  if(button)button.textContent="Try again";
+  console.warn("GyanBhoomi could not load more articles:",error);
+ }finally{
+  gbArticlesLoadingMore=false;
+  if(button){
+   button.disabled=false;
+   if(button.textContent!=="Try again")button.textContent="Load more";
+  }
+  renderArticles();
+ }
+}
+$("loadMoreArticles")?.addEventListener("click",loadMoreArticles);
 
 $("searchInput").addEventListener("input",()=>{
  const term=$("searchInput").value.trim();
@@ -2962,6 +3002,8 @@ function renderArticles(){
  const tiles=$("categoryTiles");
  if(tiles)tiles.querySelectorAll("[data-category]").forEach(b=>b.classList.toggle("selected",b.dataset.category===selectedCategory));
  const homepageResults = window.gbHomepageSearchActive && term ? $("gbSearchResults") : null;
+ const loadMoreButton=$("loadMoreArticles");
+ if(loadMoreButton){loadMoreButton.hidden=!!homepageResults||gbFullArticlesLoaded||!gbArticlesHasMore;loadMoreButton.disabled=gbArticlesLoadingMore;loadMoreButton.textContent=gbArticlesLoadingMore?"Loading…":"Load more";}
  const output = homepageResults || $("articles");
  if(homepageResults)homepageResults.classList.remove("hidden");
  if(!found.length){output.innerHTML=(homepageResults?`<h3 class="gb-search-results-title">0 results for “${esc($("searchInput").value.trim())}”</h3>`:"")+`<div class="no-articles">${esc(term?gbText("noMatches"):gbText("noArticles"))}</div>`;return}
