@@ -37,18 +37,32 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px;border-t
 .gb-world-language-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}.gb-world-language-field label{display:block;font-size:12px;font-weight:700;color:#f2d99e;margin:0 0 5px}.gb-world-language-field select{width:100%;height:44px;padding:0 12px;border:1px solid #d8bd7b;border-radius:9px;background:#fffdf7;color:#173d35;font:600 14px Arial,sans-serif}
 .gb-world-language-button{height:44px;padding:0 18px;border:1px solid #f3d58e;border-radius:9px;background:linear-gradient(135deg,#f4d58b,#dfb75f);color:#173d35;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}.gb-world-language-button:focus-visible,.gb-world-language-field select:focus-visible{outline:3px solid #e8b65b;outline-offset:2px}.gb-world-language-note{font-size:11px;color:#d9e9e2;margin:10px 0 0}
 @media(max-width:650px){.gb-world-language-controls{grid-template-columns:1fr}.gb-world-language-button{width:100%}.gb-world-language{padding:14px}}
+
+.home-icon-link{width:42px;height:42px;display:grid;place-items:center;border:1px solid #e8b65b88;border-radius:50%;background:#ffffff10;transition:background .2s,transform .2s}
+.home-icon-link:hover{background:#ffffff22;transform:translateY(-1px)}
+.home-icon-link svg{width:21px;height:21px;fill:none;stroke:#f8e6bd;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.globe-stage{width:min(100%,510px);aspect-ratio:1;justify-self:center;position:relative;display:grid;place-items:center;isolation:isolate;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.globe-stage:before{content:"";position:absolute;width:76%;height:12%;bottom:8%;border-radius:50%;background:#0008;filter:blur(24px);z-index:-1}
+.globe-stage canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;outline:none}
+.globe-stage canvas:active{cursor:grabbing}
+.globe-caption{position:absolute;bottom:1%;left:0;right:0;text-align:center;color:#e8d39e;font-size:10px;letter-spacing:2px;font-weight:800;pointer-events:none;text-transform:uppercase}
+@media(max-width:760px){.nav{padding:12px 18px}.globe-stage{width:min(100%,390px);margin:2px auto 0}.hero-inner{grid-template-columns:1fr;gap:10px;padding:34px 18px 26px}.hero-inner>div:first-child{max-width:650px}.globe-caption{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.home-icon-link{transition:none}}
 </style>
 <link rel="stylesheet" href="../assets/gb-responsive-experience.css?v=1">
 </head>
 <body>
 <header class="site-head">
  <nav class="nav"><div class="brand">🌿 GyanBhoomi <small>KNOWLEDGE LIBRARY · ज्ञान की भूमि</small></div>
- <div class="navlinks"><a href="../">Home</a><a href="../">Articles</a><a class="active" href="./">🌍 World GK</a><a href="../#contribute">Contribute</a></div></nav>
+ <div class="navlinks"><a class="home-icon-link" href="../" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a></div></nav>
 </header>
 <section class="hero"><div class="hero-inner">
  <div><span class="kicker">EXPLORE THE WORLD · COUNTRY BY COUNTRY</span><h1>World General Knowledge</h1><p>Discover the world's countries through detailed encyclopedias, maps, history, geography, government, economy, culture, science, tourism and rich GK quizzes.</p>
  <div class="hero-tags"><span>📚 Detailed country profiles</span><span>🧠 GK facts & quizzes</span><span>🗺️ Maps & illustrations</span></div></div>
- <div class="world-map-art"><img src="assets/world-political-map.png" alt="World political map showing country boundaries, major countries and oceans"></div>
+ <div class="globe-stage" id="worldGlobe" aria-label="Interactive rotating globe. Drag to rotate faster." role="img">
+ <canvas id="worldGlobeCanvas" tabindex="0" aria-label="Interactive 3D Earth globe. Drag or swipe to rotate."></canvas>
+ <div class="globe-caption">GYANBHOOMI · EXPLORE THE WORLD</div>
+</div>
 </div></section>
 <section class="stats">
  <div class="stat"><b>195</b><span>Countries in this directory</span></div><div class="stat"><b id="publishedCount">4</b><span>Country encyclopedias published</span></div><div class="stat"><b id="comingCount">191</b><span>Country profiles coming soon</span></div><div class="stat"><b>6</b><span>World regions</span></div>
@@ -113,4 +127,33 @@ section.querySelector('#gbWorldTranslate').addEventListener('click',()=>{const c
 const anchor=document.querySelector('.section-head');if(anchor)anchor.insertAdjacentElement('afterend',section);
 })();
 </script>
-</body></html>
+<script type="module" id="gb-interactive-earth">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+(()=>{
+ const host=document.getElementById('worldGlobe'),canvas=document.getElementById('worldGlobeCanvas');if(!host||!canvas)return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
+ const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.z=4.15;
+ const group=new THREE.Group();scene.add(group);
+ const geometry=new THREE.SphereGeometry(1.28,64,48);
+ const loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');
+ const material=new THREE.MeshPhongMaterial({color:0xffffff,specular:new THREE.Color('#345b53'),shininess:13});
+ const earth=new THREE.Mesh(geometry,material);group.add(earth);
+ const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(1.315,48,36),new THREE.MeshBasicMaterial({color:0x6bb9a2,transparent:true,opacity:.085,side:THREE.BackSide}));group.add(atmosphere);
+ scene.add(new THREE.AmbientLight(0xffffff,1.45));
+ const key=new THREE.DirectionalLight(0xffedc8,2.1);key.position.set(-3,2,4);scene.add(key);
+ const fill=new THREE.DirectionalLight(0x6bb7a5,.7);fill.position.set(3,-1,-3);scene.add(fill);
+ const textureUrl='https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg';
+ loader.load(textureUrl,t=>{t.colorSpace=THREE.SRGBColorSpace;material.map=t;material.needsUpdate=true;},undefined,()=>{material.color.set(0x4c9b80);});
+ const resize=()=>{const w=Math.max(1,host.clientWidth),height=Math.max(1,host.clientHeight);renderer.setSize(w,height,false);camera.aspect=w/height;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(host);resize();
+ let dragging=false,lastX=0,lastY=0,velocity=0.0022,lastTime=0;
+ const down=e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;lastTime=performance.now();velocity=0;canvas.setPointerCapture?.(e.pointerId);};
+ const move=e=>{if(!dragging)return;const now=performance.now(),dt=Math.max(8,now-lastTime);const dx=e.clientX-lastX,dy=e.clientY-lastY;group.rotation.y+=dx*.008;group.rotation.x=Math.max(-.65,Math.min(.65,group.rotation.x+dy*.004));velocity=(dx/dt)*.085;lastX=e.clientX;lastY=e.clientY;lastTime=now;};
+ const up=()=>{dragging=false;};
+ canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);canvas.addEventListener('lostpointercapture',up);
+ canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){group.rotation.y+=(e.key==='ArrowLeft'?.18:-.18);e.preventDefault();}});
+ const clock=new THREE.Clock();
+ const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);if(!dragging){group.rotation.y+=reduced?0:0.11*dt+velocity;velocity*=Math.pow(.94,dt*60);if(Math.abs(velocity)<.00004)velocity=0;}renderer.render(scene,camera);};animate();
+})();
+</script></body></html>
