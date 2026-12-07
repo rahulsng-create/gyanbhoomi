@@ -2651,6 +2651,30 @@ window.addEventListener("DOMContentLoaded",applyLanguage);
 
 <script>
 (()=>{
+<script id="gb-supabase-early-bootstrap">
+/* Ensure the shared Supabase client exists before any GyanBhoomi feature initializes. */
+(()=>{
+ "use strict";
+ const URL="https://opqgrhfweyppcxvzkttp.supabase.co";
+ const KEY="sb_publishable_M6SPrnOO7UFsBgG7qjlYHQ_d1tA1YAn";
+ try{
+  if(window.gyanBhoomiDB?.auth)return;
+  const factory=window.supabase?.createClient;
+  if(typeof factory!=="function"){
+   window.gyanBhoomiInitError="Supabase JavaScript library is unavailable";
+   console.error("GyanBhoomi Supabase bootstrap: createClient is unavailable");
+   return;
+  }
+  window.gyanBhoomiDB=factory(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  window.gyanBhoomiInitError="";
+  if(!window.gyanBhoomiDB?.auth)throw new Error("Supabase client was created without an auth interface");
+ }catch(error){
+  window.gyanBhoomiDB=null;
+  window.gyanBhoomiInitError=String(error?.message||error||"Unknown initialization error");
+  console.error("GyanBhoomi Supabase bootstrap failed:",error);
+ }
+})();
+</script>
 const URL="https://opqgrhfweyppcxvzkttp.supabase.co",KEY="sb_publishable_M6SPrnOO7UFsBgG7qjlYHQ_d1tA1YAn";
 const supabaseFactory=window.supabase?.createClient;
 if(typeof supabaseFactory!=="function"){
