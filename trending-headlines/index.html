@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103d36">
+<title>Trending Headlines Today | GyanBhoomi</title>
+<meta name="description" content="Read today's trending headlines from India and around the world, with the latest updates across world news, business, technology and science.">
+<link rel="canonical" href="https://rahulsng-create.github.io/gyanbhoomi/trending-headlines/">
+<style>
+:root{color-scheme:light;--green:#103d36;--green2:#1c5144;--gold:#d8bd83;--ink:#183b32;--muted:#65776d;--paper:#f4f7f1}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.top{background:linear-gradient(120deg,#0b302b,#1c5144);color:#fff;padding:22px max(20px,calc((100% - 1120px)/2)) 30px;border-bottom:3px solid var(--gold)}
+.topnav{display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font:700 20px Georgia,serif;color:#f5e6c4;text-decoration:none}.back{color:#f1dfb8;text-decoration:none;font-size:13px;font-weight:650}
+.hero{max-width:1120px;margin:24px auto 0}.eyebrow{font-size:10px;letter-spacing:2px;color:#e5c987;font-weight:800}.hero h1{font:700 clamp(30px,5vw,48px) Georgia,serif;margin:8px 0;color:#fff4dd}.hero p{margin:0;color:#d8e6dd;font-size:14px;line-height:1.6}.today{margin-top:15px;color:#e5d2a5;font-size:12px}
+main{max-width:1120px;margin:25px auto 60px;padding:0 18px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button,.refresh{border:1px solid #cbd9ce;background:#fff;color:#315b4b;border-radius:999px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer}.filters button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}.refresh{background:#e8d7ae;border-color:#d3b977;color:#294b3f}
+.status{padding:15px 17px;border:1px solid #dbe5da;border-radius:14px;background:#fff;color:var(--muted);font-size:13px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.story{overflow:hidden;background:#fff;border:1px solid #dce5dc;border-radius:17px;box-shadow:0 7px 20px rgba(23,65,51,.055);display:flex;flex-direction:column;min-width:0}.story img{width:100%;height:175px;object-fit:cover;background:#e3ebe3}.story-body{padding:15px;display:flex;flex:1;flex-direction:column;gap:9px}.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#8a713e;font-size:10px;font-weight:750}.story h2{font:700 18px/1.35 Georgia,serif;margin:0;color:#1c4337}.story p{font-size:12px;line-height:1.65;color:#607168;margin:0}.story a{margin-top:auto;padding-top:5px;color:#28604c;font-size:12px;font-weight:800;text-decoration:none}.story a:hover{text-decoration:underline}
+.empty{grid-column:1/-1;padding:28px;background:#fff;border:1px solid #dce5dc;border-radius:16px;text-align:center;color:var(--muted)}footer{text-align:center;padding:22px;color:#829087;font-size:11px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.grid{grid-template-columns:1fr}.story img{height:205px}.top{padding:18px 18px 25px}.hero{margin-top:23px}.toolbar{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="top">
+ <nav class="topnav"><a class="brand" href="../">GyanBhoomi</a><a class="back" href="../">← Back to Knowledge Library</a></nav>
+ <div class="hero"><span class="eyebrow">THE WORLD, AS IT HAPPENS</span><h1>Trending Headlines</h1><p>Today's important stories from India and around the world, gathered in one place.</p><div class="today" id="todayDate"></div></div>
+</header>
+<main>
+ <div class="toolbar"><div class="filters" role="group" aria-label="News categories">
+  <button type="button" data-topic="top" aria-pressed="true">Top Stories</button><button type="button" data-topic="world" aria-pressed="false">World</button><button type="button" data-topic="business" aria-pressed="false">Business</button><button type="button" data-topic="technology" aria-pressed="false">Technology</button><button type="button" data-topic="science" aria-pressed="false">Science</button>
+ </div><button class="refresh" id="refreshNews" type="button">↻ Refresh</button></div>
+ <div class="status" id="newsStatus" role="status" aria-live="polite">Loading the latest headlines…</div>
+ <section class="grid" id="newsGrid" aria-label="Latest news headlines"></section>
+</main>
+<footer>News headlines are provided by Google News RSS. Select a story to read it from its original publisher.</footer>
+<script>
+(function(){
+ const feeds={
+  top:"https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en",
+  world:"https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-IN&gl=IN&ceid=IN:en",
+  business:"https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-IN&gl=IN&ceid=IN:en",
+  technology:"https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-IN&gl=IN&ceid=IN:en",
+  science:"https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=en-IN&gl=IN&ceid=IN:en"
+ };
+ const grid=document.getElementById("newsGrid"),status=document.getElementById("newsStatus");
+ const buttons=[...document.querySelectorAll("[data-topic]")];let active="top",request=0;
+ document.getElementById("todayDate").textContent=new Intl.DateTimeFormat("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+ function plain(value){const d=new DOMParser().parseFromString(String(value||""),"text/html");return (d.body.textContent||"").replace(/\s+/g," ").trim();}
+ function render(items){
+  grid.replaceChildren();
+  if(!items.length){grid.innerHTML='<div class="empty">No headlines are available right now. Please refresh in a moment.</div>';return;}
+  items.slice(0,24).forEach(item=>{
+   const card=document.createElement("article");card.className="story";
+   const imageUrl=item.thumbnail||(item.enclosure&&item.enclosure.link)||"";
+   if(imageUrl&&/^https?:\/\//i.test(imageUrl)){const img=document.createElement("img");img.src=imageUrl;img.alt="";img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>img.remove();card.append(img);}
+   const body=document.createElement("div");body.className="story-body";
+   const meta=document.createElement("div");meta.className="meta";
+   const source=document.createElement("span");source.textContent=plain(item.author||item.categories?.[0]||"News");const date=document.createElement("time");date.textContent=item.pubDate?new Intl.DateTimeFormat("en-IN",{hour:"numeric",minute:"2-digit",day:"numeric",month:"short"}).format(new Date(item.pubDate)):"Latest";meta.append(source,date);
+   const title=document.createElement("h2");title.textContent=plain(item.title);
+   const desc=document.createElement("p");desc.textContent=plain(item.description).slice(0,220);
+   const link=document.createElement("a");link.href=item.link||"#";link.target="_blank";link.rel="noopener noreferrer";link.textContent="Read full story ↗";
+   body.append(meta,title,desc,link);card.append(body);grid.append(card);
+  });
+ }
+ async function load(topic){
+  active=topic;const id=++request;buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.topic===topic)));
+  status.textContent="Fetching today's "+(topic==="top"?"top":topic)+" headlines…";grid.replaceChildren();
+  const rss=feeds[topic],url="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss);
+  try{const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw new Error("News service unavailable");const data=await response.json();if(id!==request)return;if(data.status!=="ok"||!Array.isArray(data.items))throw new Error("No feed data");render(data.items);status.textContent="Showing "+Math.min(data.items.length,24)+" latest headlines · Updated "+new Intl.DateTimeFormat("en-IN",{hour:"numeric",minute:"2-digit"}).format(new Date());}
+  catch(error){if(id!==request)return;status.textContent="We couldn't load live headlines at this moment. Please try again shortly.";grid.innerHTML='<div class="empty">The news feed is temporarily unavailable. Use Refresh to try again.</div>';}
+ }
+ buttons.forEach(b=>b.addEventListener("click",()=>load(b.dataset.topic)));
+ document.getElementById("refreshNews").addEventListener("click",()=>load(active));
+ load("top");
+})();
+</script>
+</body>
+</html>
