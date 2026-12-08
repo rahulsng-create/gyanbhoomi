@@ -2034,6 +2034,20 @@ body:has(#jobseekers:not(.hidden)) main{padding-top:12px!important}
 .gb-load-more-button[hidden]{display:none!important}
 .gb-load-more-button:disabled{opacity:.7;cursor:wait}
 </style>
+
+<style id="gb-trending-headlines-style">
+.gb-trending-headlines{display:flex;align-items:center;gap:16px;margin:16px 0 28px;padding:18px 20px;border:1px solid #b99a61;border-radius:19px;background:linear-gradient(115deg,#103d36 0%,#1c5144 58%,#0c332e 100%);color:#fff;text-decoration:none;box-shadow:0 10px 25px rgba(9,45,39,.16);transition:transform .18s ease,box-shadow .18s ease}
+.gb-trending-headlines:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(9,45,39,.22)}
+.gb-trending-icon{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border-radius:15px;background:linear-gradient(145deg,#f0dfbd,#d6bd8d);font-size:27px}
+.gb-trending-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.gb-trending-copy small{color:#e7cb91;font-size:9px;font-weight:800;letter-spacing:1.8px}
+.gb-trending-copy strong{color:#fff4d9;font:700 clamp(19px,2.5vw,23px) Georgia,serif}
+.gb-trending-copy>span{color:#d9e8df;font-size:12px;line-height:1.5}
+.gb-trending-cta{display:flex;align-items:center;gap:10px;white-space:nowrap;color:#f0d59b;font-size:12px;font-weight:750}
+.gb-trending-cta b{display:grid;place-items:center;width:30px;height:30px;border:1px solid #c5a96f;border-radius:50%;font-size:18px}
+@media(max-width:600px){.gb-trending-headlines{gap:12px;padding:15px}.gb-trending-icon{flex-basis:43px;width:43px;height:43px;font-size:22px}.gb-trending-copy>span{font-size:11px}.gb-trending-cta{font-size:0;gap:0}.gb-trending-cta b{font-size:18px}}
+</style>
+
 </head><body>
 <div id="gbGlobalLoadingOverlay" aria-hidden="true"><div class="gb-global-loader-mark" role="status" aria-label="GyanBhoomi is loading"><span class="gb-global-loader-ring" aria-hidden="true"></span><img src="assets/gyanbhoomi-symbol.svg?v=5" alt=""></div></div>
 <div id="gbNetProgress" aria-hidden="true"></div><div id="gbNetNotice" role="status" aria-live="polite"><span class="gb-net-dot" aria-hidden="true"></span><span id="gbNetNoticeText">Checking internet connection…</span></div>
@@ -2273,6 +2287,12 @@ body:has(#jobseekers:not(.hidden)) main{padding-top:12px!important}
    <div class="gb-path-buttons"><button type="button" data-gb-path="Science">🔬 Science</button><button type="button" data-gb-path="History">🏛️ History</button><button type="button" data-gb-path="Technology">💻 Technology</button><button type="button" data-gb-path="Education">📚 Learning</button></div>
   </div>
  </section>
+
+ <a class="gb-trending-headlines" href="trending-headlines/" aria-label="Open today's Trending Headlines and latest news">
+  <span class="gb-trending-icon" aria-hidden="true">📰</span>
+  <span class="gb-trending-copy"><small>STAY INFORMED · DAILY NEWS</small><strong>Trending Headlines</strong><span>Today's important stories from India and around the world, in one place.</span></span>
+  <span class="gb-trending-cta">Explore today's news <b aria-hidden="true">→</b></span>
+ </a>
  <section class="gb-daily-quiz" aria-labelledby="gbDailyQuizTitle">
   <div class="gb-daily-quiz-head"><div><span class="gb-kicker">TEST YOUR CURIOSITY</span><h2 id="gbDailyQuizTitle">Daily Knowledge Challenge</h2><p>A fresh question to learn something new every day.</p></div><span class="gb-quiz-mark" aria-hidden="true">🏆</span></div>
   <div class="gb-daily-quiz-question" id="gbDailyQuizQuestion">Loading today’s question…</div>
