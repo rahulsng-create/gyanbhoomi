@@ -414,7 +414,22 @@ body{
 <div class="crumb">⌂ &nbsp; Home　›　Quiz Arena　›　Science　›　The Solar System</div>
 <button class="btn" id="focusModeBtn" type="button" style="margin:0 20px 10px">⛶ Focus mode</button>
 <div class="quiz-intro"><div class="quiz-symbol">✦</div><div class="intro-copy"><div class="eyebrow" id="topicEyebrow">FEATURED TOPIC</div><h2 id="quizTitle">The Solar System – Quick Quiz</h2><p id="quizDesc">Choose a subject and difficulty to begin your learning challenge.</p></div><select class="level" id="difficulty" aria-label="Difficulty"><option value="medium">Medium Level</option><option value="easy">Easy Level</option><option value="hard">Hard Level</option></select><select class="level" id="quizPace" aria-label="Quiz pace" title="Time allowed per question"><option value="60">Relaxed · 60 sec/question</option><option value="35" selected>Standard · 35 sec/question</option><option value="20">Sprint · 20 sec/question</option></select><select class="level" id="quizLength" aria-label="Quiz length" title="Number of questions"><option value="5">5 Questions</option><option value="10" selected>10 Questions</option><option value="15">15 Questions</option><option value="20">20 Questions</option></select><select class="level" id="feedbackMode" aria-label="Feedback mode" title="Choose when explanations appear"><option value="learn">Learn Mode · Instant explanations</option><option value="exam">Exam Mode · Review at the end</option></select><select class="level" id="questionTextSize" aria-label="Question text size" title="Adjust question and answer text size"><option value="compact">Text · Compact</option><option value="normal" selected>Text · Normal</option><option value="large">Text · Large</option></select><select class="level" id="displayContrast" aria-label="Display contrast" title="Choose a higher-contrast display"><option value="standard" selected>Display · Standard</option><option value="high">Display · High contrast</option></select></div>
-<div class="topic-picker" id="topicPicker" aria-label="Quiz topics"></div>
+<div class="topic-picker" id="topicPicker" aria-label="Quiz topics">
+ <select id="topicSelect" aria-label="Choose quiz topic" onchange="if(typeof startNewQuiz==='function'){topic=this.value;ncertMode=false;startNewQuiz();}">
+  <option value="All Topics" selected>✦ All Topics</option>
+  <option value="Science">⚗ Science</option>
+  <option value="History">🏛 History</option>
+  <option value="Geography">🌍 Geography</option>
+  <option value="Mathematics">π Mathematics</option>
+  <option value="Environment">🍃 Environment</option>
+  <option value="Health &amp; Lifestyle">♡ Health &amp; Lifestyle</option>
+  <option value="Technology">▣ Technology</option>
+  <option value="Civics &amp; Constitution">⚖ Civics &amp; Constitution</option>
+  <option value="Literature &amp; Language">📚 Literature &amp; Language</option>
+  <option value="Sports">🏅 Sports</option>
+  <option value="India General Knowledge">🇮🇳 India General Knowledge</option>
+ </select>
+</div>
 <section class="ncert-hub" id="ncertHub" aria-labelledby="ncertHeading">
  <div class="ncert-heading"><div><span class="ncert-kicker">NCERT • CLASSES 9–12</span><h2 id="ncertHeading">NCERT Practice Zone</h2><p>Choose your class, subject and chapter for focused textbook-based practice.</p></div><div class="ncert-emblem">📘</div></div>
  <div class="ncert-controls">
