@@ -3504,6 +3504,44 @@ html.gb-gate-open #gbWelcomeSplash{display:none!important;visibility:hidden!impo
 #gbEntryLogin:has(#gbAuthSignupTab.active) #gbTermsRow{display:flex!important}
 #gbEntryLogin:has(#gbAuthSignupTab.active) #gbAuthOptions{display:none!important}
 </style>
+
+<style id="gb-universal-button-press-feedback">
+/* Site-wide button feedback: remove browser flash and shadows; use a subtle physical press. */
+:where(button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"],a.button,.btn,.gb-daily-quiz-more){
+  -webkit-tap-highlight-color:transparent!important;
+  -webkit-appearance:none;
+  appearance:none;
+  box-shadow:none!important;
+  -webkit-box-shadow:none!important;
+  outline-color:transparent;
+  transition:transform .12s ease,filter .12s ease,background-color .12s ease,border-color .12s ease!important;
+  touch-action:manipulation;
+}
+:where(button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"],a.button,.btn,.gb-daily-quiz-more):hover{
+  box-shadow:none!important;
+  -webkit-box-shadow:none!important;
+  transform:none;
+}
+:where(button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"],a.button,.btn,.gb-daily-quiz-more):active:not(:disabled):not([aria-disabled="true"]){
+  transform:translateY(2px) scale(.985)!important;
+  filter:brightness(.94);
+  box-shadow:none!important;
+  -webkit-box-shadow:none!important;
+}
+:where(button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"],a.button,.btn,.gb-daily-quiz-more):focus:not(:focus-visible){
+  outline:none!important;
+  box-shadow:none!important;
+}
+:where(button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"],a.button,.btn,.gb-daily-quiz-more):focus-visible{
+  outline:2px solid #c9a65e!important;
+  outline-offset:3px;
+  box-shadow:none!important;
+  -webkit-box-shadow:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  :where(button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"],a.button,.btn,.gb-daily-quiz-more){transition:none!important}
+}
+</style>
 </head>
  <body>
  ${results.innerHTML}
