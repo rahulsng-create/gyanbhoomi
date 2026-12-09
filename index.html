@@ -7117,5 +7117,38 @@ setTimeout(()=>observer.disconnect(),10000);
 }
 </style>
 
+
+<style id="gb-android-global-tap-fix">
+/* Android / Chrome tap highlight: disable the blue flash on every page element. */
+html, body, body * , body *::before, body *::after {
+  -webkit-tap-highlight-color: rgba(0,0,0,0) !important;
+  tap-highlight-color: transparent !important;
+}
+html { -webkit-tap-highlight-color: transparent !important; }
+body :is(button, a, [role="button"], [onclick], [tabindex]:not([tabindex="-1"]), input[type="button"], input[type="submit"], input[type="reset"], label, summary) {
+  -webkit-tap-highlight-color: transparent !important;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+}
+body :is(button, a, [role="button"], [onclick], [tabindex]:not([tabindex="-1"]), input[type="button"], input[type="submit"], input[type="reset"], label, summary):active:not(:disabled):not([aria-disabled="true"]) {
+  transform: translateY(2px) scale(.985) !important;
+  filter: brightness(.94);
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  outline: none !important;
+}
+body :is(button, a, [role="button"], [onclick], [tabindex]:not([tabindex="-1"]), input[type="button"], input[type="submit"], input[type="reset"], label, summary):focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+}
+body :is(button, a, [role="button"], [onclick], [tabindex]:not([tabindex="-1"]), input[type="button"], input[type="submit"], input[type="reset"], label, summary):focus-visible {
+  outline: 2px solid #c9a65e !important;
+  outline-offset: 3px;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+}
+</style>
+
 </body>
 </html>
