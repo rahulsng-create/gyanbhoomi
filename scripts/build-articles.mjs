@@ -717,6 +717,8 @@ body.gb-night .meta,body.gb-night footer{color:#b3c8bd}
 <button id="gbOriginal" type="button" hidden>Show original</button>
 <span id="gbTranslateStatus" class="gb-translate-status" aria-live="polite"></span>
 </div>
+${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${esc(title)} — GyanBhoomi article cover" loading="eager"><figcaption class="meta">Illustrated cover · GyanBhoomi</figcaption></figure>` : ""}
+<div class="gb-article-toc" id="gbArticleToc" hidden><strong>In this article</strong><ol></ol></div>
 <div class="body">${body}</div>
 </article></main>
 <footer>© ${new Date().getFullYear()} GyanBhoomi · ज्ञान सबके लिए</footer>
@@ -728,6 +730,8 @@ body.gb-night .meta,body.gb-night footer{color:#b3c8bd}
  const title=document.querySelector("h1")?.textContent.trim()||"GyanBhoomi article";
  const url=location.href;
  const body=document.querySelector(".body");
+ // Build a linked contents panel from the article H2 headings.
+ (function(){const panel=$("gbArticleToc"),list=panel?.querySelector("ol");if(!body||!panel||!list)return;const hs=[...body.querySelectorAll("h2")];if(hs.length<3)return;const used=new Set();hs.forEach((h,i)=>{let id=h.id||"gb-section-"+(i+1),base=id,n=2;while(used.has(id))id=base+"-"+n++;used.add(id);h.id=id;const li=document.createElement("li"),a=document.createElement("a");a.href="#"+id;a.textContent=h.textContent.trim();li.appendChild(a);list.appendChild(li)});panel.hidden=false})();
  // Convert the article's chapter-marker blocks into real semantic reading sections.
  // This repairs legacy GBHTML1 content without changing its wording or image nodes.
  (function organizeChapters(){
