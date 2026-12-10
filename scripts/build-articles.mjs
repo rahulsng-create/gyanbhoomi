@@ -546,6 +546,17 @@ h1{color:var(--green);font-size:clamp(30px,5vw,44px);line-height:1.2;margin:8px 
 .body blockquote{margin:1.5em 0;padding:1em 1.2em;border-left:4px solid #e9b85f;border-radius:0 10px 10px 0;background:#17483f;line-height:1.8}
 .body strong,.body b{color:#f5d58d}
 .body a{color:#f0cf82;text-underline-offset:3px}
+.body a:link,.body a:visited{color:#f0cf82!important}
+.body a:hover{color:#fff0bd!important}
+.gb-article-toc{margin:24px 0 34px;padding:18px 20px;border:1px solid #397269;border-left:4px solid #e9b85f;border-radius:14px;background:linear-gradient(145deg,#123f39,#0d302d);color:#edf7ef}
+.gb-article-toc[hidden]{display:none}
+.gb-article-toc>strong{display:block;margin:0 0 12px;color:#f5d58d;font-size:1.05rem}
+.gb-article-toc ol{display:grid;grid-template-columns:1fr;gap:5px;margin:0;padding-left:1.45rem}
+.gb-article-toc li{margin:0;padding:0 0 0 .25rem;line-height:1.55}
+.gb-article-toc a,.gb-article-toc a:visited{display:block;padding:5px 7px;color:#f0cf82!important;text-decoration:none;border-radius:6px;overflow-wrap:anywhere}
+.gb-article-toc a:hover{background:#1b5147;color:#fff0bd!important}
+.body strong+*,.body b+*{margin-left:0}
+@media(max-width:600px){.gb-article-toc{padding:15px;margin:20px 0 28px}.gb-article-toc ol{gap:4px}}
 /* Contents lists generated as adjacent anchors must read as a real vertical index. */
 .body h2+div:has(>a){display:grid;grid-template-columns:1fr;gap:7px;margin:14px 0 28px}
 .body h2+div:has(>a)>a{display:block;padding:9px 13px;border:1px solid #397269;border-radius:9px;background:#123c3b;line-height:1.5;text-decoration:none}
@@ -735,7 +746,14 @@ ${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${es
  const url=location.href;
  const body=document.querySelector(".body");
  // Build a linked contents panel from the article H2 headings.
- (function(){const panel=$("gbArticleToc"),list=panel?.querySelector("ol");if(!body||!panel||!list)return;const hs=[...body.querySelectorAll("h2")];if(hs.length<3)return;const used=new Set();hs.forEach((h,i)=>{let id=h.id||"gb-section-"+(i+1),base=id,n=2;while(used.has(id))id=base+"-"+n++;used.add(id);h.id=id;const li=document.createElement("li"),a=document.createElement("a");a.href="#"+id;a.textContent=h.textContent.trim();li.appendChild(a);list.appendChild(li)});panel.hidden=false})();
+ (function(){const panel=$("gbArticleToc"),list=panel?.querySelector("ol");if(!body||!panel||!list)return;const hs=[...body.querySelectorAll("h2")];if(hs.length<3)return;const used=new Set();hs.forEach((h,i)=>{let id=h.id||"gb-section-"+(i+1),base=id,n=2;while(used.has(id))id=base+"-"+n++;used.add(id);h.id=id;const li=document.createElement("li"),a=document.createElement("a");a.href="#"+id;a.textContent=h.textContent.trim();li.appendChild(a);list.appendChild(li)});panel.hidden=false;
+  // Remove imported duplicate contents blocks; the accessible linked index above replaces them.
+  [...body.querySelectorAll("h2,h3,h4")].filter(h=>/^(contents|in this article|table of contents)$/i.test(h.textContent.trim())).forEach(h=>{let n=h.nextElementSibling;h.remove();while(n&&!/^H[1-6]$/.test(n.tagName)){const next=n.nextElementSibling;n.remove();n=next;}});
+ })();
+ // Restore readable spacing after bold year labels in legacy timelines.
+ body.querySelectorAll("strong,b").forEach(el=>{if(/^\d{4}(?:[–-]\d{4})?$/.test(el.textContent.trim())){const next=el.nextSibling;if(next&&next.nodeType===Node.TEXT_NODE&&next.textContent&&!/^\s/.test(next.textContent))next.textContent=" "+next.textContent;}});
+ // Ensure inline section links never inherit browser-default blue link styling.
+ body.querySelectorAll("a").forEach(a=>{a.style.color="#f0cf82";a.style.textDecorationColor="#b99655";});
  // Convert the article's chapter-marker blocks into real semantic reading sections.
  // This repairs legacy GBHTML1 content without changing its wording or image nodes.
  (function organizeChapters(){
