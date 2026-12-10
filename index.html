@@ -2384,7 +2384,11 @@ body:has(#jobseekers:not(.hidden)) main{padding-top:12px!important}
   <a class="gb-resource-card gb-resource-card-link" href="world-knowledge/"><span>🌍</span><b>World General Knowledge</b><small>Explore countries, country profiles and GK learning quizzes</small><i>Explore the world →</i></a>
  </div>
 </section>
-<div id="gbHomeArticleLibrary" class="card"><div class="library-toolbar"><div><span class="eyebrow">THE KNOWLEDGE LIBRARY</span><h2>Recently published</h2></div><button id="refreshBtn">Refresh</button></div><div class="row"><h2>Published articles</h2><button id="refreshBtnSecondary" type="button">Refresh</button></div><label for="searchInput">Search the knowledge library</label><input id="searchInput" type="search" placeholder="Search by title, author, category or words in an article…"><label for="categoryFilter">Filter by category</label><select id="categoryFilter"><option value="">All categories</option><option value="Science">Science</option><option value="Technology">Technology</option><option value="History">History</option><option value="Education">Education</option><option value="Health & Lifestyle">Health & Lifestyle</option><option value="Arts & Culture">Arts & Culture</option><option value="Environment">Environment</option><option value="Civics & Constitution">Civics & Constitution</option><option value="Economics & Finance">Economics & Finance</option><option value="Other">Other</option></select><p id="searchCount" class="muted" aria-live="polite"></p><div id="articles" class="muted">Loading articles…</div><div class="gb-load-more-wrap"><button id="loadMoreArticles" class="gb-load-more-button" type="button" hidden>Load more</button></div></div></section>
+<div id="gbHomeArticleLibrary" class="hidden" aria-hidden="true">
+ <input id="searchInput" type="search" tabindex="-1">
+ <select id="categoryFilter" tabindex="-1"><option value="">All categories</option><option>Science</option><option>Technology</option><option>History</option><option>Education</option><option>Health & Lifestyle</option><option>Arts & Culture</option><option>Environment</option><option>Civics & Constitution</option><option>Economics & Finance</option><option>Other</option></select>
+ <p id="searchCount"></p><div id="articles"></div><button id="loadMoreArticles" type="button" hidden>Load more</button>
+</div>
 
 <section id="jobseekers" class="tab hidden">
  <div class="gb-jobs-pagebar">
