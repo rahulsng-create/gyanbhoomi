@@ -1,23 +1,17 @@
 {
+  "id": "/gyanbhoomi/",
   "name": "GyanBhoomi — The Universal Knowledge Library",
   "short_name": "GyanBhoomi",
-  "start_url": "/gyanbhoomi/",
+  "description": "Explore knowledge, articles, world facts and learning tools.",
+  "start_url": "/gyanbhoomi/?source=pwa",
   "scope": "/gyanbhoomi/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#062f29",
   "theme_color": "#103d36",
+  "categories": ["education", "books", "knowledge"],
   "icons": [
-    {
-      "src": "/gyanbhoomi/assets/gyanbhoomi-symbol.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "/gyanbhoomi/assets/gyanbhoomi-favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    {"src": "/gyanbhoomi/assets/gyanbhoomi-app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "/gyanbhoomi/assets/gyanbhoomi-app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
   ]
 }
