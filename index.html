@@ -2357,23 +2357,17 @@ body:has(#jobseekers:not(.hidden)) main{padding-top:12px!important}
  </div>
  <div class="intro"><h2>Explore knowledge. Share what you know.</h2><p>Discover useful articles, ideas, tutorials and research shared by the community. New contributions appear after review.</p></div>
 <div id="featuredArea" class="featured-area" aria-live="polite"></div>
-<div id="gbCategoryPage" class="gb-category-page hidden">
- <a class="gb-category-back" href="./">← Back to Knowledge Library</a>
- <div class="gb-category-heading"><span class="eyebrow">EXPLORE BY INTEREST</span><h1 id="gbCategoryTitle">Category</h1><p id="gbCategoryDescription">Explore the latest knowledge in this section.</p></div>
- <div id="gbCategoryArticles" aria-live="polite"><p class="muted">Loading articles…</p></div>
- <div class="gb-load-more-wrap"><button id="gbCategoryLoadMore" class="gb-load-more-button" type="button" hidden>Load more</button></div>
-</div>
 <section class="category-section"><div class="section-heading"><div><span class="eyebrow">EXPLORE BY INTEREST</span><h2>Browse categories</h2></div></div><div id="categoryTiles" class="category-tiles">
-<button class="category-tile" data-category="Science"><span>🔬</span><b>Science</b></button>
-<button class="category-tile" data-category="Technology"><span>💻</span><b>Technology</b></button>
-<button class="category-tile" data-category="History"><span>🏛️</span><b>History</b></button>
-<button class="category-tile" data-category="Education"><span>📚</span><b>Education</b></button>
-<button class="category-tile" data-category="Health & Lifestyle"><span>🌿</span><b>Health & Lifestyle</b></button>
-<button class="category-tile" data-category="Arts & Culture"><span>🎨</span><b>Arts & Culture</b></button>
-<button class="category-tile" data-category="Environment"><span>🌍</span><b>Environment</b></button>
-<button class="category-tile" data-category="Civics & Constitution"><span>⚖️</span><b>Civics & Constitution</b></button>
-<button class="category-tile" data-category="Economics & Finance"><span>📈</span><b>Economics & Finance</b></button>
-<button class="category-tile" data-category="Other"><span>✨</span><b>Other</b></button>
+<a class="category-tile" href="/gyanbhoomi/category.html?category=Science"><span>🔬</span><b>Science</b></a>
+<a class="category-tile" href="/gyanbhoomi/category.html?category=Technology"><span>💻</span><b>Technology</b></a>
+<a class="category-tile" href="/gyanbhoomi/category.html?category=History"><span>🏛️</span><b>History</b></a>
+<a class="category-tile" href="/gyanbhoomi/category.html?category=Education"><span>📚</span><b>Education</b></a>
+<a class="category-tile" href="/gyanbhoomi/category.html?category=Health%20%26%20Lifestyle"><span>🌿</span><b>Health & Lifestyle</b></a>
+<a class="category-tile" href="/gyanbhoomi/category.html?category=Arts%20%26%20Culture"><span>🎨</span><b>Arts & Culture</b></a>
+<a class="category-tile" href="/gyanbhoomi/category.html?category=Environment"><span>🌍</span><b>Environment</b></a>
+<a class="category-tile" href="/gyanbhoomi/category.html?category=Civics%20%26%20Constitution"><span>⚖️</span><b>Civics & Constitution</b></a>
+<a class="category-tile" href="/gyanbhoomi/category.html?category=Economics%20%26%20Finance"><span>📈</span><b>Economics & Finance</b></a>
+<a class="category-tile" href="/gyanbhoomi/category.html?category=Other"><span>✨</span><b>Other</b></a>
 </div></section>
 <section class="gb-resource-section" aria-label="Explore GyanBhoomi resources">
  <div class="section-heading"><div><span class="eyebrow">MORE WAYS TO LEARN</span><h2>Explore the library</h2></div></div>
@@ -3086,11 +3080,7 @@ $("searchInput").addEventListener("input",()=>{
 });
 $("categoryFilter").addEventListener("change",renderArticles);
 
-$("categoryTiles").querySelectorAll("[data-category]").forEach(button=>{
-  button.addEventListener("click",()=>{
-    window.location.href="./category.html?category="+encodeURIComponent(button.dataset.category);
-  });
-});
+
 
 const gbExplorerCategories={Science:"Science",History:"History",Technology:"Technology",Education:"Education"};
 document.querySelectorAll(".gb-path-card[data-gb-path]").forEach(button=>{
@@ -3127,47 +3117,6 @@ $("gbSurpriseMe")?.addEventListener("click",async()=>{
 document.querySelectorAll("#refreshBtn,#refreshBtnSecondary").forEach(button=>{
   button.addEventListener("click",loadArticles);
 });
-const gbCategoryParam=new URLSearchParams(window.location.search).get("category");
-const gbKnownCategories=["Science","Technology","History","Education","Health & Lifestyle","Arts & Culture","Environment","Civics & Constitution","Economics & Finance","Other"];
-let gbCategoryOffset=0,gbCategoryLoading=false,gbCategoryHasMore=false;
-function gbCategoryCard(a){
- const view=articleView(a),image=view.image,plain=view.plain,excerpt=plain.slice(0,165);
- return `<article class="article-card"><div class="article-thumb">${image?`<img src="${image}" alt="" loading="lazy">`:`<span class="fallback">${categoryIcon(a.category)}</span>`}</div><div class="article-card-content"><div class="meta">${esc(a.category||"Knowledge")} · ${new Date(a.created_at).toLocaleDateString()}</div><h3>${esc(a.title)}</h3><div class="meta">${esc(gbText("by"))}: ${esc(a.author_name||"GyanBhoomi")}</div><p class="excerpt">${esc(excerpt)}${plain.length>165?"…":""}</p><button class="read-btn" type="button" data-open-article="${esc(a.id)}">Read article →</button></div></article>`;
-}
-async function loadCategoryArticles(reset=false){
- const box=$("gbCategoryArticles"),button=$("gbCategoryLoadMore");
- if(!box||gbCategoryLoading)return;
- if(reset){gbCategoryOffset=0;approvedArticles=[];box.innerHTML='<p class="muted">Loading articles…</p>';}
- gbCategoryLoading=true;if(button){button.disabled=true;button.textContent="Loading…";}
- try{
-  const {data,error}=await db.from("articles").select("id,title,author_name,category,content,created_at")
-   .eq("status","approved").eq("category",gbCategoryParam).order("created_at",{ascending:false}).range(gbCategoryOffset,gbCategoryOffset+5);
-  if(error)throw error;
-  const rows=data||[];approvedArticles.push(...rows);gbCategoryOffset+=rows.length;gbCategoryHasMore=rows.length===6;
-  gbArticlesLoaded=true;
-  if(!approvedArticles.length){box.innerHTML='<div class="no-articles">No published articles in this category yet. Please check back soon.</div>';}
-  else{box.innerHTML='<div class="article-grid">'+approvedArticles.map(gbCategoryCard).join("")+'</div>';box.querySelectorAll("[data-open-article]").forEach(b=>b.onclick=()=>openArticle(b.dataset.openArticle));}
-  if(button)button.hidden=!gbCategoryHasMore;
- }catch(error){box.innerHTML='<div class="no-articles">Could not load this category. Please check your connection and try again.</div>';console.warn("Category articles could not load:",error);}
- finally{gbCategoryLoading=false;if(button){button.disabled=false;button.textContent="Load more";}}
-}
-function initCategoryPage(){
- if(!gbCategoryParam)return false;
- if(!gbKnownCategories.includes(gbCategoryParam)){window.history.replaceState({}, "", window.location.pathname);return false;}
- const page=$("gbCategoryPage");if(!page)return false;
- document.querySelector(".intro")?.classList.add("hidden");
- $("featuredArea")?.classList.add("hidden");
- document.querySelector(".category-section")?.classList.add("hidden");
- document.querySelector(".gb-resource-section")?.classList.add("hidden");
- $("gbHomeArticleLibrary")?.classList.add("hidden");
- page.classList.remove("hidden");
- $("gbCategoryTitle").textContent=gbCategoryParam;
- $("gbCategoryDescription").textContent="Browse published "+gbCategoryParam+" articles. Newest articles appear first.";
- $("gbCategoryLoadMore").addEventListener("click",()=>loadCategoryArticles(false));
- loadCategoryArticles(true);
- return true;
-}
-const gbCategoryPageActive=initCategoryPage();
 function renderArticles(){
  const term=($("searchInput")?.value||"").trim().toLowerCase();
  const selectedCategory=$("categoryFilter").value;
@@ -4353,7 +4302,7 @@ $("gbDrawerLogout").addEventListener("click",async()=>{
   await session();
   alert("You have successfully logged out.");
 });
- if(!gbCategoryPageActive){$("gbHomeArticleLibrary")?.classList.add("hidden");loadArticles();}
+ $("gbHomeArticleLibrary")?.classList.add("hidden");loadArticles();
 session();
 if(window.gbApplyLanguage)window.gbApplyLanguage();
 })();
