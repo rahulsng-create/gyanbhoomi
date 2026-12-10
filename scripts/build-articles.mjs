@@ -501,7 +501,7 @@ body.gb-night .gb-translate-bar select{
 @media print{
  .gb-translate-bar{display:none!important;}
 }
-:root{--green:#103d36;--gold:#e9b85f;--bg:#f3f6f3;--line:#dfe8e1}
+.gb-article-brand{display:flex;align-items:center;gap:10px;color:#f5d99e;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.gb-brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#f6d58d,#e5ad48);color:#153e35;font-size:17px;font-weight:900}.gb-article-heading{max-width:900px;margin:0 auto 18px;padding:22px 0 12px}.gb-article-heading .gb-category{color:#f0cf82;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.gb-article-heading h1{font-size:clamp(32px,5vw,48px);line-height:1.13;color:#f0cf82;margin:8px 0}.gb-article-subtitle{font-size:18px;color:#d3e1d8;line-height:1.55;max-width:760px;margin:0 0 12px}.gb-article-byline{color:#b3c8bd;font-size:13px}:root{--green:#103d36;--gold:#e9b85f;--bg:#f3f6f3;--line:#dfe8e1}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#20332c;font:17px/1.8 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 header{background:linear-gradient(125deg,#0c302b,#1a5549);color:white;padding:18px}
 .wrap{max-width:900px;margin:auto}.header-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -674,6 +674,7 @@ body.gb-night .meta,body.gb-night footer{color:#b3c8bd}
 </head>
 <body>
 <header><div class="wrap header-actions">
+ <div class="gb-article-brand"><span class="gb-brand-mark">ज्ञ</span><span>GyanBhoomi · Universal Knowledge Library</span></div>
  <div class="header-nav">
   <button class="header-icon" type="button" aria-label="Go back" title="Go back" onclick="if(history.length>1){history.back()}else{location.href='${SITE_URL}/'}">
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 7-7m-7 7 7 7"/></svg>
@@ -690,9 +691,8 @@ body.gb-night .meta,body.gb-night footer{color:#b3c8bd}
 <button class="download-pdf" type="button" onclick="window.print()" aria-label="Download this article as PDF" title="Download PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/></svg></button>
 </div></header>
 <main><article>
+<div class="gb-article-heading"><div class="gb-category">${esc(article.category || "Knowledge")} · GyanBhoomi Article</div><h1>${esc(title)}</h1><p class="gb-article-subtitle">${esc(description)}</p><div class="gb-article-byline">By <a class="gb-author-link" href="${SITE_URL}/contributors/${slugify(article.author_name || "GyanBhoomi")}/">${esc(article.author_name || "GyanBhoomi")}</a> · ${published ? "Published " + esc(published) : "GyanBhoomi Editorial"}</div></div>
 <div class="meta">${esc(article.category || "Knowledge")}${published ? " · " + esc(published) : ""}</div>
-<h1>${esc(title)}</h1>
-<div class="meta">By <a class="gb-author-link" href="${SITE_URL}/contributors/${slugify(article.author_name || "GyanBhoomi")}/">${esc(article.author_name || "GyanBhoomi")}</a></div>
 <div class="gb-translate-bar" role="group" aria-label="Article language translation">
 <label for="gbLanguage">Translate article:</label>
 <select id="gbLanguage" aria-label="Choose translation language">
