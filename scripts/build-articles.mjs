@@ -401,9 +401,13 @@ for (const article of articles) {
   // were concatenated to the previous title (for example, "Environment02. Earth's Formation").
   // Only run inside articles that explicitly contain a chapter index; wording is preserved.
   const hasChapterIndex = /(?:explore all\s+\d+\s+chapters|table of contents)/i.test(materialized.html);
-  const body = hasChapterIndex
+  let body = hasChapterIndex
     ? rasterized.html.replace(/(?<=[\p{L}\)])(0[2-9]|1\d|2[0-3])\.\s*/gu, "<br><strong>$1.</strong> ")
     : rasterized.html;
+  // Keep the generated reader's single H1; uploaded content may already include its own.
+  body = body.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi, "");
+  // Remove empty layout wrappers left by imported article markup.
+  body = body.replace(/<div(?:\s+class=["'][^"']*["'])?\s*>\s*<\/div>/gi, "");
   const coverImage = body.match(/<img\b[^>]*src=["']([^"']+)["']/i)?.[1] || "";
   const keywords = extractKeywords(title, String(article.content || ""), article.category);
   articleIndex.push({ id, title, author: article.author_name || "GyanBhoomi", category: article.category || "Knowledge", url: pageUrl, description, keywords });
