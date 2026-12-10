@@ -2759,6 +2759,12 @@ if(typeof supabaseFactory!=="function"){
 let db=window.gyanBhoomiDB;if(!db){try{if(typeof supabaseFactory!=="function")throw new Error("Supabase library unavailable.");db=supabaseFactory(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});if(!db?.auth)throw new Error("Supabase client has no Auth service.");window.gyanBhoomiDB=db;window.gyanBhoomiInitError="";window.gyanBhoomiAuthReady=true;}catch(error){window.gyanBhoomiDB=null;window.gyanBhoomiAuthReady=false;window.gyanBhoomiInitError=String(error?.message||error||"Unknown Supabase initialization error");console.error("GyanBhoomi Supabase initialization failed:",error);throw new Error("GyanBhoomi Supabase initialization failed: "+window.gyanBhoomiInitError);}}const $=id=>document.getElementById(id);let approvedArticles=[];let gbArticlesLoaded=false;let gbArticlesLoadPromise=null;let gbFullArticlesLoaded=false;let gbFullArticlesLoadPromise=null;let gbArticlesLoadError="";let gbArticlesHasMore=false;let gbArticlesLoadingMore=false;
 const ADMIN_EMAIL="rsngh6934@gmail.com";
 function isAuthorizedAdmin(user){return String(user?.email||"").trim().toLowerCase()===ADMIN_EMAIL;}
+async function requireAdminSession(){
+ try{
+  const {data,error}=await db.auth.getSession();
+  return !error&&!!data?.session&&isAuthorizedAdmin(data.session.user);
+ }catch(error){console.warn("Admin session verification failed:",error);return false;}
+}
 function setAdminVisibility(allowed){const button=$("adminMenuButton");if(button){button.classList.toggle("hidden",!allowed);button.setAttribute("aria-hidden",String(!allowed));button.tabIndex=allowed?0:-1;}}
 setAdminVisibility(false);
 $("year").textContent=new Date().getFullYear();
@@ -3815,7 +3821,7 @@ html[data-gb-palette="classic"]{color-scheme:light;--gb-bg:#f5f7f3;--gb-surface:
   }catch(error){console.warn("GyanBhoomi offline support could not be enabled:",error);}
  });
 })();
-</script>
+<\/script>
 </body>
  </html>`);
  printWindow.onload=()=>{
@@ -3841,10 +3847,11 @@ $("askInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.
 
 
 $("submitForm").onsubmit=async e=>{e.preventDefault();let b=$("submitBtn");b.disabled=true;b.textContent=gbText("submitting");let row={title:$("title").value.trim(),author_name:$("author").value.trim(),category:$("category").value,content:(importedArticleHTML?HTML_MARKER+importedArticleHTML:$("content").value.trim()),status:"pending"};let {error}=await db.from("articles").insert(row);if(error)msg($("submitStatus"),gbText("submitFailed")+error.message);else{$("submitForm").reset();importedArticleHTML="";$("htmlImportStatus").textContent="";msg($("submitStatus"),gbText("submitted"),true)}b.disabled=false;b.textContent=gbText("submit")};
-async function loadPending(){ $("pendingArticles").textContent=gbText("loading");let timeout=setTimeout(()=>$("pendingArticles").textContent=gbText("stillWaiting"),12000);let {data,error}=await db.from("articles").select("id,title,author_name,category,content,created_at").eq("status","pending").order("created_at");clearTimeout(timeout);if(error){$("pendingArticles").textContent=gbText("pendingLoadFailed")+error.message;return}if(!data.length){$("pendingArticles").textContent=gbText("pendingEmpty");return}$("pendingArticles").innerHTML=data.map(a=>`<article class="article" data-id="${esc(a.id)}"><h3>${esc(a.title)}</h3><div class="meta">${esc(gbText("by"))}: ${esc(a.author_name)} · ${esc(a.category)}</div><div class="article-body">${articleContentHTML(a.content)}</div><div class="actions"><button class="approve" data-status="approved">${gbText("approve")}</button><button class="reject" data-status="rejected">${gbText("reject")}</button></div></article>`).join("");$("pendingArticles").querySelectorAll("button[data-status]").forEach(b=>b.onclick=async()=>{b.disabled=true;let article=b.closest("[data-id]");let {error}=await db.from("articles").update({status:b.dataset.status}).eq("id",article.dataset.id);if(error){alert("Update failed: "+error.message);b.disabled=false}else{article.remove();if(!$("pendingArticles").querySelector("[data-id]"))$("pendingArticles").textContent=gbText("pendingEmpty")}})}
+async function loadPending(){ if(!(await requireAdminSession())){$("pendingArticles").textContent="Admin access required. Sign in with the authorised administrator account.";return;} $("pendingArticles").textContent=gbText("loading");let timeout=setTimeout(()=>$("pendingArticles").textContent=gbText("stillWaiting"),12000);let {data,error}=await db.from("articles").select("id,title,author_name,category,content,created_at").eq("status","pending").order("created_at");clearTimeout(timeout);if(error){$("pendingArticles").textContent=gbText("pendingLoadFailed")+error.message;return}if(!data.length){$("pendingArticles").textContent=gbText("pendingEmpty");return}$("pendingArticles").innerHTML=data.map(a=>`<article class="article" data-id="${esc(a.id)}"><h3>${esc(a.title)}</h3><div class="meta">${esc(gbText("by"))}: ${esc(a.author_name)} · ${esc(a.category)}</div><div class="article-body">${articleContentHTML(a.content)}</div><div class="actions"><button class="approve" data-status="approved">${gbText("approve")}</button><button class="reject" data-status="rejected">${gbText("reject")}</button></div></article>`).join("");$("pendingArticles").querySelectorAll("button[data-status]").forEach(b=>b.onclick=async()=>{if(!(await requireAdminSession())){alert("Admin access required. Please sign in again.");return;}b.disabled=true;let article=b.closest("[data-id]");let {error}=await db.from("articles").update({status:b.dataset.status}).eq("id",article.dataset.id);if(error){alert("Update failed: "+error.message);b.disabled=false}else{article.remove();if(!$("pendingArticles").querySelector("[data-id]"))$("pendingArticles").textContent=gbText("pendingEmpty")}})}
 async function loadManagedArticles(){
  const box=$("manageArticlesList");
  if(!box)return;
+ if(!(await requireAdminSession())){box.textContent="Admin access required. Sign in with the authorised administrator account.";return;}
  box.textContent="Loading published articles…";
  const {data,error}=await db.from("articles")
   .select("id,title,author_name,category,content,created_at")
@@ -3878,6 +3885,7 @@ async function loadManagedArticles(){
   card.querySelector(".editManaged").onclick=()=>card.querySelector(".editArea").classList.remove("hidden");
   card.querySelector(".cancelManaged").onclick=()=>card.querySelector(".editArea").classList.add("hidden");
   card.querySelector(".saveManaged").onclick=async e=>{
+   if(!(await requireAdminSession())){alert("Admin access required. Please sign in again.");return;}
    const button=e.currentTarget,status=card.querySelector(".managedStatus");
    const title=card.querySelector(".editTitle").value.trim();
    const author=card.querySelector(".editAuthor").value.trim();
@@ -3892,6 +3900,7 @@ async function loadManagedArticles(){
    }catch(error){msg(status,"Save failed: "+error.message);button.disabled=false;button.textContent="Save changes";}
   };
   card.querySelector(".deleteManaged").onclick=async e=>{
+   if(!(await requireAdminSession())){alert("Admin access required. Please sign in again.");return;}
    if(!confirm(`Permanently delete “${a.title}”? This cannot be undone.`))return;
    const button=e.currentTarget;button.disabled=true;button.textContent="Deleting…";
    try{
