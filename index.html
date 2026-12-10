@@ -186,6 +186,18 @@ footer{text-align:center;padding:28px 16px;color:#738078;font-size:13px;border-t
 .gb-library-stat strong{font-family:Georgia,serif;font-size:25px;line-height:1;color:#f4d48d}
 .gb-library-stat span{font-size:11px;line-height:1.35;color:#d5e6dc;font-weight:650}
 .gb-library-stat-note{margin:8px 3px 0;color:#c5d9d0;font-size:12px;line-height:1.6;text-align:center}
+.gb-language-coverage{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px}
+.gb-language-coverage-card{padding:13px;border:1px solid #547c6d;border-radius:15px;background:linear-gradient(145deg,#123d37,#0b302e);min-width:0}
+.gb-language-coverage-heading{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.gb-language-coverage-heading>span{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#ffffff12;font-size:20px;flex:none}
+.gb-language-coverage-heading strong{display:block;color:#f4d48d;font-size:14px}
+.gb-language-coverage-heading small{display:block;color:#c5d9d0;font-size:11px;line-height:1.4;margin-top:2px}
+.gb-language-pills{display:flex;flex-wrap:wrap;gap:6px}
+.gb-language-pills span{padding:5px 8px;border:1px solid #638576;border-radius:99px;background:#ffffff0b;color:#e5eee7;font-size:10px;line-height:1.2}
+.gb-language-coverage-card p{margin:0 0 9px;color:#c5d9d0;font-size:12px;line-height:1.55}
+.gb-language-coverage-card>a{color:#f4d48d;font-size:12px;font-weight:800;text-decoration:none}
+@media(max-width:650px){.gb-language-coverage{grid-template-columns:1fr;gap:8px}}
+
 @media(max-width:520px){.gb-library-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gb-library-stat{min-height:74px}.gb-library-stat strong{font-size:23px}}
 .gb-resource-section{margin:28px 0}.gb-resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.gb-resource-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:165px;padding:17px;text-align:left;background:linear-gradient(145deg,#123f37,#0a302d);border:1px solid #b68e4d;border-radius:17px;color:#fff;box-shadow:0 10px 24px #0b302b22}.gb-resource-card>span{font-size:28px}.gb-resource-card b{font-size:15px;color:#f5d58e}.gb-resource-card small{font-size:12px;color:#d2e5dc;line-height:1.45}.gb-resource-card i{margin-top:auto;font-size:12px;font-style:normal;color:#f5d58e;font-weight:700}
 @media(max-width:650px){.gb-daily-card{grid-template-columns:45px 1fr;padding:15px;gap:11px}.gb-daily-icon{width:42px;height:42px;font-size:23px;border-radius:13px}.gb-fact-refresh{grid-column:2;justify-self:start;padding:8px 12px}.gb-discovery-strip{padding:17px;gap:18px}.gb-path-buttons{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gb-path-card{min-height:137px;padding:13px 12px;gap:7px}.gb-path-label{font-size:15px}.gb-path-card small{font-size:11px}.gb-explorer-heading h2{font-size:25px}.gb-surprise-title{font-size:17px}.gb-resource-grid{grid-template-columns:1fr}.gb-resource-card{min-height:125px}}
@@ -2316,7 +2328,18 @@ body:has(#jobseekers:not(.hidden)) main{padding-top:12px!important}
  <div class="gb-library-stat"><strong>19</strong><span>Language options</span></div>
  <div class="gb-library-stat"><strong>5</strong><span>Country encyclopedias</span></div>
 </div>
-<p class="gb-library-stat-note">Explore articles, country knowledge, dictionaries, quizzes, NCERT learning resources and career opportunities. 6 interface languages are currently available, with more language options listed as coming soon.</p>
+<div class="gb-language-coverage" aria-label="Translation languages available for articles and country encyclopedias">
+ <section class="gb-language-coverage-card">
+  <div class="gb-language-coverage-heading"><span aria-hidden="true">📖</span><div><strong>Article translation</strong><small>Choose from 15 languages inside an article</small></div></div>
+  <div class="gb-language-pills"><span>Hindi</span><span>Kannada</span><span>Gujarati</span><span>Bengali</span><span>Marathi</span><span>Tamil</span><span>Telugu</span><span>Urdu</span><span>Punjabi</span><span>French</span><span>Spanish</span><span>Arabic</span><span>German</span><span>Portuguese</span><span>Russian</span></div>
+ </section>
+ <section class="gb-language-coverage-card">
+  <div class="gb-language-coverage-heading"><span aria-hidden="true">🌍</span><div><strong>Country encyclopedia translation</strong><small>Country-specific languages plus 80+ languages worldwide</small></div></div>
+  <p>Select a country in World General Knowledge to see its local languages and the wider language list, then translate that country's encyclopedia.</p>
+  <a href="world-knowledge/">Explore country and language options →</a>
+ </section>
+</div>
+<p class="gb-library-stat-note">GyanBhoomi also includes six currently available interface languages, dictionaries, quizzes, NCERT learning resources and career opportunities.</p>
   </div>
  </div>
  <section class="gb-daily-discovery" aria-labelledby="gbDailyTitle">
