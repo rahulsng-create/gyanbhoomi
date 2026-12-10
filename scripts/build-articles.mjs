@@ -745,6 +745,8 @@ ${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${es
  const title=document.querySelector("h1")?.textContent.trim()||"GyanBhoomi article";
  const url=location.href;
  const body=document.querySelector(".body");
+ // Normalize imported numbered headings such as "01Introduction" into readable labels.
+ if(body) body.querySelectorAll("h2,h3,h4").forEach(h=>{h.textContent=h.textContent.replace(/^(\\d{1,2})(?=[A-Z])/,"$1. ");});
  // Build a linked contents panel from the article H2 headings.
  (function(){const panel=$("gbArticleToc"),list=panel?.querySelector("ol");if(!body||!panel||!list)return;const hs=[...body.querySelectorAll("h2")].filter(h=>!/^(contents|in this article|table of contents)$/i.test(h.textContent.trim()));if(hs.length<3)return;const used=new Set();hs.forEach((h,i)=>{let id=h.id||"gb-section-"+(i+1),base=id,n=2;while(used.has(id))id=base+"-"+n++;used.add(id);h.id=id;const li=document.createElement("li"),a=document.createElement("a");a.href="#"+id;a.textContent=h.textContent.trim();li.appendChild(a);list.appendChild(li)});panel.hidden=false;
   // Remove imported duplicate contents blocks; the accessible linked index above replaces them.
