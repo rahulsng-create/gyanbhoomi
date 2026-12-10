@@ -238,6 +238,12 @@ footer{text-align:center;padding:28px 16px;color:#738078;font-size:13px;border-t
 .featured-copy p{color:#d9e9e2;margin:0 0 15px;font-size:14px}
 .featured-copy button{background:#e9b85f;color:#173d35}
 .category-section{margin:26px 0 30px}
+.gb-category-page{margin:26px 0 34px;padding:22px;border:1px solid #49786c;border-radius:22px;background:linear-gradient(145deg,#123c3b,#0b2c32);color:#edf7ef;min-height:55vh}
+.gb-category-back{display:inline-flex;margin-bottom:20px;color:#f0cf82;text-decoration:none;font-weight:700}
+.gb-category-heading{margin-bottom:22px}.gb-category-heading h1{margin:7px 0;color:#f3d184;font-size:clamp(27px,5vw,38px)}.gb-category-heading p{color:#c0d5cb}
+.gb-category-page .article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:720px){.gb-category-page{padding:17px}.gb-category-page .article-grid{grid-template-columns:1fr}}
+
 .section-heading,.library-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}
 .section-heading h2,.library-toolbar h2{margin:0;color:#153f36;font-size:23px}
 .category-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
@@ -2351,6 +2357,12 @@ body:has(#jobseekers:not(.hidden)) main{padding-top:12px!important}
  </div>
  <div class="intro"><h2>Explore knowledge. Share what you know.</h2><p>Discover useful articles, ideas, tutorials and research shared by the community. New contributions appear after review.</p></div>
 <div id="featuredArea" class="featured-area" aria-live="polite"></div>
+<div id="gbCategoryPage" class="gb-category-page hidden">
+ <a class="gb-category-back" href="./">← Back to Knowledge Library</a>
+ <div class="gb-category-heading"><span class="eyebrow">EXPLORE BY INTEREST</span><h1 id="gbCategoryTitle">Category</h1><p id="gbCategoryDescription">Explore the latest knowledge in this section.</p></div>
+ <div id="gbCategoryArticles" aria-live="polite"><p class="muted">Loading articles…</p></div>
+ <div class="gb-load-more-wrap"><button id="gbCategoryLoadMore" class="gb-load-more-button" type="button" hidden>Load more</button></div>
+</div>
 <section class="category-section"><div class="section-heading"><div><span class="eyebrow">EXPLORE BY INTEREST</span><h2>Browse categories</h2></div></div><div id="categoryTiles" class="category-tiles">
 <button class="category-tile" data-category="Science"><span>🔬</span><b>Science</b></button>
 <button class="category-tile" data-category="Technology"><span>💻</span><b>Technology</b></button>
@@ -2372,7 +2384,7 @@ body:has(#jobseekers:not(.hidden)) main{padding-top:12px!important}
   <a class="gb-resource-card gb-resource-card-link" href="world-knowledge/"><span>🌍</span><b>World General Knowledge</b><small>Explore countries, country profiles and GK learning quizzes</small><i>Explore the world →</i></a>
  </div>
 </section>
-<div class="card"><div class="library-toolbar"><div><span class="eyebrow">THE KNOWLEDGE LIBRARY</span><h2>Latest articles</h2></div><button id="refreshBtn">Refresh</button></div><div class="row"><h2>Published articles</h2><button id="refreshBtnSecondary" type="button">Refresh</button></div><label for="searchInput">Search the knowledge library</label><input id="searchInput" type="search" placeholder="Search by title, author, category or words in an article…"><label for="categoryFilter">Filter by category</label><select id="categoryFilter"><option value="">All categories</option><option value="Science">Science</option><option value="Technology">Technology</option><option value="History">History</option><option value="Education">Education</option><option value="Health & Lifestyle">Health & Lifestyle</option><option value="Arts & Culture">Arts & Culture</option><option value="Environment">Environment</option><option value="Civics & Constitution">Civics & Constitution</option><option value="Economics & Finance">Economics & Finance</option><option value="Other">Other</option></select><p id="searchCount" class="muted" aria-live="polite"></p><div id="articles" class="muted">Loading articles…</div><div class="gb-load-more-wrap"><button id="loadMoreArticles" class="gb-load-more-button" type="button" hidden>Load more</button></div></div></section>
+<div id="gbHomeArticleLibrary" class="card"><div class="library-toolbar"><div><span class="eyebrow">THE KNOWLEDGE LIBRARY</span><h2>Recently published</h2></div><button id="refreshBtn">Refresh</button></div><div class="row"><h2>Published articles</h2><button id="refreshBtnSecondary" type="button">Refresh</button></div><label for="searchInput">Search the knowledge library</label><input id="searchInput" type="search" placeholder="Search by title, author, category or words in an article…"><label for="categoryFilter">Filter by category</label><select id="categoryFilter"><option value="">All categories</option><option value="Science">Science</option><option value="Technology">Technology</option><option value="History">History</option><option value="Education">Education</option><option value="Health & Lifestyle">Health & Lifestyle</option><option value="Arts & Culture">Arts & Culture</option><option value="Environment">Environment</option><option value="Civics & Constitution">Civics & Constitution</option><option value="Economics & Finance">Economics & Finance</option><option value="Other">Other</option></select><p id="searchCount" class="muted" aria-live="polite"></p><div id="articles" class="muted">Loading articles…</div><div class="gb-load-more-wrap"><button id="loadMoreArticles" class="gb-load-more-button" type="button" hidden>Load more</button></div></div></section>
 
 <section id="jobseekers" class="tab hidden">
  <div class="gb-jobs-pagebar">
@@ -3006,7 +3018,7 @@ function articleView(a){
    try{
     const {data,error}=await db.from("articles")
      .select("id,title,author_name,category,content,created_at")
-     .eq("status","approved").order("created_at",{ascending:false}).limit(6);
+     .eq("status","approved").order("created_at",{ascending:false}).limit(1);
     if(error)throw error;
     if(!gbFullArticlesLoaded){approvedArticles=data||[];gbArticlesHasMore=(data||[]).length===6;}
     gbArticlesLoaded=true;
@@ -3072,11 +3084,7 @@ $("categoryFilter").addEventListener("change",renderArticles);
 
 $("categoryTiles").querySelectorAll("[data-category]").forEach(button=>{
   button.addEventListener("click",()=>{
-    $("categoryFilter").value =
-      $("categoryFilter").value === button.dataset.category
-        ? ""
-        : button.dataset.category;
-    renderArticles();
+    window.location.href="./?category="+encodeURIComponent(button.dataset.category);
   });
 });
 
@@ -3115,6 +3123,47 @@ $("gbSurpriseMe")?.addEventListener("click",async()=>{
 document.querySelectorAll("#refreshBtn,#refreshBtnSecondary").forEach(button=>{
   button.addEventListener("click",loadArticles);
 });
+const gbCategoryParam=new URLSearchParams(window.location.search).get("category");
+const gbKnownCategories=["Science","Technology","History","Education","Health & Lifestyle","Arts & Culture","Environment","Civics & Constitution","Economics & Finance","Other"];
+let gbCategoryOffset=0,gbCategoryLoading=false,gbCategoryHasMore=false;
+function gbCategoryCard(a){
+ const view=articleView(a),image=view.image,plain=view.plain,excerpt=plain.slice(0,165);
+ return `<article class="article-card"><div class="article-thumb">${image?`<img src="${image}" alt="" loading="lazy">`:`<span class="fallback">${categoryIcon(a.category)}</span>`}</div><div class="article-card-content"><div class="meta">${esc(a.category||"Knowledge")} · ${new Date(a.created_at).toLocaleDateString()}</div><h3>${esc(a.title)}</h3><div class="meta">${esc(gbText("by"))}: ${esc(a.author_name||"GyanBhoomi")}</div><p class="excerpt">${esc(excerpt)}${plain.length>165?"…":""}</p><button class="read-btn" type="button" data-open-article="${esc(a.id)}">Read article →</button></div></article>`;
+}
+async function loadCategoryArticles(reset=false){
+ const box=$("gbCategoryArticles"),button=$("gbCategoryLoadMore");
+ if(!box||gbCategoryLoading)return;
+ if(reset){gbCategoryOffset=0;approvedArticles=[];box.innerHTML='<p class="muted">Loading articles…</p>';}
+ gbCategoryLoading=true;if(button){button.disabled=true;button.textContent="Loading…";}
+ try{
+  const {data,error}=await db.from("articles").select("id,title,author_name,category,content,created_at")
+   .eq("status","approved").eq("category",gbCategoryParam).order("created_at",{ascending:false}).range(gbCategoryOffset,gbCategoryOffset+5);
+  if(error)throw error;
+  const rows=data||[];approvedArticles.push(...rows);gbCategoryOffset+=rows.length;gbCategoryHasMore=rows.length===6;
+  gbArticlesLoaded=true;
+  if(!approvedArticles.length){box.innerHTML='<div class="no-articles">No published articles in this category yet. Please check back soon.</div>';}
+  else{box.innerHTML='<div class="article-grid">'+approvedArticles.map(gbCategoryCard).join("")+'</div>';box.querySelectorAll("[data-open-article]").forEach(b=>b.onclick=()=>openArticle(b.dataset.openArticle));}
+  if(button)button.hidden=!gbCategoryHasMore;
+ }catch(error){box.innerHTML='<div class="no-articles">Could not load this category. Please check your connection and try again.</div>';console.warn("Category articles could not load:",error);}
+ finally{gbCategoryLoading=false;if(button){button.disabled=false;button.textContent="Load more";}}
+}
+function initCategoryPage(){
+ if(!gbCategoryParam)return false;
+ if(!gbKnownCategories.includes(gbCategoryParam)){window.history.replaceState({}, "", window.location.pathname);return false;}
+ const page=$("gbCategoryPage");if(!page)return false;
+ document.querySelector(".intro")?.classList.add("hidden");
+ $("featuredArea")?.classList.add("hidden");
+ document.querySelector(".category-section")?.classList.add("hidden");
+ document.querySelector(".gb-resource-section")?.classList.add("hidden");
+ $("gbHomeArticleLibrary")?.classList.add("hidden");
+ page.classList.remove("hidden");
+ $("gbCategoryTitle").textContent=gbCategoryParam;
+ $("gbCategoryDescription").textContent="Browse published "+gbCategoryParam+" articles. Newest articles appear first.";
+ $("gbCategoryLoadMore").addEventListener("click",()=>loadCategoryArticles(false));
+ loadCategoryArticles(true);
+ return true;
+}
+const gbCategoryPageActive=initCategoryPage();
 function renderArticles(){
  const term=($("searchInput")?.value||"").trim().toLowerCase();
  const selectedCategory=$("categoryFilter").value;
@@ -4300,7 +4349,7 @@ $("gbDrawerLogout").addEventListener("click",async()=>{
   await session();
   alert("You have successfully logged out.");
 });
- loadArticles();
+ if(!gbCategoryPageActive)loadArticles();
 session();
 if(window.gbApplyLanguage)window.gbApplyLanguage();
 })();
