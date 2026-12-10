@@ -3088,7 +3088,7 @@ $("categoryFilter").addEventListener("change",renderArticles);
 
 $("categoryTiles").querySelectorAll("[data-category]").forEach(button=>{
   button.addEventListener("click",()=>{
-    window.location.href="./?category="+encodeURIComponent(button.dataset.category);
+    window.location.href="./category.html?category="+encodeURIComponent(button.dataset.category);
   });
 });
 
