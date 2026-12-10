@@ -746,7 +746,7 @@ ${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${es
  const url=location.href;
  const body=document.querySelector(".body");
  // Build a linked contents panel from the article H2 headings.
- (function(){const panel=$("gbArticleToc"),list=panel?.querySelector("ol");if(!body||!panel||!list)return;const hs=[...body.querySelectorAll("h2")];if(hs.length<3)return;const used=new Set();hs.forEach((h,i)=>{let id=h.id||"gb-section-"+(i+1),base=id,n=2;while(used.has(id))id=base+"-"+n++;used.add(id);h.id=id;const li=document.createElement("li"),a=document.createElement("a");a.href="#"+id;a.textContent=h.textContent.trim();li.appendChild(a);list.appendChild(li)});panel.hidden=false;
+ (function(){const panel=$("gbArticleToc"),list=panel?.querySelector("ol");if(!body||!panel||!list)return;const hs=[...body.querySelectorAll("h2")].filter(h=>!/^(contents|in this article|table of contents)$/i.test(h.textContent.trim()));if(hs.length<3)return;const used=new Set();hs.forEach((h,i)=>{let id=h.id||"gb-section-"+(i+1),base=id,n=2;while(used.has(id))id=base+"-"+n++;used.add(id);h.id=id;const li=document.createElement("li"),a=document.createElement("a");a.href="#"+id;a.textContent=h.textContent.trim();li.appendChild(a);list.appendChild(li)});panel.hidden=false;
   // Remove imported duplicate contents blocks; the accessible linked index above replaces them.
   [...body.querySelectorAll("h2,h3,h4")].filter(h=>/^(contents|in this article|table of contents)$/i.test(h.textContent.trim())).forEach(h=>{let n=h.nextElementSibling;h.remove();while(n&&!/^H[1-6]$/.test(n.tagName)){const next=n.nextElementSibling;n.remove();n=next;}});
  })();
