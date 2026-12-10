@@ -376,6 +376,17 @@ for (const entry of entries) {
   );
 }
 
+// Generate Android-friendly raster PWA icons from the single branded SVG source.
+const pwaIconSource = path.join(ROOT, "assets", "gyanbhoomi-app-icon.svg");
+const pwaIconOutput = path.join(OUT, "assets");
+await fs.mkdir(pwaIconOutput, { recursive: true });
+for (const size of [192, 512]) {
+  await sharp(pwaIconSource, { density: 144 })
+    .resize(size, size, { fit: "contain", background: "#062f29" })
+    .png()
+    .toFile(path.join(pwaIconOutput, `gyanbhoomi-app-icon-${size}.png`));
+}
+
 // Explicitly ensure the homepage exists in the generated Pages folder.
 const sourceHome = path.join(ROOT, "index.html");
 const outputHome = path.join(OUT, "index.html");
