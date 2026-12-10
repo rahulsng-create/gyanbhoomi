@@ -3178,7 +3178,7 @@ function renderArticles(){
  if(featured){
   if(!term&&!selectedCategory&&approvedArticles.length){
    const a=approvedArticles[0],view=articleView(a),image=view.image,excerpt=view.excerpt;
-   featured.innerHTML=`<div class="featured-label">✦ EDITOR'S PICK · FEATURED ARTICLE</div><div class="featured-card"><div class="featured-visual">${image?`<img src="${image}" alt="">`:`<span class="featured-placeholder">${categoryIcon(a.category)}</span>`}</div><div class="featured-copy"><span class="eyebrow">${esc(a.category||"Knowledge")}</span><h2>${esc(a.title)}</h2><p>${esc(excerpt)}${excerpt.length>=190?"…":""}</p><button type="button" data-open-featured="${esc(a.id)}">Explore article →</button></div></div>`;
+   featured.innerHTML=`<div class="featured-label">✦ RECENTLY PUBLISHED · LATEST ARTICLE</div><div class="featured-card"><div class="featured-visual">${image?`<img src="${image}" alt="">`:`<span class="featured-placeholder">${categoryIcon(a.category)}</span>`}</div><div class="featured-copy"><span class="eyebrow">${esc(a.category||"Knowledge")}</span><h2>${esc(a.title)}</h2><p>${esc(excerpt)}${excerpt.length>=190?"…":""}</p><button type="button" data-open-featured="${esc(a.id)}">Explore article →</button></div></div>`;
    featured.querySelector("[data-open-featured]").onclick=()=>openArticle(a.id);
   }else if(!term&&!selectedCategory){
    featured.innerHTML=`<div class="featured-card"><div class="featured-visual"><span class="featured-placeholder">🌏</span></div><div class="featured-copy"><span class="eyebrow">WELCOME TO GYANBHOOMI</span><h2>Knowledge begins with curiosity.</h2><p>Explore ideas, discover new subjects and share what you know with the world.</p><button type="button" onclick="document.querySelector('[data-tab=contribute]').click()">Share your knowledge →</button></div></div>`;
@@ -4349,7 +4349,7 @@ $("gbDrawerLogout").addEventListener("click",async()=>{
   await session();
   alert("You have successfully logged out.");
 });
- if(!gbCategoryPageActive)loadArticles();
+ if(!gbCategoryPageActive){$("gbHomeArticleLibrary")?.classList.add("hidden");loadArticles();}
 session();
 if(window.gbApplyLanguage)window.gbApplyLanguage();
 })();
