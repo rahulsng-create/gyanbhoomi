@@ -22,14 +22,14 @@ const files = await walk(articlesRoot);
 let warnings = 0;
 for (const file of files) {
   const html = await fs.readFile(file, "utf8");
-  const body = html.match(/<div class="body">([\\s\\S]*?)<\\/div>\\s*<\\/article>/i)?.[1] || html;
-  const text = body.replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
+  const body = html.match(/<div class="body">([\s\S]*?)<\/div>\s*<\/article>/i)?.[1] || html;
+  const text = body.replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/gi, " ")
-    .replace(/&amp;/gi, " and ").replace(/\\s+/g, " ").trim();
+    .replace(/&amp;/gi, " and ").replace(/\s+/g, " ").trim();
   const words = text.split(" ").filter(Boolean).length;
-  const images = (body.match(/<img\\b/gi) || []).length;
-  const h2 = (body.match(/<h2\\b/gi) || []).length;
+  const images = (body.match(/<img\b/gi) || []).length;
+  const h2 = (body.match(/<h2\b/gi) || []).length;
   const refs = /<(?:h2|h3)[^>]*>[^<]*(?:references|sources|further reading|bibliography)/i.test(body);
   const flags = [];
   if (words < 2500) flags.push("under 2,500 words");
