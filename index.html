@@ -49,7 +49,35 @@
   document.addEventListener("DOMContentLoaded",paint,{once:true});
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js?v=gyanbhoomi-auth-2"></script>
+<script>
+// Load the fallback synchronously while the document is still parsing.
+if (!window.supabase || typeof window.supabase.createClient !== "function") {
+  document.write('<scr' + 'ipt src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"><\\/scr' + 'ipt>');
+}
+</script>
+<script id="gb-supabase-bootstrap">
+/* Create one shared Supabase client before any GyanBhoomi feature scripts run. */
+(()=>{
+  const URL="https://opqgrhfweyppcxvzkttp.supabase.co";
+  const KEY="sb_publishable_M6SPrnOO7UFsBgG7qjlYHQ_d1tA1YAn";
+  try{
+    if(window.gyanBhoomiDB?.auth)return;
+    const factory=window.supabase?.createClient;
+    if(typeof factory!=="function")throw new Error("Supabase library unavailable from both CDN sources.");
+    const client=factory(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    if(!client?.auth)throw new Error("Supabase client was created without an Auth service.");
+    window.gyanBhoomiDB=client;
+    window.gyanBhoomiInitError="";
+    window.gyanBhoomiAuthReady=true;
+  }catch(error){
+    window.gyanBhoomiDB=null;
+    window.gyanBhoomiAuthReady=false;
+    window.gyanBhoomiInitError=String(error?.message||error||"Unknown initialization error");
+    console.error("GyanBhoomi Supabase bootstrap failed:",error);
+  }
+})();
+</script>
 <script>
 // Backup loader: if jsDelivr is blocked or unavailable, load Supabase from unpkg.
 if (!window.supabase || typeof window.supabase.createClient !== "function") {
@@ -2718,7 +2746,7 @@ if(typeof supabaseFactory!=="function"){
  window.gyanBhoomiDB=null;
  throw new Error("GyanBhoomi sign-in could not start because the Supabase library did not load. Check the network/CDN connection and reload.");
 }
-let db;try{db=supabaseFactory(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.gyanBhoomiDB=db;window.gyanBhoomiInitError="";}catch(error){window.gyanBhoomiDB=null;window.gyanBhoomiInitError=String(error?.message||error||"Unknown Supabase initialization error");console.error("GyanBhoomi Supabase initialization failed:",error);throw new Error("GyanBhoomi Supabase initialization failed: "+window.gyanBhoomiInitError);}const $=id=>document.getElementById(id);let approvedArticles=[];let gbArticlesLoaded=false;let gbArticlesLoadPromise=null;let gbFullArticlesLoaded=false;let gbFullArticlesLoadPromise=null;let gbArticlesLoadError="";let gbArticlesHasMore=false;let gbArticlesLoadingMore=false;
+let db=window.gyanBhoomiDB;if(!db){try{if(typeof supabaseFactory!=="function")throw new Error("Supabase library unavailable.");db=supabaseFactory(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});if(!db?.auth)throw new Error("Supabase client has no Auth service.");window.gyanBhoomiDB=db;window.gyanBhoomiInitError="";window.gyanBhoomiAuthReady=true;}catch(error){window.gyanBhoomiDB=null;window.gyanBhoomiAuthReady=false;window.gyanBhoomiInitError=String(error?.message||error||"Unknown Supabase initialization error");console.error("GyanBhoomi Supabase initialization failed:",error);throw new Error("GyanBhoomi Supabase initialization failed: "+window.gyanBhoomiInitError);}}const $=id=>document.getElementById(id);let approvedArticles=[];let gbArticlesLoaded=false;let gbArticlesLoadPromise=null;let gbFullArticlesLoaded=false;let gbFullArticlesLoadPromise=null;let gbArticlesLoadError="";let gbArticlesHasMore=false;let gbArticlesLoadingMore=false;
 const ADMIN_EMAIL="rsngh6934@gmail.com";
 function isAuthorizedAdmin(user){return String(user?.email||"").trim().toLowerCase()===ADMIN_EMAIL;}
 function setAdminVisibility(allowed){const button=$("adminMenuButton");if(button){button.classList.toggle("hidden",!allowed);button.setAttribute("aria-hidden",String(!allowed));button.tabIndex=allowed?0:-1;}}
