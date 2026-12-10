@@ -2356,10 +2356,12 @@ body:has(#jobseekers:not(.hidden)) main{padding-top:12px!important}
 <button class="category-tile" data-category="Technology"><span>💻</span><b>Technology</b></button>
 <button class="category-tile" data-category="History"><span>🏛️</span><b>History</b></button>
 <button class="category-tile" data-category="Education"><span>📚</span><b>Education</b></button>
-<button class="category-tile" data-category="Health & Lifestyle"><span>🌿</span><b>Health</b></button>
+<button class="category-tile" data-category="Health & Lifestyle"><span>🌿</span><b>Health & Lifestyle</b></button>
 <button class="category-tile" data-category="Arts & Culture"><span>🎨</span><b>Arts & Culture</b></button>
 <button class="category-tile" data-category="Environment"><span>🌍</span><b>Environment</b></button>
-<button class="category-tile" data-category="Other"><span>✨</span><b>More</b></button>
+<button class="category-tile" data-category="Civics & Constitution"><span>⚖️</span><b>Civics & Constitution</b></button>
+<button class="category-tile" data-category="Economics & Finance"><span>📈</span><b>Economics & Finance</b></button>
+<button class="category-tile" data-category="Other"><span>✨</span><b>Other</b></button>
 </div></section>
 <section class="gb-resource-section" aria-label="Explore GyanBhoomi resources">
  <div class="section-heading"><div><span class="eyebrow">MORE WAYS TO LEARN</span><h2>Explore the library</h2></div></div>
@@ -2370,7 +2372,7 @@ body:has(#jobseekers:not(.hidden)) main{padding-top:12px!important}
   <a class="gb-resource-card gb-resource-card-link" href="world-knowledge/"><span>🌍</span><b>World General Knowledge</b><small>Explore countries, country profiles and GK learning quizzes</small><i>Explore the world →</i></a>
  </div>
 </section>
-<div class="card"><div class="library-toolbar"><div><span class="eyebrow">THE KNOWLEDGE LIBRARY</span><h2>Latest articles</h2></div><button id="refreshBtn">Refresh</button></div><div class="row"><h2>Published articles</h2><button id="refreshBtnSecondary" type="button">Refresh</button></div><label for="searchInput">Search the knowledge library</label><input id="searchInput" type="search" placeholder="Search by title, author, category or words in an article…"><label for="categoryFilter">Filter by category</label><select id="categoryFilter"><option value="">All categories</option><option value="Science">Science</option><option value="Technology">Technology</option><option value="History">History</option><option value="Education">Education</option><option value="Health & Lifestyle">Health & Lifestyle</option><option value="Arts & Culture">Arts & Culture</option><option value="Environment">Environment</option><option value="Other">Other</option></select><p id="searchCount" class="muted" aria-live="polite"></p><div id="articles" class="muted">Loading articles…</div><div class="gb-load-more-wrap"><button id="loadMoreArticles" class="gb-load-more-button" type="button" hidden>Load more</button></div></div></section>
+<div class="card"><div class="library-toolbar"><div><span class="eyebrow">THE KNOWLEDGE LIBRARY</span><h2>Latest articles</h2></div><button id="refreshBtn">Refresh</button></div><div class="row"><h2>Published articles</h2><button id="refreshBtnSecondary" type="button">Refresh</button></div><label for="searchInput">Search the knowledge library</label><input id="searchInput" type="search" placeholder="Search by title, author, category or words in an article…"><label for="categoryFilter">Filter by category</label><select id="categoryFilter"><option value="">All categories</option><option value="Science">Science</option><option value="Technology">Technology</option><option value="History">History</option><option value="Education">Education</option><option value="Health & Lifestyle">Health & Lifestyle</option><option value="Arts & Culture">Arts & Culture</option><option value="Environment">Environment</option><option value="Civics & Constitution">Civics & Constitution</option><option value="Economics & Finance">Economics & Finance</option><option value="Other">Other</option></select><p id="searchCount" class="muted" aria-live="polite"></p><div id="articles" class="muted">Loading articles…</div><div class="gb-load-more-wrap"><button id="loadMoreArticles" class="gb-load-more-button" type="button" hidden>Load more</button></div></div></section>
 
 <section id="jobseekers" class="tab hidden">
  <div class="gb-jobs-pagebar">
@@ -2934,7 +2936,7 @@ $("content").addEventListener("input",()=>{if(importedArticleHTML){importedArtic
 
 document.querySelectorAll("#gbMenuPanel button[data-tab]").forEach(b=>b.onclick=()=>{if(b.dataset.tab==="admin"){db.auth.getSession().then(({data})=>{if(!isAuthorizedAdmin(data?.session?.user)){setAdminVisibility(false);alert("Admin access is restricted.");return;}});if($("adminMenuButton").classList.contains("hidden"))return;}document.querySelectorAll("#gbMenuPanel button[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab));if(b.dataset.tab==="library")loadFullArticles();if(b.dataset.tab==="dictionary")loadDictionaryExplorer()});
 function categoryIcon(category){
- const icons={"Science":"🔬","Technology":"💻","History":"🏛️","Education":"📚","Health & Lifestyle":"🌿","Arts & Culture":"🎨","Environment":"🌍","Other":"✨"};
+ const icons={"Science":"🔬","Technology":"💻","History":"🏛️","Education":"📚","Health & Lifestyle":"🌿","Arts & Culture":"🎨","Environment":"🌍","Civics & Constitution":"⚖️","Economics & Finance":"📈","Other":"✨"};
  return icons[category]||"📖";
 }
 function articleImage(value){
