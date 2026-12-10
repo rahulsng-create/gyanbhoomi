@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#fff0a0"/><stop offset=".5" stop-color="#e9b85f"/><stop offset="1" stop-color="#9f6410"/></linearGradient><radialGradient id="b"><stop stop-color="#12614d"/><stop offset="1" stop-color="#06251f"/></radialGradient></defs>
+<rect width="512" height="512" rx="112" fill="url(#b)"/><rect x="13" y="13" width="486" height="486" rx="100" fill="none" stroke="url(#g)" stroke-width="9"/>
+<circle cx="256" cy="230" r="153" fill="#073b32" stroke="url(#g)" stroke-width="9"/>
+<circle cx="256" cy="230" r="137" fill="none" stroke="#80cdb0" stroke-width="4" opacity=".65"/>
+<path d="M119 230h274M256 93v274M158 134q98 96 0 192M354 134q-98 96 0 192" fill="none" stroke="#80cdb0" stroke-width="4" opacity=".55"/>
+<text x="256" y="330" text-anchor="middle" font-family="Georgia,serif" font-size="230" font-weight="bold" fill="#fff0c0" stroke="#a66e19" stroke-width="5" paint-order="stroke fill">G</text>
+<path d="M74 300Q256 390 438 165" fill="none" stroke="url(#g)" stroke-width="23" stroke-linecap="round"/>
+<text x="256" y="455" text-anchor="middle" font-family="system-ui,sans-serif" font-size="42" font-weight="800" letter-spacing="5" fill="#f0cf82">GYANBHOOMI</text>
+</svg>
