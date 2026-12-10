@@ -2721,7 +2721,15 @@ function applyLanguage(){
  if(languageBrowse&&languageBrowse.firstChild)languageBrowse.firstChild.textContent="🌐 "+(t.browseLanguage||browseLabels[lang]||browseLabels.en)+" ";
  const pathButtons=document.querySelectorAll(".gb-path-buttons [data-gb-path]");
  [t.science||"Science",t.history||"History",t.technology||"Technology",t.learning||"Learning Hub"].forEach((value,i)=>{const label=pathButtons[i]?.querySelector(".gb-path-label");if(label)label.textContent=value;});
- const categoryNames=[t.science,t.technology,t.history,t.learning,lang==="kn"?"ಆರೋಗ್ಯ":lang==="gu"?"આરોગ્ય":lang==="mr"?"आरोग्य":lang==="bn"?"স্বাস্থ্য":"Health",lang==="kn"?"ಕಲೆ ಮತ್ತು ಸಂಸ್ಕೃತಿ":lang==="gu"?"કલા અને સંસ્કૃતિ":lang==="mr"?"कला आणि संस्कृती":lang==="bn"?"শিল্প ও সংস্কৃতি":"Arts & Culture",lang==="kn"?"ಪರಿಸರ":lang==="gu"?"પર્યાવરણ":lang==="mr"?"पर्यावरण":lang==="bn"?"পরিবেশ":"Environment",lang==="kn"?"ಇನ್ನಷ್ಟು":lang==="gu"?"વધુ":lang==="mr"?"अधिक":lang==="bn"?"আরও":"More"];
+ const categoryNames=[
+  t.science||"Science",t.technology||"Technology",t.history||"History",t.learning||"Education",
+  lang==="kn"?"ಆರೋಗ್ಯ ಮತ್ತು ಜೀವನಶೈಲಿ":lang==="gu"?"આરોગ્ય અને જીવનશૈલી":lang==="mr"?"आरोग्य आणि जीवनशैली":lang==="bn"?"স্বাস্থ্য ও জীবনধারা":"Health & Lifestyle",
+  lang==="kn"?"ಕಲೆ ಮತ್ತು ಸಂಸ್ಕೃತಿ":lang==="gu"?"કલા અને સંસ્કૃતિ":lang==="mr"?"कला आणि संस्कृती":lang==="bn"?"শিল্প ও সংস্কৃতি":"Arts & Culture",
+  lang==="kn"?"ಪರಿಸರ":lang==="gu"?"પર્યાવરણ":lang==="mr"?"पर्यावरण":lang==="bn"?"পরিবেশ":"Environment",
+  lang==="kn"?"ನಾಗರಿಕಶಾಸ್ತ್ರ ಮತ್ತು ಸಂವಿಧಾನ":lang==="gu"?"નાગરિકશાસ્ત્ર અને બંધારણ":lang==="mr"?"नागरीशास्त्र आणि राज्यघटना":lang==="bn"?"নাগরিকবিদ্যা ও সংবিধান":"Civics & Constitution",
+  lang==="kn"?"ಅರ್ಥಶಾಸ್ತ್ರ ಮತ್ತು ಹಣಕಾಸು":lang==="gu"?"અર્થશાસ્ત્ર અને નાણાં":lang==="mr"?"अर्थशास्त्र आणि वित्त":lang==="bn"?"অর্থনীতি ও অর্থায়ন":"Economics & Finance",
+  lang==="kn"?"ಇತರೆ":lang==="gu"?"અન્ય":lang==="mr"?"इतर":lang==="bn"?"অন্যান্য":"Other"
+ ];
  document.querySelectorAll("#categoryTiles [data-category]").forEach((el,i)=>{const b=el.querySelector("b");if(b&&categoryNames[i])b.textContent=categoryNames[i];});
  const globalSearch=document.getElementById("gbGlobalSearchInput");if(globalSearch)globalSearch.placeholder=lang==="kn"?"ಜ್ಞಾನಭೂಮಿಯಲ್ಲಿ ಹುಡುಕಿ — ಲೇಖನಗಳು, ನಿಘಂಟು, ಪುಸ್ತಕಗಳು…":lang==="gu"?"જ્ઞાનભૂમિમાં શોધો — લેખો, શબ્દકોશ, પુસ્તકો…":lang==="mr"?"ज्ञानभूमीमध्ये शोधा — लेख, शब्दकोश, पुस्तके…":lang==="bn"?"জ্ঞানভূমিতে খুঁজুন — নিবন্ধ, অভিধান, বই…":"Search GyanBhoomi — articles, dictionary, books, topics…";
  if(window.gbRefreshDynamicText) window.gbRefreshDynamicText();
