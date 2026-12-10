@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-articles.mjs"
+    "build": "node scripts/build-articles.mjs && node scripts/validate-articles.mjs"
   },
   "dependencies": {
     "sanitize-html": "^2.17.0",
