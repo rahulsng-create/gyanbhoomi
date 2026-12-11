@@ -2179,7 +2179,7 @@ main #ask #askResults{
 
 <div id="gbEntryGate" class="gb-entry-gate gb-entry-closed" aria-modal="true" role="dialog" aria-label="Welcome to GyanBhoomi">
   <section id="gbEntryWelcome" class="gb-entry-welcome" style="--entry-bg:url(assets/gb-welcome-cover.webp)" aria-label="GyanBhoomi welcome cover">
-    <img src="assets/gyanbhoomi-desktop-background.png" alt="Illustrated GyanBhoomi world of knowledge, books and learning">
+    <img src="assets/gyanbhoomi-mobile-background.png" alt="Illustrated GyanBhoomi mobile welcome background">
     <div class="gb-entry-brand" aria-label="GyanBhoomi">
       <img src="assets/gyanbhoomi-app-icon.svg?v=7" alt="" width="42" height="42">
       <span><strong>GyanBhoomi</strong><small>THE UNIVERSAL KNOWLEDGE LIBRARY</small></span>
@@ -7833,6 +7833,24 @@ body :is(button, a, [role="button"], [onclick], [tabindex]:not([tabindex="-1"]),
   width:min(100%,540px)!important;max-width:540px!important;
   padding:clamp(24px,2.6vw,38px)!important;
  }
+}
+</style>
+
+
+<style id="gb-desktop-original-artwork">
+@media(min-width:761px){
+ #gbEntryWelcome{
+  background:#042d27 url("assets/gyanbhoomi-desktop-welcome.svg") center center/cover no-repeat!important;
+ }
+ #gbEntryWelcome>img{display:none!important}
+ #gbEntryWelcome .gb-entry-brand,#gbEntryWelcome .gb-mobile-welcome-copy{display:none!important}
+ #gbEntryWelcome::before{
+  background:linear-gradient(180deg,rgba(1,25,22,.03),rgba(1,25,22,.12))!important;
+ }
+}
+@media(max-width:760px){
+ #gbEntryWelcome{background:#062c27!important}
+ #gbEntryWelcome>img{display:block!important}
 }
 </style>
 
