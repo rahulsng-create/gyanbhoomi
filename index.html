@@ -1325,7 +1325,7 @@ html.gb-gate-open #gbWelcomeSplash{display:none!important;visibility:hidden!impo
  #gbEntryLogin>.gb-auth-card{position:relative!important;width:min(100%,430px)!important;max-height:calc(100dvh - 24px)!important;margin:auto!important;overflow-y:auto!important;z-index:100!important}
  #gbEntryWelcome.gb-cover-out{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 }
-@media (min-width:761px) and (pointer:fine){
+@media (min-width:761px){
  #gbEntryGate{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
  #gbEntryWelcome,#gbEntryLogin{position:relative!important;inset:auto!important;width:auto!important;height:auto!important}
  #gbEntryWelcome{z-index:1!important}
@@ -7410,7 +7410,7 @@ body :is(button, a, [role="button"], [onclick], [tabindex]:not([tabindex="-1"]),
  #gbEntryLogin>.gb-login-art{display:none!important}
  #gbEntryLogin>.gb-auth-card{display:block!important;box-sizing:border-box!important;position:relative!important;width:min(100%,470px)!important;max-width:470px!important;max-height:calc(100dvh - 48px)!important;height:auto!important;margin:auto!important;padding:clamp(24px,2.6vw,36px)!important;overflow-y:auto!important;border:1px solid rgba(233,184,95,.78)!important;border-radius:24px!important;background:rgba(3,39,34,.94)!important;box-shadow:0 24px 70px rgba(0,0,0,.28)!important}
 }
-@media (max-width:760px), (pointer:coarse){
+@media (max-width:760px){
  #gbEntryGate:not(.gb-entry-closed){display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;overflow:hidden!important;background:#062c27!important}
  #gbEntryWelcome{display:flex!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:1!important;border:0!important;opacity:1!important;visibility:visible!important;background:#062c27!important}
  #gbEntryWelcome::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;background-image:var(--entry-bg)!important;background-size:cover!important;background-position:center!important;filter:brightness(.38)!important;transform:scale(1.02)!important}
