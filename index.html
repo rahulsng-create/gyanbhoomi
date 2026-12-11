@@ -2602,7 +2602,7 @@ main #ask #askResults{
 <div id="askStatus" class="status" aria-live="polite"></div>
 <div id="askResults" style="margin-top:14px"></div>
 </section>
-<section id="contribute" class="tab hidden"><div class="card"><h2>Share your knowledge</h2><p class="muted">Your article will be reviewed before it appears publicly.</p><form id="submitForm">
+<section id="contribute" class="tab hidden"><div class="card"><h2>Share your knowledge</h2><p class="muted">Your article will be reviewed before it appears publicly.</p><div class="gb-blueprint-resource" style="border:1px solid #c69e55;border-radius:14px;padding:14px 16px;margin:14px 0;background:linear-gradient(120deg,#f8f4e8,#fff)}"><strong style="color:#17483b">✦ GyanBhoomi Universal Article Blueprint</strong><p class="muted" style="margin:5px 0 10px">Follow the permanent editorial standard for structure, characteristics, comparisons, visuals, research, SEO and final quality checks.</p><a href="editorial/universal-article-blueprint.html" target="_blank" rel="noopener" style="font-weight:700;color:#17634d">Open the article blueprint →</a></div><form id="submitForm">
 <label>Article title</label><input id="title" maxlength="180" required placeholder="Enter a clear title"><label>Your name</label><input id="author" maxlength="100" required placeholder="Name to display"><label>Category</label><select id="category" required><option value="">Choose a category</option><option value="Science" data-en="Science" data-hi="विज्ञान">Science</option><option value="Technology" data-en="Technology" data-hi="प्रौद्योगिकी">Technology</option><option value="History" data-en="History" data-hi="इतिहास">History</option><option value="Education" data-en="Education" data-hi="शिक्षा">Education</option><option value="Health & Lifestyle" data-en="Health & Lifestyle" data-hi="स्वास्थ्य और जीवनशैली">Health & Lifestyle</option><option value="Arts & Culture" data-en="Arts & Culture" data-hi="कला और संस्कृति">Arts & Culture</option><option value="Environment" data-en="Environment" data-hi="पर्यावरण">Environment</option><option value="Civics & Constitution" data-en="Civics & Constitution" data-hi="नागरिक शास्त्र और संविधान">Civics & Constitution</option><option value="Economics & Finance" data-en="Economics & Finance" data-hi="अर्थशास्त्र और वित्त">Economics & Finance</option><option value="Other" data-en="Other" data-hi="अन्य">Other</option></select><label>Article content</label>
 <p class="muted">Write here, or upload HTML, Markdown or text. Images may be embedded or linked; supported formats include SVG, PNG, JPEG, WEBP, GIF, AVIF and BMP.</p>
 <input id="htmlArticleFile" type="file" accept=".html,.htm,.md,.markdown,.txt,text/html,text/markdown,text/plain" aria-label="Choose an HTML article file">
@@ -2627,7 +2627,7 @@ main #ask #askResults{
   </div>
  </div>
  <div id="manageArticles" class="card">
-  <div class="row"><div><h2>Manage Published Articles</h2><p class="muted">Search, preview, edit or permanently delete published articles.</p></div><button type="button" id="manageRefresh">Refresh articles</button></div>
+  <div class="row"><div><h2>Manage Published Articles</h2><p class="muted">Search, preview, edit or permanently delete published articles.</p><p class="muted"><a href="editorial/universal-article-blueprint.html" target="_blank" rel="noopener">✦ Open Universal Article Blueprint</a> — required editorial reference for new articles and updates.</p></div><button type="button" id="manageRefresh">Refresh articles</button></div>
   <label for="manageSearch">Find a published article</label><input id="manageSearch" type="search" placeholder="Search by title, author or category…">
   <div id="manageArticlesList" style="margin-top:12px" class="muted">Sign in as admin to manage articles.</div>
  </div>
@@ -2983,45 +2983,68 @@ function articleContentHTML(value){
 let importedArticleHTML="";
  $("useArticleTemplate").addEventListener("click",()=>{
  const template=`
-INTRODUCTION
-[Introduce the topic and explain why it matters.]
+ARTICLE FORMAT: [Standard educational article / Full encyclopedia entry]
+TITLE:
+SUBTITLE:
+CATEGORY:
+SUBJECT-SPECIFIC COVERAGE:
+[Adapt the blueprint to the subject. Do not force irrelevant sections.]
+
+INTRODUCTION & FOUNDATIONS
+[Define the subject, explain why it matters, and cover origin/background, history, discovery or development where relevant.]
+
+KEY FACTS / QUICK OVERVIEW
+[Add verified essential facts, reading time and last-updated date where appropriate.]
 
 TABLE OF CONTENTS
-[List the main sections.]
+[Create working links to the main sections.]
 
-1. OVERVIEW
-[Give a detailed overview.]
+1. DETAILED EXPLANATION
+[Explain structure, composition, components, types, classifications, mechanisms and important processes.]
 
-2. BACKGROUND AND HISTORY
-[Explain the origin and background.]
+2. CHARACTERISTICS & PROPERTIES
+[Dedicated characteristics section wherever meaningful. Explain every property, units, known values, estimates and uncertainties.]
 
-3. DETAILED EXPLANATION
-[Explain the topic thoroughly using as many subsections as needed.]
+3. SUBJECT-SPECIFIC DIMENSIONS
+[Astronomy: orbital properties, composition, atmosphere, moons, rotation, observation and exploration.
+Geography: location, climate, terrain, population, resources and regional context.
+History: timeline, causes, developments, people, consequences and debates.
+Science: principles, mechanisms, experiments, evidence, discoveries and limitations.
+Technology: architecture, components, operation, applications, risks and future development.
+Biology: classification, anatomy, lifecycle, habitat, adaptations and ecological role.
+Countries: government, economy, culture, demographics, geography and international relations.
+Environment: ecosystems, threats, conservation, policy and practical solutions.
+Education: core concepts, step-by-step explanations, examples, exercises and applications.
+Use only the dimensions relevant to this topic.]
 
-4. HOW IT WORKS
-[Explain processes, mechanisms or methods.]
+4. IMPORTANCE & APPLICATIONS
+[Explain importance, real-world relevance, benefits, limitations, disadvantages and effects.]
 
-5. VISUAL LEARNING
-[Describe diagrams, illustrations, infographics, maps or timelines to include.]
+5. COMPARISONS
+[Add accurate comparison tables/charts where useful. Use consistent units and verified values. Mark unknown, uncertain or inapplicable values; never invent data.]
 
-6. EXAMPLES AND CASE STUDIES
-[Add real-world examples.]
-7. IMPORTANT FACTS
-[Include verified facts and statistics.]
+6. VISUAL LEARNING & MEDIA
+[Place relevant photographs, labelled diagrams, maps, charts, timelines, infographics, GIFs and short clips beside the paragraphs they explain. Add captions, alt text, credits and responsive formatting. No image dumps.]
 
-8. CHALLENGES AND FUTURE
-[Discuss limitations, developments and future possibilities.]
+7. ADVANCED KNOWLEDGE, RESEARCH & DEVELOPMENTS
+[Cover advanced concepts, discoveries, debates, new evidence, limitations and future possibilities. Separate established facts from hypotheses.]
 
-9. KEY TAKEAWAYS
-[Summarise the most important points.]
+8. EXAMPLES / CASE STUDIES / OBSERVATIONS
+[Include meaningful examples or observation methods where relevant.]
+
+9. CONCLUSION & KEY TAKEAWAYS
+[Synthesize the subject and explain its broader significance.]
 
 10. FREQUENTLY ASKED QUESTIONS
-[Add questions and detailed answers.]
+[Answer useful reader questions accurately.]
 
-11. REFERENCES AND FURTHER READING
-[Add reliable sources and useful links.]
+11. REFERENCES & FURTHER READING
+[Use reliable primary and authoritative sources. Link verifiable claims. Cross-check dates, measurements, statistics and comparisons.]
 
+FINAL QUALITY CHECK
+[Check completeness, relevant characteristics, factual accuracy, source quality, original presentation, image placement/credits, SEO metadata, internal links, mobile layout, table overflow, accessibility, working embeds, GyanBhoomi theme, proofreading and publication review. No unsupported facts, unfinished placeholders or arbitrary visual quotas.]
 `;
+
  const content=$("content");
  if(content.value.trim()&&!confirm("Insert the template after your existing content?"))return;
  content.value=content.value.trim()?content.value.trim()+"\n\n"+template:template;
