@@ -956,9 +956,6 @@ originalButton?.addEventListener("click",()=>{
 </body></html>`;
 
   await fs.writeFile(path.join(folder, "index.html"), html, "utf8");
-}
-
-
   urls.push(pageUrl);
 }
 
