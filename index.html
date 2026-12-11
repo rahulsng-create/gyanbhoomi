@@ -4865,8 +4865,34 @@ if(window.gbApplyLanguage)window.gbApplyLanguage();
     }
 
     document.querySelectorAll("main .tab").forEach(section => {
-      section.classList.toggle("hidden", section.id !== name);
+      const active = section.id === name;
+      section.classList.toggle("hidden", !active);
+      section.hidden = !active;
+      section.style.display = active ? "block" : "none";
+      if (active) {
+        section.style.visibility = "visible";
+        section.style.opacity = "1";
+        section.style.minHeight = "360px";
+      } else {
+        section.style.removeProperty("visibility");
+        section.style.removeProperty("opacity");
+        section.style.removeProperty("min-height");
+      }
     });
+    if (name === "ask") {
+      const ask = document.getElementById("ask");
+      if (ask) {
+        ask.classList.remove("hidden");
+        ask.hidden = false;
+        ask.style.setProperty("display", "block", "important");
+        ask.style.setProperty("visibility", "visible", "important");
+        ask.style.setProperty("opacity", "1", "important");
+        ask.style.setProperty("min-height", "360px", "important");
+        ask.querySelectorAll("h2,p,label,textarea,button,#askStatus,#askResults").forEach(node => {
+          node.style.setProperty("visibility", "visible", "important");
+        });
+      }
+    }
 
     // Give each workspace its own identity instead of reusing the homepage brand heading.
     const sectionHeaders = {
