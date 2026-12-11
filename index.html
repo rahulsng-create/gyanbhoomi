@@ -8170,5 +8170,65 @@ body :is(button, a, [role="button"], [onclick], [tabindex]:not([tabindex="-1"]),
 }
 </style>
 
+
+<style id="gb-soft-book-light-contained-refinement">
+@media screen and (min-width:761px){
+ /* Match the original PNG's 1229:1536 canvas so every light pixel stays inside it. */
+ #gbEntryWelcome>.gb-desktop-book-rays{
+  position:absolute!important;z-index:1!important;pointer-events:none!important;
+  left:50%!important;top:50%!important;
+  width:min(100%, calc(100vh * .800))!important;
+  height:auto!important;aspect-ratio:1229 / 1536!important;
+  transform:translate(-50%,-50%)!important;
+  overflow:hidden!important;clip-path:inset(0)!important;
+  opacity:1!important;mix-blend-mode:screen!important;
+  background:none!important;animation:none!important;
+ }
+ #gbEntryWelcome>.gb-desktop-book-rays::before{
+  content:""!important;position:absolute!important;
+  left:50%!important;top:70.5%!important;
+  width:66%!important;height:27%!important;
+  transform:translateX(-50%)!important;
+  border-radius:50% 50% 0 0!important;
+  background:
+   radial-gradient(ellipse at 50% 100%,
+    rgba(255,247,211,.48) 0%,
+    rgba(255,222,151,.27) 19%,
+    rgba(255,203,112,.13) 42%,
+    rgba(255,193,91,.035) 67%,
+    transparent 78%)!important;
+  filter:blur(15px)!important;
+  animation:gbBookSoftBloom 4.8s ease-in-out infinite alternate!important;
+ }
+ #gbEntryWelcome>.gb-desktop-book-rays::after{
+  content:""!important;position:absolute!important;
+  left:50%!important;top:73.5%!important;
+  width:76%!important;height:22%!important;
+  transform:translateX(-50%)!important;
+  background:
+   linear-gradient(0deg,transparent 0%,rgba(255,232,177,.12) 36%,transparent 100%),
+   radial-gradient(ellipse at 50% 100%,rgba(255,236,190,.22),transparent 72%)!important;
+  filter:blur(20px)!important;
+  opacity:.58!important;
+  animation:gbBookSoftDrift 6.5s ease-in-out infinite!important;
+ }
+}
+@keyframes gbBookSoftBloom{
+ from{opacity:.42;filter:blur(17px);transform:translateX(-50%) scale(.94)}
+ to{opacity:.9;filter:blur(12px);transform:translateX(-50%) scale(1.06)}
+}
+@keyframes gbBookSoftDrift{
+ 0%,100%{opacity:.32;transform:translateX(-50%) translateY(3px)}
+ 50%{opacity:.72;transform:translateX(-50%) translateY(-7px)}
+}
+@media(prefers-reduced-motion:reduce){
+ #gbEntryWelcome>.gb-desktop-book-rays::before,
+ #gbEntryWelcome>.gb-desktop-book-rays::after{animation:none!important}
+}
+@media screen and (max-width:760px){
+ #gbEntryWelcome>.gb-desktop-book-rays{display:none!important}
+}
+</style>
+
 </body>
 </html>
