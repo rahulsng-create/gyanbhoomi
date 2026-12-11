@@ -2179,7 +2179,7 @@ main #ask #askResults{
 
 <div id="gbEntryGate" class="gb-entry-gate gb-entry-closed" aria-modal="true" role="dialog" aria-label="Welcome to GyanBhoomi">
   <section id="gbEntryWelcome" class="gb-entry-welcome" style="--entry-bg:url(assets/gb-welcome-cover.webp)" aria-label="GyanBhoomi welcome cover">
-    <img class="gb-desktop-welcome-art" src="/gyanbhoomi/assets/gyanbhoomi-desktop-panel.svg?v=1" alt="GyanBhoomi knowledge library welcome artwork">
+    <img class="gb-desktop-welcome-art" src="/gyanbhoomi/assets/gyanbhoomi-desktop-original.png?v=1" alt="GyanBhoomi knowledge library welcome artwork"><div class="gb-desktop-globe-spin" aria-hidden="true"></div>
     <img src="assets/gyanbhoomi-mobile-background.png" alt="Illustrated GyanBhoomi mobile welcome background">
     <div class="gb-entry-brand" aria-label="GyanBhoomi">
       <img src="assets/gyanbhoomi-app-icon.svg?v=7" alt="" width="42" height="42">
@@ -8055,6 +8055,61 @@ body :is(button, a, [role="button"], [onclick], [tabindex]:not([tabindex="-1"]),
   min-width:0!important;min-height:0!important;max-height:none!important;
   align-self:stretch!important;justify-self:stretch!important;
  }
+}
+</style>
+
+
+<style id="gb-exact-original-artwork-and-globe-motion">
+@media screen and (min-width:761px){
+ #gbEntryWelcome{background:#031e1a!important}
+ #gbEntryWelcome>.gb-desktop-welcome-art{
+  object-fit:contain!important;object-position:center center!important;
+  image-rendering:auto!important;filter:none!important;
+ }
+ #gbEntryWelcome>.gb-desktop-globe-spin{
+  position:absolute!important;z-index:2!important;
+  left:50%!important;top:42.2%!important;
+  width:38%!important;height:27.5%!important;
+  transform:translate(-50%,-50%)!important;
+  border-radius:50%!important;pointer-events:none!important;
+  perspective:700px!important;overflow:hidden!important;
+  opacity:.64!important;
+ }
+ #gbEntryWelcome>.gb-desktop-globe-spin::before,
+ #gbEntryWelcome>.gb-desktop-globe-spin::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  border:1.5px solid rgba(255,222,145,.68)!important;
+  border-radius:50%!important;
+  box-shadow:0 0 9px rgba(238,185,82,.22)!important;
+ }
+ #gbEntryWelcome>.gb-desktop-globe-spin::before{
+  animation:gbGlobeMeridian 9s ease-in-out infinite!important;
+ }
+ #gbEntryWelcome>.gb-desktop-globe-spin::after{
+  inset:0 24%!important;
+  animation:gbGlobeMeridianReverse 9s ease-in-out infinite!important;
+ }
+}
+@keyframes gbGlobeMeridian{
+ 0%{transform:rotateY(0deg) scaleX(1)}
+ 25%{transform:rotateY(90deg) scaleX(.08)}
+ 50%{transform:rotateY(180deg) scaleX(1)}
+ 75%{transform:rotateY(270deg) scaleX(.08)}
+ 100%{transform:rotateY(360deg) scaleX(1)}
+}
+@keyframes gbGlobeMeridianReverse{
+ 0%{transform:rotateY(180deg) scaleX(1)}
+ 25%{transform:rotateY(270deg) scaleX(.08)}
+ 50%{transform:rotateY(360deg) scaleX(1)}
+ 75%{transform:rotateY(450deg) scaleX(.08)}
+ 100%{transform:rotateY(540deg) scaleX(1)}
+}
+@media(prefers-reduced-motion:reduce){
+ #gbEntryWelcome>.gb-desktop-globe-spin::before,
+ #gbEntryWelcome>.gb-desktop-globe-spin::after{animation:none!important}
+}
+@media screen and (max-width:760px){
+ #gbEntryWelcome>.gb-desktop-globe-spin{display:none!important}
 }
 </style>
 
