@@ -1,0 +1,1 @@
+GyanBhoomi article comparison-chart content refresh. The Pages build fetches the latest approved article content from Supabase and regenerates the static article pages.
