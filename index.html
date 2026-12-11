@@ -7437,5 +7437,62 @@ body :is(button, a, [role="button"], [onclick], [tabindex]:not([tabindex="-1"]),
 @media(prefers-reduced-motion:reduce){#gbEntryGate,#gbEntryWelcome,#gbEntryLogin{transition:none!important}}
 </style>
 
+
+<style id="gb-login-art-glass-restoration">
+/* Restore the original illustrated login-panel background with floating glass credentials. */
+#gbEntryLogin{
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:hidden!important;
+ background:#062c27!important;
+}
+#gbEntryLogin>.gb-login-art{
+ display:block!important;
+ position:absolute!important;
+ inset:0!important;
+ z-index:0!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:none!important;
+ max-height:none!important;
+ object-fit:cover!important;
+ object-position:center!important;
+ opacity:1!important;
+ filter:brightness(.62) saturate(.92)!important;
+ pointer-events:none!important;
+}
+#gbEntryLogin::before{
+ content:""!important;
+ display:block!important;
+ position:absolute!important;
+ inset:0!important;
+ z-index:1!important;
+ background:linear-gradient(135deg,rgba(2,22,22,.18),rgba(2,34,29,.38))!important;
+ pointer-events:none!important;
+}
+#gbEntryLogin>.gb-auth-card{
+ position:relative!important;
+ z-index:2!important;
+ background:rgba(5,39,35,.56)!important;
+ border:1px solid rgba(238,204,132,.68)!important;
+ backdrop-filter:blur(13px) saturate(125%)!important;
+ -webkit-backdrop-filter:blur(13px) saturate(125%)!important;
+ box-shadow:0 22px 60px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+@media(max-width:760px){
+ #gbEntryLogin>.gb-login-art{object-position:center!important;filter:brightness(.48) saturate(.9)!important}
+ #gbEntryLogin::before{background:rgba(2,25,22,.20)!important}
+ #gbEntryLogin>.gb-auth-card{
+  background:rgba(4,39,34,.66)!important;
+  border:1px solid rgba(238,204,132,.62)!important;
+  backdrop-filter:blur(16px) saturate(125%)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(125%)!important;
+ }
+}
+@media(prefers-reduced-transparency:reduce){
+ #gbEntryLogin>.gb-auth-card{background:rgba(4,39,34,.94)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+</style>
+
 </body>
 </html>
