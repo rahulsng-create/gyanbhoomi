@@ -712,6 +712,15 @@ body.gb-night .meta,body.gb-night footer{color:#b3c8bd}
   a{color:inherit;text-decoration:underline}
 }
 
+/* Desktop reader panels: reserve a stable navigation rail and a readable article panel. */
+@media(min-width:981px){
+ .gb-reader-main{width:min(calc(100% - 56px),1560px);max-width:1560px;margin:30px auto;padding:0}
+ .gb-article-layout{display:grid!important;grid-template-columns:minmax(245px,290px) minmax(0,1fr)!important;gap:clamp(26px,3vw,48px)!important;align-items:start}
+ .gb-article-sidebar{display:block!important;position:sticky;top:24px;align-self:start;width:100%;min-width:0;max-height:calc(100vh - 48px);overflow-y:auto}
+ .gb-article-sidebar .gb-article-toc{display:block!important;position:static;margin:0;padding:20px 18px;max-height:calc(100vh - 48px);overflow-y:auto;border:1px solid #397269;border-left:4px solid #e9b85f;border-radius:15px;background:linear-gradient(145deg,#123f39,#0d302d);box-shadow:0 12px 28px rgba(0,0,0,.16)}
+ .gb-article-sidebar .gb-article-toc[hidden]{display:none!important}
+ .gb-article-layout>article{display:block!important;min-width:0;width:100%;max-width:none;margin:0!important}
+}
 /* COMPULSORY RESPONSIVE ARTICLE READER — desktop two-column / mobile one-column. */
 .gb-reader-main{width:min(calc(100% - 40px),1480px);max-width:1480px;margin:28px auto;padding:0}
 .gb-article-layout{display:grid;grid-template-columns:minmax(220px,270px) minmax(0,1fr);gap:clamp(22px,3vw,44px);align-items:start}
@@ -870,7 +879,7 @@ ${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${es
   const mobilePanel=$("gbArticleTocMobile"),mobileList=mobilePanel?.querySelector("ol");
   if(!body||!desktopPanel||!desktopList||!mobilePanel||!mobileList)return;
   const hs=[...body.querySelectorAll("h2")].filter(h=>!/^(contents|in this article|table of contents)$/i.test(h.textContent.trim()));
-  if(hs.length<3)return;
+  if(hs.length<1)return;
   const used=new Set();
   hs.forEach((h,i)=>{
    let id=h.id||"gb-section-"+(i+1),base=id,n=2;
