@@ -840,11 +840,21 @@ ${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${es
   if(masthead)masthead.remove();
   body.querySelectorAll("h3,h4").forEach(h=>{
    if(/^explore this article$/i.test(h.textContent.trim())){
-    const box=h.parentElement;
-    if(box&&box.querySelectorAll("a").length>=3)box.remove();
+    // Remove only the legacy navigation heading and its links before the
+    // first real chapter. The surrounding wrapper may also contain the article.
+    let node=h.nextSibling;
+    h.remove();
+    while(node){
+     const next=node.nextSibling;
+     if(node.nodeType===1&&/^H[1-6]$/.test(node.tagName))break;
+     if(node.nodeType===1&&node.tagName==="A")node.remove();
+     else if(node.nodeType===3&&!node.textContent.trim())node.remove();
+     node=next;
+    }
    }
   });
-  [...body.children].filter(el=>el.tagName==="DIV").forEach(grid=>{
+  // Uploaded quick-fact grids are often nested; normalize them at any depth.
+  body.querySelectorAll("div").forEach(grid=>{
    const cards=[...grid.children];
    if(cards.length>=3&&cards.every(card=>card.querySelector("strong,b")&&card.querySelector("span"))){
     grid.classList.add("gb-fact-grid");
