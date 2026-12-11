@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-labelledby="t d">
+<title id="t">GyanBhoomi — A Global Encyclopedia of Knowledge</title><desc id="d">An emerald and gold illustration of the world, books, learning and discovery.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#031b19"/><stop offset=".55" stop-color="#075044"/><stop offset="1" stop-color="#021c18"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#d9ad4e" stop-opacity=".4"/><stop offset="1" stop-color="#0a5b4c" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0b0"/><stop offset=".48" stop-color="#e7b64d"/><stop offset="1" stop-color="#9d641c"/></linearGradient>
+ <linearGradient id="book" x2="0" y2="1"><stop stop-color="#fff6ca"/><stop offset=".55" stop-color="#e7b957"/><stop offset="1" stop-color="#704019"/></linearGradient>
+ <radialGradient id="earth"><stop stop-color="#1b806c"/><stop offset=".72" stop-color="#075247"/><stop offset="1" stop-color="#022923"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="16"/></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+ <pattern id="stars" width="95" height="105" patternUnits="userSpaceOnUse"><circle cx="8" cy="17" r="1.5" fill="#ffe6a0" opacity=".7"/><circle cx="65" cy="42" r="1" fill="#fff" opacity=".65"/><circle cx="34" cy="88" r="1.2" fill="#d5a74d" opacity=".7"/></pattern>
+</defs>
+<rect width="900" height="1200" fill="url(#bg)"/><rect width="900" height="1200" fill="url(#stars)"/>
+<ellipse cx="460" cy="480" rx="410" ry="430" fill="url(#halo)"/>
+<g opacity=".3" fill="none" stroke="#e7c36b"><path d="M-30 150Q160 20 300 125M620 80Q790 10 940 130M-40 900Q110 780 235 875M700 900Q820 780 960 900" stroke-width="2"/></g>
+<!-- botanical corners --><g fill="none" stroke="#a6b66a" stroke-width="3" opacity=".7"><path d="M0 0Q95 95 135 230M900 0Q810 95 770 220M0 1200Q75 1110 115 1000M900 1200Q825 1110 785 1000"/></g>
+<g fill="#557d43" stroke="#c0a75c" stroke-width="1" opacity=".9"><ellipse cx="48" cy="65" rx="19" ry="48" transform="rotate(-45 48 65)"/><ellipse cx="108" cy="132" rx="18" ry="44" transform="rotate(35 108 132)"/><ellipse cx="850" cy="70" rx="19" ry="48" transform="rotate(45 850 70)"/><ellipse cx="790" cy="145" rx="18" ry="44" transform="rotate(-35 790 145)"/></g>
+<!-- emblem --><g transform="translate(450 140)"><circle r="74" fill="#062c25" stroke="url(#gold)" stroke-width="4"/><circle r="61" fill="none" stroke="#d5aa4c" stroke-width="1.5"/><path d="M-48 48Q0 22 48 48L0 61Z" fill="url(#gold)" stroke="#6c451c" stroke-width="2"/><text y="30" text-anchor="middle" font-family="Georgia,serif" font-size="92" font-weight="bold" fill="url(#gold)">ज्ञ</text><g fill="none" stroke="url(#gold)" stroke-width="5"><path d="M-73 35Q-115 -4 -78 -62M73 35Q115 -4 78 -62"/></g></g>
+<text x="450" y="285" text-anchor="middle" font-family="Georgia,serif" font-size="62" font-weight="bold" letter-spacing="2" fill="url(#gold)">GYANBHOOMI</text>
+<path d="M160 310H740" stroke="#d8ae55" stroke-width="2"/><text x="450" y="348" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" letter-spacing="7" fill="#f4dda0">THE KNOWLEDGE LIBRARY</text>
+<text x="450" y="422" text-anchor="middle" font-family="Georgia,serif" font-size="36" fill="#fff0ca">A Global Encyclopedia</text><text x="450" y="467" text-anchor="middle" font-family="Georgia,serif" font-size="36" fill="#fff0ca">of Knowledge</text>
+<!-- earth --> <circle cx="450" cy="685" r="215" fill="#d8b05a" opacity=".16" filter="url(#glow)"/><circle cx="450" cy="685" r="196" fill="url(#earth)" stroke="url(#gold)" stroke-width="4"/>
+<g fill="none" stroke="#c7a451" stroke-width="2" opacity=".55"><ellipse cx="450" cy="685" rx="82" ry="196"/><ellipse cx="450" cy="685" rx="145" ry="196"/><path d="M254 685H646M277 610Q450 660 623 610M277 760Q450 710 623 760"/></g>
+<g fill="#c4a75d" opacity=".85"><path d="M335 570l32-28 29 9 12 28-23 19-12 35-30-7-21-28zM424 560l38-22 41 14 12 28-28 18-7 34-38-6-14-31zM498 650l30-19 40 14 24 35-22 31-40-12-22-25zM355 735l40-15 31 21-8 32-44 12-27-21z"/></g>
+<!-- mountain range --> <path d="M0 930L115 790 170 850 270 735 360 875 470 770 590 900 700 760 900 920V1050H0Z" fill="#143d35" stroke="#c5a04c" stroke-width="3"/><path d="M270 735l-30 54 30-15 28 29 12-41zM700 760l-33 55 34-16 30 31 12-47z" fill="#e6e8d7"/>
+<!-- landmarks silhouettes --> <g fill="#b88b3e" stroke="#f0d28b" stroke-width="2" opacity=".92"><path d="M70 940V865h18v-35h12v35h18v75zM58 865h72v10H58zM76 850q18-40 36 0z"/><path d="M385 940V865h130v75zM380 865h140v-10H380zM405 855q45-78 90 0zM424 880v60m32-60v60m32-60v60" fill="none"/><path d="M650 940V880h120v60zM642 880h136v-10H642zM660 870q50-65 100 0z"/></g>
+<!-- book glow --> <ellipse cx="450" cy="1050" rx="300" ry="65" fill="#e5b44d" opacity=".2" filter="url(#glow)"/>
+<path d="M105 1015Q275 940 450 1020Q625 940 795 1015L795 1110Q620 1035 450 1110Q280 1035 105 1110Z" fill="url(#book)" stroke="#9b6c2a" stroke-width="5"/>
+<path d="M450 1020V1110M135 1030Q285 980 430 1040M765 1030Q615 980 470 1040" fill="none" stroke="#80501f" stroke-width="3"/>
+<g stroke="#9a6b2b" stroke-width="2" opacity=".7"><path d="M170 1050q110-30 235 8M170 1065q110-30 235 8M730 1050q-110-30-235 8M730 1065q-110-30-235 8"/></g>
+<text x="450" y="1160" text-anchor="middle" font-family="Georgia,serif" font-size="22" letter-spacing="3" fill="#f0d28b">KNOWLEDGE HAS NO BOUNDARIES</text>
+</svg>
