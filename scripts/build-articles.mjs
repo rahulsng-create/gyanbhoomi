@@ -335,11 +335,9 @@ async function fetchDatabaseSnapshot() {
 }
 
 async function loadDatabaseSnapshot() {
+  // Always refresh approved articles during deployment so uploads and removals
+  // are reflected immediately; the cache is only a fallback if Supabase is unavailable.
   const cached = await readDatabaseSnapshot();
-  if (cached && Date.now() - Date.parse(cached.meta.savedAt) < CACHE_TTL_MS) {
-    console.log(`Using recent Supabase snapshot (${cached.articles.length} articles, ${cached.dictionaryEntries.length} dictionary entries).`);
-    return cached;
-  }
   try {
     const fresh = await fetchDatabaseSnapshot();
     console.log(`Refreshed Supabase snapshot (${fresh.articles.length} articles, ${fresh.dictionaryEntries.length} dictionary entries).`);
