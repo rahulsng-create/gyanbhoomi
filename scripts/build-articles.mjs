@@ -395,9 +395,13 @@ await fs.copyFile(sourceHome, outputHome);
 
 const { articles, dictionaryEntries } = await loadDatabaseSnapshot();
 
+// Permanently retired article IDs are excluded even if an older build snapshot is reused.
+const REMOVED_ARTICLE_IDS = new Set(["07cf6268-2ce5-44b9-a7ad-647063d6b335"]);
+const publishedArticles = articles.filter(article => !REMOVED_ARTICLE_IDS.has(String(article.id)));
+
 const urls = [`${SITE_URL}/`];
 const articleIndex = [];
-for (const article of articles) {
+for (const article of publishedArticles) {
   if (article.id == null || !article.title) continue;
   const id = String(article.id);
   const slug = `${slugify(article.title)}-${slugify(id)}`;
