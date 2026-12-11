@@ -7702,5 +7702,120 @@ body :is(button, a, [role="button"], [onclick], [tabindex]:not([tabindex="-1"]),
  #gbEntryLogin>.gb-login-art-layer>.gb-login-art{object-position:center!important;filter:brightness(.86) saturate(1.08)!important}
 }
 </style>
+
+<style id="gb-desktop-split-auth-final">
+/* Desktop/tablet: editorial welcome artwork panel on the left, focused account panel on the right. */
+@media(min-width:761px){
+ #gbEntryGate:not(.gb-entry-closed){
+  display:grid!important;grid-template-columns:minmax(0,1.02fr) minmax(440px,.98fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;gap:0!important;
+  background:#062c27!important;
+ }
+ #gbEntryWelcome{
+  display:flex!important;position:relative!important;inset:auto!important;
+  grid-column:1!important;grid-row:1!important;
+  width:100%!important;height:100%!important;min-width:0!important;
+  align-items:stretch!important;justify-content:stretch!important;overflow:hidden!important;
+  border:0!important;border-right:1px solid rgba(232,182,91,.72)!important;
+  background:#062c27!important;
+ }
+ #gbEntryWelcome::before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:1!important;
+  background:linear-gradient(180deg,rgba(2,24,21,.14) 0%,rgba(2,24,21,.06) 38%,rgba(2,24,21,.84) 100%)!important;
+  filter:none!important;transform:none!important;
+ }
+ #gbEntryWelcome>img{
+  display:block!important;position:absolute!important;inset:0!important;z-index:0!important;
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  padding:0!important;object-fit:cover!important;object-position:center!important;
+  opacity:1!important;filter:brightness(.84) saturate(1.02)!important;
+ }
+ #gbEntryWelcome .gb-entry-brand{
+  display:flex!important;position:absolute!important;top:clamp(24px,4vw,48px)!important;
+  left:clamp(24px,4vw,52px)!important;z-index:3!important;
+  align-items:center!important;gap:12px!important;
+  padding:12px 18px!important;border:1px solid rgba(238,204,132,.48)!important;
+  border-radius:16px!important;background:rgba(2,35,30,.52)!important;
+  backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
+  color:#fff!important;
+ }
+ #gbEntryWelcome .gb-entry-brand img{width:42px!important;height:42px!important}
+ #gbEntryWelcome .gb-entry-brand strong{font-size:21px!important;color:#f5d58f!important;letter-spacing:.2px!important}
+ #gbEntryWelcome .gb-entry-brand small{display:block!important;color:#e5eee8!important;font-size:9px!important;letter-spacing:1.2px!important}
+ #gbEntryWelcome .gb-mobile-welcome-copy{
+  display:block!important;position:absolute!important;left:clamp(28px,5vw,64px)!important;
+  right:clamp(28px,5vw,64px)!important;bottom:clamp(38px,6vh,72px)!important;
+  z-index:3!important;padding:24px 26px!important;
+  border:1px solid rgba(238,204,132,.48)!important;border-left:4px solid #e8b65b!important;
+  border-radius:18px!important;background:rgba(2,32,28,.70)!important;
+  backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.22)!important;color:#fff!important;
+ }
+ #gbEntryWelcome .gb-mobile-welcome-copy>span{
+  display:block!important;margin-bottom:10px!important;color:#f0c878!important;
+  font-size:10px!important;font-weight:800!important;letter-spacing:2px!important;
+ }
+ #gbEntryWelcome .gb-mobile-welcome-copy h1{
+  margin:0 0 10px!important;color:#fff!important;
+  font:700 clamp(28px,3.2vw,46px)/1.12 Georgia,serif!important;
+ }
+ #gbEntryWelcome .gb-mobile-welcome-copy p{margin:0!important;color:#dcebe3!important;font-size:15px!important;letter-spacing:.4px!important}
+ #gbEntryLogin{
+  display:flex!important;position:relative!important;inset:auto!important;
+  grid-column:2!important;grid-row:1!important;
+  width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+  padding:clamp(28px,4vw,64px)!important;
+  align-items:center!important;justify-content:center!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  border:0!important;background:
+   radial-gradient(ellipse at 78% 12%,rgba(31,119,91,.34),transparent 42%),
+   radial-gradient(ellipse at 8% 92%,rgba(183,133,51,.10),transparent 38%),
+   linear-gradient(145deg,#031c1b 0%,#07382f 54%,#062923 100%)!important;
+ }
+ #gbEntryLogin>.gb-login-art-layer,#gbEntryLogin>.gb-login-art{display:none!important}
+ #gbEntryLogin::before{content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.025),transparent 55%)!important;pointer-events:none!important}
+ #gbEntryLogin>.gb-auth-card{
+  display:block!important;box-sizing:border-box!important;position:relative!important;z-index:2!important;
+  width:min(100%,520px)!important;max-width:520px!important;max-height:none!important;height:auto!important;
+  margin:auto!important;padding:clamp(26px,3vw,42px)!important;overflow:visible!important;
+  border:1px solid rgba(232,182,91,.62)!important;border-radius:24px!important;
+  background:linear-gradient(150deg,rgba(10,66,54,.94),rgba(3,36,32,.96))!important;
+  box-shadow:0 28px 80px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.08)!important;
+  backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+ }
+ #gbEntryLogin .gb-auth-brand{display:flex!important;align-items:center!important;gap:12px!important;margin:0 0 22px!important}
+ #gbEntryLogin .gb-auth-mark{width:48px!important;height:48px!important;flex:0 0 48px!important}
+ #gbEntryLogin .gb-auth-brand strong{color:#f4d58e!important;font-size:22px!important}
+ #gbEntryLogin .gb-auth-brand small{display:block!important;color:#d2e3d9!important;font-size:11px!important;letter-spacing:1px!important}
+ #gbEntryLogin .gb-auth-card h2{
+  display:block!important;margin:0 0 8px!important;padding:0!important;border:0!important;
+  background:transparent!important;border-radius:0!important;text-align:left!important;
+  color:#fff!important;font:700 clamp(25px,2.3vw,32px)/1.2 Georgia,serif!important;
+  text-shadow:none!important;
+ }
+ #gbEntryLogin .gb-auth-sub{
+  margin:0 0 22px!important;padding:0!important;background:transparent!important;
+  border-radius:0!important;text-align:left!important;color:#cbded4!important;
+  font-size:14px!important;line-height:1.55!important;text-shadow:none!important;
+ }
+ #gbEntryLogin .gb-auth-tabs{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin:0 0 20px!important}
+ #gbEntryLogin .gb-auth-tabs button{min-height:46px!important;border-radius:12px!important;box-shadow:none!important}
+ #gbEntryLogin #gbVisitorAuthForm label{color:#e8d9b7!important;text-shadow:none!important}
+ #gbEntryLogin #gbVisitorAuthForm input:not([type=checkbox]),#gbEntryLogin #gbVisitorAuthForm select{
+  min-height:48px!important;height:48px!important;border-radius:11px!important;background:#f5f8f5!important;
+ }
+ #gbEntryLogin .gb-auth-options{margin:14px 0 18px!important}
+ #gbEntryLogin .gb-auth-primary,#gbEntryLogin .gb-auth-google,#gbEntryLogin .gb-auth-guest{
+  min-height:49px!important;margin-top:10px!important;border-radius:12px!important;font-size:14px!important;
+ }
+ #gbEntryLogin .gb-auth-divider{margin:20px 0 6px!important}
+ #gbEntryLogin .gb-auth-foot{border-top:1px solid rgba(232,182,91,.22)!important;padding-top:16px!important;text-align:center!important}
+}
+@media(min-width:761px) and (max-height:720px){
+ #gbEntryLogin{align-items:flex-start!important}
+ #gbEntryLogin>.gb-auth-card{margin:auto!important}
+}
+
 </body>
 </html>
