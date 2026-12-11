@@ -2179,6 +2179,7 @@ main #ask #askResults{
 
 <div id="gbEntryGate" class="gb-entry-gate gb-entry-closed" aria-modal="true" role="dialog" aria-label="Welcome to GyanBhoomi">
   <section id="gbEntryWelcome" class="gb-entry-welcome" style="--entry-bg:url(assets/gb-welcome-cover.webp)" aria-label="GyanBhoomi welcome cover">
+    <img class="gb-desktop-welcome-art" src="/gyanbhoomi/assets/gyanbhoomi-desktop-welcome.svg" alt="GyanBhoomi knowledge library welcome artwork">
     <img src="assets/gyanbhoomi-mobile-background.png" alt="Illustrated GyanBhoomi mobile welcome background">
     <div class="gb-entry-brand" aria-label="GyanBhoomi">
       <img src="assets/gyanbhoomi-app-icon.svg?v=7" alt="" width="42" height="42">
@@ -7851,6 +7852,37 @@ body :is(button, a, [role="button"], [onclick], [tabindex]:not([tabindex="-1"]),
 @media(max-width:760px){
  #gbEntryWelcome{background:#062c27!important}
  #gbEntryWelcome>img{display:block!important}
+}
+</style>
+
+
+<style id="gb-desktop-art-img-hard-fix">
+/* Use a real image element for desktop artwork (not a CSS background dependency). */
+#gbEntryWelcome .gb-desktop-welcome-art{display:none!important}
+@media screen and (min-width:761px){
+ #gbEntryGate:not(.gb-entry-closed){
+  display:grid!important;
+  grid-template-columns:minmax(0,1.02fr) minmax(440px,.98fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+ }
+ #gbEntryWelcome{
+  display:block!important;position:relative!important;grid-column:1!important;grid-row:1!important;
+  min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;
+  overflow:hidden!important;background:#042d27!important;
+ }
+ #gbEntryWelcome .gb-desktop-welcome-art{
+  display:block!important;position:absolute!important;inset:0!important;z-index:0!important;
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  object-fit:cover!important;object-position:center!important;opacity:1!important;visibility:visible!important;
+ }
+ #gbEntryWelcome>img:not(.gb-desktop-welcome-art){display:none!important}
+ #gbEntryWelcome::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:1!important;background:linear-gradient(180deg,rgba(0,20,17,.02),rgba(0,20,17,.18))!important}
+ #gbEntryWelcome .gb-entry-brand,#gbEntryWelcome .gb-mobile-welcome-copy{display:none!important}
+ #gbEntryLogin{grid-column:2!important;grid-row:1!important;min-width:0!important;min-height:0!important}
+}
+@media screen and (max-width:760px){
+ #gbEntryWelcome .gb-desktop-welcome-art{display:none!important}
+ #gbEntryWelcome>img:not(.gb-desktop-welcome-art){display:block!important}
 }
 </style>
 
