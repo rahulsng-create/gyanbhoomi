@@ -421,7 +421,7 @@ for (const article of articles) {
   body = body.replace(/<div(?:\s+class=["'][^"']*["'])?\s*>\s*<\/div>/gi, "");
   // Keep the Solar System topic links visually separated on narrow screens.
   if (id === "5bcb584d-1ee6-4afb-b81d-1dd37502fe3a") {
-    body = body.replace(/(<h2>Explore the Solar System<\\/h2>)\\s*((?:<a\\b[^>]*>[\\s\\S]*?<\\/a>\\s*)+)/i, '$1<div class="gb-solar-toc-links">$2</div>');
+    body = body.replace(/(<h2>Explore the Solar System<\/h2>)\s*((?:<a\b[^>]*>[\s\S]*?<\/a>\s*)+)/i, '$1<div class="gb-solar-toc-links">$2</div>');
   }
   const coverImage = body.match(/<img\b[^>]*src=["']([^"']+)["']/i)?.[1] || "";
   const keywords = extractKeywords(title, String(article.content || ""), article.category);
