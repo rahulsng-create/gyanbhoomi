@@ -395,6 +395,7 @@ const { articles, dictionaryEntries } = await loadDatabaseSnapshot();
 
 // Permanently retired article IDs are excluded even if an older build snapshot is reused.
 // Venus encyclopedia content was refreshed in Supabase; rebuild from the live approved article set.
+// Final Venus charts and supplementary chapters included in this build.
 const REMOVED_ARTICLE_IDS = new Set(["07cf6268-2ce5-44b9-a7ad-647063d6b335"]);
 const publishedArticles = articles.filter(article => !REMOVED_ARTICLE_IDS.has(String(article.id)));
 
