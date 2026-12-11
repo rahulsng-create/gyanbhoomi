@@ -954,7 +954,20 @@ originalButton?.addEventListener("click",()=>{
 })();
 </script>
 </body></html>`;
+
   await fs.writeFile(path.join(folder, "index.html"), html, "utf8");
+}
+
+// Preserve the obsolete Solar System article URL as a lightweight redirect.
+// The current article is identified by its existing database ID; no article content is changed.
+const currentSolarSystem = articleIndex.find(item => item.id === "5bcb584d-1ee6-4afb-b81d-1dd37502fe3a");
+if (currentSolarSystem) {
+  const legacySolarFolder = path.join(OUT, "articles", "the-solar-system-af159c83-756a-4152-96ca-bf36c2fafcb3");
+  await fs.mkdir(legacySolarFolder, { recursive: true });
+  const target = currentSolarSystem.url;
+  const redirectHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${esc(target)}"><meta http-equiv="refresh" content="0;url=${esc(target)}"><title>Article moved — GyanBhoomi</title><script>location.replace(${JSON.stringify(target)});</script></head><body><p>This article has moved. <a href="${esc(target)}">Open the current Solar System article on GyanBhoomi</a>.</p></body></html>`;
+  await fs.writeFile(path.join(legacySolarFolder, "index.html"), redirectHtml, "utf8");
+}
   urls.push(pageUrl);
 }
 
