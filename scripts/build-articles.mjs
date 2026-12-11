@@ -1294,3 +1294,5 @@ console.log(`Generated ${articleIndex.length} approved article pages and ${dicti
 // Rebuild trigger: publish the expanded BRICS article with 100+ country photographs, GIFs and short clips.
 
 // Article pages use English as the source language; translation is opt-in.
+
+// Rebuild Venus after adding Mercury-standard planetary characteristics and opening chapters.
