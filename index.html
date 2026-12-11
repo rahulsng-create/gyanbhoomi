@@ -2191,7 +2191,7 @@ main #ask #askResults{
     </div>
   </section>
   <section id="gbEntryLogin" class="gb-entry-login" style="--entry-bg:url(assets/gb-login-panel.webp)" aria-label="GyanBhoomi account access">
-    <img class="gb-login-art" src="assets/gb-login-panel.webp" alt="">
+    <picture class="gb-login-art-layer" aria-hidden="true"><source media="(min-width:761px)" srcset="assets/gyanbhoomi-desktop-background.png"><img class="gb-login-art" src="assets/gyanbhoomi-mobile-background.png" alt=""></picture>
     <div class="gb-auth-card">
       <div class="gb-auth-brand"><span class="gb-auth-mark"><img src="assets/gyanbhoomi-app-icon.svg?v=7" alt=""></span><div><strong>GyanBhoomi</strong><small>The Knowledge Library</small></div></div>
       <h2 id="gbAuthHeading">Welcome to GyanBhoomi</h2>
@@ -7681,6 +7681,25 @@ body :is(button, a, [role="button"], [onclick], [tabindex]:not([tabindex="-1"]),
 @media(max-height:720px) and (max-width:760px){
  #gbEntryLogin{align-items:flex-start!important;justify-content:flex-start!important}
  #gbEntryLogin>.gb-auth-card{margin:0 auto!important}
+}
+</style>
+
+<style id="gb-login-background-asset-fix">
+/* Use artwork files that actually exist in the repository; select the right composition per viewport. */
+#gbEntryLogin>.gb-login-art-layer{
+ display:block!important;position:fixed!important;inset:0!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;
+ max-width:none!important;max-height:none!important;z-index:-1!important;
+ pointer-events:none!important;overflow:hidden!important;
+}
+#gbEntryLogin>.gb-login-art-layer>.gb-login-art{
+ display:block!important;position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;
+ opacity:1!important;filter:brightness(.88) saturate(1.06)!important;
+}
+@media(max-width:760px){
+ #gbEntryLogin>.gb-login-art-layer>.gb-login-art{object-position:center!important;filter:brightness(.86) saturate(1.08)!important}
 }
 </style>
 </body>
