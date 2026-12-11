@@ -701,6 +701,61 @@ body.gb-night .meta,body.gb-night footer{color:#b3c8bd}
   .body table{display:table;width:100%;max-width:100%;font-size:9pt}
   a{color:inherit;text-decoration:underline}
 }
+
+/* COMPULSORY RESPONSIVE ARTICLE READER — desktop two-column / mobile one-column. */
+.gb-reader-main{width:min(calc(100% - 40px),1480px);max-width:1480px;margin:28px auto;padding:0}
+.gb-article-layout{display:grid;grid-template-columns:minmax(220px,270px) minmax(0,1fr);gap:clamp(22px,3vw,44px);align-items:start}
+.gb-article-sidebar{position:sticky;top:22px;min-width:0;max-height:calc(100vh - 44px);overflow:auto;scrollbar-width:thin}
+.gb-article-sidebar .gb-article-toc{margin:0;max-height:calc(100vh - 44px)}
+.gb-article-layout>article{min-width:0;width:100%;max-width:100%;margin:0}
+.gb-article-heading{max-width:none}
+.gb-cover{display:block;width:100%;max-width:100%;margin:18px auto 24px;text-align:center}
+.gb-cover img{display:block;width:100%;max-width:100%;height:auto;max-height:560px;object-fit:contain;margin:0 auto;border-radius:14px}
+.gb-cover figcaption{margin-top:8px;color:#b3c8bd;font-size:12px;line-height:1.5}
+.gb-article-toc ol{list-style:decimal;display:grid;grid-template-columns:1fr;gap:7px;margin:0;padding-left:1.45rem}
+.gb-article-toc li{display:list-item!important;min-width:0;margin:0;padding:0 0 0 .2rem;line-height:1.5}
+.gb-article-toc a{display:block;min-width:0;padding:6px 8px;overflow-wrap:anywhere;word-break:normal}
+.gb-article-toc-mobile{display:none;margin:18px 0 26px;padding:14px 16px;border:1px solid #397269;border-left:4px solid #e9b85f;border-radius:13px;background:linear-gradient(145deg,#123f39,#0d302d);color:#edf7ef}
+.gb-article-toc-mobile[hidden]{display:none!important}
+.gb-article-toc-mobile summary{cursor:pointer;color:#f5d58d;font-weight:800;list-style:none}
+.gb-article-toc-mobile summary::-webkit-details-marker{display:none}
+.gb-article-toc-mobile summary:after{content:"＋";float:right;color:#f5d58d}
+.gb-article-toc-mobile[open] summary:after{content:"−"}
+.gb-article-toc-mobile ol{display:grid;grid-template-columns:1fr;gap:6px;margin:12px 0 0;padding-left:1.5rem}
+.gb-article-toc-mobile li{display:list-item!important;margin:0;padding:0 0 0 .2rem;line-height:1.5}
+.gb-article-toc-mobile a{display:block;padding:6px 7px;color:#f0cf82!important;text-decoration:none;overflow-wrap:anywhere}
+.gb-article-layout .body{min-width:0}
+.gb-article-layout .body img,.gb-article-layout .body video,.gb-article-layout .body table{max-width:100%}
+/* Common quick-fact/stat blocks retain their card appearance on every screen. */
+.body :is(.gb-fact-grid,.gb-stats-grid,.gb-stat-grid,.quick-facts,.key-facts,.fact-grid,.stats-grid){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px;margin:20px 0 28px}
+.body :is(.gb-fact-card,.gb-stat-card,.quick-fact,.key-fact,.fact-card,.stat-card){min-width:0;padding:16px;border:1px solid #397269;border-radius:13px;background:linear-gradient(145deg,#123f39,#0d302d);color:#edf7ef}
+.body :is(.gb-fact-card,.gb-stat-card,.quick-fact,.key-fact,.fact-card,.stat-card) strong{display:block;color:#f5d58d;font-size:clamp(18px,2.2vw,27px);line-height:1.2}
+@media(max-width:980px){
+ .gb-reader-main{width:100%;max-width:900px;margin:18px auto;padding:0 14px}
+ .gb-article-layout{display:block}
+ .gb-article-sidebar{display:none}
+ .gb-article-layout>article{padding:clamp(16px,4vw,28px);border-radius:16px}
+ .gb-article-toc-mobile{display:block}
+ .gb-article-toc-mobile[hidden]{display:none!important}
+ .gb-article-heading{padding-top:8px}
+ .gb-cover{margin:14px auto 20px}
+ .gb-cover img{max-height:none}
+}
+@media(max-width:520px){
+ .gb-reader-main{margin:10px auto;padding:0 10px}
+ .gb-article-layout>article{padding:16px 14px;border-radius:14px}
+ .gb-article-heading h1{font-size:clamp(29px,8vw,38px)}
+ .gb-article-subtitle{font-size:16px}
+ .body{font-size:16px;line-height:1.82}
+ .body img{width:auto;max-width:100%;height:auto}
+ .body table{width:100%;overscroll-behavior-x:contain}
+ .body :is(.gb-fact-grid,.gb-stats-grid,.gb-stat-grid,.quick-facts,.key-facts,.fact-grid,.stats-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .body :is(.gb-fact-card,.gb-stat-card,.quick-fact,.key-fact,.fact-card,.stat-card){padding:12px}
+}
+@media(max-width:360px){
+ .body :is(.gb-fact-grid,.gb-stats-grid,.gb-stat-grid,.quick-facts,.key-facts,.fact-grid,.stats-grid){grid-template-columns:1fr}
+}
+
 </style>
 <link rel="stylesheet" href="${SITE_URL}/assets/gb-responsive-experience.css?v=1">
 </head>
@@ -722,7 +777,11 @@ body.gb-night .meta,body.gb-night footer{color:#b3c8bd}
 </div>
 <button class="download-pdf" type="button" onclick="window.print()" aria-label="Download this article as PDF" title="Download PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/></svg></button>
 </div></header>
-<main><article>
+<main class="gb-reader-main"><div class="gb-article-layout">
+<aside class="gb-article-sidebar" aria-label="Article navigation">
+<div class="gb-article-toc" id="gbArticleToc" hidden><strong>Explore this article</strong><ol></ol></div>
+</aside>
+<article>
 <div class="gb-article-heading"><div class="gb-category">${esc(article.category || "Knowledge")} · GyanBhoomi Article</div><h1>${esc(title)}</h1><p class="gb-article-subtitle">${esc(description)}</p><div class="gb-article-byline">By <a class="gb-author-link" href="${SITE_URL}/contributors/${slugify(article.author_name || "GyanBhoomi")}/">${esc(article.author_name || "GyanBhoomi")}</a> · ${published ? "Published " + esc(published) : "GyanBhoomi Editorial"}</div></div>
 <div class="meta">${esc(article.category || "Knowledge")}${published ? " · " + esc(published) : ""}</div>
 <div class="gb-translate-bar" role="group" aria-label="Article language translation">
@@ -750,9 +809,12 @@ body.gb-night .meta,body.gb-night footer{color:#b3c8bd}
 <span id="gbTranslateStatus" class="gb-translate-status" aria-live="polite"></span>
 </div>
 ${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${esc(title)} — GyanBhoomi article cover" loading="eager"><figcaption class="meta">Illustrated cover · GyanBhoomi</figcaption></figure>` : ""}
-<div class="gb-article-toc" id="gbArticleToc" hidden><strong>In this article</strong><ol></ol></div>
+<details class="gb-article-toc-mobile" id="gbArticleTocMobile" hidden>
+<summary>Explore this article</summary><ol></ol>
+</details>
 <div class="body">${body}</div>
-</article></main>
+</article>
+</div></main>
 <footer>© ${new Date().getFullYear()} GyanBhoomi · ज्ञान सबके लिए</footer>
 <script>
 (function(){
@@ -764,10 +826,30 @@ ${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${es
  const body=document.querySelector(".body");
  // Normalize imported numbered headings such as "01Introduction" into readable labels.
  if(body) body.querySelectorAll("h2,h3,h4").forEach(h=>{h.textContent=h.textContent.replace(/^(\\d{1,2})(?=[A-Z])/,"$1. ");});
- // Build a linked contents panel from the article H2 headings.
- (function(){const panel=$("gbArticleToc"),list=panel?.querySelector("ol");if(!body||!panel||!list)return;const hs=[...body.querySelectorAll("h2")].filter(h=>!/^(contents|in this article|table of contents)$/i.test(h.textContent.trim()));if(hs.length<3)return;const used=new Set();hs.forEach((h,i)=>{let id=h.id||"gb-section-"+(i+1),base=id,n=2;while(used.has(id))id=base+"-"+n++;used.add(id);h.id=id;const li=document.createElement("li"),a=document.createElement("a");a.href="#"+id;a.textContent=h.textContent.trim();li.appendChild(a);list.appendChild(li)});panel.hidden=false;
-  // Remove imported duplicate contents blocks; the accessible linked index above replaces them.
-  [...body.querySelectorAll("h2,h3,h4")].filter(h=>/^(contents|in this article|table of contents)$/i.test(h.textContent.trim())).forEach(h=>{let n=h.nextElementSibling;h.remove();while(n&&!/^H[1-6]$/.test(n.tagName)){const next=n.nextElementSibling;n.remove();n=next;}});
+ // Build matching desktop and mobile contents from the actual article H2 headings.
+ (function(){
+  const desktopPanel=$("gbArticleToc"),desktopList=desktopPanel?.querySelector("ol");
+  const mobilePanel=$("gbArticleTocMobile"),mobileList=mobilePanel?.querySelector("ol");
+  if(!body||!desktopPanel||!desktopList||!mobilePanel||!mobileList)return;
+  const hs=[...body.querySelectorAll("h2")].filter(h=>!/^(contents|in this article|table of contents)$/i.test(h.textContent.trim()));
+  if(hs.length<3)return;
+  const used=new Set();
+  hs.forEach((h,i)=>{
+   let id=h.id||"gb-section-"+(i+1),base=id,n=2;
+   while(used.has(id)||document.getElementById(id)&&document.getElementById(id)!==h)id=base+"-"+n++;
+   used.add(id);h.id=id;
+   const label=h.textContent.trim().replace(/^\\s*\\d+(?:\\.\\d+)*[.)]?\\s*/,"");
+   [desktopList,mobileList].forEach(list=>{
+    const li=document.createElement("li"),a=document.createElement("a");
+    a.href="#"+id;a.textContent=label;li.appendChild(a);list.appendChild(li);
+   });
+  });
+  desktopPanel.hidden=false;mobilePanel.hidden=false;
+  // Remove imported duplicate contents blocks; generated navigation replaces them.
+  [...body.querySelectorAll("h2,h3,h4")].filter(h=>/^(contents|in this article|table of contents)$/i.test(h.textContent.trim())).forEach(h=>{
+   let n=h.nextElementSibling;h.remove();
+   while(n&&!/^H[1-6]$/.test(n.tagName)){const next=n.nextElementSibling;n.remove();n=next;}
+  });
  })();
  // Restore readable spacing after bold year labels in legacy timelines.
  body.querySelectorAll("strong,b").forEach(el=>{if(/^\d{4}(?:[–-]\d{4})?$/.test(el.textContent.trim())){const next=el.nextSibling;if(next&&next.nodeType===Node.TEXT_NODE&&next.textContent&&!/^\s/.test(next.textContent))next.textContent=" "+next.textContent;}});
