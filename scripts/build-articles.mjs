@@ -419,6 +419,10 @@ for (const article of articles) {
   body = body.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi, "");
   // Remove empty layout wrappers left by imported article markup.
   body = body.replace(/<div(?:\s+class=["'][^"']*["'])?\s*>\s*<\/div>/gi, "");
+  // Keep the Solar System topic links visually separated on narrow screens.
+  if (id === "5bcb584d-1ee6-4afb-b81d-1dd37502fe3a") {
+    body = body.replace(/(<h2>Explore the Solar System<\\/h2>)\\s*((?:<a\\b[^>]*>[\\s\\S]*?<\\/a>\\s*)+)/i, '$1<div class="gb-solar-toc-links">$2</div>');
+  }
   const coverImage = body.match(/<img\b[^>]*src=["']([^"']+)["']/i)?.[1] || "";
   const keywords = extractKeywords(title, String(article.content || ""), article.category);
   articleIndex.push({ id, title, author: article.author_name || "GyanBhoomi", category: article.category || "Knowledge", url: pageUrl, description, keywords });
@@ -465,6 +469,8 @@ ${coverImage ? `<meta property="og:image" content="${esc(coverImage)}">\n<meta n
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>
 <script type="application/ld+json">${JSON.stringify(breadcrumbLd).replace(/</g, "\\u003c")}</script>
 <style>
+.gb-solar-toc-links{display:flex;flex-wrap:wrap;align-items:stretch;gap:9px;margin:14px 0 26px;max-width:100%}.gb-solar-toc-links a{display:inline-flex;align-items:center;max-width:100%;padding:8px 12px;border:1px solid rgba(224,190,116,.38);border-radius:9px;background:rgba(7,54,47,.48);color:#f1d38d;text-decoration:none;line-height:1.45;white-space:normal;overflow-wrap:anywhere}.gb-solar-toc-links a:focus-visible{outline:2px solid #f1d38d;outline-offset:2px}
+
 .gb-translate-bar{
  display:flex;
  gap:9px;
