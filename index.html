@@ -2179,7 +2179,7 @@ main #ask #askResults{
 
 <div id="gbEntryGate" class="gb-entry-gate gb-entry-closed" aria-modal="true" role="dialog" aria-label="Welcome to GyanBhoomi">
   <section id="gbEntryWelcome" class="gb-entry-welcome" style="--entry-bg:url(assets/gb-welcome-cover.webp)" aria-label="GyanBhoomi welcome cover">
-    <img class="gb-desktop-welcome-art" src="/gyanbhoomi/assets/gyanbhoomi-desktop-original.png?v=1" alt="GyanBhoomi knowledge library welcome artwork"><div class="gb-desktop-globe-spin" aria-hidden="true"></div>
+    <img class="gb-desktop-welcome-art" src="/gyanbhoomi/assets/gyanbhoomi-desktop-original.png?v=1" alt="GyanBhoomi knowledge library welcome artwork"><div class="gb-desktop-globe-spin" aria-hidden="true"></div><div class="gb-desktop-book-rays" aria-hidden="true"></div>
     <img src="assets/gyanbhoomi-mobile-background.png" alt="Illustrated GyanBhoomi mobile welcome background">
     <div class="gb-entry-brand" aria-label="GyanBhoomi">
       <img src="assets/gyanbhoomi-app-icon.svg?v=7" alt="" width="42" height="42">
@@ -8110,6 +8110,63 @@ body :is(button, a, [role="button"], [onclick], [tabindex]:not([tabindex="-1"]),
 }
 @media screen and (max-width:760px){
  #gbEntryWelcome>.gb-desktop-globe-spin{display:none!important}
+}
+</style>
+
+
+<style id="gb-desktop-book-light-rays">
+@media screen and (min-width:761px){
+ #gbEntryWelcome>.gb-desktop-book-rays{
+  position:absolute!important;z-index:1!important;pointer-events:none!important;
+  left:50%!important;top:58%!important;width:94%!important;height:38%!important;
+  transform:translateX(-50%)!important;overflow:hidden!important;
+  opacity:.76!important;mix-blend-mode:screen!important;
+  background:
+   radial-gradient(ellipse at 50% 100%,rgba(255,221,145,.54) 0%,rgba(255,196,92,.19) 15%,rgba(255,190,86,0) 58%),
+   repeating-conic-gradient(from 247deg at 50% 100%,
+    rgba(255,231,174,0) 0deg 5deg,
+    rgba(255,221,151,.19) 5.4deg 5.9deg,
+    rgba(255,193,95,.04) 6.2deg 8.5deg,
+    rgba(255,231,174,0) 9deg 13deg);
+  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.95),rgba(0,0,0,.7) 48%,transparent 100%);
+  mask-image:linear-gradient(to top,rgba(0,0,0,.95),rgba(0,0,0,.7) 48%,transparent 100%);
+  animation:gbBookLightBreath 5.5s ease-in-out infinite alternate!important;
+ }
+ #gbEntryWelcome>.gb-desktop-book-rays::before{
+  content:""!important;position:absolute!important;left:50%!important;bottom:0!important;
+  width:44%!important;height:42%!important;transform:translateX(-50%)!important;
+  border-radius:50%!important;
+  background:radial-gradient(ellipse,rgba(255,237,184,.55),rgba(255,190,89,.18) 35%,transparent 72%)!important;
+  filter:blur(13px)!important;
+  animation:gbBookCoreGlow 3.8s ease-in-out infinite alternate!important;
+ }
+ #gbEntryWelcome>.gb-desktop-book-rays::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  background:linear-gradient(112deg,transparent 38%,rgba(255,231,177,.16) 49%,transparent 52%),
+             linear-gradient(68deg,transparent 42%,rgba(255,221,151,.13) 50%,transparent 54%)!important;
+  background-size:180% 100%,160% 100%!important;
+  animation:gbBookRaySweep 8s linear infinite!important;
+ }
+}
+@keyframes gbBookLightBreath{
+ from{opacity:.48;filter:brightness(.9)}
+ to{opacity:.9;filter:brightness(1.2)}
+}
+@keyframes gbBookCoreGlow{
+ from{opacity:.5;transform:translateX(-50%) scale(.86)}
+ to{opacity:1;transform:translateX(-50%) scale(1.14)}
+}
+@keyframes gbBookRaySweep{
+ from{background-position:120% 0,0 0}
+ to{background-position:-80% 0,180% 0}
+}
+@media(prefers-reduced-motion:reduce){
+ #gbEntryWelcome>.gb-desktop-book-rays,
+ #gbEntryWelcome>.gb-desktop-book-rays::before,
+ #gbEntryWelcome>.gb-desktop-book-rays::after{animation:none!important}
+}
+@media screen and (max-width:760px){
+ #gbEntryWelcome>.gb-desktop-book-rays{display:none!important}
 }
 </style>
 
