@@ -2049,32 +2049,22 @@ body:has(#jobseekers:not(.hidden)) main{padding-top:12px!important}
 #gbGlobalLoadingOverlay{
  position:fixed!important;inset:0!important;z-index:2147483646!important;
  display:flex!important;align-items:center!important;justify-content:center!important;
- background:rgba(5,24,21,.34)!important;
+ background:radial-gradient(circle at 50% 46%,#10483d 0%,#062f29 48%,#021d1a 100%)!important;
  opacity:0!important;visibility:hidden!important;pointer-events:none!important;
- transition:opacity .22s ease,visibility .22s ease!important;
- -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+ transition:opacity .28s ease,visibility .28s ease!important;
 }
 #gbGlobalLoadingOverlay.gb-loading-visible{opacity:1!important;visibility:visible!important}
 #gbGlobalLoadingOverlay .gb-global-loader-mark{
- position:relative!important;width:88px!important;height:88px!important;
+ position:relative!important;width:min(58vw,260px)!important;height:min(58vw,260px)!important;
  display:grid!important;place-items:center!important;
- filter:drop-shadow(0 8px 18px rgba(0,0,0,.28));
+ filter:drop-shadow(0 12px 30px rgba(0,0,0,.42));
 }
 #gbGlobalLoadingOverlay .gb-global-loader-mark img{
- width:54px!important;height:54px!important;object-fit:contain!important;
+ width:100%!important;height:100%!important;object-fit:contain!important;
  display:block!important;position:relative!important;z-index:1!important;
 }
-#gbGlobalLoadingOverlay .gb-global-loader-ring{
- position:absolute!important;inset:0!important;border-radius:50%!important;
- border:3px solid rgba(233,196,116,.18)!important;
- border-top-color:#e8bd68!important;border-right-color:#f4d995!important;
- animation:gbGlobalGoldenSpin .9s linear infinite!important;
-}
-@keyframes gbGlobalGoldenSpin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){
- #gbGlobalLoadingOverlay .gb-global-loader-ring{animation-duration:2.8s!important}
- #gbGlobalLoadingOverlay{transition:none!important}
-}
+#gbGlobalLoadingOverlay .gb-global-loader-ring{display:none!important}
+@media(prefers-reduced-motion:reduce){#gbGlobalLoadingOverlay{transition:none!important}}
 </style>
 <meta name="google-site-verification" content="7J297AT1bD0CfqznFFw_KIC0MqMWEVBN8KaPe1zi4pU" />
 <link rel="stylesheet" href="assets/gb-responsive-experience.css?v=1">
@@ -2128,14 +2118,14 @@ body:has(#jobseekers:not(.hidden)) main{padding-top:12px!important}
 .gb-history-status{color:#b8cec2!important}
 </style>
 </head><body>
-<div id="gbGlobalLoadingOverlay" aria-hidden="true"><div class="gb-global-loader-mark" role="status" aria-label="GyanBhoomi is loading"><span class="gb-global-loader-ring" aria-hidden="true"></span><img src="assets/gyanbhoomi-symbol.svg?v=5" alt=""></div></div>
+<div id="gbGlobalLoadingOverlay" aria-hidden="true"><div class="gb-global-loader-mark" role="status" aria-label="GyanBhoomi is loading"><span class="gb-global-loader-ring" aria-hidden="true"></span><img src="assets/gyanbhoomi-orbit-animated.svg?v=1" alt=""></div></div>
 <div id="gbNetProgress" aria-hidden="true"></div><div id="gbNetNotice" role="status" aria-live="polite"><span class="gb-net-dot" aria-hidden="true"></span><span id="gbNetNoticeText">Checking internet connection…</span></div>
 
 <div id="gbEntryGate" class="gb-entry-gate gb-entry-closed" aria-modal="true" role="dialog" aria-label="Welcome to GyanBhoomi">
   <section id="gbEntryWelcome" class="gb-entry-welcome" style="--entry-bg:url(assets/gb-welcome-cover.webp)" aria-label="GyanBhoomi welcome cover">
     <img src="assets/gb-welcome-cover.webp" alt="Illustrated world of knowledge for GyanBhoomi">
     <div class="gb-entry-brand" aria-label="GyanBhoomi">
-      <img src="assets/gyanbhoomi-symbol.svg?v=5" alt="" width="42" height="42">
+      <img src="assets/gyanbhoomi-app-icon.svg?v=7" alt="" width="42" height="42">
       <span><strong>GyanBhoomi</strong><small>THE UNIVERSAL KNOWLEDGE LIBRARY</small></span>
     </div>
     <div class="gb-mobile-welcome-copy">
@@ -2147,7 +2137,7 @@ body:has(#jobseekers:not(.hidden)) main{padding-top:12px!important}
   <section id="gbEntryLogin" class="gb-entry-login" style="--entry-bg:url(assets/gb-login-panel.webp)" aria-label="GyanBhoomi account access">
     <img class="gb-login-art" src="assets/gb-login-panel.webp" alt="">
     <div class="gb-auth-card">
-      <div class="gb-auth-brand"><span class="gb-auth-mark"><img src="assets/gyanbhoomi-symbol.svg?v=4" alt=""></span><div><strong>GyanBhoomi</strong><small>The Knowledge Library</small></div></div>
+      <div class="gb-auth-brand"><span class="gb-auth-mark"><img src="assets/gyanbhoomi-app-icon.svg?v=7" alt=""></span><div><strong>GyanBhoomi</strong><small>The Knowledge Library</small></div></div>
       <h2 id="gbAuthHeading">Welcome to GyanBhoomi</h2>
       <p class="gb-auth-sub">Log in or create your free account to read, save, contribute and explore knowledge.</p>
       <div class="gb-auth-tabs"><button type="button" id="gbAuthLoginTab" class="active">Log In</button><button type="button" id="gbAuthSignupTab">Create Account</button></div>
