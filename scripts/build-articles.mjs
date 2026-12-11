@@ -424,6 +424,16 @@ for (const article of articles) {
     body = body.replace(/(<h2>Explore the Solar System<\/h2>)\s*((?:<a\b[^>]*>[\s\S]*?<\/a>\s*)+)/i, '$1<div class="gb-solar-toc-links">$2</div>');
   }
   const coverImage = body.match(/<img\b[^>]*src=["']([^"']+)["']/i)?.[1] || "";
+  // Render the uploaded cover once in the shared reader and retain its caption.
+  let coverCaption = "";
+  const firstImageAt = body.search(/<img\b/i);
+  const firstFigure = body.match(/<figure\b[^>]*>[\s\S]*?<img\b[^>]*>[\s\S]*?<\/figure>/i);
+  if (firstFigure && firstFigure.index <= firstImageAt) {
+    coverCaption = firstFigure[0].match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i)?.[1]?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() || "";
+    body = body.replace(firstFigure[0], "");
+  } else if (firstImageAt >= 0) {
+    body = body.replace(/<img\b[^>]*>/i, "");
+  }
   const keywords = extractKeywords(title, String(article.content || ""), article.category);
   articleIndex.push({ id, title, author: article.author_name || "GyanBhoomi", category: article.category || "Knowledge", url: pageUrl, description, keywords });
   const published = dateText(article.created_at);
@@ -808,7 +818,7 @@ body.gb-night .meta,body.gb-night footer{color:#b3c8bd}
 <button id="gbOriginal" type="button" hidden>Show original</button>
 <span id="gbTranslateStatus" class="gb-translate-status" aria-live="polite"></span>
 </div>
-${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${esc(title)} — GyanBhoomi article cover" loading="eager"><figcaption class="meta">Illustrated cover · GyanBhoomi</figcaption></figure>` : ""}
+${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${esc(title)} — GyanBhoomi article cover" loading="eager"><figcaption class="meta">${esc(coverCaption || "Illustrated cover · GyanBhoomi")}</figcaption></figure>` : ""}
 <details class="gb-article-toc-mobile" id="gbArticleTocMobile" hidden>
 <summary>Explore this article</summary><ol></ol>
 </details>
@@ -824,6 +834,24 @@ ${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${es
  const title=document.querySelector("h1")?.textContent.trim()||"GyanBhoomi article";
  const url=location.href;
  const body=document.querySelector(".body");
+ // Normalize uploaded HTML into the shared reader without changing article prose.
+ if(body){
+  const masthead=[...body.children].find(el=>el.tagName==="DIV"&&/GYANBHOOMI/i.test(el.textContent)&&!el.querySelector("h1,h2,p,figure,img,table"));
+  if(masthead)masthead.remove();
+  body.querySelectorAll("h3,h4").forEach(h=>{
+   if(/^explore this article$/i.test(h.textContent.trim())){
+    const box=h.parentElement;
+    if(box&&box.querySelectorAll("a").length>=3)box.remove();
+   }
+  });
+  [...body.children].filter(el=>el.tagName==="DIV").forEach(grid=>{
+   const cards=[...grid.children];
+   if(cards.length>=3&&cards.every(card=>card.querySelector("strong,b")&&card.querySelector("span"))){
+    grid.classList.add("gb-fact-grid");
+    cards.forEach(card=>card.classList.add("gb-fact-card"));
+   }
+  });
+ }
  // Normalize imported numbered headings such as "01Introduction" into readable labels.
  if(body) body.querySelectorAll("h2,h3,h4").forEach(h=>{h.textContent=h.textContent.replace(/^(\\d{1,2})(?=[A-Z])/,"$1. ");});
  // Build matching desktop and mobile contents from the actual article H2 headings.
