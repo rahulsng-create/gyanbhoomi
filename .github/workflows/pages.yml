@@ -61,6 +61,65 @@ jobs:
           test -n "$(find ./_site -type f -print -quit)"
           echo "Restored the verified complete website snapshot."
 
+      # Apply a narrowly scoped presentation repair to the verified NASA page.
+      # The recovery snapshot is preserved; only its duplicate manual index and two TOC entries are removed.
+      - name: Remove duplicate NASA contents block from recovered page
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const root = './_site';
+          let changed = 0;
+          function walk(dir) {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const file = path.join(dir, entry.name);
+              if (entry.isDirectory()) walk(file);
+              else if (entry.isFile() && entry.name.endsWith('.html')) {
+                let html = fs.readFileSync(file, 'utf8');
+                if (!html.includes('NASA: The Complete Knowledge Guide') || !html.includes('Explore the encyclopedia')) continue;
+                const repair = `
+          <script id="gb-nasa-contents-repair">
+          (function(){
+            function repair(){
+              var body=document.querySelector('.body');
+              if(!body)return;
+              Array.from(body.querySelectorAll('h2,h3,h4')).forEach(function(h){
+                if(h.textContent.trim().toLowerCase()==='explore the encyclopedia'){
+                  var next=h.nextElementSibling;
+                  h.remove();
+                  if(next&&next.tagName==='OL')next.remove();
+                }
+              });
+              ['gbArticleToc','gbArticleTocMobile'].forEach(function(id){
+                var panel=document.getElementById(id);
+                if(!panel)return;
+                Array.from(panel.querySelectorAll('li')).forEach(function(li){
+                  var label=li.textContent.trim().replace(/^[.\\s\\d]+/,'').replace(/^[-·:]+\\s*/,'').trim().toLowerCase();
+                  if(label==='explore the encyclopedia'||label==='nasa at a glance — illustrated learning map'||label==='nasa at a glance - illustrated learning map')li.remove();
+                });
+              });
+            }
+            if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',repair,{once:true});
+            else repair();
+          })();
+          </script>`;
+                if (!html.includes('id="gb-nasa-contents-repair"')) {
+                  html = html.replace(/<\\/body>/i, repair + '\\n</body>');
+                  fs.writeFileSync(file, html);
+                  changed++;
+                }
+              }
+            }
+          }
+          walk(root);
+          if (changed !== 1) {
+            console.error('Expected to repair exactly one NASA article page; repaired ' + changed + '.');
+            process.exit(1);
+          }
+          console.log('Applied targeted NASA contents repair to one page.');
+          NODE
+
       - name: Find last successful Pages build
         id: last-good
         if: steps.build.outcome == 'failure'
