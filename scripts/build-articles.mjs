@@ -1022,6 +1022,40 @@ ${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${es
     }
    }
   });
+  // Apply the same opening sequence to every standalone planet article.
+  // Venus is the reference: opening prose -> cover -> quick facts -> lede (when
+  // supplied) -> planetary-characteristics profile -> generated Explore navigation.
+  const planetProfile=body.querySelector("section.gb-planet-profile, section.venus-at-a-glance");
+  if(planetProfile){
+   planetProfile.classList.add("gb-planet-profile");
+   const host=planetProfile.parentElement;
+   if(host){
+    const siblings=[...host.children];
+    const hero=siblings.find(el=>el!==planetProfile&&el.tagName==="FIGURE"&&el.querySelector("img"));
+    const facts=siblings.find(el=>el!==planetProfile&&el.children.length>=3&&
+      [...el.children].every(card=>card.querySelector("strong,b")&&card.querySelector("span")));
+    const lede=siblings.find(el=>el!==planetProfile&&el.classList?.contains("article-lede"));
+    const preceding=[hero,facts,lede].filter(el=>el&&el.parentElement===host);
+    if(preceding.length){
+     const last=preceding.reduce((a,b)=>siblings.indexOf(a)>siblings.indexOf(b)?a:b);
+     if(last.nextElementSibling!==planetProfile)last.after(planetProfile);
+    }
+   }
+  }
+  // Remove every article-authored navigation duplicate before building the
+  // shared responsive TOC. Keep all chapter headings and body content intact.
+  body.querySelectorAll("details.article-toc, details.gb-article-toc").forEach(toc=>toc.remove());
+  [...body.querySelectorAll("h2,h3,h4")].filter(h=>
+   /^(?:explore this article|explore this encyclopedia|contents|in this article|table of contents)$/i.test(h.textContent.trim())
+  ).forEach(h=>{
+   const parent=h.parentElement;
+   const siblings=[...(parent?.children||[])];
+   const isNavWrapper=parent&&siblings.every(el=>el===h||el.tagName==="A"||el.tagName==="OL"||el.tagName==="UL");
+   if(isNavWrapper){parent.remove();return;}
+   const next=h.nextElementSibling;
+   if(next&&(next.tagName==="OL"||next.tagName==="UL"))next.remove();
+   h.remove();
+  });
   // Uploaded quick-fact grids are often nested; normalize them at any depth.
   body.querySelectorAll("div").forEach(grid=>{
    const cards=[...grid.children];
