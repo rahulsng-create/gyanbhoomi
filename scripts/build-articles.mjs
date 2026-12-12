@@ -111,7 +111,7 @@ async function materializeRemoteArticleImages(html, articleId) {
       try {
         let response;
         for (let attempt = 1; attempt <= 2; attempt++) {
-          response = await fetch(url, {
+          response = await fetch(url.replace(/&amp;/g, "&"), {
             headers: { Accept: "image/avif,image/webp,image/png,image/jpeg,image/gif,*/*" },
             signal: AbortSignal.timeout(30000)
           });
