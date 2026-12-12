@@ -88,6 +88,79 @@ async function materializeInlineImages(html, articleId) {
   return { html: output, imageCount: index };
 }
 
+
+/**
+ * Copy remote NASA article imagery into the generated site.
+ * This avoids reader-side hotlink/CDN failures and gives every article a
+ * stable same-origin image URL, just like embedded images in the Sun article.
+ */
+async function materializeRemoteArticleImages(html, articleId) {
+  const imageDir = path.join(OUT, "assets", "article-images", slugify(articleId));
+  const imageUrlBase = `${SITE_URL}/assets/article-images/${slugify(articleId)}`;
+  const pattern = /\\b(src|poster)=(["'])(https:\\/\\/(?:assets\\.science\\.nasa\\.gov|svs\\.gsfc\\.nasa\\.gov)\\/[^"']+)\\2/gi;
+  const matches = [...html.matchAll(pattern)];
+  if (!matches.length) return { html, imageCount: 0 };
+
+  await fs.mkdir(imageDir, { recursive: true });
+  const cache = new Map();
+  let nextIndex = 0;
+  const resolveImage = async (url) => {
+    if (cache.has(url)) return cache.get(url);
+    const task = (async () => {
+      try {
+        let response;
+        for (let attempt = 1; attempt <= 2; attempt++) {
+          response = await fetch(url, {
+            headers: { Accept: "image/avif,image/webp,image/png,image/jpeg,image/gif,*/*" },
+            signal: AbortSignal.timeout(30000)
+          });
+          if (response.ok) break;
+          if (attempt === 2 || ![408,429,500,502,503,504].includes(response.status)) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+        }
+        const mime = (response.headers.get("content-type") || "").split(";")[0].toLowerCase();
+        if (!mime.startsWith("image/")) throw new Error(`Unexpected content type: ${mime || "unknown"}`);
+        const bytes = Buffer.from(await response.arrayBuffer());
+        if (!bytes.length) throw new Error("Empty image response");
+
+        let outputBytes = bytes;
+        let extension = mime === "image/gif" ? "gif" : "webp";
+        if (mime !== "image/gif") {
+          outputBytes = await sharp(bytes, { limitInputPixels: 40000000 })
+            .rotate()
+            .resize({ width: 1800, height: 1200, fit: "inside", withoutEnlargement: true })
+            .webp({ quality: 84, effort: 4 })
+            .toBuffer();
+        }
+        const filename = `nasa-image-${String(++nextIndex).padStart(3, "0")}.${extension}`;
+        await fs.writeFile(path.join(imageDir, filename), outputBytes);
+        return `${imageUrlBase}/${filename}`;
+      } catch (error) {
+        console.warn("Could not locally materialize remote article image:", url, error.message);
+        return url;
+      }
+    })();
+    cache.set(url, task);
+    return task;
+  };
+
+  // Keep network concurrency modest so the build remains reliable.
+  for (let offset = 0; offset < matches.length; offset += 5) {
+    await Promise.all(matches.slice(offset, offset + 5).map(match => resolveImage(match[3])));
+  }
+
+  let output = "";
+  let last = 0;
+  for (const match of matches) {
+    const localUrl = await cache.get(match[3]);
+    output += html.slice(last, match.index) + `${match[1]}="${localUrl}"`;
+    last = match.index + match[0].length;
+  }
+  output += html.slice(last);
+  return { html: output, imageCount: nextIndex };
+}
+
 // Convert locally hosted SVG artwork to raster WEBP files before publishing.
 async function rasterizeLocalSvgAssets(html, articleId) {
   let index = 0;
@@ -411,7 +484,7 @@ for (const article of publishedArticles) {
   const fullText = plainText(article.content);
   const description = shortDescription(article.content, title);
   const materialized = await materializeInlineImages(cleanContent(article.content), id);
-  const rasterized = await rasterizeLocalSvgAssets(materialized.html, id);
+  const hosted = await materializeRemoteArticleImages(materialized.html, id);\n  const rasterized = await rasterizeLocalSvgAssets(hosted.html, id);
   // Repair compact chapter indexes from older submissions where chapter numbers
   // were concatenated to the previous title (for example, "Environment02. Earth's Formation").
   // Only run inside articles that explicitly contain a chapter index; wording is preserved.
