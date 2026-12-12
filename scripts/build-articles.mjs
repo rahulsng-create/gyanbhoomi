@@ -665,6 +665,33 @@ h1{color:var(--green);font-size:clamp(30px,5vw,44px);line-height:1.2;margin:8px 
 .body img{display:block;max-width:min(100%,780px);width:auto;height:auto;max-height:650px;object-fit:contain;margin:1.8em auto;border-radius:12px}
 .body video{display:block;width:100%;max-width:780px;height:auto;max-height:520px;margin:1.8em auto;border-radius:14px;background:#020b0a;box-shadow:0 12px 30px #0005}.body figure.inline-visual img{width:100%;max-width:780px;height:auto;max-height:520px;object-fit:contain;background:#102f2b}
 .body table{border-collapse:collapse;display:block;max-width:100%;overflow-x:auto;margin:1.5em 0}
+
+/* Data-led visual charts used by the ISRO science and technology chapter. */
+.gb-article-layout .body .gb-chart-panel{min-width:0;margin:22px 0;padding:18px;border:1px solid #397269;border-radius:15px;background:linear-gradient(145deg,#123f39,#0b2d29);color:#edf7ef}
+.gb-article-layout .body .gb-chart-panel h3{margin-top:0;color:#f5d58d}
+.gb-article-layout .body .gb-chart-note{font-size:.88rem;color:#c7d8cf;line-height:1.6}
+.gb-article-layout .body .gb-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.gb-article-layout .body .gb-chart-grid>.gb-chart-panel{margin:0}
+.gb-article-layout .body .gb-bar-chart{display:grid;gap:13px;margin:18px 0}
+.gb-article-layout .body .gb-bar-row{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(100px,2fr) auto;align-items:center;gap:10px}
+.gb-article-layout .body .gb-bar-label{font-size:.9rem;color:#f1ead8;line-height:1.35}
+.gb-article-layout .body .gb-bar-track{display:block;height:13px;border-radius:99px;background:#061f1c;overflow:hidden;border:1px solid #397269}
+.gb-article-layout .body .gb-bar-fill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b98b36,#f0d184)}
+.gb-article-layout .body .gb-bar-row>strong{white-space:nowrap;color:#f5d58d;font-size:.9rem}
+.gb-article-layout .body .gb-bar-fill.sslv{width:6.25%}
+.gb-article-layout .body .gb-bar-fill.pslv{width:21.875%}
+.gb-article-layout .body .gb-bar-fill.gslv{width:28.125%}
+.gb-article-layout .body .gb-bar-fill.lvm3gto{width:50%}
+.gb-article-layout .body .gb-bar-fill.lvm3leo{width:100%}
+.gb-article-layout .body .gb-bar-fill.budget-nasa{width:100%}
+.gb-article-layout .body .gb-bar-fill.budget-esa{width:36.8%}
+.gb-article-layout .body .gb-bar-fill.budget-isro{width:5.9%}
+.gb-article-layout .body .gb-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}
+.gb-article-layout .body .gb-stat-card{min-width:0;padding:13px;border:1px solid #397269;border-radius:11px;background:#0b302b;color:#dce9df}
+.gb-article-layout .body .gb-stat-card strong{display:block;color:#f5d58d;font-size:1.15rem;line-height:1.25}
+.gb-article-layout .body .gb-stat-card span{display:block;margin-top:5px;font-size:.84rem;line-height:1.45}
+@media(max-width:700px){.gb-article-layout .body .gb-chart-grid{grid-template-columns:1fr}.gb-article-layout .body .gb-chart-panel{padding:14px}.gb-article-layout .body .gb-bar-row{grid-template-columns:1fr auto;gap:5px 9px}.gb-article-layout .body .gb-bar-label{grid-column:1/-1}.gb-article-layout .body .gb-bar-track{grid-column:1}.gb-article-layout .body .gb-bar-row>strong{grid-column:2;grid-row:2}}
+
 .body th,.body td{border:1px solid var(--line);padding:10px 12px;vertical-align:top}
 .body blockquote{margin:1.5em 0;padding:1em 1.2em;border-left:4px solid #e9b85f;border-radius:0 10px 10px 0;background:#17483f;line-height:1.8}
 .body strong,.body b{color:#f5d58d}
