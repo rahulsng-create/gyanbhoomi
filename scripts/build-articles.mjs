@@ -1417,3 +1417,5 @@ console.log(`Generated ${articleIndex.length} approved article pages and ${dicti
 // Rebuild trigger: approve and publish the completed Jupiter article with 9,000+ words and 45 distinct credited visuals.
 
 // Rebuild trigger: publish the corrected Jupiter TOC, cover sizing, data tables and astronomy/astrology sections.
+
+// Rebuild trigger: publish astronomy and astrology supplements for Mercury, Venus, Earth and Mars.
