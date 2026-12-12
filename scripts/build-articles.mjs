@@ -1041,15 +1041,17 @@ ${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${es
    });
   });
   desktopPanel.hidden=false;mobilePanel.hidden=false;
-  // Remove the legacy manual encyclopedia index only: its heading and its immediately following ordered list.
-  // Do not walk across wrappers or remove any chapter/article content.
-  [...body.querySelectorAll("h2,h3,h4")].filter(h=>/^explore the encyclopedia$/i.test(h.textContent.trim())).forEach(h=>{
-   let next=h.nextElementSibling;
+  // Remove article-authored duplicate contents blocks from inside the article body.
+  // The shared desktop/mobile "Explore this article" navigation is generated outside
+  // .body and remains visible. Remove only a legacy navigation heading and its paired
+  // ordered list; never remove chapter headings, paragraphs, images, or other content.
+  [...body.querySelectorAll("h2,h3,h4")].filter(h=>
+   /^(?:contents|in this article|table of contents|explore this article|explore the encyclopedia)$/i.test(h.textContent.trim())
+  ).forEach(h=>{
+   const next=h.nextElementSibling;
+   if(next && next.tagName==="OL") next.remove();
    h.remove();
-   if(next&&next.tagName==="OL")next.remove();
   });
-  // Remove redundant standalone navigation headings only; preserve all following siblings.
-  [...body.querySelectorAll("h2,h3,h4")].filter(h=>/^(contents|in this article|table of contents|explore this article|explore the encyclopedia)$/i.test(h.textContent.trim())).forEach(h=>h.remove());
  })();
  // Restore readable spacing after bold year labels in legacy timelines.
  body.querySelectorAll("strong,b").forEach(el=>{if(/^\d{4}(?:[–-]\d{4})?$/.test(el.textContent.trim())){const next=el.nextSibling;if(next&&next.nodeType===Node.TEXT_NODE&&next.textContent&&!/^\s/.test(next.textContent))next.textContent=" "+next.textContent;}});
