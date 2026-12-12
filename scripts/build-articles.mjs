@@ -1449,3 +1449,5 @@ console.log(`Generated ${articleIndex.length} approved article pages and ${dicti
 // Rebuild trigger: enrich the ISRO chapter with planetary-style hierarchy, comparison tables and three original inline infographics.
 
 // Rebuild trigger: refresh the ISRO article with 9,000+ words, 33 distributed educational visuals and 13 data tables.
+
+// Rebuild trigger: restore the 9,000+ word ISRO chapter and its 50 credited photographs.
