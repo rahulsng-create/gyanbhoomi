@@ -1413,3 +1413,5 @@ console.log(`Generated ${articleIndex.length} approved article pages and ${dicti
 // Article pages use English as the source language; translation is opt-in.
 
 // Rebuild Venus after adding Mercury-standard planetary characteristics and opening chapters.
+
+// Rebuild trigger: approve and publish the completed Jupiter article with 9,000+ words and 45 distinct credited visuals.
