@@ -98,7 +98,7 @@ async function materializeRemoteArticleImages(html, articleId) {
   if (!["43d729d9-19a4a-4a2c-937c-84044e150a40", "adb43f07-94ab-462a-8a04-ce08bef31081"].includes(String(articleId))) return { html, imageCount: 0 };
   const imageDir = path.join(OUT, "assets", "article-images", slugify(articleId));
   const imageUrlBase = `${SITE_URL}/assets/article-images/${slugify(articleId)}`;
-  const pattern = /\b(src|poster)=(["'])(https:\/\/(?:assets\.science\.nasa\.gov|svs\.gsfc\.nasa\.gov)\/[^"']+)\2/gi;
+  const pattern = /\b(src|poster)=(["'])(https:\/\/(?:assets\.science\.nasa\.gov|svs\.gsfc\.nasa\.gov|science\.nasa\.gov)\/[^"']+)\2/gi;
   const matches = [...html.matchAll(pattern)];
   if (!matches.length) return { html, imageCount: 0 };
 
@@ -813,6 +813,27 @@ body.gb-night .meta,body.gb-night footer{color:#b3c8bd}
  .gb-article-sidebar .gb-article-toc[hidden]{display:none!important}
  .gb-article-layout>article{display:block!important;min-width:0;width:100%;max-width:none;margin:0!important}
 }
+/* Editorial polish for mobile and desktop article reading. */
+.gb-article-heading{padding:clamp(20px,3vw,34px);border:1px solid #397269;border-radius:18px;background:linear-gradient(145deg,#123f39,#0d302d);box-shadow:0 10px 26px rgba(0,0,0,.12)}
+.gb-article-heading h1{max-width:22ch;margin:.35em 0 .4em;line-height:1.12;letter-spacing:-.025em}
+.gb-article-subtitle{max-width:68ch;line-height:1.65;color:#d7e7df}
+.gb-article-byline{margin-top:14px;color:#b9cec4;font-size:13px}
+.gb-cover{overflow:hidden;border:1px solid #315e55;border-radius:16px;background:#082925;padding:10px}
+.gb-cover img{border-radius:10px}
+.gb-cover figcaption{padding:0 8px 4px}
+.body figure{margin:26px auto;text-align:center}
+.body figure img{display:block;height:auto;max-width:100%;object-fit:contain}
+.body figcaption{margin-top:8px;color:#b3c8bd;font-size:12px;line-height:1.55}
+@media(max-width:600px){
+ .gb-reader-main{padding:0 12px}
+ .gb-article-layout>article{padding:14px!important;border-radius:15px}
+ .gb-article-heading{padding:19px 17px;border-radius:13px}
+ .gb-article-heading h1{font-size:clamp(27px,7vw,36px);line-height:1.13}
+ .gb-cover{margin:16px auto 20px;padding:7px}
+ .gb-translate-bar{gap:8px;padding:10px}
+ .gb-translate-bar label{font-size:13px}
+ .body figure{margin:22px auto}
+}
 /* COMPULSORY RESPONSIVE ARTICLE READER — desktop two-column / mobile one-column. */
 .gb-reader-main{width:min(calc(100% - 40px),1480px);max-width:1480px;margin:28px auto;padding:0}
 .gb-article-layout{display:grid;grid-template-columns:minmax(220px,270px) minmax(0,1fr);gap:clamp(22px,3vw,44px);align-items:start}
@@ -900,7 +921,6 @@ body.gb-night .meta,body.gb-night footer{color:#b3c8bd}
 </aside>
 <article>
 <div class="gb-article-heading"><div class="gb-category">${esc(article.category || "Knowledge")} · GyanBhoomi Article</div><h1>${esc(title)}</h1><p class="gb-article-subtitle">${esc(description)}</p><div class="gb-article-byline">By <a class="gb-author-link" href="${SITE_URL}/contributors/${slugify(article.author_name || "GyanBhoomi")}/">${esc(article.author_name || "GyanBhoomi")}</a> · ${published ? "Published " + esc(published) : "GyanBhoomi Editorial"}</div></div>
-<div class="meta">${esc(article.category || "Knowledge")}${published ? " · " + esc(published) : ""}</div>
 <div class="gb-translate-bar" role="group" aria-label="Article language translation">
 <label for="gbLanguage">Translate article:</label>
 <select id="gbLanguage" aria-label="Choose translation language">
@@ -1419,3 +1439,5 @@ console.log(`Generated ${articleIndex.length} approved article pages and ${dicti
 // Rebuild trigger: publish the corrected Jupiter TOC, cover sizing, data tables and astronomy/astrology sections.
 
 // Rebuild trigger: publish astronomy and astrology supplements for Mercury, Venus, Earth and Mars.
+
+// Rebuild trigger: polish mobile article presentation, remove repeated metadata and cache NASA inline imagery locally.
