@@ -41,6 +41,26 @@ jobs:
         continue-on-error: true
         run: npm run build
 
+      # Emergency recovery: publish the verified complete website snapshot.
+      # Keep this in place until the NASA source record has been repaired and verified.
+      - name: Download verified complete website snapshot
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: 49004702622
+          github-token: ${{ github.token }}
+          path: ./_verified_recovery
+
+      - name: Restore verified complete website snapshot
+        run: |
+          set -euo pipefail
+          test -s ./_verified_recovery/artifact.tar
+          rm -rf ./_site
+          mkdir -p ./_site
+          tar -xf ./_verified_recovery/artifact.tar -C ./_site
+          test -n "$(find ./_site -type f -print -quit)"
+          echo "Restored the verified complete website snapshot."
+
       - name: Find last successful Pages build
         id: last-good
         if: steps.build.outcome == 'failure'
