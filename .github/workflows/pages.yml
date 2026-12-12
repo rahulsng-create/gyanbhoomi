@@ -192,3 +192,4 @@ jobs:
         uses: actions/deploy-pages@v4
 
 # If Supabase is unavailable, only a complete last-successful Pages artifact may be deployed.
+# Article navigation cleanup: normalize Mercury and Venus TOC labels in the approved source records.
