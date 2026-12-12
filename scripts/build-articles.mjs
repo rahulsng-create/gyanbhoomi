@@ -536,7 +536,7 @@ for (const article of publishedArticles) {
     mainEntityOfPage: pageUrl,
     datePublished: published || undefined,
     image: coverImage || undefined,
-    wordCount: htmlToSearchText(body).split(/\\s+/).filter(Boolean).length,
+    wordCount: htmlToSearchText(body).split(/\s+/).filter(Boolean).length,
     inLanguage: "en"
   };
   const breadcrumbLd = {
