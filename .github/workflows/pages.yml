@@ -105,7 +105,7 @@ jobs:
           })();
           </script>`;
                 if (!html.includes('id="gb-nasa-contents-repair"')) {
-                  html = html.replace(/<\\/body>/i, repair + '\\n</body>');
+                  html = html.replace(/<\/body>/i, repair + '\n</body>');
                   fs.writeFileSync(file, html);
                   changed++;
                 }
