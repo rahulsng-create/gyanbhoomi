@@ -1,0 +1,1 @@
+Refresh trigger: remove redundant internal brand/header/H1/tagline from the Earth article body because the GyanBhoomi article page already renders title and tagline metadata. Preserve the introduction, cover, quick statistics, TOC, chapters and newly added Sun-standard characteristics hierarchy. Build the latest Supabase article content.
