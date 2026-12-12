@@ -1027,7 +1027,7 @@ ${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${es
   const desktopPanel=$("gbArticleToc"),desktopList=desktopPanel?.querySelector("ol");
   const mobilePanel=$("gbArticleTocMobile"),mobileList=mobilePanel?.querySelector("ol");
   if(!body||!desktopPanel||!desktopList||!mobilePanel||!mobileList)return;
-  const hs=[...body.querySelectorAll("h2")].filter(h=>!/^(contents|in this article|table of contents|explore this article|explore the encyclopedia)$/i.test(h.textContent.trim()));
+  const hs=[...body.querySelectorAll("h2")].filter(h=>!/^(contents|in this article|table of contents|explore this article|explore the encyclopedia|nasa at a glance\s*[—-]\s*illustrated learning map)$/i.test(h.textContent.trim()));
   if(hs.length<1)return;
   const used=new Set();
   hs.forEach((h,i)=>{
@@ -1041,8 +1041,14 @@ ${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${es
    });
   });
   desktopPanel.hidden=false;mobilePanel.hidden=false;
-  // Remove only redundant navigation headings. Never delete following siblings:
-  // article content may be wrapped in non-heading elements.
+  // Remove the legacy manual encyclopedia index only: its heading and its immediately following ordered list.
+  // Do not walk across wrappers or remove any chapter/article content.
+  [...body.querySelectorAll("h2,h3,h4")].filter(h=>/^explore the encyclopedia$/i.test(h.textContent.trim())).forEach(h=>{
+   let next=h.nextElementSibling;
+   h.remove();
+   if(next&&next.tagName==="OL")next.remove();
+  });
+  // Remove redundant standalone navigation headings only; preserve all following siblings.
   [...body.querySelectorAll("h2,h3,h4")].filter(h=>/^(contents|in this article|table of contents|explore this article|explore the encyclopedia)$/i.test(h.textContent.trim())).forEach(h=>h.remove());
  })();
  // Restore readable spacing after bold year labels in legacy timelines.
