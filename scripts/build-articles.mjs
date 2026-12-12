@@ -107,6 +107,7 @@ async function materializeRemoteArticleImages(html, articleId) {
   let nextIndex = 0;
   const resolveImage = async (url) => {
     if (cache.has(url)) return cache.get(url);
+    if (/\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(url)) { const original = Promise.resolve(url); cache.set(url, original); return original; }
     const task = (async () => {
       try {
         let response;
