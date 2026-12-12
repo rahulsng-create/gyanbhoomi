@@ -1032,9 +1032,19 @@ ${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${es
    if(host){
     const siblings=[...host.children];
     const hero=siblings.find(el=>el!==planetProfile&&el.tagName==="FIGURE"&&el.querySelector("img"));
-    const facts=siblings.find(el=>el!==planetProfile&&el.children.length>=3&&
-      [...el.children].every(card=>card.querySelector("strong,b")&&card.querySelector("span")));
     const lede=siblings.find(el=>el!==planetProfile&&el.classList?.contains("article-lede"));
+    // Recognize both wrapped and unwrapped quick-stat grids used by the
+    // planet articles. Prefer the outer wrapper (e.g. .quick-facts) so the
+    // complete responsive card row moves as one intact block.
+    const explicit=[...host.querySelectorAll(
+      ".quick-facts,.gb-facts,.fact-grid,.gb-fact-grid,.gb-stat-grid,.gb-stats-grid"
+    )].filter(el=>el!==planetProfile&&!planetProfile.contains(el));
+    const outerFacts=explicit.filter(el=>!explicit.some(other=>other!==el&&other.contains(el)));
+    const structural=[...host.children].filter(el=>el!==planetProfile&&el.children.length>=3&&
+      [...el.children].every(card=>card.querySelector("strong,b")));
+    const facts=outerFacts.find(el=>el.parentElement===host)||
+      structural.find(el=>el.parentElement===host)||
+      outerFacts[0]||structural[0];
     const preceding=[hero,facts,lede].filter(el=>el&&el.parentElement===host);
     if(preceding.length){
      const last=preceding.reduce((a,b)=>siblings.indexOf(a)>siblings.indexOf(b)?a:b);
