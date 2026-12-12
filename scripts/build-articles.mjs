@@ -821,7 +821,7 @@ body.gb-night .meta,body.gb-night footer{color:#b3c8bd}
 .gb-article-layout>article{min-width:0;width:100%;max-width:100%;margin:0}
 .gb-article-heading{max-width:none}
 .gb-cover{display:block;width:100%;max-width:100%;margin:18px auto 24px;text-align:center}
-.gb-cover img{display:block;width:100%;max-width:100%;height:auto;max-height:560px;object-fit:contain;margin:0 auto;border-radius:14px}
+.gb-cover img{display:block;width:100%;max-width:100%;height:auto;max-height:420px;object-fit:contain;object-position:center;margin:0 auto;border-radius:14px;background:#062b28}.gb-cover{max-width:980px}.gb-cover img[src$=".svg"]{max-height:420px}
 .gb-cover figcaption{margin-top:8px;color:#b3c8bd;font-size:12px;line-height:1.5}
 .gb-article-toc ol{list-style:decimal;display:grid;grid-template-columns:1fr;gap:7px;margin:0;padding-left:1.45rem}
 .gb-article-toc li{display:list-item!important;min-width:0;margin:0;padding:0 0 0 .2rem;line-height:1.5}
@@ -976,7 +976,7 @@ ${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${es
   const desktopPanel=$("gbArticleToc"),desktopList=desktopPanel?.querySelector("ol");
   const mobilePanel=$("gbArticleTocMobile"),mobileList=mobilePanel?.querySelector("ol");
   if(!body||!desktopPanel||!desktopList||!mobilePanel||!mobileList)return;
-  const hs=[...body.querySelectorAll("h2")].filter(h=>!/^(contents|in this article|table of contents)$/i.test(h.textContent.trim()));
+  const hs=[...body.querySelectorAll("h2")].filter(h=>!/^(contents|in this article|table of contents|explore this article)$/i.test(h.textContent.trim()));
   if(hs.length<1)return;
   const used=new Set();
   hs.forEach((h,i)=>{
@@ -991,7 +991,7 @@ ${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${es
   });
   desktopPanel.hidden=false;mobilePanel.hidden=false;
   // Remove imported duplicate contents blocks; generated navigation replaces them.
-  [...body.querySelectorAll("h2,h3,h4")].filter(h=>/^(contents|in this article|table of contents)$/i.test(h.textContent.trim())).forEach(h=>{
+  [...body.querySelectorAll("h2,h3,h4")].filter(h=>/^(contents|in this article|table of contents|explore this article)$/i.test(h.textContent.trim())).forEach(h=>{
    let n=h.nextElementSibling;h.remove();
    while(n&&!/^H[1-6]$/.test(n.tagName)){const next=n.nextElementSibling;n.remove();n=next;}
   });
