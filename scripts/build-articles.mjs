@@ -487,6 +487,9 @@ for (const article of publishedArticles) {
   const description = shortDescription(article.content, title);
   const materialized = await materializeInlineImages(cleanContent(article.content), id);
   const hosted = await materializeRemoteArticleImages(materialized.html, id);
+  const unresolvedNasaImages = (hosted.html.match(/<img\\b[^>]*\\bsrc=["']https:\\/\\/assets\\.science\\.nasa\\.gov/gi) || []).length;
+  if (unresolvedNasaImages) throw new Error(`Mars image hosting incomplete: ${unresolvedNasaImages} NASA image(s) could not be copied locally.`);
+  console.log(`Materialized ${hosted.imageCount} NASA image assets for ${title}.`);
   const rasterized = await rasterizeLocalSvgAssets(hosted.html, id);
   // Repair compact chapter indexes from older submissions where chapter numbers
   // were concatenated to the previous title (for example, "Environment02. Earth's Formation").
