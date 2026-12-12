@@ -1539,3 +1539,5 @@ console.log(`Generated ${articleIndex.length} approved article pages and ${dicti
 // Rebuild trigger: refresh the ISRO article with 9,000+ words, 33 distributed educational visuals and 13 data tables.
 
 // Rebuild trigger: restore the 9,000+ word ISRO chapter and its 50 credited photographs.
+
+// Rebuild trigger: publish the Saturn planetary encyclopedia in the Venus reference layout.
