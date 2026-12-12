@@ -534,7 +534,10 @@ for (const article of publishedArticles) {
     author: { "@type": "Person", name: article.author_name || "GyanBhoomi" },
     publisher: { "@type": "Organization", name: "GyanBhoomi" },
     mainEntityOfPage: pageUrl,
-    datePublished: published || undefined
+    datePublished: published || undefined,
+    image: coverImage || undefined,
+    wordCount: htmlToSearchText(body).split(/\\s+/).filter(Boolean).length,
+    inLanguage: "en"
   };
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -559,8 +562,12 @@ for (const article of publishedArticles) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(pageUrl)}">
+<meta property="article:section" content="${esc(article.category || "Knowledge")}">
+${published ? `<meta property="article:published_time" content="${esc(published)}">` : ""}
 ${coverImage ? `<meta property="og:image" content="${esc(coverImage)}">\n<meta name="twitter:image" content="${esc(coverImage)}">` : ""}
 <meta name="twitter:card" content="${coverImage ? "summary_large_image" : "summary"}">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>
 <script type="application/ld+json">${JSON.stringify(breadcrumbLd).replace(/</g, "\\u003c")}</script>
 <style>
