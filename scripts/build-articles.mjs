@@ -90,7 +90,7 @@ async function materializeInlineImages(html, articleId) {
 
 
 /**
- * Copy remote NASA article imagery into the generated site.
+ * Copy remote NASA Photojournal imagery into the generated site.
  * This avoids reader-side hotlink/CDN failures and gives every article a
  * stable same-origin image URL, just like embedded images in the Sun article.
  */
