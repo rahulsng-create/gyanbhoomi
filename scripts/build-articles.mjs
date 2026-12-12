@@ -1027,7 +1027,7 @@ ${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${es
   const desktopPanel=$("gbArticleToc"),desktopList=desktopPanel?.querySelector("ol");
   const mobilePanel=$("gbArticleTocMobile"),mobileList=mobilePanel?.querySelector("ol");
   if(!body||!desktopPanel||!desktopList||!mobilePanel||!mobileList)return;
-  const hs=[...body.querySelectorAll("h2")].filter(h=>!/^(contents|in this article|table of contents|explore this article)$/i.test(h.textContent.trim()));
+  const hs=[...body.querySelectorAll("h2")].filter(h=>!/^(contents|in this article|table of contents|explore this article|explore the encyclopedia)$/i.test(h.textContent.trim()));
   if(hs.length<1)return;
   const used=new Set();
   hs.forEach((h,i)=>{
@@ -1041,11 +1041,9 @@ ${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${es
    });
   });
   desktopPanel.hidden=false;mobilePanel.hidden=false;
-  // Remove imported duplicate contents blocks; generated navigation replaces them.
-  [...body.querySelectorAll("h2,h3,h4")].filter(h=>/^(contents|in this article|table of contents|explore this article)$/i.test(h.textContent.trim())).forEach(h=>{
-   let n=h.nextElementSibling;h.remove();
-   while(n&&!/^H[1-6]$/.test(n.tagName)){const next=n.nextElementSibling;n.remove();n=next;}
-  });
+  // Remove only redundant navigation headings. Never delete following siblings:
+  // article content may be wrapped in non-heading elements.
+  [...body.querySelectorAll("h2,h3,h4")].filter(h=>/^(contents|in this article|table of contents|explore this article|explore the encyclopedia)$/i.test(h.textContent.trim())).forEach(h=>h.remove());
  })();
  // Restore readable spacing after bold year labels in legacy timelines.
  body.querySelectorAll("strong,b").forEach(el=>{if(/^\d{4}(?:[–-]\d{4})?$/.test(el.textContent.trim())){const next=el.nextSibling;if(next&&next.nodeType===Node.TEXT_NODE&&next.textContent&&!/^\s/.test(next.textContent))next.textContent=" "+next.textContent;}});
