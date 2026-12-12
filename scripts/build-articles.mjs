@@ -1441,3 +1441,5 @@ console.log(`Generated ${articleIndex.length} approved article pages and ${dicti
 // Rebuild trigger: publish astronomy and astrology supplements for Mercury, Venus, Earth and Mars.
 
 // Rebuild trigger: polish mobile article presentation, remove repeated metadata and cache NASA inline imagery locally.
+
+// Rebuild trigger: enrich the ISRO chapter with planetary-style hierarchy, comparison tables and three original inline infographics.
