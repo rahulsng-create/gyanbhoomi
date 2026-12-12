@@ -473,6 +473,10 @@ const { articles, dictionaryEntries } = await loadDatabaseSnapshot();
 // Final Venus charts and supplementary chapters included in this build.
 const REMOVED_ARTICLE_IDS = new Set(["07cf6268-2ce5-44b9-a7ad-647063d6b335"]);
 const publishedArticles = articles.filter(article => !REMOVED_ARTICLE_IDS.has(String(article.id)));
+// Restore the complete reviewed ISRO chapter from its repository recovery source.
+const isroSourceHtml = await fs.readFile(path.join(ROOT, "scripts", "data", "isro-article.html"), "utf8");
+const isroArticle = publishedArticles.find(article => String(article.id) === "c7764b9b-6867-4a59-8a43-10913e87b71d");
+if (isroArticle) isroArticle.content = MARKER + isroSourceHtml;
 
 const urls = [`${SITE_URL}/`];
 const articleIndex = [];
