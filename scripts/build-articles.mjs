@@ -1543,3 +1543,5 @@ console.log(`Generated ${articleIndex.length} approved article pages and ${dicti
 // Rebuild trigger: publish the Saturn planetary encyclopedia in the Venus reference layout.
 
 // Rebuild trigger: Saturn encyclopedia expanded to 10,000+ words, 42 NASA image assets, GIF and video.
+
+// Rebuild trigger: Saturn imagery now uses NASA Science CDN source files for local materialization.
