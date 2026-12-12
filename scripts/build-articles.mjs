@@ -33,7 +33,7 @@ const cleanContent = value => {
   // sanitize-html intentionally strips <details>/<summary>, but would otherwise
   // leave their nested ordered list visible as a second, unboxed contents list.
   const articleHtml = raw.slice(MARKER.length).replace(
-    /<details\\b(?=[^>]*\\bclass\\s*=\\s*(["'])[^"']*\\barticle-toc\\b[^"']*\\1)[^>]*>[\\s\\S]*?<\\/details\\s*>/gi,
+    /<details\b(?=[^>]*\bclass\s*=\s*(["'])[^"']*\barticle-toc\b[^"']*\1)[^>]*>[\s\S]*?<\/details\s*>/gi,
     ""
   );
   return sanitizeHtml(articleHtml, {
