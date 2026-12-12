@@ -829,6 +829,12 @@ body.gb-night .meta,body.gb-night footer{color:#b3c8bd}
 .gb-article-toc-mobile li{display:list-item!important;margin:0;padding:0 0 0 .2rem;line-height:1.5}
 .gb-article-toc-mobile a{display:block;padding:6px 7px;color:#f0cf82!important;text-decoration:none;overflow-wrap:anywhere}
 .gb-article-layout .body{min-width:0}
+.gb-section{display:flow-root;min-width:0;margin:0 0 30px;scroll-margin-top:24px}
+.gb-section>h2:first-child{margin-top:1.15em}
+.gb-section>h3{scroll-margin-top:24px}
+.gb-section>figure,.gb-section>img,.gb-section>video{max-width:100%}
+.gb-section>table{width:100%}
+@media(max-width:600px){.gb-section{margin-bottom:24px}.gb-section>h2:first-child{margin-top:1em}}
 .gb-article-layout .body img,.gb-article-layout .body video,.gb-article-layout .body table{max-width:100%}
 /* Common quick-fact/stat blocks retain their card appearance on every screen. */
 .body :is(.gb-fact-grid,.gb-stats-grid,.gb-stat-grid,.quick-facts,.key-facts,.fact-grid,.stats-grid){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px;margin:20px 0 28px}
@@ -1014,6 +1020,29 @@ ${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${es
    section.setAttribute("aria-label",starts[i].marker.textContent.trim());
    body.insertBefore(section,starts[i].node);
    for(const node of direct.slice(start,end)) section.appendChild(node);
+  }
+ })();
+ // Apply one semantic chapter hierarchy to every published article.
+ // Each H2 owns all following paragraphs, H3 deep-dives, images, charts and tables
+ // until the next H2 at the same level. Existing wording and media nodes are preserved.
+ (function applySharedArticleHierarchy(){
+  if(!body) return;
+  const containers=[body,...body.querySelectorAll(".gb-chapter")];
+  for(const container of containers){
+   if(container.closest(".gb-section")) continue;
+   const nodes=[...container.childNodes];
+   const headings=nodes.filter(node=>node.nodeType===Node.ELEMENT_NODE&&node.tagName==="H2");
+   if(!headings.length) continue;
+   for(let i=0;i<headings.length;i++){
+    const start=nodes.indexOf(headings[i]);
+    const end=i+1<headings.length?nodes.indexOf(headings[i+1]):nodes.length;
+    if(start<0||end<=start) continue;
+    const section=document.createElement("section");
+    section.className="gb-section";
+    section.setAttribute("aria-label",headings[i].textContent.trim().slice(0,120));
+    container.insertBefore(section,headings[i]);
+    for(const node of nodes.slice(start,end)) section.appendChild(node);
+   }
   }
  })();
  // GyanBhoomi multilingual translation
