@@ -29,7 +29,14 @@ const cleanContent = value => {
   if (!raw.startsWith(MARKER)) {
     return `<p>${esc(raw).replace(/\r?\n/g, "<br>")}</p>`;
   }
-  return sanitizeHtml(raw.slice(MARKER.length), {
+  // Remove the legacy author-supplied article TOC before sanitization.
+  // sanitize-html intentionally strips <details>/<summary>, but would otherwise
+  // leave their nested ordered list visible as a second, unboxed contents list.
+  const articleHtml = raw.slice(MARKER.length).replace(
+    /<details\\b(?=[^>]*\\bclass\\s*=\\s*(["'])[^"']*\\barticle-toc\\b[^"']*\\1)[^>]*>[\\s\\S]*?<\\/details\\s*>/gi,
+    ""
+  );
+  return sanitizeHtml(articleHtml, {
     allowedTags: [
       "p","h1","h2","h3","h4","h5","h6","ul","ol","li","strong","b","em","i",
       "u","blockquote","br","hr","pre","code","a","table","thead","tbody",
