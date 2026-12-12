@@ -95,6 +95,7 @@ async function materializeInlineImages(html, articleId) {
  * stable same-origin image URL, just like embedded images in the Sun article.
  */
 async function materializeRemoteArticleImages(html, articleId) {
+  if (String(articleId) !== "43d729d9-19a4-4a2c-937c-84044e150a40") return { html, imageCount: 0 };
   const imageDir = path.join(OUT, "assets", "article-images", slugify(articleId));
   const imageUrlBase = `${SITE_URL}/assets/article-images/${slugify(articleId)}`;
   const pattern = /\b(src|poster)=(["'])(https:\/\/(?:assets\.science\.nasa\.gov|svs\.gsfc\.nasa\.gov)\/[^"']+)\2/gi;
@@ -484,7 +485,8 @@ for (const article of publishedArticles) {
   const fullText = plainText(article.content);
   const description = shortDescription(article.content, title);
   const materialized = await materializeInlineImages(cleanContent(article.content), id);
-  const hosted = await materializeRemoteArticleImages(materialized.html, id);\n  const rasterized = await rasterizeLocalSvgAssets(hosted.html, id);
+  const hosted = await materializeRemoteArticleImages(materialized.html, id);
+  const rasterized = await rasterizeLocalSvgAssets(hosted.html, id);
   // Repair compact chapter indexes from older submissions where chapter numbers
   // were concatenated to the previous title (for example, "Environment02. Earth's Formation").
   // Only run inside articles that explicitly contain a chapter index; wording is preserved.
