@@ -994,6 +994,10 @@ ${coverImage ? `<figure class="gb-cover"><img src="${esc(coverImage)}" alt="${es
  const body=document.querySelector(".body");
  // Normalize uploaded HTML into the shared reader without changing article prose.
  if(body){
+  // Remove legacy article-authored TOC widgets. The shared reader creates
+  // the single responsive "Explore this article" panel outside .body.
+  // This removes navigation only; chapter headings and article content remain.
+  body.querySelectorAll("details.article-toc, details.gb-article-toc").forEach(toc=>toc.remove());
   const masthead=[...body.children].find(el=>el.tagName==="DIV"&&/GYANBHOOMI/i.test(el.textContent)&&!el.querySelector("h1,h2,p,figure,img,table"));
   if(masthead)masthead.remove();
   body.querySelectorAll("h3,h4").forEach(h=>{
