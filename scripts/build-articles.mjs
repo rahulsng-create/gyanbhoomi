@@ -521,6 +521,11 @@ for (const article of publishedArticles) {
   body = body.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi, "");
   // Remove empty layout wrappers left by imported article markup.
   body = body.replace(/<div(?:\s+class=["'][^"']*["'])?\s*>\s*<\/div>/gi, "");
+  // The India history lead is already displayed once as the shared reader subtitle.
+  // Remove its duplicate from the body while preserving the subtitle and all later prose.
+  if (id === "e7001dd6-3490-4686-88a9-5f39f3a8ecc9") {
+    body = body.replace(/<p\\b[^>]*>\\s*A journey through\\s+thousands of years of invention, ideas, empires, exchange, conflict, courage and renewal—told not as a list of rulers, but as the story of people shaping a civilisation\\.\\s*<\\/p>/i, "");
+  }
   // Keep the Solar System topic links visually separated on narrow screens.
   if (id === "5bcb584d-1ee6-4afb-b81d-1dd37502fe3a") {
     body = body.replace(/(<h2>Explore the Solar System<\/h2>)\s*((?:<a\b[^>]*>[\s\S]*?<\/a>\s*)+)/i, '$1<div class="gb-solar-toc-links">$2</div>');
@@ -589,6 +594,14 @@ ${coverImage ? `<meta property="og:image" content="${esc(coverImage)}">\n<meta n
 <script type="application/ld+json">${JSON.stringify(breadcrumbLd).replace(/</g, "\\u003c")}</script>
 <style>
 .gb-solar-toc-links{display:flex;flex-wrap:wrap;align-items:stretch;gap:9px;margin:14px 0 26px;max-width:100%}.gb-solar-toc-links a{display:inline-flex;align-items:center;max-width:100%;padding:8px 12px;border:1px solid rgba(224,190,116,.38);border-radius:9px;background:rgba(7,54,47,.48);color:#f1d38d;text-decoration:none;line-height:1.45;white-space:normal;overflow-wrap:anywhere}.gb-solar-toc-links a:focus-visible{outline:2px solid #f1d38d;outline-offset:2px}
+/* India history article: responsive emerald-and-gold quick statistics. */
+.gb-article-layout .body .gb-india-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0 26px;padding:0;background:transparent}
+.gb-article-layout .body .gb-india-stat{min-width:0;padding:16px 10px;border:1px solid #c5a45f;border-radius:14px;background:linear-gradient(145deg,#103d36,#174c42);text-align:center;color:#f6f1e4}
+.gb-article-layout .body .gb-india-stat strong{display:block;color:#f1cf83;font:700 clamp(19px,3vw,27px)/1.15 Georgia,serif}
+.gb-article-layout .body .gb-india-stat span{display:block;margin-top:6px;color:#e1e8df;font:600 12px/1.35 system-ui,sans-serif}
+.gb-article-layout .body .gb-india-stats-note{grid-column:1/-1;margin:0;color:#718078;font:12px/1.5 system-ui,sans-serif}
+@media(max-width:600px){.gb-article-layout .body .gb-india-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gb-article-layout .body .gb-india-stat{padding:14px 8px}}
+
 
 .gb-translate-bar{
  display:flex;
