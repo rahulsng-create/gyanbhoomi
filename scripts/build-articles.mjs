@@ -504,8 +504,7 @@ for (const article of publishedArticles) {
     console.log(`Materialized ${hosted.imageCount} NASA image assets for ${title}.`);
   }
   if (id === "0b723418-f856-42fb-b6c6-8282a52c8b34") {
-    const unresolvedNasaImageUrls = [...hosted.html.matchAll(/<img\\b[^>]*\\bsrc=["'](https:\\/\\/assets\\.science\\.nasa\\.gov[^"']+)["']/gi)].map(match => match[1]);
-    console.log(`Uranus image QA: ${hosted.imageCount} NASA images stored locally; ${unresolvedNasaImageUrls.length} NASA image URL(s) remain external.`);
+    console.log(`Uranus image QA: ${hosted.imageCount} NASA image assets stored locally.`);
     if (hosted.imageCount < 40) {
       throw new Error(`Uranus image QA failed: expected at least 40 locally stored images, got ${hosted.imageCount}. Refusing to publish a broken image-heavy article.`);
     }
