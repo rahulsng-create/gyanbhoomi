@@ -102,7 +102,7 @@ async function materializeInlineImages(html, articleId) {
  * stable same-origin image URL, just like embedded images in the Sun article.
  */
 async function materializeRemoteArticleImages(html, articleId) {
-  if (!["43d729d9-19a4-4a2c-937c-84044e150a40", "adb43f07-94ab-462a-8a04-ce08bef31081", "320b1896-eb34-45d0-bd22-e5e7ba7bf52f"].includes(String(articleId))) return { html, imageCount: 0 };
+  if (!["43d729d9-19a4-4a2c-937c-84044e150a40", "adb43f07-94ab-462a-8a04-ce08bef31081", "320b1896-eb34-45d0-bd22-e5e7ba7bf52f", "0b723418-f856-42fb-b6c6-8282a52c8b34"].includes(String(articleId))) return { html, imageCount: 0 };
   const imageDir = path.join(OUT, "assets", "article-images", slugify(articleId));
   const imageUrlBase = `${SITE_URL}/assets/article-images/${slugify(articleId)}`;
   const pattern = /\b(src|poster)=(["'])(https:\/\/(?:assets\.science\.nasa\.gov|images-assets\.nasa\.gov|svs\.gsfc\.nasa\.gov|science\.nasa\.gov|photojournal\.jpl\.nasa\.gov|commons\.wikimedia\.org)\/[^"']+)\2/gi;
@@ -1545,3 +1545,5 @@ console.log(`Generated ${articleIndex.length} approved article pages and ${dicti
 // Rebuild trigger: Saturn encyclopedia expanded to 10,000+ words, 42 NASA image assets, GIF and video.
 
 // Rebuild trigger: Saturn imagery now uses NASA Science CDN source files for local materialization.
+
+// Rebuild trigger: publish Uranus ice-giant encyclopedia with NASA media assets.
