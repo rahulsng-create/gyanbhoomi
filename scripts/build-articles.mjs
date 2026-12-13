@@ -524,7 +524,7 @@ for (const article of publishedArticles) {
   // The India history lead is already displayed once as the shared reader subtitle.
   // Remove its duplicate from the body while preserving the subtitle and all later prose.
   if (id === "e7001dd6-3490-4686-88a9-5f39f3a8ecc9") {
-    body = body.replace(/<p\\b[^>]*>\\s*A journey through\\s+thousands of years of invention, ideas, empires, exchange, conflict, courage and renewal—told not as a list of rulers, but as the story of people shaping a civilisation\\.\\s*<\\/p>/i, "");
+    body = body.replace(/<p[^>]*>A journey through\s+thousands[\s\S]*?civilisation\.<\/p>/i, "");
   }
   // Keep the Solar System topic links visually separated on narrow screens.
   if (id === "5bcb584d-1ee6-4afb-b81d-1dd37502fe3a") {
