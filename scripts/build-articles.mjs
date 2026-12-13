@@ -503,6 +503,13 @@ for (const article of publishedArticles) {
     if (unresolvedNasaImageUrls.length) console.warn(`Mars article retains ${unresolvedNasaImageUrls.length} NASA image URL(s) that could not be locally materialized; continuing the site build.`);
     console.log(`Materialized ${hosted.imageCount} NASA image assets for ${title}.`);
   }
+  if (id === "0b723418-f856-42fb-b6c6-8282a52c8b34") {
+    const unresolvedNasaImageUrls = [...hosted.html.matchAll(/<img\\b[^>]*\\bsrc=["'](https:\\/\\/assets\\.science\\.nasa\\.gov[^"']+)["']/gi)].map(match => match[1]);
+    console.log(`Uranus image QA: ${hosted.imageCount} NASA images stored locally; ${unresolvedNasaImageUrls.length} NASA image URL(s) remain external.`);
+    if (hosted.imageCount < 40) {
+      throw new Error(`Uranus image QA failed: expected at least 40 locally stored images, got ${hosted.imageCount}. Refusing to publish a broken image-heavy article.`);
+    }
+  }
   const rasterized = await rasterizeLocalSvgAssets(hosted.html, id);
   // Repair compact chapter indexes from older submissions where chapter numbers
   // were concatenated to the previous title (for example, "Environment02. Earth's Formation").
