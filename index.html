@@ -3012,8 +3012,72 @@ function articleContentHTML(value){
  if(text.startsWith(HTML_MARKER))return cleanArticleHTML(text.slice(HTML_MARKER.length));
  return "<p>"+esc(text)+"</p>";
 }
+
+/* Biography editorial standard: required structure for every new biography. */
+const BIOGRAPHY_REQUIRED_SECTIONS=[
+ {label:"Early life and family",re:/early life|childhood|family background/i},
+ {label:"Career",re:/career|professional journey|public life/i},
+ {label:"Major works and contributions",re:/major works|contributions|achievements|research and discoveries|notable works/i},
+ {label:"Legacy and impact",re:/legacy|impact|historical significance/i},
+ {label:"References",re:/references|sources|further reading/i}
+];
+function biographySectionAudit(value){
+ const raw=String(value||"");
+ const source=raw.startsWith(HTML_MARKER)?raw.slice(HTML_MARKER.length):raw;
+ const doc=new DOMParser().parseFromString(source,"text/html");
+ const headings=[...doc.querySelectorAll("h1,h2,h3,h4,h5,h6")].map(h=>h.textContent||"");
+ const lines=source.replace(/<[^>]*>/g,"\n").split(/\n|\r/).map(x=>x.replace(/&nbsp;|&#160;/gi," ").trim()).filter(Boolean);
+ const text=headings.length?headings.join(" | "):lines.join(" | ");
+ const missing=BIOGRAPHY_REQUIRED_SECTIONS.filter(x=>!x.re.test(text)).map(x=>x.label);
+ return {valid:missing.length===0,missing};
+}
+function biographyTemplate(){
+ return `<h1>[Person's full name]</h1>
+<p><strong>Lead</strong> — Identify the person, explain why they are notable, and summarise the most important life and career developments in a few concise paragraphs.</p>
+<h2>At a glance</h2>
+<p>Full name · Born / Died · Nationality · Occupation · Known for · Notable works or roles. Include only relevant, verified facts.</p>
+<h2>Early life and family</h2>
+<p>Birth, childhood, family background and relevant historical or social context.</p>
+<h2>Education and formative influences</h2>
+<p>Education, training, mentors and documented influences. If reliable information is unavailable, explain that briefly or omit this section.</p>
+<h2>Career</h2>
+<h3>Beginnings</h3>
+<p>Explain how the person's professional or public journey began.</p>
+<h3>Major career phases and turning points</h3>
+<p>Describe important roles, projects, discoveries, decisions and milestones in chronological order.</p>
+<h3>Later career</h3>
+<p>Cover subsequent work, leadership, retirement or other relevant developments.</p>
+<h2>Major works and contributions</h2>
+<p>Explain the person's most significant work and its documented importance. Do not merely list achievements.</p>
+<h2>Awards and recognition</h2>
+<p>List notable, verifiable awards and honours with awarding body and year.</p>
+<h2>Personal life</h2>
+<p>Include only relevant information supported by reliable published sources. Omit if not appropriate.</p>
+<h2>Controversies and criticism</h2>
+<p>Where relevant, describe significant disputes neutrally, with attribution, context and documented responses. Omit if not applicable.</p>
+<h2>Later years and death</h2>
+<p>Cover the final phase of the person's life, where applicable and reliably sourced.</p>
+<h2>Legacy and impact</h2>
+<p>Explain long-term influence and how credible sources assess the person's significance.</p>
+<h2>Timeline</h2>
+<ul><li>[Year] — [Verified milestone]</li></ul>
+<h2>References</h2>
+<p>Add reliable sources for factual claims throughout the article. Include complete reference details here.</p>
+<h2>Further reading and external links</h2>
+<p>Add selective, reputable books, archives, institutional or official resources.</p>
+<p><em>Editorial note: Remove all instructions and placeholders before submission. Omit irrelevant sections rather than inventing information.</em></p>`;
+}
 let importedArticleHTML="";
  $("useArticleTemplate").addEventListener("click",()=>{
+ if($("category").value==="Biography"){
+  const content=$("content");
+  if(content.value.trim()&&!confirm("Insert the GyanBhoomi mandatory biography structure after your existing content?"))return;
+  content.value=content.value.trim()?content.value.trim()+"\\n\\n"+biographyTemplate():biographyTemplate();
+  content.dispatchEvent(new Event("input",{bubbles:true}));
+  $("htmlImportStatus").textContent="GyanBhoomi biography hierarchy inserted. Complete relevant sections, add citations, and remove all instructions before submitting.";
+  content.focus();
+  return;
+ }
  const template=`
 ARTICLE FORMAT: [Standard educational article / Full encyclopedia entry]
 TITLE:
@@ -4183,8 +4247,34 @@ $("askButton").addEventListener("click",askGyanBhoomi);
 $("askInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();askGyanBhoomi()}});
 
 
-$("submitForm").onsubmit=async e=>{e.preventDefault();let b=$("submitBtn");b.disabled=true;b.textContent=gbText("submitting");let row={title:$("title").value.trim(),author_name:$("author").value.trim(),category:$("category").value,content:(importedArticleHTML?HTML_MARKER+importedArticleHTML:$("content").value.trim()),status:"pending"};let {error}=await db.from("articles").insert(row);if(error)msg($("submitStatus"),gbText("submitFailed")+error.message);else{$("submitForm").reset();importedArticleHTML="";$("htmlImportStatus").textContent="";msg($("submitStatus"),gbText("submitted"),true)}b.disabled=false;b.textContent=gbText("submit")};
-async function loadPending(){ if(!(await requireAdminSession())){$("pendingArticles").textContent="Admin access required. Sign in with the authorised administrator account.";return;} $("pendingArticles").textContent=gbText("loading");let timeout=setTimeout(()=>$("pendingArticles").textContent=gbText("stillWaiting"),12000);let {data,error}=await db.from("articles").select("id,title,author_name,category,content,created_at").eq("status","pending").order("created_at");clearTimeout(timeout);if(error){$("pendingArticles").textContent=gbText("pendingLoadFailed")+error.message;return}if(!data.length){$("pendingArticles").textContent=gbText("pendingEmpty");return}$("pendingArticles").innerHTML=data.map(a=>`<article class="article" data-id="${esc(a.id)}"><h3>${esc(a.title)}</h3><div class="meta">${esc(gbText("by"))}: ${esc(a.author_name)} · ${esc(a.category)}</div><div class="article-body">${articleContentHTML(a.content)}</div><div class="actions"><button class="approve" data-status="approved">${gbText("approve")}</button><button class="reject" data-status="rejected">${gbText("reject")}</button></div></article>`).join("");$("pendingArticles").querySelectorAll("button[data-status]").forEach(b=>b.onclick=async()=>{if(!(await requireAdminSession())){alert("Admin access required. Please sign in again.");return;}b.disabled=true;let article=b.closest("[data-id]");let {error}=await db.from("articles").update({status:b.dataset.status}).eq("id",article.dataset.id);if(error){alert("Update failed: "+error.message);b.disabled=false}else{article.remove();if(!$("pendingArticles").querySelector("[data-id]"))$("pendingArticles").textContent=gbText("pendingEmpty")}})}
+$("submitForm").onsubmit=async e=>{
+ e.preventDefault();
+ const category=$("category").value;
+ const contentValue=importedArticleHTML?HTML_MARKER+importedArticleHTML:$("content").value.trim();
+ if(category==="Biography"){
+  const audit=biographySectionAudit(contentValue);
+  if(!audit.valid){
+   msg($("submitStatus"),"Biography structure incomplete. Add these required sections as headings: "+audit.missing.join(", ")+". Select Biography and use “Insert Universal Article Structure” to start with the required hierarchy.");
+   $("submitStatus").scrollIntoView({behavior:"smooth",block:"center"});
+   return;
+  }
+ }
+ let b=$("submitBtn");b.disabled=true;b.textContent=gbText("submitting");
+ let row={title:$("title").value.trim(),author_name:$("author").value.trim(),category,content:contentValue,status:"pending"};
+ let {error}=await db.from("articles").insert(row);
+ if(error)msg($("submitStatus"),gbText("submitFailed")+error.message);
+ else{$("submitForm").reset();importedArticleHTML="";$("htmlImportStatus").textContent="";msg($("submitStatus"),gbText("submitted"),true)}
+ b.disabled=false;b.textContent=gbText("submit")
+};
+async function loadPending(){ if(!(await requireAdminSession())){$("pendingArticles").textContent="Admin access required. Sign in with the authorised administrator account.";return;} $("pendingArticles").textContent=gbText("loading");let timeout=setTimeout(()=>$("pendingArticles").textContent=gbText("stillWaiting"),12000);let {data,error}=await db.from("articles").select("id,title,author_name,category,content,created_at").eq("status","pending").order("created_at");clearTimeout(timeout);if(error){$("pendingArticles").textContent=gbText("pendingLoadFailed")+error.message;return}if(!data.length){$("pendingArticles").textContent=gbText("pendingEmpty");return}$("pendingArticles").innerHTML=data.map(a=>`<article class="article" data-id="${esc(a.id)}"><h3>${esc(a.title)}</h3><div class="meta">${esc(gbText("by"))}: ${esc(a.author_name)} · ${esc(a.category)}</div><div class="article-body">${articleContentHTML(a.content)}</div><div class="actions"><button class="approve" data-status="approved">${gbText("approve")}</button><button class="reject" data-status="rejected">${gbText("reject")}</button></div></article>`).join("");$("pendingArticles").querySelectorAll("button[data-status]").forEach(b=>b.onclick=async()=>{
+ if(!(await requireAdminSession())){alert("Admin access required. Please sign in again.");return;}
+ let article=b.closest("[data-id]");
+ if(b.dataset.status==="approved"&&article.querySelector(".meta")?.textContent.includes("Biography")){
+  const audit=biographySectionAudit(article.querySelector(".article-body")?.innerHTML||"");
+  if(!audit.valid){alert("This biography does not meet the mandatory GyanBhoomi hierarchy. Please edit it to add: "+audit.missing.join(", ")+".");return;}
+ }
+ b.disabled=true;
+ let {error}=await db.from("articles").update({status:b.dataset.status}).eq("id",article.dataset.id);if(error){alert("Update failed: "+error.message);b.disabled=false}else{article.remove();if(!$("pendingArticles").querySelector("[data-id]"))$("pendingArticles").textContent=gbText("pendingEmpty")}})}
 async function loadManagedArticles(){
  const box=$("manageArticlesList");
  if(!box)return;
