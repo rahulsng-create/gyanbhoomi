@@ -3027,7 +3027,8 @@ function biographySectionAudit(value){
  const doc=new DOMParser().parseFromString(source,"text/html");
  const headings=[...doc.querySelectorAll("h1,h2,h3,h4,h5,h6")].map(h=>h.textContent||"");
  const lines=source.replace(/<[^>]*>/g,"\n").split(/\n|\r/).map(x=>x.replace(/&nbsp;|&#160;/gi," ").trim()).filter(Boolean);
- const text=headings.length?headings.join(" | "):lines.join(" | ");
+ const plainHeadingLines=lines.filter(line=>line.length<=100&&BIOGRAPHY_REQUIRED_SECTIONS.some(section=>section.re.test(line)));
+ const text=headings.length?headings.join(" | "):plainHeadingLines.join(" | ");
  const missing=BIOGRAPHY_REQUIRED_SECTIONS.filter(x=>!x.re.test(text)).map(x=>x.label);
  return {valid:missing.length===0,missing};
 }
