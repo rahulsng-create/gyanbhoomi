@@ -2173,6 +2173,33 @@ main #ask #askResults{
   main #ask #askInput{font-size:16px!important}
 }
 </style>
+<style id="gbm-existing-home-sections-mobile-only">
+.gbm-home-module{display:none}
+@media(max-width:760px){
+ .gbm-home-module{display:block;margin:18px 0 23px;padding:16px;border:1px solid #b99a61;border-radius:19px;background:linear-gradient(145deg,#103d36,#0a302e);color:#f7f2e4;box-shadow:0 9px 22px #001b1a44}
+ .gbm-module-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 13px}
+ .gbm-module-head h2{margin:4px 0;color:#f3d48e;font:700 22px/1.2 Georgia,serif}.gbm-module-head p{margin:0;color:#c9ddd3;font-size:12px;line-height:1.5}
+ .gbm-module-count{flex:none;padding:5px 8px;border:1px solid #a88a52;border-radius:99px;color:#f2d28e;font-size:10px;font-weight:800}.gbm-module-status{margin:0;color:#d1dfd7;font-size:12px}
+ .gbm-trending-module{margin-top:14px}.gbm-article-list,.gbm-fact-list,.gbm-news-grid{display:grid;gap:9px}
+ .gbm-article{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:center;padding:9px;border:1px solid #477568;border-radius:13px;background:#0c302d}
+ .gbm-article img{width:88px;height:78px;object-fit:cover;border-radius:9px;background:#17483e}.gbm-article-body{min-width:0}
+ .gbm-article-body small,.gbm-news-copy small{color:#e7c77e;font-size:10px;font-weight:800}.gbm-article-body h3,.gbm-news-copy h3{margin:3px 0;color:#fff4dc;font:700 15px/1.3 Georgia,serif}
+ .gbm-article-body p,.gbm-news-copy p{margin:0;color:#c8d9d0;font-size:11px;line-height:1.45}.gbm-article-body button{margin-top:6px;padding:0;background:none;color:#f0d18a;font-size:11px;box-shadow:none}
+ .gbm-fact-item{padding:10px 11px;border:1px solid #477568;border-radius:12px;background:#0c302d}.gbm-fact-item p{margin:0;color:#f4f1e7;font-size:13px;line-height:1.5}.gbm-fact-item small{display:block;margin-top:5px;color:#e4c57d;font-size:10px}
+ .gbm-more-button,.gbm-more-link{display:flex;justify-content:center;align-items:center;width:100%;margin-top:12px;padding:11px 14px;border:1px solid #c5a45f;border-radius:999px;background:linear-gradient(120deg,#f0ce80,#d8aa56);color:#173d35;font-size:12px;font-weight:850;text-decoration:none}.gbm-more-button[hidden]{display:none!important}
+ .gbm-news-card{overflow:hidden;border:1px solid #477568;border-radius:13px;background:#0c302d}.gbm-news-card img{display:block;width:100%;height:140px;object-fit:cover;background:#17483e}
+ .gbm-news-copy{padding:10px}.gbm-news-copy a{display:inline-block;margin-top:7px;color:#f0d18a;font-size:11px;font-weight:800;text-decoration:none}
+ .gbm-picture-card{display:block;overflow:hidden;border:1px solid #a88a52;border-radius:14px;background:#0c302d;color:#fff;text-decoration:none}.gbm-picture-card img{display:block;width:100%;height:215px;object-fit:cover;background:#17483e}
+ .gbm-picture-caption{display:grid;gap:4px;padding:12px}.gbm-picture-caption strong{color:#f4d58f;font:700 17px/1.3 Georgia,serif}.gbm-picture-caption small{color:#d1dfd7;font-size:11px;line-height:1.5}
+ .gb-on-this-day{margin:18px 0 22px!important;padding:16px!important;border:1px solid #b99a61!important;border-radius:19px!important;background:linear-gradient(145deg,#103d36,#0a302e)!important;color:#f7f2e4!important}
+ .gb-on-this-day-head{align-items:flex-start!important;flex-direction:column!important;gap:8px!important;margin-bottom:13px!important;padding-bottom:12px!important;border-color:#477568!important}
+ .gb-on-this-day-head h2{color:#f3d48e!important;font:700 22px/1.2 Georgia,serif!important}.gb-on-this-day-head p{color:#c9ddd3!important}.gb-on-this-day-date{border-color:#a88a52!important;background:#0c302d!important;color:#f2d28e!important}
+ .gb-history-events{gap:9px!important}.gb-history-event{grid-template-columns:1fr!important;gap:0!important;padding:9px!important;border-color:#477568!important;background:#0c302d!important}
+ .gb-history-image{display:block;width:100%;height:135px;object-fit:cover;border-radius:8px;margin-bottom:8px;background:#17483e}
+ .gb-history-details{display:grid;grid-template-columns:58px minmax(0,1fr);gap:9px;align-items:start}.gb-history-year{color:#f0ce80!important;font-size:15px!important}.gb-history-copy{color:#e4e9df!important;font-size:12px!important;line-height:1.5!important}.gb-history-status{color:#c5d9d0!important}
+ .gb-trending-headlines{margin:14px 0 12px!important}#gbDailyTitle{color:#f3d48e!important}#gbDailyFact{color:#f4f1e7!important}
+}
+</style>
 </head><body>
 <div id="gbGlobalLoadingOverlay" aria-hidden="true"><div class="gb-global-loader-mark" role="status" aria-label="GyanBhoomi is loading"><span class="gb-global-loader-ring" aria-hidden="true"></span><img src="assets/gyanbhoomi-orbit-animated.svg?v=1" alt=""></div></div>
 <div id="gbNetProgress" aria-hidden="true"></div><div id="gbNetNotice" role="status" aria-live="polite"><span class="gb-net-dot" aria-hidden="true"></span><span id="gbNetNoticeText">Checking internet connection…</span></div>
@@ -2419,9 +2446,10 @@ main #ask #askResults{
  <section class="gb-daily-discovery" aria-labelledby="gbDailyTitle">
   <div class="gb-daily-card">
    <div class="gb-daily-icon" aria-hidden="true">✦</div>
-   <div class="gb-daily-copy"><span class="gb-kicker">A LITTLE KNOWLEDGE EVERY DAY</span><h2 id="gbDailyTitle">Today’s Discovery</h2><p id="gbDailyFact">A day on Venus is longer than its year: Venus takes about 243 Earth days to rotate once, but about 225 Earth days to orbit the Sun.</p><small id="gbDailySource">Science · Astronomy</small></div>
+   <div class="gb-daily-copy"><span class="gb-kicker">A LITTLE KNOWLEDGE EVERY DAY</span><h2 id="gbDailyTitle">Did you know?</h2><p id="gbDailyFact">A day on Venus is longer than its year: Venus takes about 243 Earth days to rotate once, but about 225 Earth days to orbit the Sun.</p><small id="gbDailySource">Science · Astronomy</small></div>
    <button type="button" id="gbAnotherFact" class="gb-fact-refresh">Another fact ↻</button>
   </div>
+  <section class="gbm-home-module gbm-facts-module" aria-labelledby="gbmFactsTitle"><div class="gbm-module-head"><div><span class="gb-kicker">KNOW SOMETHING NEW</span><h2 id="gbmFactsTitle">Did you know?</h2><p>Interesting facts discovered across GyanBhoomi.</p></div><span class="gbm-module-count" id="gbmFactsCount">Daily facts</span></div><div class="gbm-fact-list" id="gbmFactList"><p class="gbm-module-status">Collecting facts from the knowledge library…</p></div><button type="button" class="gbm-more-button" id="gbmFactsMore" hidden>More facts ↓</button></section>
   <div class="gb-discovery-strip" aria-label="Interactive Knowledge Explorer">
    <div class="gb-explorer-heading"><span class="gb-explorer-kicker">✦ EXPLORE GYANBHOOMI</span><span class="gb-explorer-compass" aria-hidden="true">◉</span><h2>Where would you like to begin?</h2><p>Discover something new. Choose an interest and explore curated knowledge.</p></div>
    <div class="gb-path-buttons" role="group" aria-label="Choose a knowledge category">
@@ -2447,6 +2475,7 @@ main #ask #askResults{
   <span class="gb-trending-copy"><small>STAY INFORMED · DAILY NEWS</small><strong>Trending Headlines</strong><span>Today's important stories from India and around the world, in one place.</span></span>
   <span class="gb-trending-cta">Explore today's news <b aria-hidden="true">→</b></span>
  </a>
+ <section class="gbm-home-module gbm-news-module" aria-labelledby="gbmNewsTitle"><div class="gbm-module-head"><div><span class="gb-kicker">THE WORLD, AS IT HAPPENS</span><h2 id="gbmNewsTitle">Today’s Headlines</h2><p>Important stories across world news, business, technology and science.</p></div><span class="gbm-module-count" id="gbmNewsCount">Latest</span></div><div class="gbm-news-grid" id="gbmNewsPreview"><p class="gbm-module-status">Loading today’s headlines…</p></div><a class="gbm-more-link" href="trending-headlines/">More headlines <span aria-hidden="true">→</span></a></section>
  <section class="gb-daily-quiz" aria-labelledby="gbDailyQuizTitle">
   <div class="gb-daily-quiz-head"><div><span class="gb-kicker">TEST YOUR CURIOSITY</span><h2 id="gbDailyQuizTitle">Daily Knowledge Challenge</h2><p>A fresh question to learn something new every day.</p></div><span class="gb-quiz-mark" aria-hidden="true">🏆</span></div>
   <div class="gb-daily-quiz-question" id="gbDailyQuizQuestion">Loading today’s question…</div>
@@ -2454,14 +2483,14 @@ main #ask #askResults{
   <div class="gb-daily-quiz-feedback" id="gbDailyQuizFeedback" role="status" aria-live="polite"></div>
   <a class="gb-daily-quiz-more" href="quiz-arena/">Explore Quiz Arena →</a>
  </section>
- <section class="gb-on-this-day" id="gbOnThisDay" aria-labelledby="gbOnThisDayTitle"><div class="gb-on-this-day-head"><div><span class="gb-kicker">A WINDOW INTO HISTORY</span><h2 id="gbOnThisDayTitle">On This Day</h2><p style="margin:0;color:#6e796f;font-size:13px">Discover moments that shaped our world.</p></div><span class="gb-on-this-day-date" id="gbOnThisDayDate">📅 Today in history</span></div><div class="gb-history-events" id="gbHistoryEvents" aria-live="polite"><article class="gb-history-event"><strong class="gb-history-year">1945</strong><p class="gb-history-copy">The Nuremberg trials of major Nazi war criminals began in Germany.</p></article><article class="gb-history-event"><strong class="gb-history-year">1959</strong><p class="gb-history-copy">The United Nations General Assembly adopted the Declaration of the Rights of the Child.</p></article></div><p class="gb-history-status" id="gbHistoryStatus">Historical highlights for this date.</p></section>
+ <section class="gb-on-this-day" id="gbOnThisDay" aria-labelledby="gbOnThisDayTitle"><div class="gb-on-this-day-head"><div><span class="gb-kicker">A WINDOW INTO HISTORY</span><h2 id="gbOnThisDayTitle">On This Day in the Past</h2><p style="margin:0;color:#6e796f;font-size:13px">Explore events that shaped our world on this date.</p></div><span class="gb-on-this-day-date" id="gbOnThisDayDate">📅 Today in history</span></div><div class="gb-history-events" id="gbHistoryEvents" aria-live="polite"><article class="gb-history-event"><strong class="gb-history-year">1945</strong><p class="gb-history-copy">The Nuremberg trials of major Nazi war criminals began in Germany.</p></article><article class="gb-history-event"><strong class="gb-history-year">1959</strong><p class="gb-history-copy">The United Nations General Assembly adopted the Declaration of the Rights of the Child.</p></article></div><p class="gb-history-status" id="gbHistoryStatus">Historical highlights for this date.</p><button type="button" class="gbm-more-button" id="gbmHistoryMore" hidden>More events ↓</button></section><section class="gbm-home-module gbm-picture-module" aria-labelledby="gbmPictureTitle"><div class="gbm-module-head"><div><span class="gb-kicker">A DAILY WINDOW ON THE WORLD</span><h2 id="gbmPictureTitle">Picture of the Day</h2><p>One remarkable image, with its story.</p></div></div><a class="gbm-picture-card" id="gbmPictureLink" href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer"><img id="gbmPictureImage" alt="Picture of the day" loading="lazy"><span class="gbm-picture-caption"><strong id="gbmPictureName">Discover today’s picture</strong><small id="gbmPictureDescription">A featured image from Wikimedia Commons.</small></span></a></section>
 <div class="gb-dictionary-promo">
   <div class="gb-dict-books"><span>📚</span><b>English ↔ हिन्दी</b><b>ગુજરાતી · मराठी · বাংলা</b><small>More language dictionaries planned</small></div>
   <div class="gb-dict-promo-copy"><span class="gb-kicker">WORDS CONNECT THE WORLD</span><h2>GyanBhoomi Dictionary</h2><p>Discover meanings, translations, examples and pronunciation in our growing bilingual word library.</p><button type="button" data-open-tab="dictionary">Explore Dictionary →</button></div>
   <div class="gb-dict-globe" aria-hidden="true">🌍<span>अ · A · 文 · ક · م</span></div>
  </div>
  <div class="intro"><h2>Explore knowledge. Share what you know.</h2><p>Discover useful articles, ideas, tutorials and research shared by the community. New contributions appear after review.</p></div>
-<div id="featuredArea" class="featured-area" aria-live="polite"></div>
+<div id="featuredArea" class="featured-area" aria-live="polite"></div><section class="gbm-home-module gbm-trending-module" aria-labelledby="gbmTrendingTitle"><div class="gbm-module-head"><div><span class="gb-kicker">FROM THE KNOWLEDGE LIBRARY</span><h2 id="gbmTrendingTitle">Trending on GyanBhoomi</h2></div><span class="gbm-module-count" id="gbmTrendingCount">Articles</span></div><div class="gbm-article-list" id="gbmTrendingArticles"><p class="gbm-module-status">Loading published articles…</p></div></section>
 <section class="category-section"><div class="section-heading"><div><span class="eyebrow">EXPLORE BY INTEREST</span><h2>Browse categories</h2></div></div><div id="categoryTiles" class="category-tiles">
 <a class="category-tile" href="/gyanbhoomi/category.html?category=Science"><span>🔬</span><b>Science</b></a>
 <a class="category-tile" href="/gyanbhoomi/category.html?category=Technology"><span>💻</span><b>Technology</b></a>
@@ -3262,10 +3291,11 @@ function renderArticles(){
  const found=approvedArticles.filter(a=>(!selectedCategory||a.category===selectedCategory)&&articleView(a).searchText.includes(term));
  $("searchCount").textContent=term?`${found.length} ${gbText("results")} “${$("searchInput").value.trim()}”`:`${found.length} ${gbText("publishedCount")}`;
  const featured=$("featuredArea");
+ renderMobileTrending();
  if(featured){
   if(!term&&!selectedCategory&&approvedArticles.length){
    const a=approvedArticles[0],view=articleView(a),image=view.image,excerpt=view.excerpt;
-   featured.innerHTML=`<div class="featured-label">✦ RECENTLY PUBLISHED · LATEST ARTICLE</div><div class="featured-card"><div class="featured-visual">${image?`<img src="${image}" alt="">`:`<span class="featured-placeholder">${categoryIcon(a.category)}</span>`}</div><div class="featured-copy"><span class="eyebrow">${esc(a.category||"Knowledge")}</span><h2>${esc(a.title)}</h2><p>${esc(excerpt)}${excerpt.length>=190?"…":""}</p><button type="button" data-open-featured="${esc(a.id)}">Explore article →</button></div></div>`;
+   featured.innerHTML=`<div class="featured-label">✦ FEATURED ARTICLE</div><div class="featured-card"><div class="featured-visual">${image?`<img src="${image}" alt="">`:`<span class="featured-placeholder">${categoryIcon(a.category)}</span>`}</div><div class="featured-copy"><span class="eyebrow">${esc(a.category||"Knowledge")}</span><h2>${esc(a.title)}</h2><p>${esc(excerpt)}${excerpt.length>=190?"…":""}</p><button type="button" data-open-featured="${esc(a.id)}">Explore article →</button></div></div>`;
    featured.querySelector("[data-open-featured]").onclick=()=>openArticle(a.id);
   }else if(!term&&!selectedCategory){
    featured.innerHTML=`<div class="featured-card"><div class="featured-visual"><span class="featured-placeholder">🌏</span></div><div class="featured-copy"><span class="eyebrow">WELCOME TO GYANBHOOMI</span><h2>Knowledge begins with curiosity.</h2><p>Explore ideas, discover new subjects and share what you know with the world.</p><button type="button" onclick="document.querySelector('[data-tab=contribute]').click()">Share your knowledge →</button></div></div>`;
@@ -3284,7 +3314,9 @@ function renderArticles(){
   return `<article class="article-card"><div class="article-thumb">${image?`<img src="${image}" alt="" loading="lazy">`:`<span class="fallback">${categoryIcon(a.category)}</span>`}</div><div class="article-card-content"><div class="meta">${esc(a.category||"Knowledge")} · ${new Date(a.created_at).toLocaleDateString()}</div><h3>${esc(a.title)}</h3><div class="meta">${esc(gbText("by"))}: ${esc(a.author_name)}</div><p class="excerpt">${esc(excerpt)}${plain.length>165?"…":""}</p><button class="read-btn" type="button" data-open-article="${esc(a.id)}">Read article →</button></div></article>`;
  }).join("")}</div>`;
  output.querySelectorAll("[data-open-article]").forEach(b=>b.onclick=()=>openArticle(b.dataset.openArticle));
+ window.dispatchEvent(new CustomEvent("gb:homepage-articles-updated",{detail:approvedArticles}));
 }
+function renderMobileTrending(){const host=$("gbmTrendingArticles"),count=$("gbmTrendingCount");if(!host)return;const rows=(approvedArticles||[]).slice(0,5);host.replaceChildren();rows.forEach(article=>{const view=articleView(article),card=document.createElement("article");card.className="gbm-article";if(view.image){const img=document.createElement("img");img.src=view.image;img.alt="";img.loading="lazy";img.onerror=()=>img.remove();card.append(img);}const body=document.createElement("div");body.className="gbm-article-body";const category=document.createElement("small");category.textContent=article.category||"Knowledge";const title=document.createElement("h3");title.textContent=article.title||"Untitled article";const excerpt=document.createElement("p");excerpt.textContent=(view.excerpt||view.plain||"Explore this topic in GyanBhoomi.").slice(0,115);const open=document.createElement("button");open.type="button";open.textContent="Read article →";open.addEventListener("click",()=>openArticle(article.id));body.append(category,title,excerpt,open);card.append(body);host.append(card);});if(count)count.textContent=rows.length+" articles";if(!rows.length)host.innerHTML='<p class="gbm-module-status">Published articles will appear here when the library loads.</p>';}
 function openArticle(id){
   const a = approvedArticles.find(x => String(x.id) === String(id));
   if (!a) return;
@@ -4124,6 +4156,20 @@ html[data-gb-palette="classic"]{color-scheme:light;--gb-bg:#f5f7f3;--gb-surface:
 }
 </style>
 
+<script id="gbm-homepage-mobile-widgets">
+(function(){
+ if(!window.matchMedia||!window.matchMedia("(max-width:760px)").matches)return;
+ const $=id=>document.getElementById(id),plain=value=>{const d=new DOMParser().parseFromString(String(value||""),"text/html");return (d.body.textContent||"").replace(/\s+/g," ").trim();};
+ let facts=[],expanded=false;
+ function drawFacts(){const host=$("gbmFactList"),more=$("gbmFactsMore"),count=$("gbmFactsCount");if(!host)return;host.replaceChildren();(expanded?facts:facts.slice(0,5)).forEach(item=>{const card=document.createElement("article");card.className="gbm-fact-item";const p=document.createElement("p");p.textContent=item.text;const small=document.createElement("small");small.textContent=item.source;card.append(p,small);host.append(card);});if(more){more.hidden=facts.length<=5;more.textContent=expanded?"Show less ↑":"More ("+facts.length+") ↓";}if(count)count.textContent=facts.length+" facts";}
+ function makeFacts(articles){const seen=new Set(),items=[];(articles||[]).forEach(article=>{const body=plain(article.content);(body.match(/[^.!?]{45,240}[.!?]/g)||[]).forEach(sentence=>{const text=sentence.replace(/\s+/g," ").trim(),key=text.toLowerCase();if(text.length<48||seen.has(key)||/copyright|references|contents|chapter\s+\d|figure\s+\d|table of contents/i.test(text))return;seen.add(key);items.push({text,source:(article.category||"Knowledge")+" · "+(article.title||"GyanBhoomi article")});});});if(items.length){const shift=Math.floor(Date.now()/86400000)%items.length;facts=items.slice(shift).concat(items.slice(0,shift));drawFacts();}else if($("gbmFactList"))$("gbmFactList").innerHTML='<p class="gbm-module-status">Facts will appear as the published article library loads.</p>';}
+ $("gbmFactsMore")?.addEventListener("click",()=>{expanded=!expanded;drawFacts();});
+ window.addEventListener("gb:homepage-articles-updated",event=>makeFacts(event.detail||[]));
+ const newsHost=$("gbmNewsPreview"),newsCount=$("gbmNewsCount");
+ if(newsHost){const feeds=["https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en","https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-IN&gl=IN&ceid=IN:en","https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-IN&gl=IN&ceid=IN:en","https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-IN&gl=IN&ceid=IN:en","https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=en-IN&gl=IN&ceid=IN:en"];Promise.all(feeds.map(url=>fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(url),{cache:"no-store"}).then(r=>r.json()).then(d=>d.status==="ok"&&Array.isArray(d.items)?d.items:[]).catch(()=>[]))).then(groups=>{const seen=new Set(),items=[];groups.forEach(group=>group.forEach(item=>{const key=String(item.title||"").toLowerCase();if(key&&!seen.has(key)){seen.add(key);items.push(item);}}));newsHost.replaceChildren();items.slice(0,5).forEach(item=>{const card=document.createElement("article");card.className="gbm-news-card";const image=item.thumbnail||(item.enclosure&&item.enclosure.link)||"";if(/^https?:\/\//i.test(image)){const img=document.createElement("img");img.src=image;img.alt="";img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>img.remove();card.append(img);}const copy=document.createElement("div");copy.className="gbm-news-copy";const source=document.createElement("small");source.textContent=plain(item.author||"World news");const title=document.createElement("h3");title.textContent=plain(item.title);const desc=document.createElement("p");desc.textContent=plain(item.description).slice(0,160);const link=document.createElement("a");link.href=item.link||"trending-headlines/";link.target="_blank";link.rel="noopener noreferrer";link.textContent="Read story ↗";copy.append(source,title,desc,link);card.append(copy);newsHost.append(card);});if(newsCount)newsCount.textContent=items.length+" stories";if(!items.length)newsHost.innerHTML='<p class="gbm-module-status">Headlines are temporarily unavailable. Open the full news page to retry.</p>';});}
+ const image=$("gbmPictureImage");if(image){const now=new Date(),date=[now.getUTCFullYear(),String(now.getUTCMonth()+1).padStart(2,"0"),String(now.getUTCDate()).padStart(2,"0")].join("/");fetch("https://en.wikipedia.org/api/rest_v1/feed/featured/"+date,{headers:{accept:"application/json"}}).then(r=>{if(!r.ok)throw Error("Image feed unavailable");return r.json();}).then(data=>{const src=data.image?.source||data.originalimage?.source||data.image?.url;if(!src)throw Error("No image");image.src=src;$("gbmPictureName").textContent=data.image?.title||data.title||"Picture of the Day";$("gbmPictureDescription").textContent=plain(data.image?.description?.text||data.description||"Today’s featured image.");$("gbmPictureLink").href=data.image?.description?.url||data.content_urls?.desktop?.page||"https://en.wikipedia.org/wiki/Main_Page";}).catch(()=>{$("gbmPictureName").textContent="Today’s picture is temporarily unavailable";$("gbmPictureDescription").textContent="Please revisit later for the daily featured image.";});}
+})();
+</script>
 </body>
  </html>`);
  printWindow.onload=()=>{
@@ -4603,6 +4649,7 @@ $("gbDrawerLogout").addEventListener("click",async()=>{
   alert("You have successfully logged out.");
 });
  $("gbHomeArticleLibrary")?.classList.add("hidden");loadArticles();
+if(window.matchMedia&&window.matchMedia("(max-width:760px)").matches)loadFullArticles();
 session();
 if(window.gbApplyLanguage)window.gbApplyLanguage();
 })();
@@ -4961,14 +5008,17 @@ if(window.gbApplyLanguage)window.gbApplyLanguage();
  }
 
  
-  // On This Day: show date-specific historical events with a local fallback.
+  // On This Day: load all date-specific history categories and show five first.
   (function initOnThisDay(){
-   const dateNode=document.getElementById("gbOnThisDayDate"),listNode=document.getElementById("gbHistoryEvents"),statusNode=document.getElementById("gbHistoryStatus");if(!dateNode||!listNode||!statusNode)return;
-   const now=new Date(),month=String(now.getMonth()+1).padStart(2,"0"),day=String(now.getDate()).padStart(2,"0");dateNode.textContent="📅 "+now.toLocaleDateString(undefined,{day:"numeric",month:"long"});
-   const fallback={"11-20":[{year:1945,text:"The Nuremberg trials of major Nazi war criminals began in Germany."},{year:1959,text:"The United Nations General Assembly adopted the Declaration of the Rights of the Child."}],"01-26":[{year:1950,text:"The Constitution of India came into effect, and India became a republic."}],"02-28":[{year:1928,text:"The Raman Effect was discovered by Indian physicist C. V. Raman; India observes National Science Day on this date."}],"03-08":[{year:1911,text:"International Women's Day was marked for the first time in several European countries."}],"04-22":[{year:1970,text:"The first Earth Day was observed in the United States."}],"05-05":[{year:1961,text:"Alan Shepard became the first American in space."}],"06-05":[{year:1972,text:"The United Nations Conference on the Human Environment opened in Stockholm."}],"07-20":[{year:1969,text:"Apollo 11 astronauts made the first crewed landing on the Moon."}],"08-15":[{year:1947,text:"India became independent from British rule."}],"10-24":[{year:1945,text:"The United Nations officially came into existence."}],"12-10":[{year:1948,text:"The United Nations General Assembly adopted the Universal Declaration of Human Rights."}]};
-   function render(events,source){listNode.replaceChildren();events.slice(0,4).forEach(event=>{const article=document.createElement("article");article.className="gb-history-event";const year=document.createElement("strong");year.className="gb-history-year";year.textContent=event.year||"History";const copy=document.createElement("p");copy.className="gb-history-copy";copy.textContent=event.text||"Historical event";article.append(year,copy);listNode.append(article);});statusNode.textContent=source;}
-   const local=fallback[month+"-"+day];if(local)render(local,"A curated historical highlight for this date.");
-   fetch("https://en.wikipedia.org/api/rest_v1/feed/onthisday/events/"+month+"/"+day,{headers:{accept:"application/json"}}).then(response=>{if(!response.ok)throw new Error("History feed unavailable");return response.json();}).then(data=>{const events=Array.isArray(data.events)?data.events.filter(item=>item.text&&item.year):[];if(!events.length)throw new Error("No events returned");render(events,"Historical events for this date · Source: Wikipedia On This Day.");}).catch(()=>{if(!local)render([{year:"Explore",text:"The history feed is temporarily unavailable. Please check again later."}],"Live history feed unavailable right now.");});
+   const dateNode=document.getElementById("gbOnThisDayDate"),listNode=document.getElementById("gbHistoryEvents"),statusNode=document.getElementById("gbHistoryStatus"),moreButton=document.getElementById("gbmHistoryMore");
+   if(!dateNode||!listNode||!statusNode)return;
+   const now=new Date(),month=String(now.getMonth()+1).padStart(2,"0"),day=String(now.getDate()).padStart(2,"0");
+   dateNode.textContent="📅 "+now.toLocaleDateString(undefined,{day:"numeric",month:"long"});
+   let allEvents=[],expanded=false;
+   const fallback={"01-26":[{year:1950,text:"The Constitution of India came into effect, and India became a republic."}],"02-28":[{year:1928,text:"The Raman Effect was discovered by Indian physicist C. V. Raman."}],"08-15":[{year:1947,text:"India became independent from British rule."}]};
+   function render(){listNode.replaceChildren();(expanded?allEvents:allEvents.slice(0,5)).forEach(event=>{const card=document.createElement("article");card.className="gb-history-event";if(event.image){const img=document.createElement("img");img.className="gb-history-image";img.src=event.image;img.alt="";img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>img.remove();card.append(img);}const details=document.createElement("div");details.className="gb-history-details";const year=document.createElement("strong");year.className="gb-history-year";year.textContent=String(event.year||"History");const copy=document.createElement("p");copy.className="gb-history-copy";copy.textContent=event.text||"Historical event";details.append(year,copy);card.append(details);listNode.append(card);});if(moreButton){moreButton.hidden=allEvents.length<=5;moreButton.textContent=expanded?"Show less ↑":"More events ("+allEvents.length+") ↓";}statusNode.textContent=allEvents.length+" historical entries available for this date · Events, births and deaths.";}
+   moreButton?.addEventListener("click",()=>{expanded=!expanded;render();});
+   fetch("https://en.wikipedia.org/api/rest_v1/feed/onthisday/all/"+month+"/"+day,{headers:{accept:"application/json"}}).then(r=>{if(!r.ok)throw Error("History feed unavailable");return r.json();}).then(data=>{const seen=new Set(),items=[];["events","births","deaths"].forEach(group=>(Array.isArray(data[group])?data[group]:[]).forEach(item=>{const key=String(item.year)+"|"+String(item.text||"");if(!item.text||!item.year||seen.has(key))return;seen.add(key);const page=Array.isArray(item.pages)?item.pages.find(p=>p.thumbnail&&p.thumbnail.source)||item.pages[0]:null;items.push({year:item.year,text:item.text,image:page&&page.thumbnail?page.thumbnail.source:""});}));if(!items.length)throw Error("No history entries");allEvents=items;render();}).catch(()=>{allEvents=fallback[month+"-"+day]||[{year:"",text:"The historical feed is temporarily unavailable. Please try again later.",image:""}];render();statusNode.textContent="Live history feed unavailable; showing available local highlights.";});
   })();
 // Search articles plus registered section providers (dictionary, Quiz Arena, World Knowledge and future modules).
  globalInput?.addEventListener("input",showLiveHomepageResults);
