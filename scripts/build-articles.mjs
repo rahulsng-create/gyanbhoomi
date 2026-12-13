@@ -1466,10 +1466,7 @@ async function addPublicHtmlPages(directory, relative = "") {
     if (child.isDirectory()) { await addPublicHtmlPages(absolute, rel); continue; }
     if (!child.isFile() || !/\.html?$/i.test(child.name) || /^404\.html?$/i.test(child.name)) continue;
     const normalized = rel.split(path.sep).join("/");
-    const url = normalized.toLowerCase() === "index.html" ? `${SITE_URL}/`
-      : normalized.toLowerCase().endsWith("/index.html")
-        ? `${SITE_URL}/${normalized.slice(0, -"index.html".length)}`
-        : `${SITE_URL}/${normalized}`;
+    const url = `${SITE_URL}/${normalized}`;
 
     let html = await fs.readFile(absolute, "utf8");
     const headClose = html.search(/<\/head\s*>/i);
