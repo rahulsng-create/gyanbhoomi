@@ -951,6 +951,21 @@ body.gb-night .meta,body.gb-night footer{color:#b3c8bd}
  .body :is(.gb-fact-grid,.gb-stats-grid,.gb-stat-grid,.quick-facts,.key-facts,.fact-grid,.stats-grid){grid-template-columns:1fr}
 }
 
+
+/* Biography profile and career record panels: consistent emerald/gold treatment. */
+.gb-article-layout .body .gb-biography-dashboard{margin:28px 0;padding:clamp(16px,3vw,26px);border:1px solid #b99655;border-radius:18px;background:linear-gradient(145deg,#103b35,#092a2b);box-shadow:0 12px 30px rgba(0,0,0,.16)}
+.gb-article-layout .body .gb-biography-dashboard>h2{margin:0 0 8px;color:#f1d38d;font-family:Georgia,serif}
+.gb-article-layout .body .gb-biography-dashboard>h3{margin:22px 0 10px;color:#e9c77f}
+.gb-article-layout .body .gb-biography-dashboard .gb-section-intro,.gb-article-layout .body .gb-biography-dashboard .gb-data-note{color:#c3d8ce;font-size:.9rem}
+.gb-article-layout .body .gb-biography-dashboard .gb-stat-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.gb-article-layout .body .gb-biography-dashboard .gb-stat-card{padding:16px 12px;border-color:#8d7546;background:rgba(5,27,27,.72);text-align:center}
+.gb-article-layout .body .gb-biography-dashboard .gb-stat-card strong{font-size:clamp(1.15rem,2.4vw,1.65rem);color:#f5d58d}
+.gb-article-layout .body .gb-biography-dashboard .gb-table-wrap{max-width:100%;overflow-x:auto;border:1px solid #47776c;border-radius:10px}
+.gb-article-layout .body .gb-biography-dashboard table{width:100%;min-width:680px;margin:0;border-collapse:collapse}
+.gb-article-layout .body .gb-biography-dashboard th{background:#17483f;color:#f4d58e}
+.gb-article-layout .body .gb-biography-dashboard td,.gb-article-layout .body .gb-biography-dashboard th{padding:11px 12px;border:1px solid #47776c}
+.gb-article-layout .body .gb-biography-dashboard li{margin:7px 0}
+@media(max-width:700px){.gb-article-layout .body .gb-biography-dashboard .gb-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gb-article-layout .body .gb-biography-dashboard{padding:15px}}
 </style>
 <link rel="stylesheet" href="${SITE_URL}/assets/gb-responsive-experience.css?v=1">
 </head>
