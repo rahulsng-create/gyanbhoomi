@@ -3224,7 +3224,7 @@ function articleView(a){
  let cached=articleViewCache.get(a);
  if(cached)return cached;
  const plain=articlePlainText(a.content);
- cached={plain,searchText:[a.title,a.author_name,a.category,plain].map(v=>String(v||"").toLocaleLowerCase()).join(" "),image:articleImage(a.content),excerpt:plain.slice(0,190)};
+ cached={plain,categories:String(a.category||"Other").split(/[•|,;]/).map(v=>v.trim()).filter(Boolean),searchText:[a.title,a.author_name,a.category,plain].map(v=>String(v||"").toLocaleLowerCase()).join(" "),image:articleImage(a.content),excerpt:plain.slice(0,190)};
  articleViewCache.set(a,cached);
  return cached;
 }
@@ -3254,7 +3254,7 @@ function articleView(a){
    try{
     const {data,error}=await db.from("articles")
      .select("id,title,author_name,category,content,created_at")
-     .eq("status","approved").order("created_at",{ascending:false}).limit(1);
+     .eq("status","approved").order("created_at",{ascending:false}).limit(6);
     if(error)throw error;
     if(!gbFullArticlesLoaded){approvedArticles=data||[];gbArticlesHasMore=(data||[]).length===6;}
     gbArticlesLoaded=true;
@@ -3363,7 +3363,7 @@ function renderArticles(){
   if(pending){pending.classList.remove("hidden");pending.innerHTML='<div class="gb-global-empty">Searching published articles…</div>';}
   return;
  }
- const found=approvedArticles.filter(a=>(!selectedCategory||a.category===selectedCategory)&&articleView(a).searchText.includes(term));
+ const found=approvedArticles.filter(a=>(!selectedCategory||articleView(a).categories.some(c=>c.toLocaleLowerCase()===selectedCategory.toLocaleLowerCase()))&&articleView(a).searchText.includes(term));
  $("searchCount").textContent=term?`${found.length} ${gbText("results")} “${$("searchInput").value.trim()}”`:`${found.length} ${gbText("publishedCount")}`;
  const featured=$("featuredArea");
  renderMobileTrending();
