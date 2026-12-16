@@ -3406,7 +3406,7 @@ function openArticle(id){
     .slice(0, 70) || "article";
 
   const slug = `${slugify(a.title)}-${slugify(a.id)}`;
-  window.location.href = `https://rahulsng-create.github.io/gyanbhoomi/articles/${slug}/index.html`;
+  window.location.href = `https://rahulsng-create.github.io/gyanbhoomi/article.html?id=${encodeURIComponent(a.id)}`;
 }
 
 function showAskLibraryFallback(question,status,results){
@@ -3465,7 +3465,7 @@ async function askGyanBhoomi(){
   title:String(a.title||"").slice(0,180),
   category:String(a.category||"Knowledge").slice(0,80),
   excerpt:articlePlainText(a.content).slice(0,2200),
-  url:"https://rahulsng-create.github.io/gyanbhoomi/articles/"+slugifySource(a.title)+"-"+slugifySource(a.id)+"/index.html",
+  url:"https://rahulsng-create.github.io/gyanbhoomi/article.html?id="+encodeURIComponent(a.id),
   type:"GyanBhoomi article"
  }));
 
