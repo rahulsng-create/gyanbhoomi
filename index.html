@@ -2509,6 +2509,7 @@ main #ask #askResults{
 <a class="category-tile" href="/gyanbhoomi/category.html?category=Environment"><span>🌍</span><b>Environment</b></a>
 <a class="category-tile" href="/gyanbhoomi/category.html?category=Civics%20%26%20Constitution"><span>⚖️</span><b>Civics & Constitution</b></a>
 <a class="category-tile" href="/gyanbhoomi/category.html?category=Economics%20%26%20Finance"><span>📈</span><b>Economics & Finance</b></a>
+<a class="category-tile" href="/gyanbhoomi/category.html?category=World%20Affairs"><span>🌐</span><b>World Affairs</b></a>
 <a class="category-tile" href="./biography/"><span>👤</span><b>Biography</b></a>
 <a class="category-tile" href="/gyanbhoomi/category.html?category=Other"><span>✨</span><b>Other</b></a>
 </div></section>
@@ -2528,7 +2529,7 @@ main #ask #askResults{
 </section>
 <div id="gbHomeArticleLibrary" class="hidden" aria-hidden="true">
  <input id="searchInput" type="search" tabindex="-1">
- <select id="categoryFilter" tabindex="-1"><option value="">All categories</option><option>Science</option><option>Technology</option><option>History</option><option>Education</option><option>Health & Lifestyle</option><option>Arts & Culture</option><option>Environment</option><option>Civics & Constitution</option><option>Economics & Finance</option><option>Other</option></select>
+ <select id="categoryFilter" tabindex="-1"><option value="">All categories</option><option>Science</option><option>Technology</option><option>History</option><option>Education</option><option>Health & Lifestyle</option><option>Arts & Culture</option><option>Environment</option><option>Civics & Constitution</option><option>Economics & Finance</option><option>World Affairs</option><option>Other</option></select>
  <p id="searchCount"></p><div id="articles"></div><button id="loadMoreArticles" type="button" hidden>Load more</button>
 </div>
 </section>
@@ -3198,7 +3199,7 @@ $("content").addEventListener("input",()=>{if(importedArticleHTML){importedArtic
 
 document.querySelectorAll("#gbMenuPanel button[data-tab]").forEach(b=>b.onclick=()=>{if(b.dataset.tab==="admin"){db.auth.getSession().then(({data})=>{if(!isAuthorizedAdmin(data?.session?.user)){setAdminVisibility(false);alert("Admin access is restricted.");return;}});if($("adminMenuButton").classList.contains("hidden"))return;}document.querySelectorAll("#gbMenuPanel button[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab));if(b.dataset.tab==="library")loadFullArticles();if(b.dataset.tab==="dictionary")loadDictionaryExplorer()});
 function categoryIcon(category){
- const icons={"Science":"🔬","Technology":"💻","History":"🏛️","Education":"📚","Health & Lifestyle":"🌿","Arts & Culture":"🎨","Environment":"🌍","Civics & Constitution":"⚖️","Economics & Finance":"📈","Other":"✨"};
+ const icons={"Science":"🔬","Technology":"💻","History":"🏛️","Education":"📚","Health & Lifestyle":"🌿","Arts & Culture":"🎨","Environment":"🌍","Civics & Constitution":"⚖️","Economics & Finance":"📈","World Affairs":"🌐","Other":"✨"};
  return icons[category]||"📖";
 }
 function articleImage(value){
