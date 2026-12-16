@@ -200,3 +200,5 @@ jobs:
 # Deployment refresh: rebuild approved article pages after the History of India expansion.
 
 # Deployment refresh: publish the expanded illustrated History of India city and event atlas.
+
+# Deployment refresh: publish newly approved Quantum Computing article from the current Supabase snapshot.
