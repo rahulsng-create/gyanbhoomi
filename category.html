@@ -45,11 +45,11 @@ if(!window.supabase||typeof window.supabase.createClient!=="function"){document.
 </script>
 <script>
 (()=>{
-const categories=["Science","Technology","History","Education","Health & Lifestyle","Arts & Culture","Environment","Civics & Constitution","Economics & Finance","Other"];
+const categories=["Science","Technology","History","Education","Health & Lifestyle","Arts & Culture","Environment","Civics & Constitution","Economics & Finance","World Affairs","Other"];
 const category=new URLSearchParams(location.search).get("category");
 const title=document.getElementById("categoryTitle"),desc=document.getElementById("categoryDescription"),status=document.getElementById("status"),box=document.getElementById("articles"),more=document.getElementById("loadMore");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const icons={"Science":"🔬","Technology":"💻","History":"🏛️","Education":"📚","Health & Lifestyle":"🌿","Arts & Culture":"🎨","Environment":"🌍","Civics & Constitution":"⚖️","Economics & Finance":"📈","Other":"✨"};
+const icons={"Science":"🔬","Technology":"💻","History":"🏛️","Education":"📚","Health & Lifestyle":"🌿","Arts & Culture":"🎨","Environment":"🌍","Civics & Constitution":"⚖️","Economics & Finance":"📈","World Affairs":"🌐","Other":"✨"};
 if(!categories.includes(category)){title.textContent="Category not found";desc.textContent="Choose a section from the GyanBhoomi Knowledge Library.";status.textContent="Please return to the Knowledge Library and select a category.";return;}
 title.textContent=category;desc.textContent="Browse published "+category+" articles. Newest articles appear first.";document.title=category+" | GyanBhoomi";
 let offset=0,loading=false,hasMore=false;
