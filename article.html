@@ -44,19 +44,20 @@ try{
  document.getElementById("category").textContent=data.category||"KNOWLEDGE";
  document.getElementById("byline").textContent="By "+(data.author_name||"GyanBhoomi Editorial Team")+" · "+(data.created_at?new Date(data.created_at).toLocaleDateString():"");
  const host=document.getElementById("content");host.innerHTML=html;
- // Keep the article's printed chapter list separate from the automatically generated side navigation.
+ // Normalize manually numbered Explore lists: the OL supplies numbering, so remove
+ // any number already typed into each list item. Walk nested markup safely.
  const exploreHeadings=[...host.querySelectorAll("h2,h3")].filter(h=>(h.textContent||"").trim().toLowerCase()==="explore this article");
  exploreHeadings.forEach(h=>{
    const list=h.nextElementSibling;
    if(list && (list.tagName==="OL"||list.tagName==="UL")){
      list.classList.add("gb-explore-list");
      list.querySelectorAll("li").forEach(li=>{
-       li.childNodes.forEach(node=>{
-         if(node.nodeType===Node.TEXT_NODE) node.textContent=node.textContent.replace(/^\s*\\d+\s*[.)、:-]\s*/,"");
-       });
-       const first=li.firstChild;
-       if(first && first.nodeType===Node.ELEMENT_NODE && first.tagName==="STRONG"){
-         first.textContent=first.textContent.replace(/^\s*\\d+\s*[.)、:-]\s*/,"");
+       const walker=document.createTreeWalker(li,NodeFilter.SHOW_TEXT);
+       let node;
+       while((node=walker.nextNode())){
+         if(!node.nodeValue.trim()) continue;
+         node.nodeValue=node.nodeValue.replace(/^\\s*\\d+\\s*[.)、:-]\\s*/,"");
+         break;
        }
      });
    }
