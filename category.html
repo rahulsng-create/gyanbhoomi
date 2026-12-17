@@ -26,6 +26,30 @@ main{width:min(1050px,calc(100% - 32px));margin:30px auto 56px}
 .empty{padding:28px;text-align:center;border:1px solid var(--line);border-radius:18px;color:var(--muted);background:#103936}
 footer{text-align:center;color:#9dbab0;border-top:1px solid #b8955933;padding:24px;font-size:13px}
 @media(max-width:680px){main{width:calc(100% - 28px);margin:20px auto 40px}.hero{min-height:300px;border-radius:19px}.hero-inner{min-height:300px;padding:25px 13px}.hero-copy{padding:22px 10px;border-radius:17px}.hero-collage{grid-template-columns:repeat(2,1fr);grid-template-rows:1fr 1fr}.hero-collage img:nth-child(1){grid-column:1;grid-row:1}.hero-collage img:nth-child(2){grid-column:2;grid-row:1}.hero-collage img:nth-child(3){grid-column:1;grid-row:2}.hero-collage img:nth-child(4){grid-column:2;grid-row:2}.hero-collage:after{background:linear-gradient(90deg,#062b2ad0,#0b4944b8 50%,#062b2ad0),linear-gradient(0deg,#062b2a55,#062b2a55)}.hero h1{font-size:clamp(31px,9vw,42px)}.hero p{font-size:15px}.grid{grid-template-columns:1fr;gap:15px}.cover{height:190px}.content h2{font-size:20px}}
+/* Category page visual refinement */
+main{width:min(1160px,calc(100% - 40px));margin:28px auto 60px}
+.hero{min-height:360px;border-radius:24px;background:#0b3935}
+.hero-inner{min-height:360px;padding:42px 6%;display:flex;align-items:center;justify-content:center}
+.hero-copy{width:min(900px,100%);max-width:900px;padding:28px 34px;background:linear-gradient(90deg,#073b36e8,#0b4943d9 48%,#073b36e8);border:1px solid #d5b76c55;border-radius:18px;box-shadow:0 12px 40px #001d1b55}
+.hero h1{font-size:clamp(38px,5vw,62px);letter-spacing:-.6px}
+.hero p{max-width:760px}
+.hero-collage{inset:0;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr)!important;gap:0!important;height:100%;opacity:1}
+.hero-collage img,.hero-collage .hero-tile{position:relative;display:block!important;grid-row:1!important;grid-column:auto!important;width:100%!important;height:100%!important;min-width:0;min-height:0;object-fit:cover;object-position:center;border:0!important;border-radius:0!important;box-shadow:none!important;filter:saturate(.88) brightness(.82)}
+.hero-collage:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#062d2bd9 0%,#0a4039a8 18%,#0a40399c 50%,#0a4039a8 82%,#062d2bd9 100%),linear-gradient(0deg,#062d2b55,#062d2b22 45%,#062d2b55);pointer-events:none}
+.status{margin:22px 2px 16px;font-size:14px;color:#c4d8cf}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.card{display:flex;flex-direction:column;min-width:0;border:1px solid #47776c;border-radius:18px;background:linear-gradient(155deg,#123d39,#0b2d30);box-shadow:0 10px 26px #0002;transition:transform .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-3px);border-color:#b89559}
+.cover{width:100%;height:clamp(190px,24vw,270px);object-fit:cover;display:block;background:#0b282d}
+.content{display:flex;flex:1;flex-direction:column;padding:19px 20px 20px}
+.meta{color:#d7bd7e;font-size:11px;font-weight:750;letter-spacing:.5px;line-height:1.5;text-transform:uppercase}
+.content h2{font-family:Georgia,serif;font-size:clamp(19px,2vw,23px);line-height:1.28;margin:9px 0;color:#f2d38c}
+.author{font-size:12px;color:#bfd3cc}
+.excerpt{font-size:14px;line-height:1.65;color:#c9d9d2;margin:13px 0 18px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.read{align-self:flex-start;margin-top:auto;display:inline-flex;padding:11px 17px;border-radius:11px;background:#e9bd62;color:#17382e;font-weight:800;text-decoration:none;box-shadow:0 4px 12px #0002}
+.read:hover{background:#f3d18b}
+@media(max-width:860px){main{width:calc(100% - 28px);margin:20px auto 42px}.grid{grid-template-columns:1fr;gap:16px}.hero{min-height:310px;border-radius:19px}.hero-inner{min-height:310px;padding:24px 14px}.hero-copy{padding:23px 16px}.hero h1{font-size:clamp(34px,8vw,46px)}.hero p{font-size:15px}.hero-collage{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important}.hero-collage img,.hero-collage .hero-tile{grid-row:auto!important;grid-column:auto!important}.cover{height:220px}.content{padding:17px}.content h2{font-size:21px}}
+@media(max-width:420px){.hero{min-height:285px}.hero-inner{min-height:285px}.hero-copy{padding:20px 12px}.hero h1{font-size:34px}.cover{height:190px}}
 </style>
 </head>
 <body>
@@ -52,11 +76,11 @@ const icons={"Science":"🔬","Technology":"💻","History":"🏛️","Education
 if(!categories.includes(category)){title.textContent="Category not found";desc.textContent="Choose a section from the GyanBhoomi Knowledge Library.";status.textContent="Please return to the Knowledge Library and select a category.";return;}
 title.textContent=category;desc.textContent="Browse published "+category+" articles. Newest articles appear first.";document.title=category+" | GyanBhoomi";
 let offset=0,loading=false,hasMore=false;
-const plain=raw=>{const s=String(raw||"");if(s.startsWith("GBHTML1:")){const d=new DOMParser().parseFromString(s.slice(8),"text/html");return(d.body.textContent||"").replace(/\s+/g," ").trim();}return s.replace(/\s+/g," ").trim();};
+const plain=raw=>{const s=String(raw||"");if(s.startsWith("GBHTML1:")){const d=new DOMParser().parseFromString(s.slice(8),"text/html");const nodes=[...d.querySelectorAll("p")].filter(p=>!p.closest("nav,aside,header,footer,.toc,.explore,.quick-facts,.gb-facts")&&!p.closest("figure")&&(p.textContent||"").trim().length>45);const text=(nodes[0]?.textContent||d.body.textContent||"").replace(/\s+/g," ").trim();return text.replace(/^(?:GyanBhoomi|जी|Contents|Explore this article)\s*/i,"").trim();}return s.replace(/\s+/g," ").trim();};
 const image=raw=>{const s=String(raw||"");if(!s.startsWith("GBHTML1:"))return "";const d=new DOMParser().parseFromString(s.slice(8),"text/html");return d.querySelector('img[src^="data:image/"],img[src^="https://"]')?.getAttribute("src")||"";};
 function paintHeroCollage(rows){const collage=document.getElementById("heroCollage");if(!collage)return;const seen=new Set(),urls=[];for(const row of rows){const src=image(row.content);if(src&&!seen.has(src)){seen.add(src);urls.push(src);}if(urls.length===4)break;}const fallback=icons[category]||"📚";collage.innerHTML=urls.map((src,i)=>'<img src="'+esc(src)+'" alt="" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'>').join("");while(collage.children.length<4)collage.insertAdjacentHTML("beforeend",'<div class="hero-tile" aria-hidden="true">'+fallback+'</div>');}
 const slug=v=>String(v||"article").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,70)||"article";
-function card(a){const p=plain(a.content),img=image(a.content),url="./article.html?id="+encodeURIComponent(a.id);return '<article class="card">'+(img?'<img class="cover" src="'+esc(img)+'" alt="" loading="lazy">':'<div class="cover-placeholder">'+(icons[a.category]||"📖")+'</div>')+'<div class="content"><div class="meta">'+esc(a.category)+' · '+(a.created_at?new Date(a.created_at).toLocaleDateString():"")+'</div><h2>'+esc(a.title)+'</h2><div class="author">By: '+esc(a.author_name||"GyanBhoomi")+'</div><p class="excerpt">'+esc(p.slice(0,190))+(p.length>190?"…":"")+'</p><a class="read" href="'+url+'">Read article →</a></div></article>';}
+function card(a){const p=plain(a.content),img=image(a.content),url="./article.html?id="+encodeURIComponent(a.id),primary=String(a.category||category).split(/[•|,;]/)[0].trim();return '<article class="card">'+(img?'<img class="cover" src="'+esc(img)+'" alt="" loading="lazy">':'<div class="cover-placeholder">'+(icons[primary]||"📖")+'</div>')+'<div class="content"><div class="meta">'+esc(primary)+' · '+(a.created_at?new Date(a.created_at).toLocaleDateString():"")+'</div><h2>'+esc(a.title)+'</h2><div class="author">By '+esc(a.author_name||"GyanBhoomi Editorial Team")+'</div><p class="excerpt">'+esc(p.slice(0,230))+(p.length>230?"…":"")+'</p><a class="read" href="'+url+'">Read article →</a></div></article>';}
 async function load(reset=false){if(loading)return;if(reset){offset=0;box.innerHTML="";status.textContent="Loading articles…";}loading=true;more.disabled=true;more.textContent="Loading…";
 try{const db=window.gyanBhoomiDB||(window.supabase?.createClient("https://opqgrhfweyppcxvzkttp.supabase.co","sb_publishable_M6SPrnOO7UFsBgG7qjlYHQ_d1tA1YAn",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}));if(!db)throw new Error("Article service is unavailable. Please refresh.");
 const {data,error}=await db.from("articles").select("id,title,author_name,category,content,created_at").eq("status","approved").ilike("category","%"+category+"%").order("created_at",{ascending:false}).range(offset,offset+5);if(error)throw error;
