@@ -52,11 +52,11 @@ try{
      list.classList.add("gb-explore-list");
      list.querySelectorAll("li").forEach(li=>{
        li.childNodes.forEach(node=>{
-         if(node.nodeType===Node.TEXT_NODE) node.textContent=node.textContent.replace(/^\\s*\\d+\\s*[.)、:-]\\s*/,"");
+         if(node.nodeType===Node.TEXT_NODE) node.textContent=node.textContent.replace(/^\s*\\d+\s*[.)、:-]\s*/,"");
        });
        const first=li.firstChild;
        if(first && first.nodeType===Node.ELEMENT_NODE && first.tagName==="STRONG"){
-         first.textContent=first.textContent.replace(/^\\s*\\d+\\s*[.)、:-]\\s*/,"");
+         first.textContent=first.textContent.replace(/^\s*\\d+\s*[.)、:-]\s*/,"");
        }
      });
    }
