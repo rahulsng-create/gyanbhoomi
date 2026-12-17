@@ -71,6 +71,13 @@ try{
  const used=new Set();
  const links=headings.map(h=>{let base=(h.textContent||"section").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"section",slug=base,n=2;while(used.has(slug))slug=base+"-"+n++;used.add(slug);h.id=slug;return '<a href="#'+slug+'" data-target="'+slug+'">'+(h.tagName==="H3"?"— ":"")+h.textContent+'</a>';}).join("");
  document.getElementById("tocDesktop").innerHTML=links;document.getElementById("tocMobile").innerHTML=links;
+ // The generated TOC above is the single navigation source. Remove the
+ // article-authored "Explore this article" heading and list to prevent duplication.
+ exploreHeadings.forEach(h=>{
+   const list=h.nextElementSibling;
+   h.remove();
+   if(list && (list.tagName==="OL"||list.tagName==="UL")) list.remove();
+ });
  const first=host.querySelector("h2");if(first)first.scrollIntoView({block:"start",behavior:"instant"});
  document.getElementById("tocDesktop").addEventListener("click",e=>{const a=e.target.closest("a[data-target]");if(a){e.preventDefault();document.getElementById(a.dataset.target)?.scrollIntoView({behavior:"smooth"});}});
  document.getElementById("tocMobile").addEventListener("click",e=>{const a=e.target.closest("a[data-target]");if(a){e.preventDefault();document.getElementById(a.dataset.target)?.scrollIntoView({behavior:"smooth"});a.closest("details").open=false;}});
