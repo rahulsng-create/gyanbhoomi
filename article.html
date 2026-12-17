@@ -56,7 +56,7 @@ try{
        let node;
        while((node=walker.nextNode())){
          if(!node.nodeValue.trim()) continue;
-         node.nodeValue=node.nodeValue.replace(/^\\s*\\d+\\s*[.)、:-]\\s*/,"");
+         node.nodeValue=node.nodeValue.replace(/^[ \t\r\n]*[0-9]+[.)、:-][ \t\r\n]*/,"");
          break;
        }
      });
