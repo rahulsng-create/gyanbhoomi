@@ -27,12 +27,27 @@ main{width:min(1240px,calc(100% - 32px));margin:22px auto 60px}.back{display:inl
 </head>
 <body>
 <header><a class="brand" href="./"><span class="mark">ज्ञ</span><span><strong>GyanBhoomi</strong><small>THE KNOWLEDGE LIBRARY</small></span></a></header>
-<main><a class="back" href="./">← Back to Knowledge Library</a><div id="status" class="status">Loading article…</div><div id="layout" class="layout" hidden><aside class="toc"><h2>Contents</h2><nav id="tocDesktop"></nav></aside><section class="main-column"><details class="mobile-toc"><summary>☰ Article contents</summary><nav id="tocMobile"></nav></details><article class="article"><div class="eyebrow" id="category"></div><h1 id="title"></h1><div class="byline" id="byline"></div><div class="content" id="content"></div></article></section></div></main>
+<main><a class="back" id="sectionBack" href="./category.html?category=Science">← Back to Science</a><div id="status" class="status">Loading article…</div><div id="layout" class="layout" hidden><aside class="toc"><h2>Contents</h2><nav id="tocDesktop"></nav></aside><section class="main-column"><details class="mobile-toc"><summary>☰ Article contents</summary><nav id="tocMobile"></nav></details><article class="article"><div class="eyebrow" id="category"></div><h1 id="title"></h1><div class="byline" id="byline"></div><div class="content" id="content"></div></article></section></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 (async()=>{
 const status=document.getElementById("status"),layout=document.getElementById("layout");
 const params=new URLSearchParams(location.search),id=params.get("id");
+ const backLink=document.getElementById("sectionBack");
+ const siteRoot=location.pathname.slice(0,location.pathname.lastIndexOf("/")+1);
+ const safeRef=(()=>{try{const u=new URL(document.referrer);return u.origin===location.origin&&u.pathname.startsWith(siteRoot)?u:null;}catch(_){return null;}})();
+ const categoryName=value=>String(value||"").split(/[•|,;]/)[0].trim();
+ const sectionFromPath=u=>{
+   if(!u)return null;
+   const path=u.pathname.toLowerCase();
+   if(path.endsWith("/category.html"))return {href:u.href,label:(u.searchParams.get("category")||"Knowledge Library").trim()};
+   if(path.includes("/world-knowledge/"))return {href:u.href,label:"World Knowledge"};
+   if(path.includes("/biography/"))return {href:u.href,label:"Biographies"};
+   return null;
+ };
+ const previousSection=sectionFromPath(safeRef);
+ if(previousSection){backLink.href=previousSection.href;backLink.textContent="← Back to "+previousSection.label;}
+
 if(!id){status.textContent="This article link is missing its article ID. Return to the Knowledge Library and open the article again.";return;}
 try{
  const db=window.supabase.createClient("https://opqgrhfweyppcxvzkttp.supabase.co","sb_publishable_M6SPrnOO7UFsBgG7qjlYHQ_d1tA1YAn");
@@ -42,6 +57,12 @@ try{
  document.title=data.title+" | GyanBhoomi";
  document.getElementById("title").textContent=data.title||"Untitled article";
  document.getElementById("category").textContent=data.category||"KNOWLEDGE";
+ if(!previousSection){
+   const primaryCategory=categoryName(data.category);
+   const allowed=["Science","Technology","History","Education","Health & Lifestyle","Arts & Culture","Environment","Civics & Constitution","Economics & Finance","World Affairs","Other"];
+   if(allowed.includes(primaryCategory)){backLink.href="./category.html?category="+encodeURIComponent(primaryCategory);backLink.textContent="← Back to "+primaryCategory;}
+   else{backLink.href="./";backLink.textContent="← Back to Knowledge Library";}
+ }
  document.getElementById("byline").textContent="By "+(data.author_name||"GyanBhoomi Editorial Team")+" · "+(data.created_at?new Date(data.created_at).toLocaleDateString():"");
  const host=document.getElementById("content");host.innerHTML=html;
  // Normalize manually numbered Explore lists: the OL supplies numbering, so remove
