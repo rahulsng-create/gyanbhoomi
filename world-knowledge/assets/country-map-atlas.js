@@ -1,10 +1,10 @@
 (()=>{'use strict';
 const cfg={
- india:{name:'India',view:[22.8,79.0],zoom:4},
- pakistan:{name:'Pakistan',view:[29.5,69.5],zoom:5},
- russia:{name:'Russia',view:[61,95],zoom:3},
- 'united-states':{name:'United States',view:[39,-98],zoom:4},
- 'north-korea':{name:'North Korea',view:[40.1,127.2],zoom:7}
+ india:{name:'India',iso:'IN',view:[22.8,79.0],zoom:4},
+ pakistan:{name:'Pakistan',iso:'PK',view:[29.5,69.5],zoom:5},
+ russia:{name:'Russia',iso:'RU',view:[61,95],zoom:3},
+ 'united-states':{name:'United States',iso:'US',view:[39,-98],zoom:4},
+ 'north-korea':{name:'North Korea',iso:'KP',view:[40.1,127.2],zoom:7}
 };
 const slug=location.pathname.split('/').filter(Boolean).slice(-1)[0];
 const country=cfg[slug];if(!country)return;
@@ -36,7 +36,7 @@ section.innerHTML=`<div class="gb-map-head"><div><span class="gb-map-kicker">INT
 <aside class="gb-map-side"><strong id="gb-map-theme-title">States & administrative boundaries</strong><ul id="gb-map-theme-info"><li>National outline and regional boundaries</li><li>Zoom and pan to explore the country</li><li>Use the layer buttons to switch map themes</li></ul><div class="gb-map-legend">Map data: OpenStreetMap contributors. Satellite and terrain imagery are provided by their respective tile providers. Boundaries are illustrative and may not represent disputed claims.</div></aside></div>`;
 const facts=document.querySelector('.facts');if(facts)facts.insertAdjacentElement('afterend',section);else (document.querySelector('main')||document.body).prepend(section);
 const themes={
- states:{title:'States & administrative boundaries',desc:['National outline and administrative divisions','State/province boundary lines where mapped','Boundaries are for geographic reference, not legal determination'],query:'relation["boundary"="administrative"]["admin_level"~"4|5"];'},
+ states:{title:'States & administrative boundaries',desc:['National outline and administrative divisions','State/province boundary lines where mapped','Boundaries are for geographic reference, not legal determination'],query:'way["boundary"="administrative"]["admin_level"="4"];'},
  roads:{title:'Roads & transport networks',desc:['Major roads and selected connecting routes','Primary, secondary and tertiary road classes','Not a live traffic or navigation service'],query:'way["highway"~"motorway|trunk|primary|secondary|tertiary"];'},
  rivers:{title:'Rivers & waterways',desc:['Mapped rivers, streams and canals','Major waterway networks and drainage corridors','Not a hydrological survey or flood map'],query:'way["waterway"~"river|canal|stream"];'},
  forests:{title:'Forests & green cover',desc:['Mapped forest land and natural woodland','Selected green-cover polygons','Not a real-time forest-loss or land-cover assessment'],query:'way["landuse"="forest"];way["natural"="wood"];'},
@@ -50,9 +50,9 @@ const bases={
  terrain:L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap contributors · OpenTopoMap'}),
  satellite:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Tiles © Esri'})
 };let active=bases.streets.addTo(map),overlay=null,activeTheme='states';
-const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+const endpoints=['https://overpass.kumi.systems/api/interpreter','https://overpass-api.de/api/interpreter'];
 const cache=new Map();
-async function fetchFeatures(theme){if(cache.has(theme))return cache.get(theme);const spec=themes[theme];const q='[out:json][timeout:35];area["name"="'+country.name+'"]["boundary"="administrative"]["admin_level"="2"]->.countryArea;('+spec.query.replaceAll(';','(area.countryArea);')+');out geom;';let last;for(const endpoint of endpoints){try{const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(q)});if(!res.ok)throw Error('Map data server returned '+res.status);const json=await res.json();const result=json.elements||[];cache.set(theme,result);return result;}catch(e){last=e;}}throw last||Error('Map data unavailable');}
+async function fetchFeatures(theme){if(cache.has(theme))return cache.get(theme);const spec=themes[theme];const selectors=spec.query.replace(/;$/,'').split(';').map(x=>x+'(area.countryArea);').join('');const q='[out:json][timeout:25];area["ISO3166-1"="'+country.iso+'"]["admin_level"="2"]->.countryArea;('+selectors+');out geom;';let last;for(const endpoint of endpoints){try{const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(q)});if(!res.ok)throw Error('Map data server returned '+res.status);const json=await res.json();const result=json.elements||[];cache.set(theme,result);return result;}catch(e){last=e;}}throw last||Error('Map data unavailable');}
 function toLayer(elements,theme){const group=L.featureGroup();let count=0;for(const el of elements){if(!el.geometry||el.geometry.length<2)continue;const coords=el.geometry.map(p=>[p.lat,p.lon]);let layer;if(theme==='states'){layer=L.polyline(coords,{color:'#b17b2b',weight:2,opacity:.8});}else if(theme==='roads'){layer=L.polyline(coords,{color:el.tags?.highway==='motorway'?'#b54b36':'#d28b35',weight:el.tags?.highway==='motorway'?3:2,opacity:.85});}else if(theme==='rivers'){layer=L.polyline(coords,{color:'#2389bd',weight:el.tags?.waterway==='river'?3:2,opacity:.85});}else{layer=L.polygon(coords,{color:'#39764c',weight:1,fillColor:'#6d9b63',fillOpacity:.35});}if(layer){layer.bindTooltip((el.tags?.name||el.tags?.ref||themes[theme].title)+'');group.addLayer(layer);count++;}}return{group,count};}
 async function setTheme(theme){activeTheme=theme;const spec=themes[theme];title.textContent=spec.title;info.innerHTML=spec.desc.map(x=>'<li>'+x+'</li>').join('');section.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===theme)));if(overlay){map.removeLayer(overlay);overlay=null;}const base=spec.base==='terrain'?bases.terrain:spec.base==='satellite'?bases.satellite:bases.streets;if(active!==base){map.removeLayer(active);active=base.addTo(map);}if(spec.query){status.textContent='Loading '+spec.title.toLowerCase()+' from OpenStreetMap…';try{const elements=await fetchFeatures(theme);const made=toLayer(elements,theme);overlay=made.group.addTo(map);status.textContent=made.count+' mapped features displayed. Zoom in for more detail.';}catch(e){status.textContent='This theme is temporarily unavailable from the map-data service. The base map remains available; please try again later.';}}else status.textContent=spec.title+' basemap loaded.';}
 section.querySelectorAll('[data-theme]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.theme)));map.whenReady(()=>{setTimeout(()=>map.invalidateSize(),120);setTheme('states');});}catch(e){status.textContent='The interactive map could not load. Check your connection and refresh this country encyclopedia.';}})();
