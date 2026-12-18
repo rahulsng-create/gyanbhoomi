@@ -23,6 +23,24 @@ main{width:min(1240px,calc(100% - 32px));margin:22px auto 60px}.back{display:inl
 .content>div:has(>div>strong+span)>div strong{color:var(--gold);font:700 clamp(21px,2.4vw,27px)/1.15 Georgia,serif}
 .content>div:has(>div>strong+span)>div span{color:var(--muted);font-size:12px;line-height:1.45}.content .gb-table-wrap{overflow-x:auto}.content .gb-biography-dashboard{padding:18px;border:1px solid var(--line);border-radius:15px;background:#0b302e;margin:25px 0}.mobile-toc{display:none}.status{padding:28px;text-align:center;color:var(--muted);border:1px solid var(--line);border-radius:16px;background:#103936}
 @media(max-width:1000px){.layout{grid-template-columns:1fr}.toc{display:none}.mobile-toc{display:block;margin:0 0 14px;border:1px solid var(--line);border-radius:13px;background:#0b302e;padding:12px 15px}.mobile-toc summary{color:var(--gold);font-weight:800;cursor:pointer}.mobile-toc nav{padding-top:10px}.mobile-toc a{display:block;color:#c8ddd4;text-decoration:none;padding:5px 0;font-size:13px}.article{padding:20px 17px}.content{font-size:15px}.content .article-lede{font-size:16px}}
+
+/* Moon encyclopedia: live NASA gallery and explanatory diagrams */
+.content .gb-nasa-gallery{margin:26px 0;padding:18px;border:1px solid #b8955966;border-radius:17px;background:linear-gradient(145deg,#0b302e,#123f39)}
+.content .gb-nasa-gallery h3{margin-top:0}
+.content .gb-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}
+.content .gb-gallery-card{min-width:0;margin:0;padding:9px;border:1px solid #47776c;border-radius:12px;background:#082c2b}
+.content .gb-gallery-card img{width:100%;height:190px;object-fit:cover;background:#06191c;border-radius:8px}
+.content .gb-gallery-card figcaption{text-align:left;font-size:12px;line-height:1.5}
+.content .gb-gallery-card figcaption strong{display:block;color:#f0cf82;margin-bottom:3px}
+.content .gb-gallery-status{color:#bfd3cc;font-size:13px;margin:8px 0}
+.content .gb-explain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.content .gb-explain-card{margin:0;padding:12px;border:1px solid #47776c;border-radius:13px;background:#0b302e}
+.content .gb-explain-card svg{display:block;width:100%;height:auto;max-height:250px}
+.content .gb-explain-card figcaption{text-align:left;font-size:12px;line-height:1.55}
+.content .gb-explain-card figcaption strong{display:block;color:#f0cf82;margin-bottom:4px}
+.content .gb-video-resources{padding:14px 17px;border:1px solid #b8955966;border-radius:13px;background:#17483f;margin:18px 0}
+@media(max-width:620px){.content .gb-gallery-grid,.content .gb-explain-grid{grid-template-columns:1fr}.content .gb-gallery-card img{height:210px}}
+
 </style>
 </head>
 <body>
@@ -102,6 +120,53 @@ try{
  const first=host.querySelector("h2");if(first)first.scrollIntoView({block:"start",behavior:"instant"});
  document.getElementById("tocDesktop").addEventListener("click",e=>{const a=e.target.closest("a[data-target]");if(a){e.preventDefault();document.getElementById(a.dataset.target)?.scrollIntoView({behavior:"smooth"});}});
  document.getElementById("tocMobile").addEventListener("click",e=>{const a=e.target.closest("a[data-target]");if(a){e.preventDefault();document.getElementById(a.dataset.target)?.scrollIntoView({behavior:"smooth"});a.closest("details").open=false;}});
+
+ // Moon encyclopedia media: retrieve distinct spacecraft images from NASA's public Images API.
+ // Each article supplies its own moon + parent-planet search phrase. The gallery reports
+ // the actual number returned; it never pads with repeated images or unrelated placeholders.
+ const nasaGallery=host.querySelector(".gb-nasa-gallery[data-query]");
+ if(nasaGallery){
+   const query=nasaGallery.dataset.query||"Solar System moon NASA";
+   const wanted=Math.max(1,Math.min(40,Number(nasaGallery.dataset.count)||40));
+   const grid=nasaGallery.querySelector(".gb-gallery-grid");
+   const note=nasaGallery.querySelector(".gb-gallery-status");
+   const escText=s=>String(s||"").replace(/\\s+/g," ").trim();
+   try{
+     note.textContent="Searching NASA's image archive for "+query+"…";
+     const endpoint="https://images-api.nasa.gov/search?media_type=image&page_size=100&q="+encodeURIComponent(query);
+     const response=await fetch(endpoint,{headers:{Accept:"application/json"}});
+     if(!response.ok)throw new Error("NASA image archive returned "+response.status);
+     const payload=await response.json();
+     const items=payload?.collection?.items||[];
+     const seen=new Set(),chosen=[];
+     for(const item of items){
+       const data=item?.data?.[0]||{};
+       const link=(item?.links||[]).find(x=>x.rel==="preview"&&x.href)|| (item?.links||[])[0];
+       const src=link?.href;
+       if(!src||seen.has(src)||!/^https:\/\//i.test(src))continue;
+       const title=escText(data.title)||"NASA mission image";
+       const description=escText(data.description);
+       if(/\.json($|\?)/i.test(src)||/\.txt($|\?)/i.test(src))continue;
+       seen.add(src);chosen.push({src,title,description,id:data.nasa_id||"",date:data.date_created||""});
+       if(chosen.length>=wanted)break;
+     }
+     grid.replaceChildren();
+     chosen.forEach((item,index)=>{
+       const fig=document.createElement("figure");fig.className="gb-gallery-card";
+       const img=document.createElement("img");img.loading="lazy";img.src=item.src;img.alt=item.title+" — NASA image";img.referrerPolicy="no-referrer";
+       const cap=document.createElement("figcaption");
+       const strong=document.createElement("strong");strong.textContent=(index+1)+". "+item.title;
+       const desc=document.createElement("span");desc.textContent=(item.description||"NASA image archive record.") .slice(0,420);
+       const meta=document.createElement("span");meta.textContent=(item.id?" NASA ID: "+item.id:"")+(item.date?" · "+item.date.slice(0,10):"");
+       cap.append(strong,desc,meta);fig.append(img,cap);grid.append(fig);
+       img.addEventListener("error",()=>{fig.remove();note.textContent="Some NASA archive thumbnails were unavailable; showing the remaining working images.";});
+     });
+     note.textContent=chosen.length
+       ? "Loaded "+chosen.length+" distinct NASA archive image records for this moon. Image availability depends on spacecraft coverage; captions identify each archive record."
+       : "NASA returned no usable image records for this search. Use the linked mission archive below.";
+   }catch(err){note.textContent="The live NASA image gallery could not load right now. The mission archive links below remain available.";console.warn("NASA gallery",err);}
+ }
+
  status.hidden=true;layout.hidden=false;
 }catch(e){status.textContent="We couldn't open this article: "+(e.message||"Please try again.");}
 })();
