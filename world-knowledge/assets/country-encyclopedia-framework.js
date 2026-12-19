@@ -72,7 +72,7 @@ function render(query){
    const entries=q?matches:rec.subs;
    entries.forEach(({h,children})=>{
     const a=document.createElement("a");a.href="#"+h.id;a.textContent=h.textContent.trim();links.append(a);
-    if(q){children.filter(x=>x.textContent.toLowerCase().includes(q)).forEach(ch=>{const sub=document.createElement("a");sub.href="#"+ch.id;if(!ch.id)ch.id="gb-country-"+slug(ch.textContent);sub.textContent="↳ "+ch.textContent.trim();links.append(sub);});}
+    if(q){children.filter(x=>x.textContent.toLowerCase().includes(q)).forEach(ch=>{const sub=document.createElement("a");if(!ch.id)ch.id="gb-country-"+slug(ch.textContent);sub.href="#"+ch.id;sub.textContent="↳ "+ch.textContent.trim();links.append(sub);});}
    });
   }else{
    const note=document.createElement("span");note.style.cssText="font-size:11px;color:#7b776b;margin-top:7px";note.textContent="No dedicated matching heading found yet.";links.append(note);
