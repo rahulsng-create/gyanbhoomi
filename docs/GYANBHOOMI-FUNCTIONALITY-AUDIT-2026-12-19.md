@@ -24,7 +24,7 @@ The latest inspected GitHub Actions run for commit `e83979cfd1a4f86a48e630cae823
 | Russia encyclopedia | Country encyclopedia page | Implemented in source; editorial verification pending |
 | United States encyclopedia | Country encyclopedia page and separate 50-state atlas | Implemented in source; editorial verification pending |
 | North Korea encyclopedia | Country encyclopedia page | Implemented in source; editorial verification pending |
-| Country map atlas | All five country pages reference a shared map-atlas JavaScript asset | **High-priority asset-path defect candidate; see finding F-01** |
+| Country map atlas | Shared controller exists at `world-knowledge/assets/country-map-atlas.js` and is referenced correctly by all five country pages | Implemented in source; thematic-layer accuracy and live tile tests pending |
 | CBSE Knowledge Hub | Class, subject and chapter selection; NCERT and curriculum catalogue links | Navigation implemented; content completeness pending |
 | Quiz Arena | NCERT practice, daily challenge, bookmarks, flagged questions, mistake review, flashcards, analytics, reports and backup/restore | Extensive source implementation; end-to-end tests pending |
 | Kids Education | Age bands 3–5, 6–8, 9–12; language, maths, science, world GK, stories, puzzles and worksheets | Implemented in source; progress persistence/runtime checks pending |
@@ -41,17 +41,18 @@ The latest inspected GitHub Actions run for commit `e83979cfd1a4f86a48e630cae823
 
 ## 2. High-priority findings
 
-### F-01 — Shared country-map script is referenced but not found at the referenced path
+### F-01 — Some map themes are not semantically specific enough
 
-All five country pages inspected reference:
+The shared controller exists at `world-knowledge/assets/country-map-atlas.js` (approximately 9.5 KB). From each country page under `world-knowledge/<country>/`, the relative URL `../assets/country-map-atlas.js?v=3` correctly resolves to this shared asset. The initial audit checked the wrong root-level path; that was a false alarm and has been corrected.
 
-`../assets/country-map-atlas.js?v=3`
+The source defines six selectable themes: states/boundaries, roads/transport, rivers/waterways, forests/land cover, terrain and satellite imagery. However:
+- The rivers theme currently overlays an Esri world reference overlay, not a dedicated hydrography/rivers layer.
+- The forests theme uses the general Esri World Topographic Map as its base, not a dedicated forest/land-cover dataset.
+- The states theme uses a general OpenStreetMap base plus an Esri world boundaries/place-name overlay; it does not load country-specific administrative boundary polygons.
 
-The corresponding repository path `assets/country-map-atlas.js` returned a GitHub Contents API 404 during this audit. The root, `js/`, `assets/js/` and country-page-relative alternatives checked also did not resolve. The GitHub code search did not return a matching script.
+**Impact:** The map controls and base maps are implemented, but some theme labels imply more specialized data than the configured layers actually provide.
 
-**Impact:** The shared country map interface may not initialize on the five country pages. This is especially important because the recent country-map work depends on this shared asset.
-
-**Required repair:** Locate the intended atlas implementation or restore it at the exact shared path; then verify every map layer (political/administrative, roads, rivers, forests, terrain and other advertised layers) on desktop and mobile. Do not mark this fixed until the asset is present in the deployed build and its map layers have been tested.
+**Required repair:** Use authoritative, properly attributed thematic datasets where available; otherwise rename the controls to accurately describe what is shown. Verify tile availability, attribution, zoom behavior and mobile touch controls on all five countries before calling the atlas complete.
 
 ### F-02 — Country directory coverage is much smaller than its stated scope
 
@@ -106,7 +107,7 @@ Features relying on Supabase, job feeds, translation providers, browser speech A
 ## 4. Recommended repair sequence
 
 ### P0 — Reliability and safety
-1. Restore and test the shared country-map asset (F-01).
+1. Verify and correct the thematic map layers (F-01).
 2. Run a local-asset and internal-link checker across all published pages.
 3. Test Supabase authentication, authorization and contribution moderation.
 4. Confirm the production deployment and recovery behavior.
