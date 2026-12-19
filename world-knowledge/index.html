@@ -91,7 +91,8 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px;border-t
  <div class="hero-tags"><span>📚 Detailed country profiles</span><span>🧠 GK facts & quizzes</span><span>🗺️ Maps & illustrations</span></div></div>
  <div class="globe-stage" id="worldGlobe" role="group" aria-label="Interactive three-dimensional Earth globe with searchable world cities">
  <canvas id="gbEarthCanvas" aria-label="Three-dimensional rotating Earth. Drag to rotate; select a city to locate it."></canvas>
- <div class="globe-hint" id="gbGlobeHint">DRAG TO ROTATE · TAP A CITY TO EXPLORE</div>
+ <div class="globe-hint" id="gbGlobeHint">DRAG TO ROTATE · PINCH OR USE + / − TO ZOOM</div>
+ <div class="globe-zoom-controls" aria-label="Globe zoom controls"><button type="button" id="gbZoomIn" aria-label="Zoom in">+</button><button type="button" id="gbZoomOut" aria-label="Zoom out">−</button><button type="button" id="gbZoomReset" aria-label="Reset zoom">↺</button></div>
  <div class="globe-city-readout" id="gbGlobeReadout" aria-live="polite">Earth · 3D interactive globe</div>
  <div class="globe-caption">GYANBHOOMI · EXPLORE THE WORLD</div>
 </div>
@@ -161,8 +162,11 @@ const anchor=document.querySelector('.section-head');if(anchor)anchor.insertAdja
 })();
 </script>
 <style>
-#gbEarthCanvas{display:block;width:100%;height:100%;cursor:grab;outline:none;touch-action:pan-y;filter:drop-shadow(0 16px 28px #0009)}
+#gbEarthCanvas{display:block;width:100%;height:100%;cursor:grab;outline:none;touch-action:none;filter:drop-shadow(0 16px 28px #0009)}
 #gbEarthCanvas:active{cursor:grabbing}
+.globe-zoom-controls{position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:4;display:grid;gap:7px}
+.globe-zoom-controls button{width:38px;height:38px;border:1px solid #e4d19a99;border-radius:50%;background:#062a22eF;color:#f5dfaa;font-size:24px;font-weight:700;line-height:1;box-shadow:0 3px 12px #0005;touch-action:manipulation}
+.globe-zoom-controls button:active{transform:scale(.94);background:#145541}
 .globe-hint{position:absolute;top:2%;left:0;right:0;text-align:center;color:#d8e8df;font-size:9px;letter-spacing:1.2px;font-weight:800;pointer-events:none;text-shadow:0 2px 5px #000}
 .globe-city-readout{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);max-width:85%;padding:6px 12px;border:1px solid #b8d9c355;border-radius:30px;background:#061d18cc;color:#f1e2b6;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .globe-city-search{max-width:520px;margin:0 auto 30px;padding:18px 18px 20px;color:#f4f0dc;background:linear-gradient(145deg,#073b31,#062820);border:1px solid #b9a46b55;border-radius:18px;box-shadow:0 12px 30px #001a1455}
@@ -181,7 +185,13 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const canvas=document.getElementById('gbEarthCanvas'),stage=document.getElementById('worldGlobe');
 if(!canvas||!stage)return;
 const readout=document.getElementById('gbGlobeReadout'),search=document.getElementById('gbCitySearch'),results=document.getElementById('gbCityResults'),status=document.getElementById('gbCityStatus');
-const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.z=3.35;
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,.1,100);const DEFAULT_CAMERA_Z=3.35,MIN_CAMERA_Z=1.65,MAX_CAMERA_Z=5.2;camera.position.z=DEFAULT_CAMERA_Z;
+const zoomIn=document.getElementById('gbZoomIn'),zoomOut=document.getElementById('gbZoomOut'),zoomReset=document.getElementById('gbZoomReset');
+function setZoom(z){camera.position.z=Math.max(MIN_CAMERA_Z,Math.min(MAX_CAMERA_Z,z));}
+zoomIn?.addEventListener('click',()=>setZoom(camera.position.z-.38));
+zoomOut?.addEventListener('click',()=>setZoom(camera.position.z+.38));
+zoomReset?.addEventListener('click',()=>setZoom(DEFAULT_CAMERA_Z));
+canvas.addEventListener('wheel',e=>{e.preventDefault();setZoom(camera.position.z+(e.deltaY>0?.22:-.22));},{passive:false});
 const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
 scene.add(new THREE.AmbientLight(0x8da9a0,1.55));
 const sun=new THREE.DirectionalLight(0xffffff,2.25);sun.position.set(-3,2,5);scene.add(sun);
@@ -198,7 +208,7 @@ function addCity(c,i){const m=new THREE.Mesh(cityGeo,cityMat);m.position.copy(ve
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(stage);resize();
 const focusAxis=new THREE.Vector3(0,0,1);
-function rotateTo(c){if(!c.mesh){addCity(c);cities.push(c);}selected=c;const target=vec(c.lon,c.lat,1).normalize();const q=new THREE.Quaternion().setFromUnitVectors(target,focusAxis);earthGroup.quaternion.copy(q);cities.forEach(x=>{if(x.mesh){x.mesh.scale.setScalar(x===c?3.8:1);x.mesh.material=x===c?new THREE.MeshBasicMaterial({color:0xfff1ad}):cityMat;}});readout.textContent=c.name+(c.country?', '+c.country:'')+' · selected';}
+function rotateTo(c){if(!c.mesh){addCity(c);cities.push(c);}selected=c;setZoom(2.05);const target=vec(c.lon,c.lat,1).normalize();const q=new THREE.Quaternion().setFromUnitVectors(target,focusAxis);earthGroup.quaternion.copy(q);cities.forEach(x=>{if(x.mesh){x.mesh.scale.setScalar(x===c?3.8:1);x.mesh.material=x===c?new THREE.MeshBasicMaterial({color:0xfff1ad}):cityMat;}});readout.textContent=c.name+(c.country?', '+c.country:'')+' · selected';}
 canvas.addEventListener('pointerdown',e=>{selected=null;cities.forEach(x=>{if(x.mesh){x.mesh.scale.setScalar(1);x.mesh.material=cityMat;}});drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;earthGroup.rotation.y+=dx*.006;earthGroup.rotation.x=Math.max(-.65,Math.min(.65,earthGroup.rotation.x+dy*.004));velocity=dx*.00015;lastX=e.clientX;lastY=e.clientY;});
 canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
