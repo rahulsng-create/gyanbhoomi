@@ -537,5 +537,5 @@ function answer(btn,correct){const root=btn.parentElement;root.querySelectorAll(
   gifs.forEach(p=>{const info=p.imageinfo[0],meta=info.extmetadata||{},fig=document.createElement('figure');fig.className='inline-visual';const a=document.createElement('a');a.href='https://commons.wikimedia.org/wiki/'+encodeURIComponent(p.title.replace(/ /g,'_'));a.target='_blank';a.rel='noopener';const img=document.createElement('img');img.loading='lazy';img.src=info.thumburl||info.url;img.alt=p.title.replace(/^File:/,'').replace(/_/g,' ');const cap=document.createElement('figcaption');cap.textContent='Animated media · '+String(meta.LicenseShortName?.value||'See file page').replace(/<[^>]*>/g,'')+' · ';const credit=document.createElement('a');credit.href=a.href;credit.target='_blank';credit.rel='noopener';credit.textContent='Creator and licence';cap.append(credit);a.append(img);fig.append(a,cap);target.append(fig);});
  }catch(e){}
 })();
-</script><script src="../assets/country-map-atlas.js?v=3" defer></script>
+</script><script src="../assets/country-map-atlas.js?v=4" defer></script>
 </body></html>
