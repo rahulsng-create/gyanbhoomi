@@ -280,5 +280,5 @@ async function findUnique(q,paraIndex){const words=q.split(' '),variants=[q,'Rus
 async function worker(queue){while(queue.length){const index=queue.shift(),p=paragraphs[index];const heading=contextFor(p);const query=('Russia '+heading+' '+terms(p.textContent)).trim();try{const image=await findUnique(query,index);if(image)addFigure(p,image,heading);else failed++;}catch(e){failed++;}completed++;if(status)status.textContent='GyanBhoomi illustrated edition · '+completed+'/'+paragraphs.length+' paragraphs processed · '+used.size+' distinct images placed'+(failed?' · '+failed+' awaiting a source image':'');}}
 async function run(){if(!paragraphs.length){if(status)status.textContent='No explanatory paragraphs were found.';return;}const queue=paragraphs.map((_,i)=>i);await Promise.all(Array.from({length:5},()=>worker(queue)));if(status)status.textContent='GyanBhoomi illustrated edition · '+used.size+' distinct, individually credited images placed between '+(paragraphs.length-failed)+' paragraphs. '+failed+' paragraphs could not be matched to an image during this load; reload while online to retry.';}
 run();
-})();</script><script src="../assets/country-map-atlas.js?v=3" defer></script>
+})();</script><script src="../assets/country-map-atlas.js?v=4" defer></script>
 </body></html>
