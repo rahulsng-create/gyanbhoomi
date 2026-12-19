@@ -165,13 +165,15 @@ const anchor=document.querySelector('.section-head');if(anchor)anchor.insertAdja
 #gbEarthCanvas:active{cursor:grabbing}
 .globe-hint{position:absolute;top:2%;left:0;right:0;text-align:center;color:#d8e8df;font-size:9px;letter-spacing:1.2px;font-weight:800;pointer-events:none;text-shadow:0 2px 5px #000}
 .globe-city-readout{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);max-width:85%;padding:6px 12px;border:1px solid #b8d9c355;border-radius:30px;background:#061d18cc;color:#f1e2b6;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
-.globe-city-search{max-width:520px;margin:0 auto 26px;padding:0 18px;color:#173d32}
-.globe-city-search label{display:block;font-weight:800;margin:0 0 8px}
-.globe-city-search input{width:100%;padding:13px 15px;border:1px solid #9ab6a8;border-radius:14px;background:#fff;color:#173d32;font-size:16px}
-#gbCityResults{display:grid;gap:5px;max-height:190px;overflow:auto}
-#gbCityResults button{display:flex;justify-content:space-between;gap:10px;text-align:left;border:1px solid #d5e0d9;border-radius:10px;padding:9px 12px;background:#fff;color:#173d32}
-#gbCityResults button span:last-child{color:#60766d;font-size:12px}
-.globe-city-search small{display:block;margin-top:7px;color:#62776e}
+.globe-city-search{max-width:520px;margin:0 auto 30px;padding:18px 18px 20px;color:#f4f0dc;background:linear-gradient(145deg,#073b31,#062820);border:1px solid #b9a46b55;border-radius:18px;box-shadow:0 12px 30px #001a1455}
+.globe-city-search label{display:block;font-weight:800;margin:0 0 10px;color:#f2d99b;font-size:15px;letter-spacing:.2px}
+.globe-city-search input{width:100%;box-sizing:border-box;padding:14px 15px;border:1px solid #d6c28c;border-radius:14px;background:#fff;color:#173d32;font-size:16px;outline:none}
+.globe-city-search input:focus{border-color:#d9b85f;box-shadow:0 0 0 3px #d9b85f44}
+#gbCityResults{display:grid;gap:6px;max-height:220px;overflow:auto;margin-top:8px}
+#gbCityResults button{display:flex;justify-content:space-between;gap:10px;text-align:left;border:1px solid #b9d0c044;border-radius:10px;padding:10px 12px;background:#104b3d;color:#fff}
+#gbCityResults button:focus,#gbCityResults button:hover{background:#1b614e;border-color:#e0c27c}
+#gbCityResults button span:last-child{color:#e2d3aa;font-size:12px}
+.globe-city-search small{display:block;margin-top:9px;color:#d5e2d8;line-height:1.5}
 </style>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
@@ -189,11 +191,11 @@ const earthTexture=loader.load('https://threejs.org/examples/textures/planets/ea
 const earth=new THREE.Mesh(new THREE.SphereGeometry(1,96,96),new THREE.MeshPhongMaterial({map:earthTexture,specular:0x233b39,shininess:12}));earthGroup.add(earth);
 const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(1.018,96,96),new THREE.MeshBasicMaterial({color:0x48d5a0,transparent:true,opacity:.12,side:THREE.BackSide}));earthGroup.add(atmosphere);
 const cityGroup=new THREE.Group();earthGroup.add(cityGroup);
-const cityGeo=new THREE.SphereGeometry(.006,8,8),cityMat=new THREE.MeshBasicMaterial({color:0xffdf8b});
+const cityGeo=new THREE.SphereGeometry(.0028,6,6),cityMat=new THREE.MeshBasicMaterial({color:0xffdf8b});
 let cities=[],selected=null,drag=false,lastX=0,lastY=0,velocity=.0018;
 function vec(lon,lat,r=1.009){const a=(90-lat)*Math.PI/180,b=(lon+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(a)*Math.cos(b),r*Math.cos(a),r*Math.sin(a)*Math.sin(b));}
 function addCity(c,i){const m=new THREE.Mesh(cityGeo,cityMat);m.position.copy(vec(c.lon,c.lat));m.userData.city=c;cityGroup.add(m);c.mesh=m;
- if(i<95){const cv=document.createElement('canvas'),cx=cv.getContext('2d');cv.width=512;cv.height=96;cx.font='700 34px Arial';cx.textAlign='center';cx.textBaseline='middle';cx.lineWidth=8;cx.strokeStyle='rgba(0,18,15,.9)';cx.strokeText(c.name,256,48);cx.fillStyle='#ffe9ae';cx.fillText(c.name,256,48);const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));sp.position.copy(vec(c.lon,c.lat,1.035));sp.scale.set(.24,.045,1);cityGroup.add(sp);c.label=sp;}
+
 }
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(stage);resize();
@@ -206,7 +208,7 @@ canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect();point
 function animate(){requestAnimationFrame(animate);if(!drag)earthGroup.rotation.y+=.0017+velocity;velocity*=.985;renderer.render(scene,camera);}animate();
 fetch('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson').then(r=>{if(!r.ok)throw Error('City data unavailable');return r.json();}).then(g=>{
  cities=g.features.map(f=>{const p=f.properties||{},co=f.geometry?.coordinates||[];return{name:p.NAME||p.name||'Unknown city',country:p.ADM0NAME||p.SOV0NAME||'',lon:Number(co[0]),lat:Number(co[1]),pop:Number(p.POP_MAX||0)};}).filter(c=>c.name&&Number.isFinite(c.lon)&&Number.isFinite(c.lat)).sort((a,b)=>b.pop-a.pop);
- cities.forEach(addCity);status.textContent=cities.length.toLocaleString()+' mapped cities loaded · Search to focus the globe';
+ cities.slice(0,900).forEach(addCity);status.textContent='900 major city markers shown · '+cities.length.toLocaleString()+' cities searchable';
 }).catch(()=>{status.textContent='City index could not load; globe remains available.';});
 function showMatches(){const q=search.value.trim().toLowerCase();if(q.length<2){results.replaceChildren();return;}const hits=cities.filter(c=>(c.name+' '+c.country).toLowerCase().includes(q)).slice(0,12);results.innerHTML=hits.map((c,i)=>'<button type="button" data-city="'+cities.indexOf(c)+'"><strong>'+c.name.replace(/[&<>"]/g,'')+'</strong><span>'+c.country.replace(/[&<>"]/g,'')+'</span></button>').join('');}
 search.addEventListener('input',showMatches);
