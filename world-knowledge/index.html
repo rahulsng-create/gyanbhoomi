@@ -194,24 +194,23 @@ const cityGroup=new THREE.Group();earthGroup.add(cityGroup);
 const cityGeo=new THREE.SphereGeometry(.0028,6,6),cityMat=new THREE.MeshBasicMaterial({color:0xffdf8b});
 let cities=[],selected=null,drag=false,lastX=0,lastY=0,velocity=.0018;
 function vec(lon,lat,r=1.009){const a=(90-lat)*Math.PI/180,b=(lon+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(a)*Math.cos(b),r*Math.cos(a),r*Math.sin(a)*Math.sin(b));}
-function addCity(c,i){const m=new THREE.Mesh(cityGeo,cityMat);m.position.copy(vec(c.lon,c.lat));m.userData.city=c;cityGroup.add(m);c.mesh=m;
-
-}
+function addCity(c,i){const m=new THREE.Mesh(cityGeo,cityMat);m.position.copy(vec(c.lon,c.lat));m.userData.city=c;cityGroup.add(m);c.mesh=m;}
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(stage);resize();
-function rotateTo(c){selected=c;const target=vec(c.lon,c.lat,1);const q=new THREE.Quaternion().setFromUnitVectors(target,new THREE.Vector3(0,0,1));earthGroup.quaternion.slerp(q,.0);earthGroup.quaternion.copy(q);readout.textContent=c.name+(c.country?', '+c.country:'');}
-canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
+const focusAxis=new THREE.Vector3(0,0,1);
+function rotateTo(c){selected=c;const target=vec(c.lon,c.lat,1).normalize();const q=new THREE.Quaternion().setFromUnitVectors(target,focusAxis);earthGroup.quaternion.copy(q);cities.forEach(x=>{if(x.mesh){x.mesh.scale.setScalar(x===c?3.8:1);x.mesh.material=x===c?new THREE.MeshBasicMaterial({color:0xfff1ad}):cityMat;}});readout.textContent=c.name+(c.country?', '+c.country:'')+' · selected';}
+canvas.addEventListener('pointerdown',e=>{selected=null;drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;earthGroup.rotation.y+=dx*.006;earthGroup.rotation.x=Math.max(-.65,Math.min(.65,earthGroup.rotation.x+dy*.004));velocity=dx*.00015;lastX=e.clientX;lastY=e.clientY;});
 canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
 const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
-canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(cityGroup.children)[0];if(hit){const c=hit.object.userData.city;readout.textContent=c.name+(c.country?', '+c.country:'');}});
-function animate(){requestAnimationFrame(animate);if(!drag)earthGroup.rotation.y+=.0017+velocity;velocity*=.985;renderer.render(scene,camera);}animate();
+canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(cityGroup.children)[0];if(hit)rotateTo(hit.object.userData.city);});
+function animate(){requestAnimationFrame(animate);if(!drag&&!selected)earthGroup.rotation.y+=.0017+velocity;velocity*=.985;renderer.render(scene,camera);}animate();
 fetch('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson').then(r=>{if(!r.ok)throw Error('City data unavailable');return r.json();}).then(g=>{
  cities=g.features.map(f=>{const p=f.properties||{},co=f.geometry?.coordinates||[];return{name:p.NAME||p.name||'Unknown city',country:p.ADM0NAME||p.SOV0NAME||'',lon:Number(co[0]),lat:Number(co[1]),pop:Number(p.POP_MAX||0)};}).filter(c=>c.name&&Number.isFinite(c.lon)&&Number.isFinite(c.lat)).sort((a,b)=>b.pop-a.pop);
  cities.slice(0,900).forEach(addCity);status.textContent='900 major city markers shown · '+cities.length.toLocaleString()+' cities searchable';
 }).catch(()=>{status.textContent='City index could not load; globe remains available.';});
 function showMatches(){const q=search.value.trim().toLowerCase();if(q.length<2){results.replaceChildren();return;}const hits=cities.filter(c=>(c.name+' '+c.country).toLowerCase().includes(q)).slice(0,12);results.innerHTML=hits.map((c,i)=>'<button type="button" data-city="'+cities.indexOf(c)+'"><strong>'+c.name.replace(/[&<>"]/g,'')+'</strong><span>'+c.country.replace(/[&<>"]/g,'')+'</span></button>').join('');}
 search.addEventListener('input',showMatches);
-results.addEventListener('click',e=>{const b=e.target.closest('[data-city]');if(!b)return;const c=cities[Number(b.dataset.city)];if(!c)return;const target=vec(c.lon,c.lat,1);const q=new THREE.Quaternion().setFromUnitVectors(target,new THREE.Vector3(0,0,1));earthGroup.quaternion.copy(q);readout.textContent=c.name+(c.country?', '+c.country:'');results.replaceChildren();search.value=c.name;});
+results.addEventListener('click',e=>{const b=e.target.closest('[data-city]');if(!b)return;const c=cities[Number(b.dataset.city)];if(!c)return;rotateTo(c);results.replaceChildren();search.value=c.name;});
 })();
 </script></body></html>
