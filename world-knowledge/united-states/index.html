@@ -40,4 +40,6 @@ function add(h,data){const section=[];let n=h.nextElementSibling;while(n&&n.tagN
 function start(){const article=document.querySelector('article.content');if(!article)return;for(const data of photos){const h=[...article.querySelectorAll('h2')].find(x=>x.textContent.trim()===data.heading);if(h)add(h,data);}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();
 </script><script src="../assets/country-map-atlas.js?v=4" defer></script>
+
+<script src="../assets/country-encyclopedia-framework.js?v=1" defer></script>
 </body></html>
