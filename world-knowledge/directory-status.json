@@ -2,10 +2,12 @@
   "section": "World General Knowledge",
   "country_count": 195,
   "published": [
+    "china",
     "india",
     "pakistan",
     "russia",
-    "united-states"
+    "united-states",
+    "north-korea"
   ],
   "coming_soon": [
     "afghanistan",
@@ -43,7 +45,6 @@
     "central-african-republic",
     "chad",
     "chile",
-    "china",
     "colombia",
     "comoros",
     "congo",
@@ -133,7 +134,6 @@
     "nicaragua",
     "niger",
     "nigeria",
-    "north-korea",
     "north-macedonia",
     "norway",
     "oman",
@@ -148,7 +148,6 @@
     "portugal",
     "qatar",
     "romania",
-    "russia",
     "rwanda",
     "saint-kitts-and-nevis",
     "saint-lucia",
@@ -210,5 +209,5 @@
     "cream": "#f7f5ef"
   },
   "homepage_change_required": false,
-  "note": "India, Pakistan, Russia and United States country encyclopedias are published. Preserve root index.html and all current site features."
+  "note": "Published country list is the source of truth for the World Knowledge Language Centre. Update this list whenever a country encyclopedia is published."
 }
