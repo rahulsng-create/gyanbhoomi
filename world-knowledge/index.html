@@ -90,8 +90,8 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px;border-t
  <div><span class="kicker">EXPLORE THE WORLD · COUNTRY BY COUNTRY</span><h1>World General Knowledge</h1><p>Discover the world's countries through detailed encyclopedias, maps, history, geography, government, economy, culture, science, tourism and rich GK quizzes.</p>
  <div class="hero-tags"><span>📚 Detailed country profiles</span><span>🧠 GK facts & quizzes</span><span>🗺️ Maps & illustrations</span></div></div>
  <div class="globe-stage" id="worldGlobe" role="group" aria-label="Interactive three-dimensional Earth globe with searchable world cities">
- <canvas id="gbEarthCanvas" aria-label="Three-dimensional rotating Earth. Drag to rotate; select a city to locate it."></canvas>
- <div class="globe-hint" id="gbGlobeHint">DRAG TO ROTATE · PINCH OR USE + / − TO ZOOM</div>
+ <canvas id="gbEarthCanvas" aria-label="Three-dimensional rotating Earth. Drag to rotate; select a city to locate it."></canvas><div id="gbGlobeDetailMap" aria-label="High-detail interactive world map"></div><div class="globe-detail-badge" id="gbGlobeDetailBadge">HIGH-DETAIL MAP · STREET & SETTLEMENT VIEW</div>
+ <div class="globe-hint" id="gbGlobeHint">DRAG TO ROTATE · ZOOM UP TO 100× FOR LOCAL MAP DETAIL</div>
  <div class="globe-zoom-controls" aria-label="Globe zoom controls"><button type="button" id="gbZoomIn" aria-label="Zoom in">+</button><button type="button" id="gbZoomOut" aria-label="Zoom out">−</button><button type="button" id="gbZoomReset" aria-label="Reset zoom">↺</button></div>
  <div class="globe-city-readout" id="gbGlobeReadout" aria-live="polite">Earth · 3D interactive globe</div>
  <div class="globe-caption">GYANBHOOMI · EXPLORE THE WORLD</div>
@@ -182,6 +182,13 @@ const anchor=document.querySelector('.section-head')||document.querySelector('.c
 </script>
 <style>
 #gbEarthCanvas{display:block;width:100%;height:100%;cursor:grab;outline:none;touch-action:none;filter:drop-shadow(0 16px 28px #0009)}
+#gbGlobeDetailMap{position:absolute;inset:0;z-index:3;display:none;border:1px solid #c5a45c;border-radius:50%;overflow:hidden;background:#e8eee7;box-shadow:0 12px 32px #0008}
+#gbGlobeDetailMap.active{display:block}
+#gbGlobeDetailMap .leaflet-container{width:100%;height:100%;font:12px Arial,sans-serif}
+#gbGlobeDetailMap .leaflet-control-attribution{font-size:8px}
+#gbGlobeDetailMap .leaflet-control-zoom{display:none}
+.globe-detail-badge{position:absolute;z-index:5;left:50%;top:8%;transform:translateX(-50%);display:none;padding:6px 10px;border-radius:30px;background:#062a22eF;border:1px solid #e4d19a;color:#f5dfaa;font-size:10px;font-weight:800;white-space:nowrap;pointer-events:none}
+.globe-detail-badge.active{display:block}
 #gbEarthCanvas:active{cursor:grabbing}
 .globe-zoom-controls{position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:4;display:grid;gap:7px}
 .globe-zoom-controls button{width:38px;height:38px;border:1px solid #e4d19a99;border-radius:50%;background:#062a22eF;color:#f5dfaa;font-size:24px;font-weight:700;line-height:1;box-shadow:0 3px 12px #0005;touch-action:manipulation}
@@ -204,13 +211,16 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const canvas=document.getElementById('gbEarthCanvas'),stage=document.getElementById('worldGlobe');
 if(!canvas||!stage)return;
 const readout=document.getElementById('gbGlobeReadout'),search=document.getElementById('gbCitySearch'),results=document.getElementById('gbCityResults'),status=document.getElementById('gbCityStatus');
-const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,.1,100);const DEFAULT_CAMERA_Z=3.35,MIN_CAMERA_Z=1.65,MAX_CAMERA_Z=5.2;camera.position.z=DEFAULT_CAMERA_Z;
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,.02,100);const DEFAULT_CAMERA_Z=3.35,MIN_CAMERA_Z=.0335,MAX_CAMERA_Z=5.2;camera.position.z=DEFAULT_CAMERA_Z;
+const detailMapEl=document.getElementById('gbGlobeDetailMap'),detailBadge=document.getElementById('gbGlobeDetailBadge');let detailMap=null,detailMapReady=false,detailCenter=[20,0],detailZoom=3;
+function ensureDetailMap(){if(detailMapReady)return;detailMapReady=true;const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.append(css);const s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=()=>{detailMap=L.map(detailMapEl,{zoomControl:false,scrollWheelZoom:true,worldCopyJump:true}).setView(detailCenter,detailZoom);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,maxNativeZoom:19,attribution:'© OpenStreetMap contributors',keepBuffer:3}).addTo(detailMap);setTimeout(()=>detailMap.invalidateSize(),100);};s.onerror=()=>{detailMapReady=false;status.textContent='Detailed map tiles could not load. The 3D globe remains available.';};document.head.append(s);}
+function syncDetailMode(){const factor=DEFAULT_CAMERA_Z/camera.position.z,show=factor>=2.5;detailMapEl.classList.toggle('active',show);detailBadge.classList.toggle('active',show);canvas.style.visibility=show?'hidden':'visible';if(show){ensureDetailMap();detailZoom=Math.max(3,Math.min(19,Math.round(3+Math.log2(factor)*1.75)));if(detailMap){detailMap.setView(detailCenter,detailZoom,{animate:false});setTimeout(()=>detailMap.invalidateSize(),0);}}}
 const zoomIn=document.getElementById('gbZoomIn'),zoomOut=document.getElementById('gbZoomOut'),zoomReset=document.getElementById('gbZoomReset');
-function setZoom(z){camera.position.z=Math.max(MIN_CAMERA_Z,Math.min(MAX_CAMERA_Z,z));}
-zoomIn?.addEventListener('click',()=>setZoom(camera.position.z-.38));
-zoomOut?.addEventListener('click',()=>setZoom(camera.position.z+.38));
+function setZoom(z){camera.position.z=Math.max(MIN_CAMERA_Z,Math.min(MAX_CAMERA_Z,z));syncDetailMode();}
+zoomIn?.addEventListener('click',()=>setZoom(camera.position.z*.78));
+zoomOut?.addEventListener('click',()=>setZoom(camera.position.z*1.28));
 zoomReset?.addEventListener('click',()=>setZoom(DEFAULT_CAMERA_Z));
-canvas.addEventListener('wheel',e=>{e.preventDefault();setZoom(camera.position.z+(e.deltaY>0?.22:-.22));},{passive:false});
+canvas.addEventListener('wheel',e=>{e.preventDefault();setZoom(camera.position.z*(e.deltaY>0?1.18:.84));},{passive:false});
 const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
 scene.add(new THREE.AmbientLight(0x8da9a0,1.55));
 const sun=new THREE.DirectionalLight(0xffffff,2.25);sun.position.set(-3,2,5);scene.add(sun);
@@ -227,10 +237,10 @@ function addCity(c,i){const m=new THREE.Mesh(cityGeo,cityMat);m.position.copy(ve
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(stage);resize();
 const focusAxis=new THREE.Vector3(0,0,1);
-function rotateTo(c){if(!c.mesh){addCity(c);cities.push(c);}selected=c;setZoom(2.05);const target=vec(c.lon,c.lat,1).normalize();const q=new THREE.Quaternion().setFromUnitVectors(target,focusAxis);earthGroup.quaternion.copy(q);cities.forEach(x=>{if(x.mesh){x.mesh.scale.setScalar(x===c?3.8:1);x.mesh.material=x===c?new THREE.MeshBasicMaterial({color:0xfff1ad}):cityMat;}});readout.textContent=c.name+(c.country?', '+c.country:'')+' · selected';}
+function rotateTo(c){if(!c.mesh){addCity(c);cities.push(c);}selected=c;detailCenter=[c.lat,c.lon];setZoom(.82);if(detailMap){detailMap.setView(detailCenter,15,{animate:true});}const target=vec(c.lon,c.lat,1).normalize();const q=new THREE.Quaternion().setFromUnitVectors(target,focusAxis);earthGroup.quaternion.copy(q);cities.forEach(x=>{if(x.mesh){x.mesh.scale.setScalar(x===c?3.8:1);x.mesh.material=x===c?new THREE.MeshBasicMaterial({color:0xfff1ad}):cityMat;}});readout.textContent=c.name+(c.country?', '+c.country:'')+' · selected';}
 const activePointers=new Map();let pinchDistance=0;
 canvas.addEventListener('pointerdown',e=>{activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);if(activePointers.size===1){selected=null;cities.forEach(x=>{if(x.mesh){x.mesh.scale.setScalar(1);x.mesh.material=cityMat;}});drag=true;lastX=e.clientX;lastY=e.clientY;}else if(activePointers.size===2){drag=false;const pts=[...activePointers.values()];pinchDistance=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);}});
-canvas.addEventListener('pointermove',e=>{if(!activePointers.has(e.pointerId))return;activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(activePointers.size>=2){const pts=[...activePointers.values()],d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);if(pinchDistance>0)setZoom(camera.position.z-(d-pinchDistance)*.012);pinchDistance=d;return;}if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;earthGroup.rotation.y+=dx*.006;earthGroup.rotation.x=Math.max(-.65,Math.min(.65,earthGroup.rotation.x+dy*.004));velocity=dx*.00015;lastX=e.clientX;lastY=e.clientY;});
+canvas.addEventListener('pointermove',e=>{if(!activePointers.has(e.pointerId))return;activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(activePointers.size>=2){const pts=[...activePointers.values()],d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);if(pinchDistance>0)setZoom(camera.position.z*Math.exp(-(d-pinchDistance)*.012));pinchDistance=d;return;}if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;earthGroup.rotation.y+=dx*.006;earthGroup.rotation.x=Math.max(-.65,Math.min(.65,earthGroup.rotation.x+dy*.004));velocity=dx*.00015;lastX=e.clientX;lastY=e.clientY;});
 function endPointer(e){activePointers.delete(e.pointerId);if(activePointers.size<2)pinchDistance=0;drag=activePointers.size===1;if(drag){const p=[...activePointers.values()][0];lastX=p.x;lastY=p.y;}}
 canvas.addEventListener('pointerup',endPointer);canvas.addEventListener('pointercancel',endPointer);
 const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
@@ -238,7 +248,7 @@ canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect();point
 function animate(){requestAnimationFrame(animate);if(!drag&&!selected)earthGroup.rotation.y+=.0017+velocity;velocity*=.985;renderer.render(scene,camera);}animate();
 fetch('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson').then(r=>{if(!r.ok)throw Error('City data unavailable');return r.json();}).then(g=>{
  cities=g.features.map(f=>{const p=f.properties||{},co=f.geometry?.coordinates||[];return{name:p.NAME||p.name||'Unknown city',country:p.ADM0NAME||p.SOV0NAME||'',lon:Number(co[0]),lat:Number(co[1]),pop:Number(p.POP_MAX||0)};}).filter(c=>c.name&&Number.isFinite(c.lon)&&Number.isFinite(c.lat)).sort((a,b)=>b.pop-a.pop);
- cities.slice(0,900).forEach(addCity);status.textContent='900 major city markers shown · '+cities.length.toLocaleString()+' cities searchable';
+ cities.slice(0,5000).forEach(addCity);status.textContent='Up to 5,000 populated-place markers · '+cities.length.toLocaleString()+' settlements searchable. Zoom in further for detailed street and village labels where mapped.';
 }).catch(()=>{status.textContent='City index could not load; globe remains available.';});
 function showMatches(){const q=search.value.trim().toLowerCase();if(q.length<2){results.replaceChildren();return;}const hits=cities.filter(c=>(c.name+' '+c.country).toLowerCase().includes(q)).slice(0,12);results.innerHTML=hits.map((c,i)=>'<button type="button" data-city="'+cities.indexOf(c)+'"><strong>'+c.name.replace(/[&<>"]/g,'')+'</strong><span>'+c.country.replace(/[&<>"]/g,'')+'</span></button>').join('');}
 search.addEventListener('input',showMatches);
