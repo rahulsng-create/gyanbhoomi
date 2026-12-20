@@ -1,6 +1,15 @@
 name: GyanBhoomi — Site-wide Content Integrity
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - '**/*.json'
+      - '**/*.md'
+      - 'sitemap.xml'
+      - 'scripts/site-content-integrity.mjs'
+      - '.github/workflows/site-content-integrity.yml'
   schedule:
     - cron: '41 3 * * 2'
   workflow_dispatch:
