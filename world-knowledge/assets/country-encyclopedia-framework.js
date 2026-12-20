@@ -41,7 +41,7 @@ const standards=[
 ["Sources, methodology & annexures",/\b(sources?|references?|bibliograph(y|ies)|methodolog(y|ies)|annex(ure)?s?|appendi(x|ces)|update policy|further reading|research method)\b/i]
 ];
 const mediaNodes=[...root.querySelectorAll("img,picture,figure,video,iframe,audio,canvas,svg")].filter(el=>!el.closest("#gb-country-framework,[aria-hidden='true'],.icon,.fa,.fas,.far,.fab"));
-function mediaBetween(start,end){return mediaNodes.filter(el=>{const after=!!(start.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING);const beforeEnd=!end||!!(end.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING);return after&&beforeEnd;});}
+function mediaBetween(start,end){return mediaNodes.filter(el=>{const after=!!(start.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING);const beforeEnd=!end||!!(end.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_PRECEDING);return after&&beforeEnd;});}
 const records=standards.map(([label,re])=>{
  const matches=chapters.map((ch,i)=>({ch,children:ch.children.filter(h=>re.test(h.textContent.trim())),media:mediaBetween(ch.h,chapters[i+1]?.h)})).filter(x=>re.test(x.ch.h.textContent.trim())||x.children.length);
  return {label,matches,mediaCount:matches.reduce((n,x)=>n+x.media.length,0)};
@@ -67,7 +67,7 @@ function render(query){const q=(query||"").trim().toLowerCase();groups.replaceCh
 }
 render("");host.querySelector("#gbcf-search").addEventListener("input",e=>render(e.target.value));
 /* Add real, attributable chapter media from Wikimedia Commons where a section has none. */
-const countrySlug=location.pathname.split("/").filter(Boolean).slice(-2,-1)[0]||location.pathname.split("/").filter(Boolean).pop()||"";
+const countrySlug=location.pathname.split("/").filter(Boolean).pop()||"";
 const countryNames={"india":"India","russia":"Russia","pakistan":"Pakistan","united-states":"United States","north-korea":"North Korea"};
 const countryName=countryNames[countrySlug]||document.querySelector("h1")?.textContent?.replace(/encyclopedia/i,"").trim()||"";
 const mediaStyle=document.createElement("style");
@@ -120,7 +120,7 @@ function loadCommonsMedia(h,topic,next){
 const mainH2=chapters.map(x=>x.h);
 mainH2.forEach((h,i)=>{
  const next=mainH2[i+1]||null;
- if(!sectionHasMedia(h,next))loadCommonsMedia(h,h.textContent.trim(),next);
+ if(!sectionHasMedia(h,next)){const topicRecord=records.find(r=>r.matches.some(m=>m.ch.h===h));loadCommonsMedia(h,topicRecord?.label||h.textContent.trim(),next);}
 });
 const tabs=document.querySelector(".tabs");if(tabs)tabs.insertAdjacentElement("afterend",host);else root.insertAdjacentElement("beforebegin",host);
 })();
