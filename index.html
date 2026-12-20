@@ -2200,6 +2200,68 @@ main #ask #askResults{
  .gb-trending-headlines{margin:14px 0 12px!important}.featured-area>.featured-label{font-size:0!important}.featured-area>.featured-label:after{content:"✦ FEATURED ARTICLE";font-size:10px!important;color:#e9bd68!important;letter-spacing:1.7px!important}#gbDailyTitle{color:#f3d48e!important}#gbDailyFact{color:#f4f1e7!important}
 }
 </style>
+
+<style id="gb-premium-mobile-home-refresh-v1">
+/* Premium mobile homepage: compact editorial rhythm, readable type and true device-width layout. */
+@media screen and (max-width:760px), screen and (max-device-width:760px), screen and (pointer:coarse) and (hover:none){
+ html{width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ body{width:100%;min-width:0;overflow-x:hidden}
+ header{padding:18px 14px 16px!important}
+ header .wrap{width:100%;max-width:none;padding:0 2px}
+ main{width:100%!important;max-width:none!important;padding:18px 13px 34px!important}
+ #library{width:100%;min-width:0}
+ #library>*{min-width:0;max-width:100%}
+ .gb-home-hero{
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  align-items:stretch!important;grid-template-columns:minmax(0,1fr)!important;
+  min-height:220px!important;padding:25px 19px!important;margin:0 0 14px!important;
+  border-radius:21px!important;background-position:center!important;background-size:cover!important;
+ }
+ .gb-hero-copy{width:100%!important;max-width:100%!important;text-align:center!important}
+ .gb-hero-copy h2{font-size:clamp(27px,7.8vw,36px)!important;line-height:1.12!important;margin:10px 0!important}
+ .gb-hero-copy p{font-size:14px!important;line-height:1.55!important;margin:0 auto!important;max-width:34ch!important}
+ .gb-hero-art{display:none!important}
+ #gbGlobalSearch{width:100%!important;max-width:none!important;margin:12px 0!important;padding:7px 9px!important;border-radius:999px!important;gap:4px!important}
+ #gbGlobalSearch input{font-size:14px!important;min-width:0!important}
+ #gbGlobalSearch>button[type=submit]{padding:10px 13px!important;font-size:12px!important}
+ .gb-library-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:13px 0 8px!important}
+ .gb-library-stat{min-height:76px!important;padding:12px 8px!important;border-radius:15px!important}
+ .gb-library-stat strong{font-size:24px!important}
+ .gb-library-stat span{font-size:11px!important}
+ .gb-language-coverage{grid-template-columns:minmax(0,1fr)!important;gap:10px!important;margin:12px 0 8px!important}
+ .gb-language-coverage-card{padding:15px!important;border-radius:16px!important}
+ .gb-language-pills{gap:6px!important}
+ .gb-language-pills span{font-size:11px!important;padding:6px 9px!important}
+ .gb-daily-discovery{margin:17px 0 20px!important;gap:12px!important}
+ .gb-daily-card{grid-template-columns:42px minmax(0,1fr)!important;gap:11px!important;padding:16px!important;border-radius:18px!important}
+ .gb-daily-icon{width:42px!important;height:42px!important;font-size:22px!important;border-radius:13px!important}
+ .gb-daily-copy h2{font-size:22px!important}
+ .gb-daily-copy p{font-size:13px!important;line-height:1.55!important}
+ .gb-fact-refresh{grid-column:2!important;justify-self:start!important;margin-top:2px!important}
+ .gb-discovery-strip{padding:18px!important;gap:17px!important;margin:18px 0!important;border-radius:20px!important}
+ .gb-explorer-heading h2{font-size:25px!important;line-height:1.18!important;margin:12px 0 7px!important}
+ .gb-explorer-heading p{font-size:13px!important;line-height:1.6!important}
+ .gb-path-buttons{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .gb-path-card{min-height:128px!important;padding:14px 12px!important;border-radius:15px!important}
+ .gb-path-icon{font-size:25px!important}
+ .gb-path-label{font-size:14px!important}
+ .gb-path-card small{font-size:11px!important}
+ .gb-next-discovery{padding-top:15px!important}
+ .gb-surprise-card{padding:15px!important;border-radius:15px!important}
+ .gb-resource-section{margin:20px 0!important}
+ .gb-resource-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ .gb-resource-card{min-height:0!important;padding:15px!important;border-radius:15px!important}
+ .gbm-home-module{margin:16px 0!important;border-radius:18px!important}
+ .section-heading h2{font-size:23px!important}
+}
+@media screen and (max-width:380px), screen and (max-device-width:380px){
+ main{padding-left:10px!important;padding-right:10px!important}
+ .gb-path-buttons{grid-template-columns:minmax(0,1fr)!important}
+ .gb-path-card{min-height:105px!important}
+ .gb-home-hero{min-height:205px!important;padding:21px 15px!important}
+}
+</style>
+
 </head><body>
 <div id="gbGlobalLoadingOverlay" aria-hidden="true"><div class="gb-global-loader-mark" role="status" aria-label="GyanBhoomi is loading"><span class="gb-global-loader-ring" aria-hidden="true"></span><img src="assets/gyanbhoomi-orbit-animated.svg?v=2" alt=""></div></div>
 <div id="gbNetProgress" aria-hidden="true"></div><div id="gbNetNotice" role="status" aria-live="polite"><span class="gb-net-dot" aria-hidden="true"></span><span id="gbNetNoticeText">Checking internet connection…</span></div>
