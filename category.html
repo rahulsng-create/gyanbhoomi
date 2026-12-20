@@ -25,6 +25,11 @@ main{width:min(1050px,calc(100% - 32px));margin:30px auto 56px}
 .more-wrap{text-align:center;margin:28px 0}.more{border:1px solid #c5a15c;border-radius:999px;background:#14584b;color:#fff;padding:13px 32px;font-size:15px;font-weight:800;min-width:180px}.more:disabled{opacity:.6}
 .empty{padding:28px;text-align:center;border:1px solid var(--line);border-radius:18px;color:var(--muted);background:#103936}
 footer{text-align:center;color:#9dbab0;border-top:1px solid #b8955933;padding:24px;font-size:13px}
+.autobio-guide{margin:22px 0 28px;padding:clamp(18px,3vw,28px);border:1px solid #b8955977;border-radius:22px;background:linear-gradient(145deg,#103d37,#0a2c2d);box-shadow:0 14px 32px #0002;color:#f4f7ef}
+.autobio-guide[hidden]{display:none}.autobio-guide-head{max-width:850px;margin-bottom:20px}.autobio-kicker{color:#e9c77d;font-size:10px;font-weight:850;letter-spacing:2px}.autobio-guide-head h2{font:700 clamp(23px,3.5vw,32px)/1.2 Georgia,serif;color:#f5d895;margin:8px 0}.autobio-guide-head p{margin:0;color:#d0e1d8;line-height:1.65}
+.autobio-layout{display:grid;grid-template-columns:minmax(210px,.72fr) minmax(0,1.6fr);gap:17px;align-items:start}.autobio-note{position:sticky;top:16px;padding:17px;border:1px solid #b8955966;border-radius:16px;background:#082b2b;color:#e5eee7}.autobio-note strong{color:#f1d18c}.autobio-note p,.autobio-note ol{font-size:13px;line-height:1.6;color:#c9dbd2}.autobio-note ol{padding-left:20px;margin-bottom:0}.autobio-chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.autobio-chapter{display:flex;gap:11px;align-items:flex-start;padding:12px;border:1px solid #47776c;border-radius:13px;background:#ffffff0a}.autobio-chapter>b{flex:none;color:#e9c77d;font:700 17px Georgia,serif}.autobio-chapter h3{margin:0 0 4px;color:#f5d895;font-size:14px;line-height:1.3}.autobio-chapter p{margin:0;color:#c9dbd2;font-size:12px;line-height:1.5}.autobio-footer{margin-top:16px;padding:13px 15px;border-left:3px solid #d7b66f;border-radius:8px;background:#ffffff0a;color:#d7e5dc;font-size:13px;line-height:1.6}.autobio-footer strong{color:#f1d18c}
+@media(max-width:760px){.autobio-layout{grid-template-columns:1fr}.autobio-note{position:static}.autobio-chapters{grid-template-columns:1fr}}
+
 @media(max-width:680px){main{width:calc(100% - 28px);margin:20px auto 40px}.hero{min-height:300px;border-radius:19px}.hero-inner{min-height:300px;padding:25px 13px}.hero-copy{padding:22px 10px;border-radius:17px}.hero-collage{grid-template-columns:repeat(2,1fr);grid-template-rows:1fr 1fr}.hero-collage img:nth-child(1){grid-column:1;grid-row:1}.hero-collage img:nth-child(2){grid-column:2;grid-row:1}.hero-collage img:nth-child(3){grid-column:1;grid-row:2}.hero-collage img:nth-child(4){grid-column:2;grid-row:2}.hero-collage:after{background:linear-gradient(90deg,#062b2ad0,#0b4944b8 50%,#062b2ad0),linear-gradient(0deg,#062b2a55,#062b2a55)}.hero h1{font-size:clamp(31px,9vw,42px)}.hero p{font-size:15px}.grid{grid-template-columns:1fr;gap:15px}.cover{height:190px}.content h2{font-size:20px}}
 /* Category page visual refinement */
 main{width:min(1160px,calc(100% - 40px));margin:28px auto 60px}
@@ -57,6 +62,34 @@ main{width:min(1160px,calc(100% - 40px));margin:28px auto 60px}
 <main>
 <a class="back" href="./">← Back to Knowledge Library</a>
 <section class="hero"><div class="hero-inner"><div class="hero-copy"><div class="kicker">EXPLORE BY INTEREST</div><h1 id="categoryTitle">Category</h1><p id="categoryDescription">Explore published articles in this section, newest first.</p></div><div class="hero-collage" id="heroCollage" aria-label="Featured images from this section"><div class="hero-tile">✦</div><div class="hero-tile">✦</div><div class="hero-tile">✦</div></div></div></section>
+<section id="autobiographyGuide" class="autobio-guide" hidden aria-labelledby="autobioGuideTitle">
+<div class="autobio-guide-head"><span class="autobio-kicker">GYANBHOOMI EDITORIAL FORMAT</span><h2 id="autobioGuideTitle">How an Autobiography Article Is Structured</h2><p>A first-person life story, told in the author’s voice. Use the chapters that genuinely fit the person’s life; this is a flexible hierarchy, not a checklist to fill artificially.</p></div>
+<div class="autobio-layout">
+<aside class="autobio-note"><strong>Core principle</strong><p>Keep “I” at the centre of the narrative. Separate personal memories and interpretations from independently verified facts.</p><strong>Chapter pattern</strong><ol><li>Set the time, place and context.</li><li>Describe what happened.</li><li>Share what I thought then.</li><li>Reflect on what I understand now.</li><li>Add evidence or sources where relevant.</li></ol></aside>
+<div class="autobio-chapters">
+<div class="autobio-chapter"><b>01</b><div><h3>Opening / At a Glance</h3><p>Who I am and what this story covers.</p></div></div>
+<div class="autobio-chapter"><b>02</b><div><h3>Preface: Why I Am Telling My Story</h3><p>Purpose, audience, scope and limits of recollection.</p></div></div>
+<div class="autobio-chapter"><b>03</b><div><h3>Roots and Family Background</h3><p>Family origins, home, community and circumstances of birth.</p></div></div>
+<div class="autobio-chapter"><b>04</b><div><h3>Childhood and Early Memories</h3><p>Places, interests, friendships and formative memories.</p></div></div>
+<div class="autobio-chapter"><b>05</b><div><h3>Education and Learning</h3><p>Schools, teachers, discoveries, achievements and setbacks.</p></div></div>
+<div class="autobio-chapter"><b>06</b><div><h3>Adolescence and the Making of Identity</h3><p>Values, ambitions, responsibilities and growing independence.</p></div></div>
+<div class="autobio-chapter"><b>07</b><div><h3>The Turning Point</h3><p>A pivotal decision, event, opportunity or realization.</p></div></div>
+<div class="autobio-chapter"><b>08</b><div><h3>Beginning of Adult Life</h3><p>Early responsibilities, work, study and independence.</p></div></div>
+<div class="autobio-chapter"><b>09</b><div><h3>Career, Work and Major Endeavours</h3><p>Roles, projects, ventures and the reasons behind key choices.</p></div></div>
+<div class="autobio-chapter"><b>10</b><div><h3>Personal Life and Relationships</h3><p>Significant relationships, handled with care and respect for privacy.</p></div></div>
+<div class="autobio-chapter"><b>11</b><div><h3>Challenges, Failures and Setbacks</h3><p>Difficult periods, mistakes and how I responded.</p></div></div>
+<div class="autobio-chapter"><b>12</b><div><h3>Achievements and Milestones</h3><p>Meaningful accomplishments, recognition and contributions.</p></div></div>
+<div class="autobio-chapter"><b>13</b><div><h3>Beliefs, Values and Personal Philosophy</h3><p>Principles, influences and how my outlook has evolved.</p></div></div>
+<div class="autobio-chapter"><b>14</b><div><h3>Public Life and Wider Impact</h3><p>Community work, leadership and documented contributions.</p></div></div>
+<div class="autobio-chapter"><b>15</b><div><h3>Later Years / Present Chapter</h3><p>Current priorities, projects and present perspective.</p></div></div>
+<div class="autobio-chapter"><b>16</b><div><h3>Lessons I Have Learned</h3><p>What experience has taught me, in concrete terms.</p></div></div>
+<div class="autobio-chapter"><b>17</b><div><h3>Hopes, Plans and the Future</h3><p>Aspirations and unfinished work, clearly framed as hopes.</p></div></div>
+<div class="autobio-chapter"><b>18</b><div><h3>Epilogue: What My Journey Means to Me</h3><p>A closing reflection connecting the story’s beginning and present.</p></div></div>
+<div class="autobio-chapter"><b>19</b><div><h3>Timeline of Key Events</h3><p>A concise chronological reference to major dates and transitions.</p></div></div>
+<div class="autobio-chapter"><b>20</b><div><h3>References, Sources and Acknowledgements</h3><p>Fact-checking sources, image credits, permissions and thanks.</p></div></div>
+</div></div>
+<div class="autobio-footer"><strong>Visual and editorial standard:</strong> use an authentic cover image, relevant photographs and documents within the chapters, descriptive captions, a readable table of contents, and sources for verifiable public facts. Do not invent memories, events or achievements to complete a section.</div>
+</section>
 <div id="status" class="status" aria-live="polite">Loading articles…</div>
 <section id="articles" class="grid" aria-live="polite"></section>
 <div class="more-wrap"><button id="loadMore" class="more" type="button" hidden>Load more</button></div>
@@ -75,6 +108,7 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const icons={"Science":"🔬","Technology":"💻","History":"🏛️","Education":"📚","Health & Lifestyle":"🌿","Arts & Culture":"🎨","Environment":"🌍","Civics & Constitution":"⚖️","Economics & Finance":"📈","World Affairs":"🌐","Autobiography":"✍️","Other":"✨"};
 if(!categories.includes(category)){title.textContent="Category not found";desc.textContent="Choose a section from the GyanBhoomi Knowledge Library.";status.textContent="Please return to the Knowledge Library and select a category.";return;}
 title.textContent=category;desc.textContent="Browse published "+category+" articles. Newest articles appear first.";document.title=category+" | GyanBhoomi";
+document.getElementById("autobiographyGuide").hidden = category !== "Autobiography";
 let offset=0,loading=false,hasMore=false;
 const plain=raw=>{const s=String(raw||"");if(s.startsWith("GBHTML1:")){const d=new DOMParser().parseFromString(s.slice(8),"text/html");const nodes=[...d.querySelectorAll("p")].filter(p=>!p.closest("nav,aside,header,footer,.toc,.explore,.quick-facts,.gb-facts")&&!p.closest("figure")&&(p.textContent||"").trim().length>45);const text=(nodes[0]?.textContent||d.body.textContent||"").replace(/\s+/g," ").trim();return text.replace(/^(?:GyanBhoomi|जी|Contents|Explore this article)\s*/i,"").trim();}return s.replace(/\s+/g," ").trim();};
 const image=raw=>{const s=String(raw||"");if(!s.startsWith("GBHTML1:"))return "";const d=new DOMParser().parseFromString(s.slice(8),"text/html");return d.querySelector('img[src^="data:image/"],img[src^="https://"]')?.getAttribute("src")||"";};
