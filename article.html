@@ -82,7 +82,7 @@ try{
  document.getElementById("category").textContent=data.category||"KNOWLEDGE";
  if(!previousSection){
    const primaryCategory=categoryName(data.category);
-   const allowed=["Science","Technology","History","Education","Health & Lifestyle","Arts & Culture","Environment","Civics & Constitution","Economics & Finance","World Affairs","Other"];
+   const allowed=["Science","Technology","History","Education","Health & Lifestyle","Arts & Culture","Environment","Civics & Constitution","Economics & Finance","World Affairs","Autobiography","Other"];
    if(allowed.includes(primaryCategory)){backLink.href="./category.html?category="+encodeURIComponent(primaryCategory);backLink.textContent="← Back to "+primaryCategory;}
    else{backLink.href="./";backLink.textContent="← Back to Knowledge Library";}
  }
