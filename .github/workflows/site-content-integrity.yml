@@ -1,0 +1,52 @@
+name: GyanBhoomi — Site-wide Content Integrity
+
+on:
+  schedule:
+    - cron: '41 3 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: site-content-integrity
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Scan every sitemap page
+        run: node scripts/site-content-integrity.mjs
+      - name: Open or update administrator review pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ github.token }}
+          branch: automation/site-content-integrity
+          delete-branch: false
+          commit-message: 'chore: refresh site-wide content integrity report'
+          title: 'GyanBhoomi site-wide content integrity review'
+          body: |
+            ## Site-wide audit — administrator review
+
+            This report scans every URL currently listed in sitemap.xml for availability, page structure, metadata, content-size signals and outbound authoritative-source links.
+
+            **Important limitations**
+            - Automated structure checks do not establish factual accuracy, freshness or completeness.
+            - Absence of a detected source link is a review signal, not proof a claim is wrong.
+            - This workflow does not rewrite or publish article text.
+            - Editors must verify claims against primary/authoritative sources and record the publication date and underlying data period.
+            - Merge report updates only after reviewing collection errors and priority flags.
+          add-paths: |
+            reports/content-integrity/latest.json
+            reports/content-integrity/review.md
