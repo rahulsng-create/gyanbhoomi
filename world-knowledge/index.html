@@ -156,6 +156,7 @@ const world=[['Afrikaans','af'],['Albanian','sq'],['Amharic','am'],['Arabic','ar
 const section=document.createElement('section');section.className='gb-world-language';section.setAttribute('aria-label','World Knowledge language translation');
 section.innerHTML='<div class="gb-world-language-head"><div class="gb-world-language-icon" aria-hidden="true">🌐</div><div><strong>World Knowledge · Language Centre</strong><span>Choose a country and read its encyclopedia in your language</span></div></div><div class="gb-world-language-controls"><div class="gb-world-language-field"><label for="gbWorldCountry">1. Choose country</label><select id="gbWorldCountry"><option value="">Select a country…</option></select></div><div class="gb-world-language-field"><label for="gbWorldLanguage">2. Choose language</label><select id="gbWorldLanguage" disabled><option value="">Select a language…</option></select></div><button class="gb-world-language-button" id="gbWorldTranslate" type="button">Translate encyclopedia →</button></div><p class="gb-world-language-note">Country-specific languages plus 80+ languages from around the world · Translation powered by Google Translate</p>';
 const countrySelect=section.querySelector('#gbWorldCountry'),languageSelect=section.querySelector('#gbWorldLanguage');
+const countryFlag=code=>{if(!code||code.length!==2)return '🌐';return String.fromCodePoint(...[...code.toUpperCase()].map(ch=>127397+ch.charCodeAt(0)));};
 function languageName(code){
  const known=world.find(x=>x[1]===code);if(known)return known[0];
  const aliases={'zh':'Chinese','ko':'Korean','fa':'Persian','he':'Hebrew','nb':'Norwegian Bokmål','ps':'Pashto','uz':'Uzbek','tk':'Turkmen','my':'Burmese','ne':'Nepali','si':'Sinhala','km':'Khmer','lo':'Lao','bo':'Tibetan','ug':'Uyghur','sd':'Sindhi','am':'Amharic','sw':'Swahili','ha':'Hausa','so':'Somali','rw':'Kinyarwanda','yo':'Yoruba','zu':'Zulu','ig':'Igbo'};
@@ -167,7 +168,7 @@ function populatePublishedCountries(directory,status){
  countries=directory.filter(x=>published.has(x.slug)).map(x=>{
   const custom=customLanguages[x.slug],codes=Array.isArray(x.languages)?x.languages:[];
   const langs=custom?.langs||codes.map(code=>[languageName(code),code]);
-  return {id:x.slug,name:(x.name||x.slug)+(x.iso2?' '+flag(x.iso2):''),path:x.slug+'/',label:custom?.label||('Languages of '+x.name),langs};
+  return {id:x.slug,name:(x.name||x.slug)+(x.iso2?' '+countryFlag(x.iso2):''),path:x.slug+'/',label:custom?.label||('Languages of '+x.name),langs};
  }).sort((a,b)=>a.name.localeCompare(b.name));
  countrySelect.replaceChildren(new Option('Select a country…',''));
  countries.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;countrySelect.append(o)});
@@ -176,7 +177,7 @@ Promise.all([fetch(DATA_URL).then(r=>{if(!r.ok)throw new Error('Country list una
 function addOptions(select,group,items){if(!items.length)return;const g=document.createElement('optgroup');g.label=group;items.forEach(([name,code])=>{const o=document.createElement('option');o.value=code;o.textContent=name;g.append(o)});select.append(g)}
 countrySelect.addEventListener('change',()=>{languageSelect.replaceChildren(new Option('Select a language…',''));const c=countries.find(x=>x.id===countrySelect.value);if(!c){languageSelect.disabled=true;return;}languageSelect.disabled=false;addOptions(languageSelect,c.label,c.langs);const localCodes=new Set(c.langs.map(x=>x[1]));addOptions(languageSelect,'More languages from around the world',world.filter(x=>!localCodes.has(x[1])));});
 section.querySelector('#gbWorldTranslate').addEventListener('click',()=>{const c=countries.find(x=>x.id===countrySelect.value),lang=languageSelect.value;if(!c){countrySelect.focus();return;}if(!lang){languageSelect.focus();return;}const page=new URL(c.path,location.href);const target='https://translate.google.com/translate?sl=auto&tl='+encodeURIComponent(lang)+'&u='+encodeURIComponent(page.href);window.open(target,'_blank','noopener,noreferrer');});
-const anchor=document.querySelector('.section-head');if(anchor)anchor.insertAdjacentElement('afterend',section);
+const anchor=document.querySelector('.section-head')||document.querySelector('.controls')||document.querySelector('#countryGrid')?.parentElement||document.querySelector('.main');if(anchor){anchor.insertAdjacentElement('afterend',section);section.hidden=false;}else{document.body.append(section);section.hidden=false;console.warn('Language Centre: standard directory anchor missing; mounted at page end.');}
 })();
 </script>
 <style>
