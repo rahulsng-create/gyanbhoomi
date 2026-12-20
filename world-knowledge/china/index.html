@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="../../assets/gyanbhoomi-favicon.svg?v=6">
 <title>China — Complete Country Encyclopedia | GyanBhoomi</title>
 <style>
-:root{--g:#123b35;--g2:#1d5148;--gold:#d6b56e;--paper:#fff;--bg:#f3f6f2;--ink:#25352f;--muted:#65736c;--line:#dce5dd}
+:root{--g:#123b35;--g2:#1d5148;--gold:#e8b65b;--paper:#fff;--bg:#f7f5ef;--ink:#1d2926;--muted:#66736d;--line:#e5e8e2;--card:#fff;--cream:#fff8e9}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.78 system-ui,-apple-system,Segoe UI,sans-serif}
 .hero{background:radial-gradient(circle at 80% 10%,#b88b4b55,transparent 32%),linear-gradient(130deg,#082b24,#145347 58%,#1b4037);color:#fff;padding:42px max(22px,calc((100vw - 1160px)/2)) 34px;border-bottom:4px solid var(--gold)}
 .kicker{letter-spacing:2px;font-size:11px;font-weight:800;color:#e8cf97}.hero h1{font:700 clamp(36px,6vw,64px)/1.05 Georgia,serif;margin:12px 0}.hero p{max-width:850px;color:#e3eee8;font-size:17px}.hero-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}.hero-stat{border:1px solid #ffffff40;background:#ffffff12;border-radius:13px;padding:12px}.hero-stat b{display:block;font:700 22px Georgia,serif;color:#f2d99f}.hero-stat span{font-size:12px;color:#e2e9e4}
@@ -23,12 +23,73 @@
 .china-image-credit a{color:#f1d99e;text-decoration:underline}
 .hero-grid{clear:both}
 @media(max-width:760px){.hero{padding:28px 18px 24px}.china-header-image{float:none;width:100%;height:clamp(180px,55vw,260px);margin:18px 0 6px}.china-image-credit{float:none;width:100%;margin:0 0 18px}.hero-grid{clear:both}}
+
+/* China page aligned to the India country-encyclopedia visual system */
+body{background:#f7f5ef;font:16px/1.68 Arial,sans-serif}
+a{color:#145b50}
+.gb-country-header{background:linear-gradient(125deg,#102f2b,#1d5148);color:#fff;padding:15px 18px 28px}
+.gb-country-top{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gb-country-brand{font-weight:800;letter-spacing:.2px}.gb-country-brand small{display:block;color:#e8c77d;font-size:11px;font-weight:500;letter-spacing:1.2px}
+.gb-country-back{color:#ffe5ad;text-decoration:none;border:1px solid #ffffff55;border-radius:99px;padding:8px 13px;font-size:13px}
+.gb-country-header .hero{max-width:1120px;margin:22px auto 0;padding:0 18px 4px;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;background:none;border:0;overflow:visible}
+.gb-country-header .hero h1{font:700 clamp(34px,5vw,58px)/1.1 Georgia,serif;margin:7px 0}
+.gb-country-header .hero p{color:#e2eee7;margin:0;font-size:15px;max-width:620px}
+.gb-country-header .kicker{font-size:11px;color:#e8b65b;font-weight:800;letter-spacing:1.8px}
+.gb-country-header .hero img.china-header-image{float:none;width:100%;height:clamp(170px,25vw,250px);max-height:250px;object-fit:cover;object-position:center;border-radius:16px;border:1px solid #ffffff44;margin:0;box-shadow:none}
+.china-image-credit{display:none}
+#gb-country-map-atlas{max-width:1120px;margin:26px auto 0}
+.gb-country-facts{max-width:1120px;margin:0 auto;padding:18px 18px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gb-country-facts .fact{background:#fff;border:1px solid #e5e8e2;border-radius:14px;padding:13px}
+.gb-country-facts .fact b{display:block;color:#123b35;font-size:18px}
+.gb-country-facts .fact span{font-size:11px;color:#66736d}
+.gb-china-visual-intro{max-width:1120px;margin:24px auto 8px;padding:0 18px}
+.gb-china-visual-heading{margin:0 0 13px}
+.gb-china-visual-heading>span{font-size:10px;letter-spacing:1.8px;font-weight:800;color:#a8792b}
+.gb-china-visual-heading h2{font:700 clamp(24px,3vw,34px)/1.18 Georgia,serif;color:#123b35;margin:5px 0}
+.gb-china-visual-heading p{color:#66736d;margin:0;font-size:14px}
+.gb-china-visual-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:repeat(2,minmax(125px,1fr));gap:11px}
+.gb-china-visual-grid figure{margin:0;position:relative;overflow:hidden;border-radius:15px;background:#e9eee8;border:1px solid #dfe6df;min-height:135px;box-shadow:0 8px 22px #123b3510}
+.gb-china-visual-grid figure:first-child{grid-row:span 2}
+.gb-china-visual-grid img{display:block;width:100%;height:100%;min-height:135px;max-height:230px;object-fit:cover}
+.gb-china-visual-grid figure:first-child img{max-height:100%;min-height:285px}
+.gb-china-visual-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:25px 12px 11px;background:linear-gradient(transparent,#092b25e8);color:white;display:flex;flex-direction:column;gap:3px}
+.gb-china-visual-grid figcaption b{font:700 15px Georgia,serif}
+.gb-china-visual-grid figcaption span{font-size:10px;line-height:1.4;color:#f4f1e8}
+.gb-china-visual-note{font-size:10px;color:#77827b;margin:8px 2px 0}
+@media(max-width:700px){
+.gb-country-header{padding:13px 12px 22px}
+.gb-country-top{align-items:flex-start}
+.gb-country-back{font-size:12px}
+.gb-country-header .hero{grid-template-columns:1fr;padding:15px 12px 4px;gap:15px;margin-top:8px}
+.gb-country-header .hero img.china-header-image{height:clamp(180px,52vw,230px);max-height:230px}
+#gb-country-map-atlas{margin:18px 12px 0;padding:15px}
+.gb-country-facts{grid-template-columns:repeat(2,minmax(0,1fr));padding:15px 12px 0}
+.gb-china-visual-intro{padding:0 12px}
+.gb-china-visual-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+.gb-china-visual-grid figure:first-child{grid-column:span 2;grid-row:auto}
+.gb-china-visual-grid figure:first-child img{min-height:185px;max-height:220px}
+.gb-china-visual-grid img{height:150px;min-height:150px}
+.gb-china-visual-grid figcaption b{font-size:13px}
+}
+
 </style></head><body>
-<header class="hero"><div class="kicker">GYANBHOOMI WORLD GENERAL KNOWLEDGE · COUNTRY 006</div><h1>China</h1><p>A comprehensive country encyclopedia exploring the landscapes, peoples, long histories, institutions, economy, knowledge systems and regional diversity of the People’s Republic of China. This edition distinguishes documented evidence, official positions, scholarly interpretation and contested political questions.</p>
-<img class="china-header-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/GWCpanorama.jpg/1024px-GWCpanorama.jpg" alt="Panoramic view of the Great Wall of China winding across mountain ridges" fetchpriority="high" decoding="async"><p class="china-image-credit">Header photograph: “GWCpanorama.jpg”, Wikimedia Commons · Public domain · <a href="https://commons.wikimedia.org/wiki/File:GWCpanorama.jpg" target="_blank" rel="noopener">View source and licence</a></p>
-<div class="hero-grid">
-<div class="hero-stat"><b>Beijing</b><span>Capital of the PRC</span></div><div class="hero-stat"><b>9.6 million km²</b><span>Surface area · UNData</span></div><div class="hero-stat"><b>1.40545 billion</b><span>Mainland population estimate · 2025 sample survey</span></div><div class="hero-stat"><b>CNY / RMB</b><span>Renminbi · yuan</span></div>
-</div></header>
+<header class="gb-country-header">
+<div class="gb-country-top"><div class="gb-country-brand">🌿 GyanBhoomi <small>KNOWLEDGE LIBRARY · ज्ञान की भूमि</small></div><a class="gb-country-back" href="../">← World GK Directory</a></div>
+<div class="hero"><div><div class="kicker">WORLD GENERAL KNOWLEDGE · COUNTRY 006</div><h1>China 🇨🇳</h1><p>A comprehensive country encyclopedia exploring the landscapes, peoples, long histories, institutions, economy, knowledge systems and regional diversity of the People’s Republic of China. This edition distinguishes documented evidence, official positions, scholarly interpretation and contested political questions.</p></div><img class="china-header-image" src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Wall_of_China_-_panoramio.jpg?width=1200" alt="The Great Wall of China winding across mountain ridges" fetchpriority="high" decoding="async"></div>
+</header>
+<div class="gb-country-facts">
+<div class="fact"><b>Beijing</b><span>Capital</span></div><div class="fact"><b>9.6 million km²</b><span>Area</span></div><div class="fact"><b>1.40545 billion</b><span>Mainland population estimate · 2025</span></div><div class="fact"><b>CNY / RMB</b><span>Currency</span></div>
+</div>
+<section class="gb-china-visual-intro" aria-label="China in pictures">
+<div class="gb-china-visual-heading"><span>EXPLORE CHINA VISUALLY</span><h2>A land of ancient heritage and vast landscapes</h2><p>From imperial capitals and monumental architecture to mountain ranges, river valleys and modern megacities.</p></div>
+<div class="gb-china-visual-grid">
+<figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Wall_of_China_-_panoramio.jpg?width=1200" alt="The Great Wall crossing mountain ridges" loading="lazy"><figcaption><b>Landscapes & landmarks</b><span>The Great Wall and China's varied natural heritage</span></figcaption></figure>
+<figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Forbidden_City_Beijing_Shenwumen_Gate.jpg?width=900" alt="Historic architecture of the Forbidden City in Beijing" loading="lazy"><figcaption><b>Imperial Beijing</b><span>Palaces, ceremonial spaces and historic urban heritage</span></figcaption></figure>
+<figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Guilin_Li_River.jpg?width=900" alt="Karst mountains along the Li River near Guilin" loading="lazy"><figcaption><b>River & karst country</b><span>Southern China's distinctive limestone landscapes</span></figcaption></figure>
+<figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shanghai_skyline_from_the_Bund.jpg?width=900" alt="Shanghai skyline viewed across the Huangpu River" loading="lazy"><figcaption><b>Modern China</b><span>Contemporary cities, infrastructure and global connections</span></figcaption></figure>
+</div>
+<p class="gb-china-visual-note">Introductory visual collection. Photographs are linked to their Wikimedia Commons file pages for source and licence details.</p>
+</section>
 <div class="wrap"><nav class="tabs"><a href="#encyclopedia">Main Encyclopedia</a><a href="#china-contents">Chapter Guide</a><a href="#atlas">Maps & Atlas</a><a href="#timeline">Timeline</a><a href="#annexures">Expanded Annexures</a><a href="#quiz">Quiz & Learning</a><a href="#sources">Sources & Update Policy</a><a href="../">All Countries</a></nav>
 <div class="note"><b>Scope and terminology:</b> This page primarily describes the People’s Republic of China (PRC) and the territory and institutions it administers. The PRC claims Taiwan as part of its territory; the Republic of China (ROC) government administers Taiwan and associated islands. Taiwan’s status is internationally contested and diplomatic recognition varies. Hong Kong and Macao are Special Administrative Regions with distinct legal and economic systems. Statistical series may exclude Hong Kong, Macao and Taiwan; each figure must be read with its stated coverage.</div>
 <div class="layout"><aside class="toc" id="china-contents"><strong>CHAPTER GUIDE</strong><div id="toclinks"></div></aside>
