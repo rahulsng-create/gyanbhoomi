@@ -66,5 +66,61 @@ function render(query){const q=(query||"").trim().toLowerCase();groups.replaceCh
  if(!shown){const empty=document.createElement("div");empty.className="gbcf-empty";empty.textContent="No matching chapter or subtopic. Try a broader keyword.";groups.append(empty);}
 }
 render("");host.querySelector("#gbcf-search").addEventListener("input",e=>render(e.target.value));
+/* Add real, attributable chapter media from Wikimedia Commons where a section has none. */
+const countrySlug=location.pathname.split("/").filter(Boolean).slice(-2,-1)[0]||location.pathname.split("/").filter(Boolean).pop()||"";
+const countryNames={"india":"India","russia":"Russia","pakistan":"Pakistan","united-states":"United States","north-korea":"North Korea"};
+const countryName=countryNames[countrySlug]||document.querySelector("h1")?.textContent?.replace(/encyclopedia/i,"").trim()||"";
+const mediaStyle=document.createElement("style");
+mediaStyle.textContent='.gb-country-media{display:block;max-width:780px;margin:16px auto 20px;padding:0;border:1px solid #dce6dd;border-radius:14px;overflow:hidden;background:#f8faf7}.gb-country-media img{display:block;width:100%;max-height:430px;object-fit:cover;background:#e8eee9}.gb-country-media figcaption{padding:8px 11px;font-size:11px;line-height:1.5;color:#53655b}.gb-country-media a{color:#17604c;text-decoration:underline}.gb-country-media .gbcm-loading{padding:14px;color:#65766d;font-size:12px}.gb-country-media .gbcm-error{padding:12px;color:#806127;font-size:12px}';
+document.head.appendChild(mediaStyle);
+function sectionHasMedia(h,next){
+ let el=h.nextElementSibling;
+ while(el&&el!==next){if(el.matches("img,picture,figure,video,iframe,audio,canvas,svg")||el.querySelector?.("img,picture,figure,video,iframe,audio,canvas,svg"))return true;el=el.nextElementSibling;}
+ return false;
+}
+function insertAfterFirstParagraph(h,fig,next){
+ let el=h.nextElementSibling,last=h;
+ while(el&&el!==next){if(el.tagName==="P"){last=el;break;}last=el;el=el.nextElementSibling;}
+ last.insertAdjacentElement("afterend",fig);
+}
+function cleanTopic(s){return s.replace(/^\s*\d+(?:\.\d+)*[.)]?\s*/,"").replace(/[–—:]/g," ").replace(/\s+/g," ").trim().slice(0,90);}
+function updateMediaCard(topic,caption){
+ const card=[...host.querySelectorAll(".gbcf-card")].find(x=>x.querySelector(".gbcf-cardtop strong")?.textContent===topic);
+ if(!card)return;
+ let badge=card.querySelector(".gbcf-media");
+ if(!badge){badge=document.createElement("div");badge.className="gbcf-media";card.insertBefore(badge,card.querySelector(".gbcf-links"));}
+ badge.className="gbcf-media has-media";badge.textContent=caption||"1 relevant image added to chapter";
+}
+function loadCommonsMedia(h,topic,next){
+ const title=cleanTopic(h.textContent);
+ const figure=document.createElement("figure");figure.className="gb-country-media";figure.dataset.topic=topic;
+ const loading=document.createElement("div");loading.className="gbcm-loading";loading.textContent="Finding a relevant, freely licensed visual…";figure.append(loading);
+ insertAfterFirstParagraph(h,figure,next);
+ const query=countryName+" "+title;
+ const api="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent("filetype:bitmap "+query)+"&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1100&format=json&origin=*";
+ fetch(api).then(r=>{if(!r.ok)throw new Error("Commons search unavailable");return r.json();}).then(data=>{
+  const pages=Object.values(data.query?.pages||{});const page=pages[0];const info=page?.imageinfo?.[0];
+  if(!info||!info.thumburl)throw new Error("No suitable freely licensed image returned");
+  const meta=info.extmetadata||{};
+  const plain=x=>(x?.value||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim();
+  const license=plain(meta.LicenseShortName)||"See file licence";
+  const artist=plain(meta.Artist)||"Creator listed on source page";
+  const description=plain(meta.ImageDescription)||page.title.replace(/^File:/,"").replace(/_/g," ");
+  const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.src=info.thumburl;img.alt=description+" — "+countryName;
+  img.addEventListener("error",()=>{figure.remove();},{once:true});
+  const caption=document.createElement("figcaption");
+  const label=document.createTextNode(description+" · "+artist+" · "+license+" · ");
+  const link=document.createElement("a");link.href=info.descriptionurl||("https://commons.wikimedia.org/wiki/"+encodeURIComponent(page.title.replace(/ /g,"_")));link.target="_blank";link.rel="noopener noreferrer";link.textContent="Source & licence";
+  caption.append(label,link);figure.replaceChildren(img,caption);
+  updateMediaCard(topic,"1 relevant image · "+license);
+ }).catch(()=>{
+  figure.remove();
+ });
+}
+const mainH2=chapters.map(x=>x.h);
+mainH2.forEach((h,i)=>{
+ const next=mainH2[i+1]||null;
+ if(!sectionHasMedia(h,next))loadCommonsMedia(h,h.textContent.trim(),next);
+});
 const tabs=document.querySelector(".tabs");if(tabs)tabs.insertAdjacentElement("afterend",host);else root.insertAdjacentElement("beforebegin",host);
 })();
