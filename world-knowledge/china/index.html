@@ -72,6 +72,15 @@ a{color:#145b50}
 .gb-china-visual-grid figcaption b{font-size:13px}
 }
 
+
+/* Desktop-site mode on phones reports a wide CSS viewport; keep the
+   country guide above the article until there is room for a real sidebar. */
+@media(max-width:1100px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:14px}
+  .toc{position:relative;top:auto;max-height:260px;width:100%;overflow:auto}
+  .paper{width:100%;min-width:0}
+}
+
 </style></head><body>
 <header class="gb-country-header">
 <div class="gb-country-top"><div class="gb-country-brand">🌿 GyanBhoomi <small>KNOWLEDGE LIBRARY · ज्ञान की भूमि</small></div><a class="gb-country-back" href="../">← World GK Directory</a></div>
