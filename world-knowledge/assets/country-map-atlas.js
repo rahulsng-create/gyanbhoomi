@@ -1,5 +1,6 @@
 (()=>{'use strict';
 const cfg={
+ china:{name:'China',view:[35.8,103.5],zoom:4},
  india:{name:'India',view:[22.8,79],zoom:4},
  pakistan:{name:'Pakistan',view:[29.5,69.5],zoom:5},
  russia:{name:'Russia',view:[61,95],zoom:3},
