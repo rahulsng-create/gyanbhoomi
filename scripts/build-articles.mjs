@@ -491,8 +491,8 @@ for (const article of publishedArticles) {
   if (article.id == null || !article.title) continue;
   const id = String(article.id);
   const slug = `${slugify(article.title)}-${slugify(id)}`;
-  const relative = `articles/${slug}/index.html`;
-  const pageUrl = `${SITE_URL}/${relative}`;
+  // Keep the physical GitHub Pages file at index.html, but publish the clean directory URL everywhere.
+  const pageUrl = `${SITE_URL}/articles/${slug}/`;
   const title = String(article.title);
   const fullText = plainText(article.content);
   const description = shortDescription(article.content, title);
@@ -1363,7 +1363,7 @@ originalButton?.addEventListener("click",()=>{
 
 // Keep the legacy Solar System URL available, but serve no duplicate article content.
 // This runs after all article pages are generated so it does not depend on article ordering.
-const currentSolarSystemUrl = `${SITE_URL}/articles/our-solar-system-a-complete-illustrated-explorer-s-guide-5bcb584d-1ee6-4afb-b81d-1dd37502fe3a/index.html`;
+const currentSolarSystemUrl = `${SITE_URL}/articles/our-solar-system-a-complete-illustrated-explorer-s-guide-5bcb584d-1ee6-4afb-b81d-1dd37502fe3a/`;
 const legacySolarFolder = path.join(OUT, "articles", "the-solar-system-af159c83-756a-4152-96ca-bf36c2fafcb3");
 await fs.mkdir(legacySolarFolder, { recursive: true });
 const redirectHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${esc(currentSolarSystemUrl)}"><meta http-equiv="refresh" content="0;url=${esc(currentSolarSystemUrl)}"><title>Article moved — GyanBhoomi</title><script>location.replace(${JSON.stringify(currentSolarSystemUrl)});</script></head><body><p>This article has moved. <a href="${esc(currentSolarSystemUrl)}">Open the current Solar System article on GyanBhoomi</a>.</p></body></html>`;
@@ -1481,7 +1481,11 @@ async function addPublicHtmlPages(directory, relative = "") {
     if (child.isDirectory()) { await addPublicHtmlPages(absolute, rel); continue; }
     if (!child.isFile() || !/\.html?$/i.test(child.name) || /^404\.html?$/i.test(child.name)) continue;
     const normalized = rel.split(path.sep).join("/");
-    const url = `${SITE_URL}/${normalized}`;
+    // Generated article files live at /articles/<slug>/index.html, but their public URL is the directory path.
+    const publicPath = normalized.startsWith("articles/") && normalized.endsWith("/index.html")
+      ? normalized.slice(0, -"index.html".length)
+      : normalized;
+    const url = `${SITE_URL}/${publicPath}`;
 
     let html = await fs.readFile(absolute, "utf8");
     const headClose = html.search(/<\/head\s*>/i);
