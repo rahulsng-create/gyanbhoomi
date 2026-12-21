@@ -492,7 +492,8 @@ for (const article of publishedArticles) {
   const id = String(article.id);
   const slug = `${slugify(article.title)}-${slugify(id)}`;
   const relative = `articles/${slug}/index.html`;
-  const pageUrl = `${SITE_URL}/${relative}`;
+  // Keep the physical GitHub Pages file at index.html, but publish its clean directory URL.
+  const pageUrl = `${SITE_URL}/articles/${slug}/`;
   const title = String(article.title);
   const fullText = plainText(article.content);
   const description = shortDescription(article.content, title);
@@ -1481,7 +1482,13 @@ async function addPublicHtmlPages(directory, relative = "") {
     if (child.isDirectory()) { await addPublicHtmlPages(absolute, rel); continue; }
     if (!child.isFile() || !/\.html?$/i.test(child.name) || /^404\.html?$/i.test(child.name)) continue;
     const normalized = rel.split(path.sep).join("/");
-    const url = `${SITE_URL}/${normalized}`;
+    // Directory index files are served at their clean trailing-slash URL.
+    const publicPath = normalized === "index.html"
+      ? ""
+      : normalized.endsWith("/index.html")
+        ? normalized.slice(0, -"/index.html".length) + "/"
+        : normalized;
+    const url = `${SITE_URL}/${publicPath}`;
 
     let html = await fs.readFile(absolute, "utf8");
     const headClose = html.search(/<\/head\s*>/i);
