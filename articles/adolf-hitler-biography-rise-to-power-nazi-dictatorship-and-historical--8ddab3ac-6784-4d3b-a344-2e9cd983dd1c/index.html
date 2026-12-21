@@ -19,7 +19,31 @@
 header{background:linear-gradient(120deg,#092d29,#174b40);border-bottom:2px solid var(--gold);padding:17px 20px}
 .brand{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px;color:#f2d38c;text-decoration:none;font:700 23px Georgia,serif}
 .mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center}
-main{width:min(900px,calc(100% - 32px));margin:25px auto 60px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,5vw,48px);box-shadow:0 12px 36px #102d2410}
+main{width:min(1320px,calc(100% - 32px));margin:25px auto 60px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,44px);box-shadow:0 12px 36px #102d2410}
+.article-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:34px;align-items:start}
+.article-toc{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;padding:16px 14px;border:1px solid var(--line);border-radius:14px;background:#f8faf7;font:13px/1.45 system-ui}
+.toc-heading{font-size:10px;letter-spacing:1.5px;font-weight:850;color:#9b773d;margin:0 0 12px}
+.article-toc a{display:block;color:#31534a;text-decoration:none;padding:5px 7px;border-radius:6px}
+.article-toc a:hover,.article-toc a:focus{background:#e8f0e9;color:#103d36}
+.article-toc a.sub{padding-left:17px;font-size:12px;color:#64736b}
+.article-body{min-width:0}
+.article-hero{margin:22px 0 28px}
+.article-hero img{display:block;width:100%;height:auto;max-height:540px;object-fit:contain;border-radius:13px}
+.article-body figure img{background:#f3f4f0}
+.article-body figcaption{color:#64736b;font:13px/1.55 system-ui;margin-top:8px}
+.article-body .gb-biography-dashboard{margin:28px 0;padding:22px;border:1px solid #d9e5d9;border-radius:16px;background:linear-gradient(145deg,#f8fbf7,#eef5ef)}
+.article-body .gb-biography-dashboard h2{margin-top:0}
+.gb-section-intro,.gb-data-note{color:#66746c;font:13px/1.6 system-ui}
+.gb-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.gb-stat-card{padding:14px 9px;text-align:center;background:#103d36;color:#fff;border-radius:12px}
+.gb-stat-card strong{display:block;color:#f2d38c;font:700 23px Georgia}
+.gb-stat-card span{display:block;font:12px/1.4 system-ui}
+.gb-table-wrap{max-width:100%;overflow-x:auto}
+.gb-biography-dashboard table{width:100%;border-collapse:collapse;font:14px/1.5 system-ui}
+.gb-biography-dashboard th,.gb-biography-dashboard td{padding:9px;border:1px solid #dce5dd;text-align:left}
+.gb-biography-dashboard th{background:#eaf1eb}
+.article-body table{max-width:100%}
+.article-body .article-lede{font-size:19px;line-height:1.8;color:#34443d}
 .back{color:var(--green);font:700 14px system-ui;text-decoration:none}
 .kicker{margin:25px 0 8px;color:#94723a;font:800 11px system-ui;letter-spacing:2px}
 h1{margin:0 0 12px;color:var(--green);font:700 clamp(30px,5vw,45px)/1.15 Georgia,serif;letter-spacing:-.7px}
@@ -37,7 +61,9 @@ h1{margin:0 0 12px;color:var(--green);font:700 clamp(30px,5vw,45px)/1.15 Georgia
 .article-body li{margin:8px 0}
 .notice{margin-top:34px;padding:15px 17px;border-left:3px solid var(--gold);background:#f8f5ec;color:#59645e;font:13px/1.65 system-ui}
 footer{text-align:center;padding:22px;color:#66746c;font:12px system-ui}
-@media(max-width:600px){body{font-size:16px}main{width:calc(100% - 18px);margin:12px auto 30px;padding:20px 16px;border-radius:13px}.article-body .article-lede{font-size:17px}}
+@media(max-width:900px){.article-layout{grid-template-columns:1fr;gap:18px}.article-toc{position:relative;top:auto;max-height:none}}
+@media(max-width:600px){body{font-size:16px}main{width:calc(100% - 18px);margin:12px auto 30px;padding:20px 16px;border-radius:13px}.article-body .article-lede{font-size:17px}.gb-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.article-toc{padding:13px}}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"Adolf Hitler: Biography, Rise to Power, Nazi Dictatorship and Historical Legacy","author":{"@type":"Organization","name":"GyanBhoomi Editorial Team"},"publisher":{"@type":"Organization","name":"GyanBhoomi","url":"https://rahulsng-create.github.io/gyanbhoomi/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://rahulsng-create.github.io/gyanbhoomi/articles/adolf-hitler-biography-rise-to-power-nazi-dictatorship-and-historical--8ddab3ac-6784-4d3b-a344-2e9cd983dd1c/"},"articleSection":"Biography","inLanguage":"en"}
@@ -50,119 +76,461 @@ footer{text-align:center;padding:22px;color:#66746c;font:12px system-ui}
 <div class="kicker">BIOGRAPHY · HISTORY</div>
 <h1>Adolf Hitler: Biography, Rise to Power, Nazi Dictatorship and Historical Legacy</h1>
 <p class="byline">GyanBhoomi Editorial Team · Historical biography</p>
+<div class="article-layout">
+<aside class="article-toc" aria-label="Article contents"><div class="toc-heading">ON THIS PAGE</div><details><summary>Contents · jump to a section</summary><nav id="articleContents"></nav></details></aside>
 <article class="article-body">
-<p class="article-lede"><strong>Adolf Hitler</strong> (20 April 1889 – 30 April 1945) was an Austrian-born German political leader who became dictator of Nazi Germany from 1933 until his death. As leader of the National Socialist German Workers' Party (Nazi Party), he dismantled Germany's democracy, established a racist one-party dictatorship, initiated the Second World War in Europe through aggression, and was centrally responsible for the Holocaust—the systematic murder of six million Jews—and the persecution and murder of millions of other people. His life is studied not as an example to admire, but as a warning about extremist ideology, political violence, propaganda, authoritarianism and the destruction of democratic institutions.</p>
+<figure class="article-hero"><a href="https://commons.wikimedia.org/wiki/File:Hitler_WWI.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hitler%20WWI.jpg?width=1500" alt="Adolf Hitler among German soldiers during the First World War; Hitler is identified at the left of the group" loading="eager" width="1200"></a><figcaption>Hitler among German soldiers during the First World War. The photograph is held in the US National Archives; the Commons file record identifies it as public domain. It is included as historical evidence, not as an endorsement. <a href="https://commons.wikimedia.org/wiki/File:Hitler_WWI.jpg" target="_blank" rel="noopener">Image record and rights information</a>.</figcaption></figure>
+
+<p class="article-lede"><strong>Adolf Hitler</strong> (20 April 1889 – 30 April 1945) was an Austrian-born German political leader, founder and dictator of Nazi Germany. He led the National Socialist German Workers' Party (NSDAP, or Nazi Party), served as Chancellor from 1933 and, after consolidating a dictatorship, ruled as Führer until his death. His political movement destroyed Germany's democratic institutions, built a racial police state, launched aggressive wars of conquest and carried out the Holocaust—the systematic murder of six million European Jews—alongside the persecution and murder of millions of other people. Hitler's life is therefore inseparable from the history of fascism, antisemitism, dictatorship, the Second World War and genocide. This biography examines his life chronologically, distinguishes documented facts from propaganda and myth, and places his personal role within the institutions and collaborators that made Nazi crimes possible.</p>
+
+<p>Hitler's rise was neither inevitable nor the achievement of one individual acting alone. It depended on the aftermath of the First World War, the weaknesses and crises of the Weimar Republic, the organised work of the Nazi Party, political violence, modern propaganda, the decisions of conservative elites and the failure of institutions and political opponents to stop the movement in time. His rule also relied on the active participation, accommodation or indifference of many officials, professionals, businesses and civilians. Understanding this wider setting is essential to understanding both his power and the catastrophe that followed. <a href="https://encyclopedia.ushmm.org/content/en/article/the-nazi-rise-to-power" target="_blank" rel="noopener">United States Holocaust Memorial Museum: Nazi rise to power</a>.</p>
 
 <h2>At a glance</h2>
 <table><tbody>
 <tr><th>Full name</th><td>Adolf Hitler</td></tr>
-<tr><th>Born</th><td>20 April 1889, Braunau am Inn, Austria-Hungary (now Austria)</td></tr>
+<tr><th>Born</th><td>20 April 1889, Braunau am Inn, Upper Austria, Austria-Hungary</td></tr>
 <tr><th>Died</th><td>30 April 1945, Berlin, Nazi Germany</td></tr>
-<tr><th>Nationality</th><td>Austrian by birth; later a German citizen</td></tr>
-<tr><th>Political movement</th><td>National Socialism (Nazism)</td></tr>
-<tr><th>Party</th><td>National Socialist German Workers' Party (NSDAP)</td></tr>
-<tr><th>Positions</th><td>Chancellor of Germany (1933–1945); Führer and head of state (1934–1945)</td></tr>
+<tr><th>Age at death</th><td>56</td></tr>
+<tr><th>Nationality</th><td>Austrian by birth; became a German citizen in 1932</td></tr>
+<tr><th>Political movement</th><td>National Socialism (Nazism), a far-right, racist and authoritarian ideology</td></tr>
+<tr><th>Political party</th><td>National Socialist German Workers' Party (NSDAP)</td></tr>
+<tr><th>Major offices</th><td>Chancellor of Germany (1933–1945); Führer and head of state (1934–1945)</td></tr>
 <tr><th>Spouse</th><td>Eva Braun (married 29 April 1945)</td></tr>
 <tr><th>Known for</th><td>Nazi dictatorship, the Holocaust, aggressive expansionism and the Second World War in Europe</td></tr>
+<tr><th>Death</th><td>Suicide in the Führerbunker as Soviet forces entered Berlin</td></tr>
 </tbody></table>
 
-<h2>Historical context and the importance of studying Hitler</h2>
-<p>Hitler's career changed the course of twentieth-century history. His government converted a constitutional republic into a dictatorship, mobilised state institutions for racial persecution, and pursued territorial conquest. The war and genocide that followed devastated societies across Europe and beyond. A responsible biography must distinguish documented history from propaganda, myths and later attempts to excuse or glorify the regime.</p>
-<p>Hitler did not act alone. Nazi institutions, party officials, police organisations, military leaders, business interests, collaborators and ordinary participants helped implement the regime's policies. Millions more were affected by persecution, occupation, forced labour, displacement and mass murder. Understanding both Hitler's personal role and the wider systems that enabled him is essential to understanding how such crimes became possible.</p>
+<section class="gb-biography-dashboard">
+<h2>Historical profile</h2>
+<p class="gb-section-intro">A concise reference panel for the principal dates, offices and historical consequences associated with Hitler. These are not achievements or honours; they are facts about a dictatorship and its crimes.</p>
+<div class="gb-stat-grid">
+<div class="gb-stat-card"><strong>1889–1945</strong><span>Life span</span></div>
+<div class="gb-stat-card"><strong>1933–1945</strong><span>Years in power</span></div>
+<div class="gb-stat-card"><strong>6 million</strong><span>Jewish victims of the Holocaust</span></div>
+<div class="gb-stat-card"><strong>1939</strong><span>Invasion of Poland</span></div>
+</div>
+<div class="gb-table-wrap"><table><thead><tr><th>Period</th><th>Role or event</th><th>Historical significance</th></tr></thead><tbody>
+<tr><th>1919–1921</th><td>Joined and then led the Nazi Party</td><td>Transformed a small extremist group into a personal political movement.</td></tr>
+<tr><th>1923–1924</th><td>Beer Hall Putsch, trial and imprisonment</td><td>Failed coup; public trial; began dictating <em>Mein Kampf</em>.</td></tr>
+<tr><th>1933</th><td>Appointed Chancellor</td><td>Used state power, emergency decrees and legislation to dismantle democracy.</td></tr>
+<tr><th>1934</th><td>Combined head-of-government and head-of-state powers</td><td>Established personal dictatorship and a personal oath of loyalty from the armed forces.</td></tr>
+<tr><th>1938–1939</th><td>Annexation and territorial expansion</td><td>Destroyed the remaining post-war settlement and moved toward continental war.</td></tr>
+<tr><th>1939–1945</th><td>Second World War in Europe</td><td>Directed a war of conquest, occupation, exploitation and mass murder.</td></tr>
+<tr><th>1941–1945</th><td>Holocaust and genocidal policies</td><td>Nazi Germany and its collaborators murdered six million Jews and millions of other victims.</td></tr>
+</tbody></table></div>
+<p class="gb-data-note">The Holocaust figure refers to the six million Jewish victims. Millions of non-Jewish people were also murdered by Nazi Germany and its collaborators. The war's wider military and civilian death toll is a separate historical measure.</p>
+</section>
 
-<h2>Early life and family background (1889–1907)</h2>
-<p>Adolf Hitler was born on 20 April 1889 in Braunau am Inn, a town in the Austrian-Hungarian border region. His father, Alois Hitler, worked as a customs official, and his mother was Klara Pölzl. The family moved several times during his childhood, eventually settling near Linz. His early years were shaped by a strict household, school difficulties and tensions with his father over his future.</p>
-<p>Hitler later described himself as determined to become an artist. He showed interest in drawing and architecture but did not complete a conventional professional education. His father's death in 1903 and his mother's death in 1907 were important personal events, although later autobiographical accounts should be read critically: Hitler used selective memories to construct a political image of himself.</p>
+<h2>1. Early life and family background (1889–1903)</h2>
+<figure class="gb-inline-photo" style="margin:24px auto;max-width:900px;text-align:center"><a href="https://commons.wikimedia.org/wiki/File:Birth_house_Adolf_Hitler_-_Braunau_am_Inn_-_panoramio.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Birth%20house%20Adolf%20Hitler%20-%20Braunau%20am%20Inn%20-%20panoramio.jpg?width=1400" alt="Historic building in Braunau am Inn associated with Adolf Hitler's birth" loading="lazy" style="display:block;width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:14px"></a><figcaption style="font-size:.88em;line-height:1.5;opacity:.82;margin-top:8px">The building in Braunau am Inn associated with Hitler's birth. Its later public meaning has been the subject of debate about remembrance and the prevention of extremist glorification. Photograph: Pavel Špindler via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Birth_house_Adolf_Hitler_-_Braunau_am_Inn_-_panoramio.jpg" target="_blank" rel="noopener">Image record and licence</a>.</figcaption></figure>
 
-<h2>Vienna and Munich before the First World War (1907–1914)</h2>
-<p>In 1907 Hitler travelled to Vienna and applied to the Academy of Fine Arts. He was not admitted. He applied again the following year and was rejected. He remained in Vienna for several years, living precariously and earning money through small paintings and illustrations. He encountered a political environment in which antisemitism, ethnic nationalism and mass politics were visible, but historians caution against treating his later ideology as the inevitable product of a single city or experience.</p>
-<p>In May 1913 he moved to Munich, in the German state of Bavaria. The move placed him in Germany shortly before the outbreak of the First World War. His years of poverty and failed artistic ambitions later became part of the self-mythology he promoted, but they do not explain or excuse his political choices.</p>
+<p>Adolf Hitler was born on 20 April 1889 in Braunau am Inn, a small town in Upper Austria near the border with Bavaria. At the time, the town belonged to Austria-Hungary, the multi-ethnic Habsburg monarchy. He was the fourth child of Alois Hitler and Klara Pölzl to survive infancy. The family moved several times during his childhood, and his early environment included the towns of Passau, Lambach, Leonding and Linz. These places later appeared in accounts of his life, although the political meaning he attached to them was shaped by his later ambitions and propaganda.</p>
 
-<h2>Military service in the First World War (1914–1918)</h2>
-<p>After the First World War began in 1914, Hitler volunteered for service in the Bavarian army. He served on the Western Front, including as a dispatch runner, and received military decorations. He was wounded in 1916 and temporarily blinded by a gas attack in 1918. The armistice of 11 November 1918 ended the fighting while he was recovering in hospital.</p>
-<p>Germany's defeat, the collapse of the monarchy and the political upheaval that followed deeply affected many veterans. Hitler came to embrace the false claim that Germany had been betrayed from within. This so-called “stab-in-the-back” myth was promoted by nationalist and antisemitic groups and falsely blamed Jews, socialists and democratic politicians for defeat. The military collapse and the armistice had complex causes; the conspiracy theory was a political weapon, not a factual explanation.</p>
+<p>His father, Alois Hitler (1837–1903), worked in the Austrian customs service and had risen from a rural background into a relatively secure government position. Alois was older than Klara and had children from previous marriages. Klara Pölzl (1860–1907), his third wife, was a close relative within the extended family; the marriage required a church dispensation. Adolf was strongly attached to his mother, while relations with his father were often described as tense. Some details of family life come from later recollections and should not be treated as a complete psychological explanation of Hitler's political development.</p>
 
-<h2>Entry into politics and the Nazi Party (1919–1921)</h2>
-<p>After the war Hitler remained in the army for a period and worked in political education and intelligence activities in Munich. In September 1919 he attended a meeting of the small German Workers' Party (DAP). He joined it later that year. The party was nationalist, antisemitic, anti-Marxist and hostile to parliamentary democracy. Hitler's speaking ability helped him attract attention, and he became increasingly influential.</p>
-<p>In 1920 the party adopted a programme and changed its name to the National Socialist German Workers' Party, commonly called the Nazi Party. Its name did not make it a socialist movement in the ordinary democratic or labour sense: it was a far-right, racial-nationalist organisation that rejected political equality and sought an authoritarian state. In 1921 Hitler became party chairman and consolidated personal control over its direction.</p>
+<p>Hitler had siblings who died young, as well as a younger sister, Paula, who survived into adulthood. His brother Edmund died in childhood. The high infant and child mortality of the period was not unusual, but family losses affected the household. Alois expected his son to pursue a stable civil-service career, whereas Adolf became increasingly interested in drawing, painting and architecture. The conflict between the father's expectations and the son's artistic ambitions is a recurring theme in accounts of his youth.</p>
 
-<h2>The Beer Hall Putsch, trial and imprisonment (1923–1924)</h2>
-<p>On 8–9 November 1923 Hitler and other Nazi leaders attempted to overthrow the Bavarian government in Munich, hoping to trigger a wider seizure of power. The coup attempt, known as the Beer Hall Putsch, failed. Hitler was arrested, tried for high treason and convicted in 1924. The trial gave him a public platform from which to spread his message, while the lenient treatment he received exposed weaknesses in the republic's response to anti-democratic extremism.</p>
-<p>During his imprisonment at Landsberg, Hitler dictated portions of <em>Mein Kampf</em> (“My Struggle”), a political text combining autobiography, conspiracy theories, antisemitism, racial hierarchy, anti-democratic ideas and plans for territorial expansion. It was published in volumes in 1925 and 1926. The book is an important primary source for studying Nazi ideology, but its claims are propaganda and should not be treated as reliable history.</p>
+<h3>School years and an uncertain academic record</h3>
+<p>Hitler attended primary school and later the Realschule, a secondary school in Linz. His performance was uneven. He did not complete the academic path his father had wanted, and he later portrayed himself as a misunderstood student whose artistic gifts were frustrated by conventional education. The evidence shows a young person with interests in drawing and German nationalist culture, but it does not support the heroic story of an exceptional artist suppressed by teachers. Later autobiographical passages in <em>Mein Kampf</em> were composed for political effect and need to be checked against independent records.</p>
 
-<h2>Rebuilding the Nazi movement and exploiting crisis (1925–1932)</h2>
-<p>After his release in December 1924, Hitler reorganised the Nazi Party and pursued power through elections and political alliances rather than another immediate coup. The party retained its anti-democratic goals while using public campaigning, propaganda, mass rallies, paramilitary intimidation and electoral competition to expand its influence. The Nazi movement benefited from social conflict, political instability and the impact of the Great Depression after 1929.</p>
-<p>Germany's Weimar Republic faced severe economic and political pressures, including unemployment, banking crises and fragile coalition governments. Nazi propaganda offered simple scapegoats and falsely promised national renewal. Hitler's speeches and carefully staged public image helped him build support, while Nazi street violence and intimidation contributed to an atmosphere of fear. The party never won an outright majority in a free national parliamentary election.</p>
-<p>In the July 1932 Reichstag election, the Nazis became the largest party but did not secure a majority. Their vote share fell in the November 1932 election. Hitler's appointment was the result of political manoeuvring among conservative elites who believed they could use and control him. Their calculation proved disastrous.</p>
+<p>He admired German nationalist ideas and became interested in the political currents of the late Habsburg period. The empire contained many linguistic, religious and national communities, and political arguments about German identity, national belonging and the future of the monarchy were prominent. Antisemitic movements and publications also circulated in Central Europe. Historians identify this wider environment as part of the context in which Hitler encountered racial nationalism, but they do not reduce his later actions to a simple childhood cause.</p>
 
-<h2>Appointment as Chancellor and destruction of democracy (1933–1934)</h2>
-<p>On 30 January 1933 President Paul von Hindenburg appointed Hitler Chancellor of Germany. Hitler was not directly elected Chancellor by the public and did not take office through a successful coup at that moment. He entered government through the constitutional appointment process after negotiations among political leaders. Once in office, he and his allies moved rapidly to destroy the democratic system.</p>
-<p>After the Reichstag fire in February 1933, the government used emergency powers to suspend civil liberties, arrest political opponents and restrict the press. The Enabling Act, passed in March 1933 under conditions of intimidation and repression, allowed the cabinet to legislate without normal parliamentary approval. Trade unions were dismantled, opposition parties were banned or forced to dissolve, and political opponents were imprisoned. By 1934 Germany had become a one-party dictatorship.</p>
-<p>Following Hindenburg's death in August 1934, Hitler combined the offices of president and chancellor and assumed the title Führer. Members of the armed forces swore a personal oath of loyalty to him. The regime used the police, the SS, the Gestapo, courts, schools, media and cultural institutions to enforce obedience and suppress dissent.</p>
+<h3>Death of his father and mother</h3>
+<p>Alois Hitler died in January 1903. His death removed the strongest parental pressure toward a civil-service career. Klara died of breast cancer in December 1907, after a period of illness. Hitler was deeply affected by her death, and the family doctor, Eduard Bloch, later recalled the care she received. The loss of both parents during adolescence and early adulthood was significant in his personal history, but it cannot be used as an explanation or excuse for the political violence he later chose to organise.</p>
 
-<h2>Nazi ideology, racism and antisemitism</h2>
-<p>At the centre of Nazi ideology was a fabricated racial hierarchy. Hitler and the Nazi leadership promoted the false belief that humanity could be divided into biologically ranked races and portrayed so-called “Aryans” as superior. Antisemitism was not incidental: it was fundamental to Nazi worldview and policy. The regime also persecuted Roma and Sinti people, disabled people, Slavic populations, Black people, gay men, Jehovah's Witnesses, political opponents and others it classified as enemies or “undesirable.”</p>
-<p>These ideas had no scientific validity. They were used to justify exclusion, dispossession, forced sterilisation, imprisonment, deportation and murder. Nazi racial policy escalated over time, moving from discrimination and legal exclusion to systematic mass violence and genocide.</p>
+<h2>2. Artistic ambitions, Vienna and years of hardship (1903–1913)</h2>
+<p>After leaving school, Hitler hoped to study art. He travelled to Vienna in 1907 and applied to the Academy of Fine Arts. He was not admitted. The academy's decision was based on the entrance assessment and the perceived weakness of his figure drawing; the examiners suggested that architecture might be a more suitable direction, but formal study would have required educational qualifications he did not possess. He applied again in 1908 and was rejected once more.</p>
 
-<h2>Persecution and the Holocaust</h2>
-<p>From 1933, Jews in Germany faced boycotts, dismissal from public employment, exclusion from professions and escalating state discrimination. The Nuremberg Laws of 1935 stripped Jews of key citizenship rights and prohibited marriages between Jews and people classified as “German or related blood.” During the November 1938 pogrom, known as Kristallnacht, Nazi-organised violence destroyed synagogues and Jewish businesses, killed people and led to mass arrests.</p>
-<p>During the Second World War, Nazi Germany and its collaborators expanded persecution across occupied Europe. Ghettos, mass shootings, deportations, forced labour and killing centres became parts of a continent-wide system of genocide. The Holocaust was the systematic murder of six million European Jews. Nazi Germany and its collaborators also murdered millions of non-Jewish victims, including Soviet prisoners of war, Polish civilians, Roma and Sinti people, disabled people and others.</p>
-<p>Hitler was central to the regime's ideological direction and political decisions. The genocide was implemented through a large state apparatus and networks of perpetrators and collaborators. Historical responsibility therefore includes both the leadership that authorised and drove the policies and the institutions and individuals who carried them out.</p>
+<p>Vienna was then the capital of the Austro-Hungarian Empire and a major cultural centre. It was also a city marked by class divisions, mass politics, ethnic nationalism and antisemitic campaigning. Hitler lived there for several years, at times in poor accommodation and eventually in men's hostels. He earned small sums by producing watercolours and architectural scenes, some of which were sold through intermediaries. He did not become an established artist, and his surviving works are generally considered conventional commercial pictures rather than evidence of exceptional artistic achievement.</p>
 
-<h2>Foreign policy, expansion and the road to war</h2>
-<p>Hitler's foreign policy sought to overturn the post-First World War settlement, rearm Germany, annex territory and create an empire in eastern Europe. The regime withdrew from international constraints, rebuilt the armed forces in violation of treaty restrictions, remilitarised the Rhineland in 1936 and annexed Austria in 1938. Later that year, the Munich Agreement allowed Germany to take the Sudetenland from Czechoslovakia. In March 1939 Germany occupied the remaining Czech lands.</p>
-<p>On 1 September 1939 Nazi Germany invaded Poland. Britain and France declared war two days later, beginning the European phase of the Second World War. Germany's attack was an act of aggression; Nazi claims that it was forced into war do not withstand historical scrutiny. The invasion of the Soviet Union in June 1941 opened an especially brutal war of annihilation in eastern Europe, involving mass shootings, starvation policies, forced labour and the murder of civilians and prisoners of war.</p>
+<figure class="gb-inline-photo" style="margin:24px auto;max-width:760px;text-align:center"><a href="https://commons.wikimedia.org/wiki/File:Adolf_Hitler_-_Old_Vienna-Hofburg_With_Old_Passage_Way_(1890).jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Adolf%20Hitler%20-%20Old%20Vienna-Hofburg%20With%20Old%20Passage%20Way%20%281890%29.jpg?width=1100" alt="Watercolour painting attributed to Adolf Hitler showing an old passage near Vienna's Hofburg" loading="lazy" style="display:block;width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:14px"></a><figcaption style="font-size:.88em;line-height:1.5;opacity:.82;margin-top:8px">A watercolour attributed to Hitler, showing an architectural scene in Vienna. The surviving paintings document his unsuccessful artistic period; they do not establish artistic distinction. Public-domain reproduction record: Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Adolf_Hitler_-_Old_Vienna-Hofburg_With_Old_Passage_Way_(1890).jpg" target="_blank" rel="noopener">Image record</a>.</figcaption></figure>
 
-<h2>The Second World War and collapse of Nazi Germany (1939–1945)</h2>
-<p>In the early years of the war, German forces conquered large areas of Europe. The regime imposed occupation systems built on exploitation, racial hierarchy and terror. As the war widened, Germany faced major defeats, including the failure to defeat the Soviet Union, the Allied invasion of Italy and the Western Allied landings in Normandy in 1944. The strategic decisions of Hitler and the Nazi leadership contributed to Germany's military catastrophe.</p>
-<p>By 1944–1945, Allied armies were advancing into Germany from east and west. German cities and infrastructure were devastated, millions of civilians were displaced, and the Nazi regime continued to demand resistance even as defeat became unavoidable. Hitler remained in Berlin during the final collapse.</p>
+<h3>Political influences in Vienna</h3>
+<p>Vienna's political life included the mayor Karl Lueger's Christian Social movement, German nationalist organisations and explicitly antisemitic political agitation. Hitler later credited particular politicians and writers with shaping his views. His retrospective descriptions in <em>Mein Kampf</em> are self-serving and often exaggerate the coherence of his early beliefs. Historians debate precisely when his antisemitism took its later ideological form, but evidence from his political statements after the First World War makes clear that it became central to his worldview by 1919.</p>
 
-<h2>Final days and death (1945)</h2>
-<p>In the final days of April 1945, Hitler stayed in the Führerbunker beneath the Reich Chancellery in Berlin. On 29 April he married Eva Braun. The following day, 30 April 1945, as Soviet forces closed in on the city, Hitler and Braun died by suicide. Their bodies were burned by aides in accordance with his instructions. Germany surrendered unconditionally in May 1945. The war in Europe ended, although the wider world war continued until Japan's surrender in September.</p>
+<p>It is important not to present antisemitism as an inevitable product of Vienna or of Austrian society as a whole. The city contained a diverse population and competing political movements. Many residents rejected antisemitism, while Jewish citizens contributed substantially to its cultural, scientific, commercial and civic life. Hitler's later racial conspiracy theories were extremist political choices, not a natural or universal response to his surroundings.</p>
 
-<h2>Personal life and public image</h2>
-<p>Hitler cultivated a carefully controlled public image through photography, film, mass rallies and propaganda. His private life was kept comparatively restricted from public view. He married Eva Braun only shortly before their deaths. He had no acknowledged children. Accounts of his personality and private habits vary in reliability, and sensational anecdotes should not be confused with well-established evidence.</p>
-<p>The Nazi propaganda machine presented Hitler as a uniquely gifted national saviour. That image was deliberately manufactured. It obscured political manipulation, state violence, economic coercion, forced labour, persecution and the human consequences of the regime. Historical analysis rejects the idea that propaganda popularity or short-term economic indicators can excuse dictatorship and mass murder.</p>
+<h3>Move to Munich</h3>
+<p>In May 1913 Hitler moved from Vienna to Munich in the Kingdom of Bavaria, part of the German Empire. He later claimed that he felt a strong attachment to German culture and wanted to live in Germany. The move also brought him into the political environment in which he would later begin his career. In 1914, Europe entered a general war following the assassination of Archduke Franz Ferdinand and the escalation of the July Crisis.</p>
 
-<h2>Historical legacy and lessons</h2>
-<p>Hitler's legacy is inseparable from dictatorship, aggressive war, genocide and the destruction of millions of lives. Nazi Germany's defeat led to the occupation of Germany, war-crimes trials and a long process of confronting the crimes of the regime. The Nuremberg trials established important precedents for prosecuting major war crimes and crimes against humanity, although accountability remained incomplete.</p>
-<p>Historians study Hitler's rise to understand how democratic institutions can be weakened from within: through political polarisation, conspiracy theories, scapegoating, organised intimidation, attacks on independent media, contempt for constitutional limits and elite miscalculation. The history also demonstrates the importance of civil rights, independent courts, a free press, pluralism and protection for minorities.</p>
-<p>Remembering the victims is central to this history. The Holocaust and Nazi persecution were not abstractions or inevitable events; they were human decisions implemented through institutions. Education based on evidence, survivor testimony, archives and responsible historical scholarship helps counter denial, distortion and glorification.</p>
+<h2>3. First World War and the collapse of the German Empire (1914–1918)</h2>
+<p>When the First World War began in August 1914, Hitler volunteered for service in the Bavarian Army. He served in the 16th Bavarian Reserve Infantry Regiment, commonly called the List Regiment. He was deployed on the Western Front and worked for much of his service as a regimental dispatch runner, carrying messages between headquarters and units. The role could be dangerous, although he was not a senior commander and did not hold a position of strategic importance.</p>
 
-<h2>Timeline of major events</h2>
-<table><thead><tr><th>Year / date</th><th>Event</th></tr></thead><tbody>
+<p>Hitler experienced the war's violence and received the Iron Cross, Second Class, in 1914 and the Iron Cross, First Class, in 1918. He was wounded in the leg during the Battle of the Somme in 1916. In October 1918 he was temporarily blinded after a gas attack and was treated at a military hospital in Pasewalk. The armistice of 11 November 1918 ended the fighting while he was recovering. He later used his veteran status as part of his political self-presentation.</p>
+
+<p>Germany's defeat resulted from a combination of military exhaustion, the entry and resources of the United States, the failure of the German spring offensives, the collapse of Germany's allies, domestic unrest and the deteriorating food and supply situation. The monarchy fell in November 1918 and a republic was established. Hitler reacted with anger and embraced the false “stab-in-the-back” legend, which alleged that Germany had been betrayed by civilians, socialists and Jews. The theory was a conspiracy narrative used by the radical right; it did not explain the military defeat.</p>
+
+<p>The experience of war mattered to Hitler, as it did to millions of veterans, but it did not determine his future. Many former soldiers returned to civilian life without joining extremist politics. Hitler's later commitment to antisemitism, dictatorship and expansionist war was the result of political choices, ideological commitments and the opportunities he found in post-war Munich.</p>
+
+<h2>4. Post-war Germany and the path into politics (1918–1920)</h2>
+<p>After leaving hospital, Hitler returned to Munich and remained connected to the army. Bavaria was politically volatile. The monarchy had fallen, a short-lived socialist republic had been proclaimed in Munich in 1919, and right-wing paramilitary groups fought left-wing organisations. The atmosphere included revolutionary fears, nationalist resentment, anti-communism and antisemitism. The army sought to monitor political activity among soldiers and civilians.</p>
+
+<p>In 1919 Hitler worked in an army information and education unit. He attended political meetings and was tasked with observing small parties. On 12 September 1919 he attended a meeting of the German Workers' Party (Deutsche Arbeiterpartei, DAP), a small nationalist group founded by Anton Drexler and others. Hitler intervened in a discussion and attracted attention through his forceful speaking. He joined the party later in 1919.</p>
+
+<h3>From a small political group to a mass movement</h3>
+<p>The DAP combined German nationalism, antisemitism, anti-Marxism and opposition to parliamentary democracy. In February 1920 it announced a 25-point programme and adopted the name National Socialist German Workers' Party. The name was designed to appeal to workers while claiming a national community defined by race and exclusion. The party was not a democratic socialist organisation; its racial nationalism and hostility to political equality placed it on the far right.</p>
+
+<p>Hitler became the party's most effective public speaker. He used emotionally charged language, scapegoating and claims of national humiliation to attract audiences. He also helped organise party meetings and develop its public identity. The movement adopted the swastika as its emblem and built a paramilitary wing, the Sturmabteilung (SA), which used intimidation and street violence against political opponents. The Nazi Party's growth depended on more than Hitler's speeches: it required organisers, donors, newspapers, veterans' networks, local branches and the political instability of the period.</p>
+
+<h2>5. Leadership of the Nazi Party and the Beer Hall Putsch (1921–1923)</h2>
+<p>In July 1921 Hitler became chairman of the Nazi Party after a dispute over its leadership. He demanded extensive personal authority and used the threat of leaving to secure control. The party increasingly revolved around his leadership. Its public meetings, uniforms, symbols and paramilitary presence were designed to project discipline and power while normalising political intimidation.</p>
+
+<p>The crisis of 1923 created an opportunity for the Nazi leadership to attempt a seizure of power. Germany faced hyperinflation, political instability and conflict over the occupation of the Ruhr by French and Belgian forces after Germany failed to meet reparation obligations. The government announced passive resistance, which worsened the fiscal crisis. Bavaria's conservative authorities were also in conflict with the national government in Berlin.</p>
+
+<figure class="gb-inline-photo" style="margin:24px auto;max-width:900px;text-align:center"><a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_119-1426,_Hitler-Putsch,_M%C3%BCnchen,_Odeonsplatz.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bundesarchiv%20Bild%20119-1426%2C%20Hitler-Putsch%2C%20M%C3%BCnchen%2C%20Odeonsplatz.jpg?width=1400" alt="Munich's Odeonsplatz after the failed Beer Hall Putsch in November 1923" loading="lazy" style="display:block;width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:14px"></a><figcaption style="font-size:.88em;line-height:1.5;opacity:.82;margin-top:8px">Odeonsplatz in Munich after the failed Beer Hall Putsch of November 1923. The attempted coup was defeated and the Nazi leadership was arrested. Historical photograph: Bundesarchiv via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_119-1426,_Hitler-Putsch,_M%C3%BCnchen,_Odeonsplatz.jpg" target="_blank" rel="noopener">Image record and rights information</a>.</figcaption></figure>
+
+<h3>The attempted coup of 8–9 November 1923</h3>
+<p>On 8 November 1923 Hitler and his allies attempted to force Bavarian officials into supporting a “national revolution.” The putschists sought to imitate the model of Mussolini's March on Rome and expected support from conservative and military leaders. Their plan was poorly coordinated and lacked the support of the authorities whose cooperation they needed. The following day, the attempted march in Munich was confronted by police. The coup collapsed, and Hitler fled before being arrested several days later.</p>
+
+<h3>Trial and imprisonment</h3>
+<p>Hitler was tried for high treason in 1924. The trial attracted national attention and gave him an opportunity to deliver speeches attacking the republic and promoting nationalist conspiracy theories. The court convicted him but imposed a comparatively lenient sentence. He was held at Landsberg prison and released in December 1924 after serving roughly a year. The leniency shown to right-wing political violence was one sign of the uneven treatment of extremist threats by parts of the Weimar-era judiciary.</p>
+
+<h3><em>Mein Kampf</em> and the written programme of Nazism</h3>
+<p>During imprisonment Hitler dictated much of the first volume of <em>Mein Kampf</em> (“My Struggle”), with assistance from Rudolf Hess and others. The first volume appeared in 1925 and a second in 1926. It mixed selective autobiography with political propaganda, racial pseudoscience, antisemitic conspiracy theories, anti-democratic arguments, territorial expansionism and the idea of acquiring <em>Lebensraum</em> (“living space”) in eastern Europe.</p>
+
+<p>The book is valuable to historians as a source for Nazi ideology, but it is not a reliable autobiography. It distorts events, exaggerates Hitler's foresight and presents false claims about Jews, Marxists and Germany's defeat. Its arguments were not merely rhetorical: key themes later appeared in state policy, occupation plans and genocide. The text should be studied critically, not treated as a manual of truth or a work of political wisdom.</p>
+
+<h2>6. Rebuilding the Nazi Party and the turn to electoral politics (1925–1929)</h2>
+<p>After his release, Hitler reorganised the Nazi Party. He formally pledged to pursue power through legal methods, partly because the failed putsch had shown the limits of an immediate uprising and because the party had been banned. The organisation rebuilt local branches, developed a national structure and expanded its propaganda. The SA remained a source of intimidation, while a smaller elite formation, the Schutzstaffel (SS), developed from a bodyguard unit into a major instrument of terror under the Nazi regime.</p>
+
+<p>Hitler worked to strengthen his control over regional party leaders and cultivate relationships with conservative nationalists, sections of the business community and influential media figures. The party's programme remained extremist, but its public messaging was adapted to local conditions. It promised national renewal, employment, the restoration of military strength and an end to the perceived humiliations of the post-war settlement. It blamed Jews, Marxists, democrats and other scapegoats for complex social and economic problems.</p>
+
+<h3>Electoral performance before the Great Depression</h3>
+<p>In the mid-1920s the Nazi Party remained a relatively small force in national politics. The period of economic stabilisation after 1924 reduced the immediate appeal of radical parties. The Nazis performed poorly in the 1928 Reichstag election, winning only a small share of the vote. This is important: Hitler's rise was not a steady or inevitable march to power. The party's fortunes changed dramatically when the global economic crisis undermined confidence in the political system.</p>
+
+<h2>7. The Great Depression and the Nazi breakthrough (1929–1932)</h2>
+<p>The Wall Street crash of October 1929 contributed to a global economic crisis. Germany was especially vulnerable because its recovery had depended heavily on short-term foreign loans. As credit contracted, businesses failed, unemployment rose and public confidence collapsed. Parliamentary coalitions struggled to agree on responses. Governments increasingly relied on presidential emergency powers, weakening the democratic culture of the Weimar Republic before Hitler became chancellor.</p>
+
+<p>Nazi propaganda offered simple explanations for complex problems. It blamed the republic, the Treaty of Versailles, communists, Jews and alleged internal enemies. The party promised jobs, national unity and a strong state, while concealing the contradictions within its programme. It used modern campaigning techniques, mass rallies, posters, newspapers, aircraft travel and radio. Joseph Goebbels and other organisers helped construct Hitler's public image as a leader supposedly capable of rescuing Germany.</p>
+
+<figure class="gb-inline-photo" style="margin:24px auto;max-width:900px;text-align:center"><a href="https://commons.wikimedia.org/wiki/File:Adolf_Hitler%27s_cabinet_meets.png" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Reichsarchiv-Bild%20206-001%20-%20Adolf%20Hitler%27s%20cabinet%20meets.png?width=1400" alt="The new German government meeting on 30 January 1933, the day Hitler became Chancellor" loading="lazy" style="display:block;width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:14px"></a><figcaption style="font-size:.88em;line-height:1.5;opacity:.82;margin-top:8px">The new national government meeting on 30 January 1933. Hitler's appointment resulted from political negotiations and the decision of President Paul von Hindenburg, not a direct popular election to the chancellorship. Historical image: Reichsarchiv via Wikimedia Commons, public-domain record. <a href="https://commons.wikimedia.org/wiki/File:Reichsarchiv-Bild_206-001_-_Adolf_Hitler%27s_cabinet_meets.png" target="_blank" rel="noopener">Image record</a>.</figcaption></figure>
+
+<h3>Election results and political manoeuvring</h3>
+<p>In the September 1930 Reichstag election, the Nazi Party made a major breakthrough and became the second-largest party. In July 1932 it became the largest party in parliament, but it did not win an outright majority. Its vote share declined in the November 1932 election. Hitler also ran for president in 1932 and lost to the incumbent Paul von Hindenburg.</p>
+
+<p>Conservative politicians, including Franz von Papen, believed they could bring Hitler into government and control him through a cabinet dominated by traditional elites. They underestimated his political ruthlessness and the willingness of the Nazi movement to dismantle constitutional limits. After negotiations, Hindenburg appointed Hitler Chancellor on 30 January 1933. This was a constitutional appointment made by the president; Hitler was neither directly elected Chancellor by the population nor installed by a successful coup on that date. The distinction matters because it shows how democratic systems can be undermined through legal mechanisms and elite miscalculation. <a href="https://encyclopedia.ushmm.org/content/en/article/hitler-comes-to-power" target="_blank" rel="noopener">USHMM: Hitler comes to power</a>.</p>
+
+<h2>8. Chancellor and destruction of the Weimar Republic (1933)</h2>
+<p>Hitler entered office at the head of a coalition government. Only a limited number of cabinet posts initially went to Nazis, and some conservatives believed they could restrain him. Within weeks, Hitler used the powers of the state to weaken civil liberties, suppress opponents and reshape the political system. The process was rapid, but it involved multiple institutions and actors: cabinet ministers, police officials, judges, party organisers, paramilitary groups and legislators.</p>
+
+<h3>The Reichstag Fire and emergency powers</h3>
+<p>The Reichstag building burned on 27 February 1933. A Dutch communist, Marinus van der Lubbe, was arrested at the scene and later convicted. The Nazis exploited the fire to claim that a communist uprising was imminent. President Hindenburg signed the Reichstag Fire Decree on 28 February, suspending important civil liberties, including protections for speech, press, assembly and privacy. Police used the decree to arrest political opponents, shut down newspapers and expand detention without normal judicial safeguards.</p>
+
+<figure class="gb-inline-photo" style="margin:24px auto;max-width:900px;text-align:center"><a href="https://commons.wikimedia.org/wiki/File:3_1_0_17_11933_14_1_32680_REICHSTAGSBRAND_Reichstag_Fire_German_Parliament_Berlin_1933-02-27_Chancellor_Hitler,_Reichstag_President_G%C3%B6ring,_Minister_Goebbels,_Prince_August_Wilhelm_of_Hohenzollern_Narodowe_Archiwum_Cyfrowe_PDM.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/3%201%200%2017%2011933%2014%201%2032680%20REICHSTAGSBRAND%20Reichstag%20Fire%20German%20Parliament%20Berlin%201933-02-27%20Chancellor%20Hitler%2C%20Reichstag%20President%20G%C3%B6ring%2C%20Minister%20Goebbels%2C%20Prince%20August%20Wilhelm%20of%20Hohenzollern%20Narodowe%20Archiwum%20Cyfrowe%20PDM.jpg?width=1400" alt="The Reichstag fire in Berlin in February 1933" loading="lazy" style="display:block;width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:14px"></a><figcaption style="font-size:.88em;line-height:1.5;opacity:.82;margin-top:8px">The Reichstag fire in Berlin, February 1933. The Nazi government used the event to justify emergency measures and repression of political opponents. Photograph: Narodowe Archiwum Cyfrowe via Wikimedia Commons, public-domain record. <a href="https://commons.wikimedia.org/wiki/File:3_1_0_17_11933_14_1_32680_REICHSTAGSBRAND_Reichstag_Fire_German_Parliament_Berlin_1933-02-27_Chancellor_Hitler,_Reichstag_President_G%C3%B6ring,_Minister_Goebbels,_Prince_August_Wilhelm_of_Hohenzollern_Narodowe_Archiwum_Cyfrowe_PDM.jpg" target="_blank" rel="noopener">Image record</a>.</figcaption></figure>
+
+<h3>The Enabling Act</h3>
+<p>On 23 March 1933 the Reichstag passed the Enabling Act, formally the Law to Remedy the Distress of the People and the Reich. It allowed the government to enact laws without ordinary parliamentary approval, including laws that could depart from the constitution. The vote took place amid intimidation, the exclusion or arrest of many Communist deputies and pressure on other representatives. The Social Democrats who remained in the chamber opposed the measure. The Act transferred legislative power to Hitler's cabinet and became a central legal instrument of dictatorship.</p>
+
+<h3>Gleichschaltung: bringing institutions into line</h3>
+<p>The Nazis used the term <em>Gleichschaltung</em>, usually translated as coordination or enforced alignment, for the process of bringing public and private institutions under Nazi control. State governments lost autonomy; political parties were banned or dissolved; trade unions were destroyed in May 1933 and replaced by the German Labour Front; professional associations, cultural organisations and universities were pressured into conformity. The Nazi Party became the only legal political party. Independent civic life was narrowed through coercion, surveillance and the threat of imprisonment.</p>
+
+<h3>Political imprisonment and the early concentration camps</h3>
+<p>In 1933 the regime established a network of detention sites and early concentration camps, including Dachau. Initially, many prisoners were political opponents such as communists, social democrats and trade unionists. The camp system later expanded into a central instrument of terror, forced labour and mass murder. The SS gradually gained control over the concentration camp system, while the Gestapo and other police agencies pursued people defined by the regime as enemies.</p>
+
+<h2>9. Consolidation of personal dictatorship (1934)</h2>
+<p>Hitler's position was not yet completely secure in 1933. The SA, led by Ernst Röhm, had grown into a large paramilitary organisation and some of its leaders wanted a more radical transformation of the army and society. The traditional military leadership feared the SA's ambitions. Hitler chose to align himself with the army and conservative elites by eliminating Röhm and other perceived opponents.</p>
+
+<h3>The Night of the Long Knives</h3>
+<p>Between 30 June and 2 July 1934, Hitler ordered a purge in which Röhm, other SA leaders, former political allies and a number of unrelated opponents were murdered. The regime falsely presented the killings as a necessary response to an imminent coup. The purge demonstrated that Hitler would use extrajudicial murder to settle political disputes and consolidate power. It also reassured the army leadership that the SA would not replace the armed forces.</p>
+
+<h3>Death of Hindenburg and the Führer state</h3>
+<p>President Paul von Hindenburg died on 2 August 1934. Hitler combined the offices of president and chancellor and adopted the title Führer und Reichskanzler. The armed forces swore a personal oath of loyalty to Hitler rather than to the constitution or the German state. This personal oath became a major factor in the military's relationship with the regime. The dictatorship now rested on the fusion of party, state, police power and Hitler's personal authority.</p>
+
+<h2>10. Nazi ideology and the racial state</h2>
+<p>National Socialism was built around authoritarian nationalism, racial hierarchy, antisemitism, anti-Marxism, militarism and territorial expansion. It rejected liberal democracy, political pluralism and the equal citizenship of individuals. The regime claimed that a supposedly unified national community could be created by excluding people it defined as racially or politically alien. This concept of a racial “people's community” was a political fiction used to legitimise persecution and conquest.</p>
+
+<h3>Antisemitism as a central organising principle</h3>
+<p>Hitler portrayed Jews as a racial enemy and blamed them for contradictory problems, including capitalism and communism, modern culture and social change, Germany's defeat and its supposed decline. These claims were conspiratorial and false. Nazi antisemitism was not merely religious prejudice: it defined Jews as an inherited racial category from which conversion or assimilation could not provide escape. This ideology became the foundation for systematic exclusion, dispossession, deportation and genocide.</p>
+
+<h3>Racial hierarchy and persecution of other groups</h3>
+<p>The Nazi state also persecuted Roma and Sinti people, disabled people, Black Germans, gay men, Jehovah's Witnesses, people labelled “asocial,” political opponents and others. Slavic populations in eastern Europe were targeted for enslavement, displacement, starvation and murder under occupation plans. Soviet prisoners of war were subjected to mass death through deliberate neglect, starvation and executions. The scale and form of persecution varied by group and place, but all were connected to the regime's racist and authoritarian worldview.</p>
+
+<h3>Eugenics and the murder of disabled people</h3>
+<p>Nazi eugenic policy included forced sterilisation of people the regime labelled hereditarily ill. In 1939 the regime initiated a programme of systematic murder of disabled children and adults, later known as Aktion T4. Physicians, administrators and institutions participated in killing people through gas, lethal injections, starvation and neglect. The programme was concealed behind euphemisms and false medical language. Some personnel and techniques were later used in the killing centres established for the Holocaust.</p>
+
+<h2>11. Propaganda, censorship and the cult of Hitler</h2>
+<figure class="gb-inline-photo" style="margin:24px auto;max-width:900px;text-align:center"><a href="https://commons.wikimedia.org/wiki/File:Nazi_Germany_1933-05_Aktion_wider_den_undeutschen_Geist_Public_burning_of_unwanted_books_and_publications_Hirschfeld_Institute_libary_plundering_Students_SA_Sturmabteilung_etc_Narodowe_Archiwum_Cyfrowe_3_1_0_17_12429_34430_Public_domain.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nazi%20Germany%201933-05%20Aktion%20wider%20den%20undeutschen%20Geist%20Public%20burning%20of%20unwanted%20books%20and%20publications%20Hirschfeld%20Institute%20libary%20plundering%20Students%20SA%20Sturmabteilung%20etc%20Narodowe%20Archiwum%20Cyfrowe%203%201%200%2017%2012429%2034430%20Public%20domain.jpg?width=1400" alt="Nazi-organised public book burning in Germany in May 1933" loading="lazy" style="display:block;width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:14px"></a><figcaption style="font-size:.88em;line-height:1.5;opacity:.82;margin-top:8px">A Nazi-organised public book burning in May 1933. The regime attacked independent scholarship, literature and cultural expression as part of its campaign to control public life. Photograph: Narodowe Archiwum Cyfrowe via Wikimedia Commons, public-domain record. <a href="https://commons.wikimedia.org/wiki/File:Nazi_Germany_1933-05_Aktion_wider_den_undeutschen_Geist_Public_burning_of_unwanted_books_and_publications_Hirschfeld_Institute_libary_plundering_Students_SA_Sturmabteilung_etc_Narodowe_Archiwum_Cyfrowe_3_1_0_17_12429_34430_Public_domain.jpg" target="_blank" rel="noopener">Image record</a>.</figcaption></figure>
+
+<p>Hitler's public image was deliberately manufactured. The Nazi Party used posters, photographs, carefully staged appearances, mass rallies, radio broadcasts, film and newspapers to present him as a uniquely capable national saviour. The image was designed to conceal the movement's violence and ideological extremism while making loyalty to Hitler appear synonymous with loyalty to Germany. The “cult of the Führer” was built through repetition, ritual and the suppression of alternative public narratives. <a href="https://encyclopedia.ushmm.org/content/en/article/making-a-leader" target="_blank" rel="noopener">USHMM: Making a Leader</a>.</p>
+
+<h3>Joseph Goebbels and the propaganda ministry</h3>
+<p>In March 1933 Hitler appointed Joseph Goebbels Minister for Public Enlightenment and Propaganda. The ministry sought to control the press, radio, film, publishing, theatre, music and visual arts. Independent newspapers were closed or brought under pressure; journalists were required to conform to the regime's political expectations. Radio ownership and public loudspeakers helped disseminate speeches and official messaging. Films and newsreels portrayed Nazi ceremonies as evidence of unity and power.</p>
+
+<h3>Censorship and the destruction of intellectual freedom</h3>
+<p>The Nazi regime removed books from libraries, universities and schools, and staged public burnings of works it labelled “un-German.” Jewish writers, left-wing thinkers, pacifists, modernist artists and many other authors were targeted. Academic freedom was dismantled as Jewish scholars and politically disfavoured teachers were dismissed. School curricula were rewritten to promote racial ideology, militarism and obedience. These actions attacked the institutions through which a society could debate evidence and challenge state power.</p>
+
+<h3>Mass rallies and political spectacle</h3>
+<p>Large party congresses, especially those held at Nuremberg, were designed as choreographed demonstrations of authority. Architecture, lighting, uniforms, flags, music and repeated slogans created an atmosphere of collective participation. The spectacle was not a substitute for policy; it was a political technology used to build emotional loyalty, display organisational strength and intimidate opponents. The imagery of these events should be studied critically because it was produced to serve the regime's propaganda aims.</p>
+
+<h2>12. Economy, employment, rearmament and forced labour</h2>
+<p>The Nazi government presented falling unemployment and public construction as proof of its economic success. The recovery, however, had multiple causes, including public spending, the broader global economic cycle, labour-service schemes, conscription and the rapid expansion of armaments. The regime suppressed independent unions, reduced workers' bargaining power and channelled the economy toward preparation for war. Economic statistics must therefore be understood in the context of exclusion, coercion, military spending and the later exploitation of occupied populations.</p>
+
+<h3>Public works and the autobahn myth</h3>
+<p>The Nazis expanded road construction and promoted the autobahn as a symbol of national renewal. However, motorway planning and early construction predated Hitler's appointment, and the programme did not alone resolve unemployment. The regime used public works for propaganda, while the most important driver of the later employment decline was the rapid expansion of military production and conscription. The popular claim that Hitler simply “built the autobahn and ended unemployment” is an oversimplification.</p>
+
+<h3>Rearmament and the Four Year Plan</h3>
+<p>Hitler accelerated rearmament in violation of the restrictions imposed after the First World War. In 1936 the regime announced the Four Year Plan under Hermann Göring, seeking to prepare the economy for war and reduce dependence on imported raw materials. Military expenditure grew, industries were directed toward weapons production and strategic materials, and the state increasingly controlled investment and labour. These policies helped create short-term employment while making the economy more dependent on expansion and plunder.</p>
+
+<h3>Workers, women and social policy</h3>
+<p>Independent trade unions were abolished, strikes were prohibited and workers were incorporated into the German Labour Front. The regime used workplace controls, propaganda and welfare organisations to cultivate loyalty, while denying workers independent representation. Nazi gender policy promoted a restrictive ideal of women as mothers within a racially defined national community. Women were encouraged to bear children deemed racially acceptable, while Jewish women and women from persecuted groups faced exclusion, coercion and violence. Actual policy shifted as labour shortages and war needs changed the regime's priorities.</p>
+
+<h3>Looting, occupation and forced labour</h3>
+<p>As Germany conquered territory, the regime extracted food, raw materials, industrial equipment and labour from occupied countries. Millions of people were deported to Germany for forced labour. Prisoners of war and civilians were exploited under brutal conditions, and many died from starvation, disease, violence and overwork. Economic policies in occupied eastern Europe were explicitly tied to racial hierarchy and plans for demographic transformation.</p>
+
+<h2>13. Foreign policy and the dismantling of the post-war settlement (1933–1938)</h2>
+<p>Hitler's foreign policy aimed to overturn the territorial and military restrictions imposed after the First World War, unite populations he defined as German, acquire territory in eastern Europe and establish a dominant racial empire. His aims were not limited to peaceful revision of borders. The regime prepared for war and pursued territorial expansion through threats, diplomatic pressure and military force. <a href="https://encyclopedia.ushmm.org/content/en/article/german-foreign-policy-1933-1945" target="_blank" rel="noopener">USHMM: German foreign policy, 1933–1945</a>.</p>
+
+<h3>Withdrawal from international constraints and rearmament</h3>
+<p>Germany withdrew from the League of Nations in 1933. In 1935 Hitler publicly announced rearmament and restored conscription, violating the Treaty of Versailles. The British-German Naval Agreement of the same year allowed Germany to expand its navy within limits, weakening the collective approach to treaty enforcement. These steps showed that the regime was willing to exploit divisions among other powers while building military capacity.</p>
+
+<h3>Remilitarisation of the Rhineland (1936)</h3>
+<p>In March 1936 German forces entered the demilitarised Rhineland, another violation of the post-war settlement. France and Britain did not respond with military force. The move strengthened Hitler domestically and encouraged further risk-taking. It also exposed the difficulty of enforcing international agreements when other governments were divided and unwilling to confront aggression.</p>
+
+<h3>Intervention in Spain and the Rome–Berlin Axis</h3>
+<p>Nazi Germany supported General Francisco Franco's Nationalist forces during the Spanish Civil War, alongside Fascist Italy. German aircraft and personnel assisted the Nationalists, while the conflict became a testing ground for military equipment and tactics. The bombing of Guernica by German and Italian aircraft in 1937 became an international symbol of the vulnerability of civilians in modern war. Germany and Italy increasingly aligned their foreign policies, and Germany later joined the Anti-Comintern Pact with Japan.</p>
+
+<h3>Anschluss: annexation of Austria (March 1938)</h3>
+<figure class="gb-inline-photo" style="margin:24px auto;max-width:900px;text-align:center"><a href="https://commons.wikimedia.org/wiki/File:HitlerYSuGobierno1933.jpeg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/HitlerYSuGobierno1933.jpeg?width=1300" alt="Adolf Hitler with members of his government in 1933" loading="lazy" style="display:block;width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:14px"></a><figcaption style="font-size:.88em;line-height:1.5;opacity:.82;margin-top:8px">Hitler with members of his government in an archival photograph dated 1933. This image documents the regime's leadership circle rather than the later annexation of Austria. Photograph: Robert Sennecke / Bibliothèque nationale de France via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:HitlerYSuGobierno1933.jpeg" target="_blank" rel="noopener">Image record</a>.</figcaption></figure>
+
+<p>In March 1938 Germany annexed Austria in an event known as the Anschluss. Nazi pressure forced the Austrian government into crisis, German troops crossed the border and Hitler entered his country of birth. The annexation violated international agreements that had prohibited the union of Austria and Germany. It was welcomed by many people, but it also unleashed immediate violence against Austrian Jews and political opponents. Jewish businesses and homes were looted, and people were humiliated in public. The Anschluss expanded the population and territory under Nazi rule and demonstrated the regime's willingness to use coercion and force.</p>
+
+<h3>The Sudeten crisis and Munich Agreement (September 1938)</h3>
+<p>Hitler next focused on the Sudetenland, a border region of Czechoslovakia with a substantial German-speaking population. The Nazi regime encouraged agitation and made demands that threatened the stability of the Czechoslovak state. At the Munich Conference of 29–30 September 1938, Britain, France, Germany and Italy agreed that Czechoslovakia would surrender the Sudetenland to Germany. Czechoslovakia was not represented as an equal participant in the negotiations. British Prime Minister Neville Chamberlain returned claiming that peace had been secured, but Hitler's promises did not end German expansion.</p>
+
+<h3>Occupation of the Czech lands (March 1939)</h3>
+<p>In March 1939 German forces occupied Bohemia and Moravia, establishing a protectorate and breaking the assurances made at Munich. Slovakia became a formally separate state closely aligned with Germany. The occupation made clear that Hitler's aims extended beyond unification of German-speaking populations. Britain and France responded by offering guarantees to Poland, whose independence was now threatened by German demands.</p>
+
+<h2>14. Persecution of Jews before the war (1933–1939)</h2>
+<p>From the first months of Nazi rule, Jews were targeted by state discrimination and organised violence. The April 1933 boycott of Jewish-owned businesses was an early public campaign. Jewish civil servants and professionals were dismissed, and legal measures progressively excluded Jews from public life. The regime's policies were designed to isolate Jewish people socially, economically and politically.</p>
+
+<h3>The Nuremberg Laws (1935)</h3>
+<p>The Nuremberg Laws, adopted in September 1935, stripped Jews of German citizenship rights and prohibited marriage and sexual relations between Jews and people classified as “German or related blood.” The laws defined Jewish identity through ancestry and racial classification rather than religious practice. They transformed antisemitic ideology into a legal system of exclusion and gave state agencies a framework for identifying and persecuting Jewish citizens.</p>
+
+<h3>Forced emigration and dispossession</h3>
+<p>Many Jews sought to leave Germany, but emigration was constrained by financial restrictions, discriminatory taxes, visa barriers and the reluctance of other countries to accept refugees. Jewish businesses were subjected to “Aryanisation,” a process through which Jewish owners were forced to sell property and enterprises, often at drastically reduced prices. The regime's aim was not simply to encourage voluntary departure; it was to strip Jewish people of rights, livelihoods and security.</p>
+
+<h3>November pogrom of 1938</h3>
+<p>On 9–10 November 1938, Nazi officials, party organisations and supporters organised a wave of violence against Jewish communities across Germany and Austria, commonly known as Kristallnacht or the November Pogrom. Synagogues were burned, Jewish businesses and homes were destroyed, people were killed and tens of thousands of Jewish men were arrested and sent to concentration camps. The state then imposed a collective financial penalty on Jewish communities and intensified the process of dispossession. The pogrom marked a major escalation from discriminatory law toward open mass violence.</p>
+
+<h2>15. The invasion of Poland and the beginning of the Second World War in Europe (1939)</h2>
+<p>Hitler's demand for the Free City of Danzig and access through the Polish Corridor formed part of a wider campaign to subordinate Poland. In August 1939 Germany and the Soviet Union signed a non-aggression pact, commonly known as the Molotov–Ribbentrop Pact. Its secret protocol divided parts of eastern Europe into German and Soviet spheres of influence and included the partition of Poland. The agreement gave Hitler temporary strategic freedom to attack Poland without immediately facing a Soviet military response.</p>
+
+<p>On 1 September 1939 Germany invaded Poland. Britain and France declared war on Germany on 3 September, beginning the European phase of the Second World War. The German invasion involved bombing, armoured advances and attacks on Polish military and civilian targets. The Soviet Union invaded eastern Poland on 17 September under the secret arrangements. Poland was divided and occupied by two totalitarian powers.</p>
+
+<h3>Occupation and the destruction of Polish society</h3>
+<p>Nazi occupation policy in Poland was exceptionally brutal. The German authorities sought to destroy the Polish political and intellectual leadership, exploit the population as forced labour and create conditions for German settlement. Mass arrests, executions, deportations and the seizure of property began early. Jewish communities were confined to ghettos, where overcrowding, hunger, disease and forced labour killed many people even before the mass deportations to killing centres.</p>
+
+<h2>16. Expansion of the war in western and northern Europe (1940)</h2>
+<p>In April 1940 Germany invaded Denmark and Norway, seeking strategic control over routes and resources. In May German forces attacked the Netherlands, Belgium, Luxembourg and France. The rapid collapse of French resistance and the evacuation of British forces from Dunkirk produced a major military victory for Germany. France signed an armistice in June 1940 and was divided into occupied zones and the collaborationist Vichy regime.</p>
+
+<p>Hitler's leadership was increasingly characterised by personal intervention in military decisions. The regime's victories strengthened his public standing, but the German armed forces' operational success depended on professional planning, logistical capacity and the weaknesses of opposing governments. Nazi propaganda attributed victories to Hitler's genius and concealed the risks and limitations of the campaigns.</p>
+
+<h3>The Battle of Britain and failure to defeat the United Kingdom</h3>
+<p>Germany's air campaign against Britain in 1940 failed to achieve air superiority or force Britain to negotiate. The Luftwaffe's attacks on military infrastructure and later on cities caused destruction and civilian casualties, but British resistance continued. Hitler postponed and then abandoned the planned invasion of Britain. The United Kingdom remained a base for Allied operations and a continuing opponent of Nazi Germany.</p>
+
+<h2>17. Invasion of the Soviet Union and the war of annihilation (1941)</h2>
+<p>On 22 June 1941 Germany launched Operation Barbarossa, the invasion of the Soviet Union. It was the largest land invasion in history and was conceived not only as a military campaign but as a racial and ideological war. Nazi leaders sought territory, food, oil and resources, while planning to destroy the Soviet state, murder political officials, enslave populations and colonise eastern Europe. The invasion broke the non-aggression pact and opened a vast eastern front.</p>
+
+<h3>Criminal orders and mass shootings</h3>
+<p>German forces were accompanied by mobile killing units called Einsatzgruppen, which carried out mass shootings of Jews, communist officials and others behind the front lines. Wehrmacht units, police battalions, local collaborators and civil authorities were involved in different ways in the violence. The mass murder was not an accidental by-product of combat: it was linked to ideological plans and orders from the Nazi leadership. The invasion also produced catastrophic conditions for Soviet prisoners of war, millions of whom died through deliberate starvation, exposure, disease and neglect.</p>
+
+<h3>The siege of Leningrad and the battle for Moscow</h3>
+<p>The German advance reached the outskirts of Moscow but failed to capture the Soviet capital. The Soviet Union mobilised vast resources, relocated industry eastward and continued to resist. The siege of Leningrad became a prolonged humanitarian catastrophe, with civilians dying from starvation, bombardment and disease. The failure to defeat the Soviet Union quickly transformed the war into a long struggle for which Germany lacked sufficient resources.</p>
+
+<h2>18. The Holocaust: from persecution to systematic genocide</h2>
+<figure class="gb-inline-photo" style="margin:24px auto;max-width:900px;text-align:center"><a href="https://commons.wikimedia.org/wiki/File:Auschwitz.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Auschwitz.jpg?width=1400" alt="Aerial photograph of the Auschwitz-Birkenau camp complex in occupied Poland in January 1945" loading="lazy" style="display:block;width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:14px"></a><figcaption style="font-size:.88em;line-height:1.5;opacity:.82;margin-top:8px">Aerial photograph of the Auschwitz-Birkenau camp complex, January 1945. Auschwitz became the largest Nazi killing centre. Photograph: Central Intelligence Agency / US National Archives via Wikimedia Commons, public domain. <a href="https://commons.wikimedia.org/wiki/File:Auschwitz.jpg" target="_blank" rel="noopener">Image record</a>.</figcaption></figure>
+
+<p>The Holocaust was the systematic persecution and murder of six million European Jews by Nazi Germany and its collaborators. It developed through a series of escalating policies: exclusion, dispossession, forced emigration, ghettoisation, mass shootings, deportations and killing centres. The genocide was carried out across occupied Europe by state agencies, police formations, the SS, military units, railway systems, local administrations and collaborators.</p>
+
+<h3>From ghettos to mass murder</h3>
+<p>After the invasion of Poland, Nazi authorities confined Jewish populations in ghettos, including Warsaw, Łódź and many smaller towns. Ghettos were deliberately overcrowded and under-supplied. Residents faced starvation, disease, forced labour and arbitrary violence. The ghettos were not simply places of segregation; they were stages in a wider process of dispossession and murder. Deportations later sent hundreds of thousands of people from ghettos to killing centres.</p>
+
+<h3>Mass shootings in eastern Europe</h3>
+<p>During the invasion of the Soviet Union, Einsatzgruppen and associated units murdered Jewish communities in mass shootings. Local police and collaborators participated in many locations. The massacre at Babi Yar near Kyiv in September 1941 became one of the best-known examples of this method of genocide. Entire communities were destroyed, often with the participation or acquiescence of local authorities and units operating behind the front.</p>
+
+<h3>Wannsee Conference and coordination</h3>
+<p>On 20 January 1942 senior Nazi officials met at Wannsee near Berlin to coordinate the deportation and murder of Europe's Jews. The conference did not begin the Holocaust; mass shootings and killings were already underway. Its importance lies in the coordination of ministries and agencies around the regime's genocidal policy. Bureaucratic language concealed the reality of deportation and murder.</p>
+
+<h3>Killing centres and Auschwitz-Birkenau</h3>
+<p>Nazi Germany established killing centres in occupied Poland, including Chełmno, Bełżec, Sobibór, Treblinka and Auschwitz-Birkenau. At Auschwitz-Birkenau, deportees underwent selection; many were murdered in gas chambers soon after arrival, while others were selected for forced labour under brutal conditions. The camp complex also included concentration and labour facilities. The industrialised killing system depended on transport schedules, administrative coordination, confiscation of victims' belongings and the work of numerous perpetrators.</p>
+
+<h3>Other victims of Nazi mass murder</h3>
+<p>Six million Jewish people were murdered in the Holocaust. In addition, Nazi Germany and its collaborators murdered millions of other people, including Soviet prisoners of war, Polish civilians, Roma and Sinti people, disabled people, people labelled political enemies and many others. The categories, methods and policies differed, and historians distinguish the Holocaust of European Jews from other Nazi crimes while studying the full system of persecution and mass murder. Remembering all victim groups does not diminish the specific history of antisemitic genocide.</p>
+
+<h3>Hitler's responsibility</h3>
+<p>Hitler was the central political leader of the Nazi regime and the ideological force behind its racial programme. His speeches, writings, directives and decisions created the conditions in which genocide became state policy. The precise documentary pathway of every decision is a subject of historical research, but the overall responsibility of Hitler and the Nazi leadership is firmly established. The Holocaust was not carried out by a handful of isolated criminals: it required the cooperation of a modern state and many institutions.</p>
+
+<h2>19. War in North Africa, the Mediterranean and the global conflict</h2>
+<p>Germany's alliance with Fascist Italy drew it into the Mediterranean and North African theatres. Italian military setbacks led Hitler to send German forces to North Africa. The campaign tied down resources and widened the war beyond Europe. Germany also supported regimes and movements aligned with its interests, while its alliance with Japan brought the Axis powers into a global conflict after Japan's attack on Pearl Harbor in December 1941 and Germany's declaration of war on the United States.</p>
+
+<p>Hitler's strategic choices increasingly created simultaneous conflicts with major industrial powers. Germany faced Britain, the Soviet Union and the United States, while its allies had limited ability to offset the combined resources of the Allied coalition. The regime's ideology also shaped occupation policy, making compromise and stable administration difficult. The war became a contest of industrial capacity, logistics, manpower and coalition strength that Germany could not win.</p>
+
+<h2>20. Stalingrad, Allied landings and the turning point of the war (1942–1943)</h2>
+<p>In 1942 German forces advanced toward the Caucasus oil fields and the city of Stalingrad. The battle became one of the decisive confrontations of the Second World War. Soviet forces encircled the German Sixth Army, which surrendered in early 1943. Hitler had insisted on holding positions despite deteriorating conditions and rejected opportunities for withdrawal. The defeat destroyed a major German field army and damaged the regime's image of invincibility.</p>
+
+<p>In North Africa, Axis forces were defeated by Allied armies, and Allied landings in Sicily and Italy followed in 1943. Mussolini's government collapsed, although German forces occupied much of Italy and continued the fighting. The Allied coalition gained the strategic initiative. German cities were increasingly exposed to bombing, and the military situation worsened on multiple fronts.</p>
+
+<h2>21. Occupied Europe, resistance and collaboration</h2>
+<p>Nazi Germany ruled conquered territories through a combination of military occupation, civil administration, local collaborators and police terror. Policies varied across western, northern, southern and eastern Europe, but they shared an emphasis on extraction, racial hierarchy and suppression of resistance. In some places, local authorities collaborated for ideological reasons, national interests, anti-communism or survival; in others, people resisted through underground networks, sabotage, intelligence work and armed struggle.</p>
+
+<p>Resistance movements included political parties, religious networks, former soldiers, students, workers and civilians. Their activities ranged from distributing underground newspapers and helping persecuted people escape to gathering intelligence and carrying out sabotage. Nazi reprisals against resistance often involved collective punishment, executions, village destruction and deportations. The experiences of occupied populations differed greatly, and the history of collaboration and resistance remains a major field of research.</p>
+
+<h2>22. The July 20 plot and growing opposition within Germany (1944)</h2>
+<p>By 1944 Germany faced military defeat on both the eastern and western fronts. Some German military officers and civilian conservatives concluded that Hitler's leadership was leading the country to catastrophe. On 20 July 1944 Claus Schenk Graf von Stauffenberg and other conspirators attempted to kill Hitler and overthrow the regime. The bomb detonated during a meeting at Hitler's headquarters in East Prussia, but Hitler survived. The coup attempt failed, and the regime carried out a massive wave of arrests and executions.</p>
+
+<p>The plotters were not a single democratic movement and held varied political views. Some opposed Hitler because of his crimes and dictatorship; others feared national destruction or sought to negotiate a different outcome for Germany. Their opposition came very late, after years of Nazi aggression and mass murder. The regime's response demonstrated that even within the military and conservative establishment, dissent was met with extreme violence. <a href="https://encyclopedia.ushmm.org/content/en/article/the-july-20-1944-plot-to-assassinate-adolf-hitler" target="_blank" rel="noopener">USHMM: The July 20 plot</a>.</p>
+
+<h2>23. Final military collapse and the last months (1944–1945)</h2>
+<p>In June 1944 Allied forces landed in Normandy and opened a major western front. Soviet forces advanced from the east, liberating occupied territory and pushing toward Germany. German cities, transport networks and industrial centres suffered extensive destruction. Millions of civilians fled or were displaced, and the regime continued to demand resistance even as its military position became hopeless.</p>
+
+<p>Hitler increasingly isolated himself from accurate military assessments and issued orders that ignored the balance of forces. He demanded counter-offensives that could not achieve their objectives and refused to accept the scale of the collapse. The Ardennes offensive in December 1944 briefly surprised Allied forces but failed to change the strategic situation. German reserves, fuel and trained personnel were depleted.</p>
+
+<h3>Berlin and the end of the Third Reich</h3>
+<p>By April 1945 Soviet troops had reached Berlin. Hitler remained in the Führerbunker beneath the Reich Chancellery. The Nazi leadership fragmented, and attempts to organise a coherent defence failed. Hitler's final political testament blamed others for Germany's defeat and continued to express antisemitic and ideological obsessions. Even at the end, he did not acknowledge the catastrophic consequences of his decisions.</p>
+
+<h2>24. Eva Braun, marriage and private life</h2>
+<p>Hitler's private life was kept separate from his public image. He met Eva Braun, a photographer's assistant in the studio of Heinrich Hoffmann, in the early 1930s. Their relationship remained largely hidden from the German public. Braun lived for periods at the Berghof in the Bavarian Alps and accompanied Hitler's private circle, but she had little public political role. The relationship's secrecy was part of the carefully managed image of Hitler as a leader devoted entirely to the nation.</p>
+
+<p>Hitler and Braun married in the Führerbunker on 29 April 1945. The marriage lasted only about a day. On 30 April, as Soviet forces advanced through Berlin, both died by suicide. Hitler's body was burned by aides in accordance with instructions. The circumstances of their deaths were later investigated by Soviet and Allied authorities, and historical scholarship has examined eyewitness testimony, forensic evidence and documentary records.</p>
+
+<h2>25. Death on 30 April 1945</h2>
+<p>Hitler died on 30 April 1945 in Berlin. His death did not end the war immediately. Germany's unconditional surrender was signed in early May and took effect on 8 May 1945 in Europe. The wider Second World War continued in the Pacific until Japan's surrender in September 1945. The Nazi state collapsed, and Allied forces occupied Germany and began the process of disarmament, denazification and prosecution of major war criminals.</p>
+
+<p>The final days of Hitler's life have been surrounded by conspiracy theories, especially claims that he escaped Berlin. These claims are unsupported by credible historical evidence. The established historical conclusion is that he died by suicide in the bunker, and that his body was burned by aides. Responsible biography distinguishes this evidence-based account from myths circulated by extremist groups and sensational media.</p>
+
+<h2>26. Personality, leadership style and decision-making</h2>
+<p>Historians have examined Hitler's leadership style through speeches, written records, meeting notes, orders, eyewitness accounts and the actions of the regime. He exercised authority through a combination of ideological direction, personal patronage, rivalry among subordinates and the threat of punishment. The Nazi system often created overlapping institutions and competing chains of command. Officials could gain influence by anticipating what they believed Hitler wanted, a process sometimes described as “working towards the Führer.”</p>
+
+<p>Hitler's public persona was carefully staged, but his actual decision-making was not consistently rational or coherent. He could focus intensely on particular military and political questions while ignoring practical constraints, expert advice and the human cost of his policies. His increasing intervention in military operations contributed to strategic failures. Psychological diagnoses made from a distance are unreliable; historical analysis is stronger when it examines documented decisions and institutional behaviour rather than speculative labels.</p>
+
+<h2>27. Awards, honours and public recognition under the regime</h2>
+<p>Hitler received military decorations during the First World War, including the Iron Cross, Second Class, and Iron Cross, First Class. Under Nazi rule, state institutions and party organisations created a vast system of honours and ceremonial recognition centred on the Führer. These awards and rituals were instruments of political loyalty and propaganda, not independent assessments of moral or historical merit. This biography does not present Nazi-era titles or honours as commendations.</p>
+
+<h2>28. Controversies, historical responsibility and crimes</h2>
+<p>Hitler's historical record is defined by the destruction of democracy, political murder, racial persecution, aggressive war and genocide. The regime's crimes were not isolated excesses but central features of its ideological project and state structure. Historical controversies concern the mechanisms, chronology, institutional responsibilities and decisions through which these crimes were implemented—not whether the crimes occurred or whether Hitler bore central responsibility.</p>
+
+<h3>War crimes and crimes against humanity</h3>
+<p>Nazi Germany committed mass executions, hostage killings, starvation policies, deportations, forced labour, torture and systematic murder across occupied Europe. The Holocaust and the persecution of other groups were accompanied by the destruction of civilian communities and cultural institutions. The regime's military and civilian administrations were deeply implicated in these crimes.</p>
+
+<h3>Denial, distortion and glorification</h3>
+<p>Holocaust denial and distortion falsely challenge the historical record through fabricated statistics, conspiracy theories, selective quotations and misrepresentation of documents. Neo-Nazi movements often attempt to portray Hitler as a misunderstood leader, separate economic policies from racial persecution or blame victims for Nazi violence. These claims are contradicted by extensive documentary evidence, survivor testimony, perpetrator records, physical sites and post-war investigations. Historical writing must not reproduce propaganda as fact.</p>
+
+<h2>29. Historical legacy and impact</h2>
+<p>Hitler's legacy is inseparable from dictatorship, genocide and a war that transformed the world. Nazi Germany's defeat led to the occupation of Germany, the division of Europe during the Cold War, the prosecution of major war criminals and a long process of confronting the crimes of the regime. The Nuremberg trials established important precedents for individual criminal responsibility under international law, including the prosecution of crimes against peace, war crimes and crimes against humanity.</p>
+
+<h3>Impact on Germany</h3>
+<p>Germany emerged from the war physically devastated, politically discredited and divided. The Nazi state had destroyed independent institutions, persecuted or murdered millions and brought catastrophe to the country and much of Europe. Post-war German political culture developed around constitutional safeguards, federalism, human rights and the rejection of Nazi dictatorship, although the process of accountability was uneven and incomplete. The memory of Nazism remains a central element of German public education and political debate.</p>
+
+<h3>Impact on Europe and the world</h3>
+<p>The war redrew borders, displaced populations and accelerated the decline of European imperial power. The Holocaust transformed international debates about genocide, human rights and the protection of minorities. The United Nations was founded in 1945, and later legal frameworks developed to address genocide and crimes against humanity. The creation of Israel in 1948 was shaped by many historical factors, including the long history of antisemitism and the Holocaust, alongside Zionist political movements and international diplomacy.</p>
+
+<h3>Lessons about democracy and institutions</h3>
+<p>Historians study Hitler's rise to understand how democratic institutions can be weakened from within. Warning signs include the normalisation of political violence, attacks on independent media, conspiracy theories, scapegoating of minorities, contempt for constitutional limits, intimidation of courts and legislatures, and the belief that extremist leaders can be safely used by established elites. The Nazi experience also demonstrates the danger of bureaucratic obedience when institutions abandon ethical and legal responsibility.</p>
+
+<h3>Remembering victims</h3>
+<p>The history of Hitler cannot be responsibly told only as the biography of a dictator. It must also preserve the experiences of the people targeted by his regime: Jewish families and communities, Roma and Sinti people, disabled people, Polish and Soviet civilians, prisoners of war, political opponents, resistance members, gay men, Jehovah's Witnesses and countless others. Memorials, archives, survivor testimony and historical education keep the victims at the centre of the story and help counter denial and glorification.</p>
+
+<figure class="gb-inline-photo" style="margin:24px auto;max-width:900px;text-align:center"><a href="https://commons.wikimedia.org/wiki/File:Prisoner%27s_barracks_dachau.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Prisoner%27s%20barracks%20dachau.jpg?width=1400" alt="Barracks at Dachau concentration camp photographed soon after liberation in May 1945" loading="lazy" style="display:block;width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:14px"></a><figcaption style="font-size:.88em;line-height:1.5;opacity:.82;margin-top:8px">Prisoners' barracks at Dachau shortly after liberation in May 1945. The image documents the physical setting of imprisonment and the evidence encountered by liberating forces. Photograph: T/4 Sidney Blau, US Army Signal Corps; NARA / USHMM record via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Prisoner%27s_barracks_dachau.jpg" target="_blank" rel="noopener">Image record and credit</a>.</figcaption></figure>
+
+<h2>30. Timeline of Adolf Hitler's life and the Nazi era</h2>
+<div class="gb-table-wrap"><table><thead><tr><th>Date</th><th>Event</th></tr></thead><tbody>
 <tr><td>20 April 1889</td><td>Born in Braunau am Inn, Austria-Hungary.</td></tr>
-<tr><td>1907–1908</td><td>Rejected by the Vienna Academy of Fine Arts.</td></tr>
-<tr><td>1914–1918</td><td>Served in the German army during the First World War.</td></tr>
-<tr><td>1919</td><td>Joined the German Workers' Party in Munich.</td></tr>
-<tr><td>1920</td><td>The party adopted the name National Socialist German Workers' Party.</td></tr>
-<tr><td>1921</td><td>Became leader of the Nazi Party.</td></tr>
-<tr><td>8–9 November 1923</td><td>Beer Hall Putsch failed.</td></tr>
-<tr><td>1924</td><td>Convicted of high treason; imprisoned; released in December.</td></tr>
-<tr><td>1925–1926</td><td><em>Mein Kampf</em> published in two volumes.</td></tr>
-<tr><td>30 January 1933</td><td>Appointed Chancellor of Germany.</td></tr>
-<tr><td>1933–1934</td><td>Democratic institutions dismantled and dictatorship consolidated.</td></tr>
-<tr><td>1935</td><td>Nuremberg Laws institutionalised racial discrimination against Jews.</td></tr>
-<tr><td>1 September 1939</td><td>Germany invaded Poland, beginning the European war.</td></tr>
-<tr><td>1941–1945</td><td>Holocaust and mass murder escalated across occupied Europe.</td></tr>
-<tr><td>30 April 1945</td><td>Died by suicide in Berlin.</td></tr>
-<tr><td>May 1945</td><td>Germany surrendered unconditionally.</td></tr>
-</tbody></table>
+<tr><td>1903</td><td>His father, Alois Hitler, dies.</td></tr>
+<tr><td>1907</td><td>His mother, Klara, dies; Hitler is rejected by the Vienna Academy of Fine Arts.</td></tr>
+<tr><td>1908</td><td>Moves to Vienna and later lives in severe financial difficulty.</td></tr>
+<tr><td>May 1913</td><td>Moves to Munich.</td></tr>
+<tr><td>August 1914</td><td>Volunteers for the Bavarian Army after the outbreak of the First World War.</td></tr>
+<tr><td>1916</td><td>Wounded during the Battle of the Somme.</td></tr>
+<tr><td>October–November 1918</td><td>Temporarily blinded by a gas attack; the armistice ends the fighting.</td></tr>
+<tr><td>12 September 1919</td><td>Attends a meeting of the German Workers' Party in Munich.</td></tr>
+<tr><td>1920</td><td>The party adopts the name National Socialist German Workers' Party.</td></tr>
+<tr><td>July 1921</td><td>Becomes chairman and dominant leader of the Nazi Party.</td></tr>
+<tr><td>8–9 November 1923</td><td>Beer Hall Putsch fails in Munich.</td></tr>
+<tr><td>1924</td><td>Convicted of high treason; released from Landsberg prison in December.</td></tr>
+<tr><td>1925–1926</td><td>Volumes of <em>Mein Kampf</em> are published.</td></tr>
+<tr><td>September 1930</td><td>Nazi Party makes a major breakthrough in the Reichstag election.</td></tr>
+<tr><td>July 1932</td><td>Nazis become the largest party in the Reichstag but do not win a majority.</td></tr>
+<tr><td>30 January 1933</td><td>President Hindenburg appoints Hitler Chancellor.</td></tr>
+<tr><td>27–28 February 1933</td><td>Reichstag fire; emergency decree suspends civil liberties.</td></tr>
+<tr><td>23 March 1933</td><td>Enabling Act passes under conditions of intimidation and repression.</td></tr>
+<tr><td>1933</td><td>Trade unions are destroyed, opposition parties suppressed and early concentration camps expanded.</td></tr>
+<tr><td>30 June–2 July 1934</td><td>Night of the Long Knives purge.</td></tr>
+<tr><td>2 August 1934</td><td>After Hindenburg's death, Hitler combines the offices of president and chancellor.</td></tr>
+<tr><td>15 September 1935</td><td>Nuremberg Laws institutionalise racial discrimination against Jews.</td></tr>
+<tr><td>7 March 1936</td><td>German troops remilitarise the Rhineland.</td></tr>
+<tr><td>12–13 March 1938</td><td>Germany annexes Austria in the Anschluss.</td></tr>
+<tr><td>29–30 September 1938</td><td>Munich Agreement cedes the Sudetenland to Germany.</td></tr>
+<tr><td>9–10 November 1938</td><td>November Pogrom (Kristallnacht) escalates anti-Jewish violence.</td></tr>
+<tr><td>15 March 1939</td><td>German forces occupy Bohemia and Moravia.</td></tr>
+<tr><td>1 September 1939</td><td>Germany invades Poland.</td></tr>
+<tr><td>3 September 1939</td><td>Britain and France declare war on Germany.</td></tr>
+<tr><td>22 June 1941</td><td>Germany invades the Soviet Union.</td></tr>
+<tr><td>20 January 1942</td><td>Wannsee Conference coordinates the deportation and murder of Europe's Jews.</td></tr>
+<tr><td>February 1943</td><td>German Sixth Army surrenders at Stalingrad.</td></tr>
+<tr><td>20 July 1944</td><td>Assassination and coup attempt against Hitler fails.</td></tr>
+<tr><td>April 1945</td><td>Soviet forces reach Berlin; Hitler remains in the Führerbunker.</td></tr>
+<tr><td>29 April 1945</td><td>Hitler marries Eva Braun.</td></tr>
+<tr><td>30 April 1945</td><td>Hitler and Eva Braun die by suicide in Berlin.</td></tr>
+<tr><td>8 May 1945</td><td>German surrender takes effect in Europe.</td></tr>
+<tr><td>1945–1946</td><td>International Military Tribunal at Nuremberg prosecutes leading Nazi officials.</td></tr>
+</tbody></table></div>
 
-<h2>Historical assessment</h2>
-<p>Adolf Hitler was a dictator whose ideology and decisions produced catastrophic consequences. His rise was neither inevitable nor the achievement of one individual acting in isolation. It depended on social and economic crises, organised extremist politics, propaganda, political violence, institutional weaknesses and the choices of people who enabled him. A factual biography must place his personal history within these wider structures and keep the experiences of victims at the centre of the account.</p>
+<h2>31. Historical myths and factual clarifications</h2>
+<h3>Was Hitler elected Chancellor?</h3><p>No. Hitler was appointed Chancellor by President Paul von Hindenburg on 30 January 1933. The Nazi Party had become the largest party in the Reichstag but did not win an outright majority in a free national election. The appointment followed negotiations among conservative elites.</p>
+<h3>Did Hitler end unemployment through the autobahn?</h3><p>No single project ended unemployment. Public works, rearmament, conscription, labour controls and the broader economic recovery all contributed to employment changes. The regime's economic policies were closely tied to militarisation and later plunder and forced labour.</p>
+<h3>Was the Holocaust invented after the war?</h3><p>No. The genocide is documented by Nazi records, deportation and camp records, perpetrator testimony, survivor accounts, photographs, physical sites and post-war investigations. Holocaust denial is a form of historical distortion contradicted by extensive evidence.</p>
+<h3>Did Hitler escape Berlin in 1945?</h3><p>No credible evidence supports escape claims. The established historical conclusion is that Hitler died by suicide in the Führerbunker on 30 April 1945 and that his body was burned by aides.</p>
+<h3>Was Hitler's rise inevitable?</h3><p>No. It depended on choices and contingencies: economic crisis, political violence, propaganda, weaknesses in democratic institutions, elite bargaining and the failure of opponents to form an effective defence of the republic. Different decisions by political actors could have changed the outcome.</p>
+<h3>Did every German support Hitler?</h3><p>No. Support varied over time and across social groups. Some people actively supported the regime, others accommodated it, many remained passive or focused on survival, and some resisted. The regime used propaganda, coercion, surveillance and terror to suppress opposition. Public displays of loyalty cannot be read as proof of unanimous private belief.</p>
 
-<h2>References and further reading</h2>
+<h2>32. References and source notes</h2>
+<p>This biography draws on established historical scholarship and institutional collections. The United States Holocaust Memorial Museum is the principal reference for the chronology of Hitler's political career, Nazi rule, persecution and genocide. The National WWII Museum provides additional context on the rise of Hitler and the war. Wikimedia Commons image records are linked individually beside the photographs so that readers can inspect the original source, author and licence details. Image availability and licence terms can change; the source page should be checked before reuse elsewhere.</p>
 <ul>
 <li><a href="https://encyclopedia.ushmm.org/content/en/article/adolf-hitler" target="_blank" rel="noopener">United States Holocaust Memorial Museum — Adolf Hitler</a>.</li>
-<li><a href="https://encyclopedia.ushmm.org/content/en/article/adolf-hitler-early-years-1889-1921" target="_blank" rel="noopener">United States Holocaust Memorial Museum — Adolf Hitler: Early Years, 1889–1921</a>.</li>
-<li><a href="https://encyclopedia.ushmm.org/content/en/article/the-nazi-rise-to-power" target="_blank" rel="noopener">United States Holocaust Memorial Museum — Adolf Hitler and the Nazi Rise to Power, 1918–1933</a>.</li>
-<li><a href="https://encyclopedia.ushmm.org/content/en/article/hitler-comes-to-power" target="_blank" rel="noopener">United States Holocaust Memorial Museum — Hitler Comes to Power</a>.</li>
-<li><a href="https://encyclopedia.ushmm.org/content/en/article/adolf-hitler-key-dates" target="_blank" rel="noopener">United States Holocaust Memorial Museum — Adolf Hitler: Key Dates</a>.</li>
+<li><a href="https://encyclopedia.ushmm.org/content/en/article/adolf-hitler-early-years-1889-1921" target="_blank" rel="noopener">USHMM — Adolf Hitler: Early Years, 1889–1921</a>.</li>
+<li><a href="https://encyclopedia.ushmm.org/content/en/article/adolf-hitler-key-dates" target="_blank" rel="noopener">USHMM — Adolf Hitler: Key Dates</a>.</li>
+<li><a href="https://encyclopedia.ushmm.org/content/en/article/the-nazi-rise-to-power" target="_blank" rel="noopener">USHMM — Adolf Hitler and the Nazi Rise to Power, 1918–1933</a>.</li>
+<li><a href="https://encyclopedia.ushmm.org/content/en/article/hitler-comes-to-power" target="_blank" rel="noopener">USHMM — Hitler Comes to Power</a>.</li>
+<li><a href="https://encyclopedia.ushmm.org/content/en/article/nazi-rule" target="_blank" rel="noopener">USHMM — Nazi Rule</a>.</li>
+<li><a href="https://encyclopedia.ushmm.org/content/en/article/making-a-leader" target="_blank" rel="noopener">USHMM — Making a Leader</a>.</li>
+<li><a href="https://encyclopedia.ushmm.org/content/en/article/nazi-propaganda-and-censorship" target="_blank" rel="noopener">USHMM — Nazi Propaganda and Censorship</a>.</li>
+<li><a href="https://encyclopedia.ushmm.org/content/en/article/german-foreign-policy-1933-1945" target="_blank" rel="noopener">USHMM — German Foreign Policy, 1933–1945</a>.</li>
+<li><a href="https://encyclopedia.ushmm.org/content/en/article/nazi-territorial-aggression-the-anschluss" target="_blank" rel="noopener">USHMM — Nazi Territorial Aggression: The Anschluss</a>.</li>
+<li><a href="https://encyclopedia.ushmm.org/content/en/article/german-prewar-expansion" target="_blank" rel="noopener">USHMM — German Prewar Expansion</a>.</li>
+<li><a href="https://encyclopedia.ushmm.org/content/en/article/the-july-20-1944-plot-to-assassinate-adolf-hitler" target="_blank" rel="noopener">USHMM — The July 20, 1944 Plot to Assassinate Adolf Hitler</a>.</li>
 <li><a href="https://www.nationalww2museum.org/war/articles/how-did-adolf-hitler-happen" target="_blank" rel="noopener">The National WWII Museum — How Did Adolf Hitler Happen?</a>.</li>
 </ul>
-<p><em>Editorial note: This article is an educational historical biography. It does not endorse Nazi ideology, antisemitism, racism, political violence or authoritarianism. Dates and interpretations should be read alongside the cited historical scholarship and primary-source collections.</em></p></article>
+
+<h2>Further reading and historical study</h2>
+<ul>
+<li>Ian Kershaw, <em>Hitler, 1889–1936: Hubris</em> and <em>Hitler, 1936–1945: Nemesis</em>.</li>
+<li>Richard J. Evans, <em>The Coming of the Third Reich</em>, <em>The Third Reich in Power</em> and <em>The Third Reich at War</em>.</li>
+<li>Peter Longerich, <em>Hitler: A Biography</em>.</li>
+<li>Saul Friedländer, <em>Nazi Germany and the Jews</em>.</li>
+<li>Christopher R. Browning, <em>The Origins of the Final Solution</em>.</li>
+<li>United States Holocaust Memorial Museum, Holocaust Encyclopedia and online collections.</li>
+</ul>
+
+<p><em>Editorial and ethical note: This is an educational historical biography. It does not endorse Nazism, antisemitism, racism, political violence or authoritarian rule. The article intentionally avoids glorifying imagery and treats Nazi propaganda photographs as historical documents. The victims of Nazi persecution and genocide remain central to the historical record.</em></p></article>
+</div>
 <div class="notice">GyanBhoomi presents this article for historical and educational study. It documents Nazi crimes and does not endorse Nazi ideology, antisemitism, racism or authoritarianism.</div>
 </main>
 <footer>© GyanBhoomi · ज्ञान सबके लिए</footer>
+<script>
+(function(){
+ const host=document.getElementById('articleContents'),article=document.querySelector('.article-body');
+ if(!host||!article)return;
+ const used=new Set();
+ const slug=s=>s.toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'section';
+ article.querySelectorAll('h2,h3').forEach(h=>{
+   let id=slug(h.textContent),base=id,n=2;while(used.has(id))id=base+'-'+n++;
+   used.add(id);h.id=id;
+   const link=document.createElement('a');link.href='#'+id;link.textContent=h.textContent;
+   if(h.tagName==='H3')link.className='sub';
+   host.appendChild(link);
+ });
+ const details=host.closest('details');
+ if(window.matchMedia('(max-width:900px)').matches&&details)details.open=false;
+})();
+</script>
 </body></html>
