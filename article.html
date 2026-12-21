@@ -8,7 +8,7 @@
 <meta id="ogTitle" property="og:title" content="GyanBhoomi Knowledge Article">
 <meta id="ogDescription" property="og:description" content="Explore detailed, illustrated knowledge articles from GyanBhoomi.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://rahulsng-create.github.io/gyanbhoomi/article.html"><link id="canonicalUrl" rel="canonical" href="https://rahulsng-create.github.io/gyanbhoomi/article.html"><script>
+<meta id="ogUrl" property="og:url" content="https://rahulsng-create.github.io/gyanbhoomi/article.html"><link id="canonicalUrl" rel="canonical" href="https://rahulsng-create.github.io/gyanbhoomi/article.html"><script>
 (()=>{const u=new URL(location.href);const id=u.searchParams.get("id");const clean=new URL("https://rahulsng-create.github.io/gyanbhoomi/article.html");if(id)clean.searchParams.set("id",id);document.getElementById("canonicalUrl").href=clean.href;})();
 </script>
 <title>Article | GyanBhoomi</title>
@@ -82,7 +82,7 @@ try{
  const raw=String(data.content||"");const html=raw.startsWith("GBHTML1:")?raw.slice(8):raw;
  document.title=data.title+" | GyanBhoomi";
  const ogTitle=document.getElementById("ogTitle");if(ogTitle)ogTitle.content=data.title+" | GyanBhoomi";
- const canonical=document.getElementById("canonicalUrl");if(canonical){const clean=new URL("https://rahulsng-create.github.io/gyanbhoomi/article.html");clean.searchParams.set("id",id);canonical.href=clean.href;}
+ const canonical=document.getElementById("canonicalUrl");if(canonical){const clean=new URL("https://rahulsng-create.github.io/gyanbhoomi/article.html");clean.searchParams.set("id",id);canonical.href=clean.href;const ogUrl=document.getElementById("ogUrl");if(ogUrl)ogUrl.content=clean.href;}
  const pageDescription=document.getElementById("pageDescription");
  const descriptionNode=(()=>{const box=document.createElement("div");box.innerHTML=html;return box.querySelector("p")?.textContent||data.title||"GyanBhoomi encyclopedia article";})();
  if(pageDescription)pageDescription.content=descriptionNode.replace(/\\s+/g," ").trim().slice(0,300);
