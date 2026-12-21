@@ -3468,7 +3468,7 @@ function openArticle(id){
     .slice(0, 70) || "article";
 
   const slug = `${slugify(a.title)}-${slugify(a.id)}`;
-  window.location.href = `https://rahulsng-create.github.io/gyanbhoomi/article.html?id=${encodeURIComponent(a.id)}`;
+  window.location.href = `https://rahulsng-create.github.io/gyanbhoomi/articles/${slug}/`;
 }
 
 function showAskLibraryFallback(question,status,results){
