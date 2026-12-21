@@ -5,7 +5,7 @@ const sitemapUrl = new URL('sitemap.xml', origin);
 const response = await fetch(sitemapUrl, {headers:{'User-Agent':'GyanBhoomi-Content-Integrity/1.0'}});
 if (!response.ok) throw new Error(`Sitemap request failed: HTTP ${response.status}`);
 const xml = await response.text();
-const urls = [...xml.matchAll(/<loc>(.*?)<\\/loc>/g)].map(m=>m[1].trim()).filter(Boolean);
+const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1].trim()).filter(Boolean);
 if (!urls.length) throw new Error('No URLs found in sitemap.');
 
 const clean = s => String(s||'').replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;|&#160;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/\\s+/g,' ').trim();
