@@ -491,7 +491,6 @@ for (const article of publishedArticles) {
   if (article.id == null || !article.title) continue;
   const id = String(article.id);
   const slug = `${slugify(article.title)}-${slugify(id)}`;
-  const relative = `articles/${slug}/index.html`;
   // Keep the physical GitHub Pages file at index.html, but publish the clean directory URL everywhere.
   const pageUrl = `${SITE_URL}/articles/${slug}/`;
   const title = String(article.title);
