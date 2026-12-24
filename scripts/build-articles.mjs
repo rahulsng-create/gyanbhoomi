@@ -1481,11 +1481,14 @@ async function addPublicHtmlPages(directory, relative = "") {
     if (child.isDirectory()) { await addPublicHtmlPages(absolute, rel); continue; }
     if (!child.isFile() || !/\.html?$/i.test(child.name) || /^404\.html?$/i.test(child.name)) continue;
     const normalized = rel.split(path.sep).join("/");
-    // Generated article files live at /articles/<slug>/index.html, but their public URL is the directory path.
-    const publicPath = normalized.startsWith("articles/") && normalized.endsWith("/index.html")
+    // Every directory index file has one clean public URL: /section/page/.
+    // Never expose /index.html variants in the sitemap (including dictionary pages).
+    const publicPath = normalized.endsWith("/index.html")
       ? normalized.slice(0, -"index.html".length)
-      : normalized;
-    const url = `${SITE_URL}/${publicPath}`;
+      : normalized === "index.html"
+        ? ""
+        : normalized;
+    const url = publicPath ? `${SITE_URL}/${publicPath}` : `${SITE_URL}/`;
 
     let html = await fs.readFile(absolute, "utf8");
     const headClose = html.search(/<\/head\s*>/i);
