@@ -42,25 +42,30 @@ jobs:
         run: npm run build
 
       # If the current build fails, restore the latest successful Pages artifact.
-      - name: Find last successful Pages build
+      - name: Find latest successful Pages artifact
         id: last-good
         if: steps.build.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          run_id="$(gh api -H 'Accept: application/vnd.github+json' "/repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?status=success&per_page=20" --jq '[.workflow_runs[] | select(.head_branch == "main")] | .[0].id')"
-          if [ -z "$run_id" ] || [ "$run_id" = "null" ]; then
-            echo "No previous successful Pages run is available; refusing to deploy an incomplete build."
+          run_ids="$(gh api --paginate -H 'Accept: application/vnd.github+json' "/repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?status=success&per_page=100" --jq '.workflow_runs[] | select(.head_branch == "main") | .id')"
+          found=0
+          while IFS= read -r run_id; do
+            [ -n "$run_id" ] || continue
+            artifact_name="$(gh api -H 'Accept: application/vnd.github+json' "/repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100" --jq '[.artifacts[] | select(.expired == false and (.name == "github-pages" or (.name | startswith("github-pages-"))))] | sort_by(.created_at) | last | .name // empty')"
+            if [ -n "$artifact_name" ]; then
+              echo "Found available Pages artifact '$artifact_name' in successful run $run_id."
+              echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+              echo "artifact_name=$artifact_name" >> "$GITHUB_OUTPUT"
+              found=1
+              break
+            fi
+          done <<< "$run_ids"
+          if [ "$found" -ne 1 ]; then
+            echo "No unexpired Pages artifact was found in the successful main-branch runs."
             exit 1
           fi
-          run_attempt="$(gh api -H 'Accept: application/vnd.github+json' "/repos/$GITHUB_REPOSITORY/actions/runs/$run_id" --jq '.run_attempt')"
-          if [ -z "$run_attempt" ] || [ "$run_attempt" = "null" ]; then
-            echo "Could not determine the successful run attempt; refusing to deploy an incomplete build."
-            exit 1
-          fi
-          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
-          echo "artifact_name=github-pages-$run_id-$run_attempt" >> "$GITHUB_OUTPUT"
 
       - name: Download last successful website artifact
         if: steps.build.outcome == 'failure'
