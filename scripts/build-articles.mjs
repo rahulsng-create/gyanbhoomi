@@ -1532,7 +1532,25 @@ async function addPublicHtmlPages(directory, relative = "") {
   }
 }
 await addPublicHtmlPages(OUT);
-const publicUrls = [...new Set(urls)];
+// Normalize every source (articles, dictionary, contributors and copied HTML)
+ // before deduplication, so no alternate index.html form can leak into the sitemap.
+const normalizeSitemapUrl = value => {
+  try {
+    const parsed = new URL(String(value));
+    if (parsed.origin !== new URL(SITE_URL).origin) return null;
+    parsed.search = "";
+    parsed.hash = "";
+    parsed.pathname = parsed.pathname.replace(/\/index\.html$/i, "/");
+    if (parsed.pathname === "/index.html") parsed.pathname = "/";
+    if (parsed.pathname !== "/" && !/\.[a-z0-9]{1,8}$/i.test(parsed.pathname)) {
+      parsed.pathname = parsed.pathname.replace(/\/?$/, "/");
+    }
+    return parsed.origin + parsed.pathname;
+  } catch {
+    return null;
+  }
+};
+const publicUrls = [...new Set(urls.map(normalizeSitemapUrl).filter(Boolean))];
 
 // Keep the sitemap restricted to real, publicly indexable URLs. Generated article
 // and dictionary pages already receive their own canonical and index directives.
