@@ -2262,7 +2262,7 @@ main #ask #askResults{
 }
 </style>
 
-</head><body>
+\n<style id="gb-free-dictionary-pronunciation">.dict-alpha-word{display:inline-flex;align-items:center;gap:3px;margin:3px}.dict-alpha-word .dict-chip{padding:6px 9px;min-height:34px}.dict-wotd-word [data-speak-word],.dict-word [data-speak-word]{vertical-align:middle;margin-left:7px;padding:7px 11px;font-size:13px}.dict-word [data-speak-word]{font-size:12px}.dict-alpha-speak{background:#174b40!important;color:#fff!important}</style>\n</head><body>
 <div id="gbGlobalLoadingOverlay" aria-hidden="true"><div class="gb-global-loader-mark" role="status" aria-label="GyanBhoomi is loading"><span class="gb-global-loader-ring" aria-hidden="true"></span><img src="assets/gyanbhoomi-orbit-animated.svg?v=2" alt=""></div></div>
 <div id="gbNetProgress" aria-hidden="true"></div><div id="gbNetNotice" role="status" aria-live="polite"><span class="gb-net-dot" aria-hidden="true"></span><span id="gbNetNoticeText">Checking internet connection…</span></div>
 
@@ -4975,7 +4975,7 @@ if(window.gbApplyLanguage)window.gbApplyLanguage();
    if(saved){renderSaved(saved,word);return;}
    const local=localLookup(word),hindi=/[\u0900-\u097f]/.test(word);
    if(local && mode!=="definition"){
-    $("dictResult").innerHTML=`<span class="eyebrow">GYANBHOOMI WORD ENTRY</span><h2 class="dict-word">${escHTML(word)}</h2><span class="dict-badge">${hindi?"Hindi ↔ English":"English ↔ Hindi"}</span><div class="dict-definition"><b>हिंदी अर्थ / Translation</b><p style="font-size:22px">${escHTML(local.translation)}</p></div><h3 class="dict-section-title">Meaning / अर्थ</h3><p>${escHTML(local.meaning)}</p><p class="dict-note">Source: ${escHTML(local.source)}. Starter entries are concise learning aids.</p>`;
+    $("dictResult").innerHTML=`<span class="eyebrow">GYANBHOOMI WORD ENTRY</span><h2 class="dict-word">${escHTML(word)} <button type="button" class="dict-chip" data-speak-word="${escHTML(word)}" aria-label="Hear ${escHTML(word)}">🔊 Hear pronunciation</button></h2><span class="dict-badge">${hindi?"Hindi ↔ English":"English ↔ Hindi"}</span><div class="dict-definition"><b>हिंदी अर्थ / Translation</b><p style="font-size:22px">${escHTML(local.translation)}</p></div><h3 class="dict-section-title">Meaning / अर्थ</h3><p>${escHTML(local.meaning)}</p><p class="dict-note">Source: ${escHTML(local.source)}. Starter entries are concise learning aids.</p>`;
     return;
    }
    if(hindi){showError("This Hindi word is not in the current database or starter collection yet.");return;}
@@ -5013,10 +5013,10 @@ if(window.gbApplyLanguage)window.gbApplyLanguage();
   const unique=[...new Map(entries.filter(x=>x.word).map(x=>[norm(x.word),x])).values()].sort((a,b)=>a.word.localeCompare(b.word));
   if(!unique.length){$("dictWotd").innerHTML='<p class="muted">Daily word will appear when entries are available.</p>';return;}
   const day=Math.floor(Date.now()/86400000),today=unique[day%unique.length];
-  $("dictWotd").innerHTML=`<div class="dict-wotd-word">${escHTML(today.word)}</div><p><b>हिंदी अर्थ:</b> ${escHTML(today.translation||"अर्थ जल्द जोड़ा जाएगा")}</p><p class="muted">${escHTML(today.meaning||"")}</p><button type="button" class="dict-chip" id="dictWotdExplore">Explore this word →</button>`;
+  $("dictWotd").innerHTML=`<div class="dict-wotd-word">${escHTML(today.word)} <button type="button" class="dict-chip" data-speak-word="${escHTML(today.word)}" aria-label="Hear ${escHTML(today.word)}">🔊</button></div><p><b>हिंदी अर्थ:</b> ${escHTML(today.translation||"अर्थ जल्द जोड़ा जाएगा")}</p><p class="muted">${escHTML(today.meaning||"")}</p><button type="button" class="dict-chip" id="dictWotdExplore">Explore this word →</button>`;
   $("dictWotdExplore").onclick=()=>{$("dictSearch").value=today.word;$ ("dictMode").value="auto";search();};
   const letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");let selected="A";
-  function showLetter(letter){selected=letter;$("dictAlphaLetters").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.textContent===letter));const matches=unique.filter(x=>x.word.toLocaleUpperCase().startsWith(letter));$("dictWordList").innerHTML=matches.length?matches.map(x=>`<button type="button" data-explore-word="${escHTML(x.word)}">${escHTML(x.word)}</button>`).join(""):'<span class="muted">No words for this letter yet. More entries are coming!</span>';$("dictWordList").querySelectorAll("[data-explore-word]").forEach(b=>b.onclick=()=>{$("dictSearch").value=b.dataset.exploreWord;$ ("dictMode").value="auto";search();});}
+  function showLetter(letter){selected=letter;$("dictAlphaLetters").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.textContent===letter));const matches=unique.filter(x=>x.word.toLocaleUpperCase().startsWith(letter));$("dictWordList").innerHTML=matches.length?matches.map(x=>`<span class="dict-alpha-word"><button type="button" data-explore-word="${escHTML(x.word)}">${escHTML(x.word)}</button><button type="button" class="dict-chip dict-alpha-speak" data-speak-word="${escHTML(x.word)}" aria-label="Hear ${escHTML(x.word)}">🔊</button></span>`).join(""):'<span class="muted">No words for this letter yet. More entries are coming!</span>';$("dictWordList").querySelectorAll("[data-explore-word]").forEach(b=>b.onclick=()=>{$("dictSearch").value=b.dataset.exploreWord;$ ("dictMode").value="auto";search();});}
   $("dictAlphaLetters").innerHTML=letters.map(l=>`<button type="button" class="${l===selected?"active":""}">${l}</button>`).join("");
   $("dictAlphaLetters").querySelectorAll("button").forEach(b=>b.onclick=()=>showLetter(b.textContent));showLetter(selected);
  }
@@ -5024,6 +5024,7 @@ if(window.gbApplyLanguage)window.gbApplyLanguage();
  $("dictSearchBtn").addEventListener("click",search);
  $("dictSearch").addEventListener("keydown",e=>{if(e.key==="Enter")search();});
  document.querySelectorAll("[data-word]").forEach(b=>b.addEventListener("click",()=>{$("dictSearch").value=b.dataset.word;$("dictMode").value="auto";search();}));
+ document.addEventListener("click",event=>{const button=event.target.closest("[data-speak-word]");if(!button)return;event.preventDefault();event.stopPropagation();const word=button.dataset.speakWord;if(word)speakWord(word,/^[\\u0900-\\u097f]/.test(word)?"hi-IN":"en-IN");});
 })();
 </script>
 
