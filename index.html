@@ -2672,6 +2672,11 @@ main #ask #askResults{
  <div class="dict-search-panel">
   <span class="eyebrow">START YOUR WORD JOURNEY</span>
   <h2>What word are you curious about?</h2>
+  <div class="dict-context-panel" style="margin:14px 0 0">
+   <label for="dictContext" style="display:block;font-weight:700;margin-bottom:6px">Add a sentence for context (optional)</label>
+   <textarea id="dictContext" rows="2" placeholder="Example: The bank approved the loan. Which meaning of “bank” fits here?" style="width:100%;min-height:64px;padding:11px;border:1px solid #cbd8cf;border-radius:10px;font:inherit;resize:vertical"></textarea>
+   <p class="dict-note">Context helps compare dictionary senses. GyanBhoomi will show the source definitions and label a contextual match as a suggestion—not as a verified fact.</p>
+  </div>
   <div class="dict-search-row">
    <div><label for="dictSearch">Search a word</label><input id="dictSearch" type="search" placeholder="Type a word in English or हिन्दी…" autocomplete="off"></div>
    <div><label for="dictMode">Dictionary mode</label><select id="dictMode"><option value="auto">Auto detect</option><option value="en-hi">English → Hindi</option><option value="hi-en">Hindi → English</option><option value="definition">English definition</option></select></div>
@@ -4984,8 +4989,16 @@ if(window.gbApplyLanguage)window.gbApplyLanguage();
    const data=await response.json(),entry=data[0],phonetic=entry.phonetic||entry.phonetics?.find(x=>x.text)?.text||"";
    const audio=entry.phonetics?.find(x=>x.audio)?.audio||"";
    const hindiMeaning=await translateToHindi(entry.word);
-   const meanings=(entry.meanings||[]).slice(0,5).map(m=>`<h3 class="dict-section-title">${escHTML(m.partOfSpeech||"Meaning")}</h3>${(m.definitions||[]).slice(0,3).map((d,i)=>`<div class="dict-definition"><b>${i+1}. Definition</b><p>${escHTML(d.definition)}</p>${d.example?`<p><i>Example: ${escHTML(d.example)}</i></p>`:""}${d.synonyms?.length?`<p><b>Synonyms:</b> ${escHTML(d.synonyms.slice(0,8).join(", "))}</p>`:""}</div>`).join("")}`).join("");
-   $("dictResult").innerHTML=`<span class="eyebrow">ENGLISH DICTIONARY</span><h2 class="dict-word">${escHTML(entry.word)}</h2><p class="dict-pron">${escHTML(phonetic||"Pronunciation not available")} <button type="button" id="dictAudio" class="dict-chip">🔊 Hear pronunciation</button></p><div class="dict-definition"><b>हिंदी अर्थ / Hindi translation</b><p style="font-size:22px">${hindiMeaning?escHTML(hindiMeaning):"हिंदी अनुवाद अभी उपलब्ध नहीं है।"}</p></div>${meanings}<p class="dict-note">Definitions: Free Dictionary API. Hindi translation: MyMemory service when available.</p>`;
+   const contextText=$("dictContext")?.value?.trim()||"";
+   const contextTokens=[...new Set((contextText.toLocaleLowerCase().match(/[\\p{L}\\p{N}]{3,}/gu)||[]))];
+   const rankedMeanings=(entry.meanings||[]).map((m,index)=>{
+    const defs=m.definitions||[];
+    const searchable=(m.partOfSpeech+" "+defs.map(d=>(d.definition||"")+" "+(d.example||"")).join(" ")).toLocaleLowerCase();
+    const hits=contextTokens.filter(token=>searchable.includes(token));
+    return {...m,_contextHits:hits.length,_originalIndex:index,_contextTerms:hits};
+   }).sort((a,b)=>contextText?(b._contextHits-a._contextHits||a._originalIndex-b._originalIndex):(a._originalIndex-b._originalIndex));
+   const meanings=rankedMeanings.slice(0,8).map(m=>`<h3 class="dict-section-title">${escHTML(m.partOfSpeech||"Meaning")}</h3>${(m.definitions||[]).slice(0,3).map((d,i)=>`<div class="dict-definition"><b>${i+1}. Definition</b><p>${escHTML(d.definition)}</p>${d.example?`<p><i>Example: ${escHTML(d.example)}</i></p>`:""}${d.synonyms?.length?`<p><b>Synonyms:</b> ${escHTML(d.synonyms.slice(0,8).join(", "))}</p>`:""}</div>`).join("")}`).join("");
+   $("dictResult").innerHTML=`<span class="eyebrow">ENGLISH DICTIONARY</span><h2 class="dict-word">${escHTML(entry.word)}</h2><p class="dict-pron">${escHTML(phonetic||"Pronunciation not available")} <button type="button" id="dictAudio" class="dict-chip">🔊 Hear pronunciation</button></p><div class="dict-definition"><b>हिंदी अर्थ / Hindi translation</b><p style="font-size:22px">${hindiMeaning?escHTML(hindiMeaning):"हिंदी अनुवाद अभी उपलब्ध नहीं है।"}</p></div>${contextText?`<div class="dict-definition"><b>Context comparison</b><p>${rankedMeanings[0]?`Best lexical overlap: ${escHTML(rankedMeanings[0].partOfSpeech||"sense")} (${rankedMeanings[0]._contextHits} matching context term(s)).`:"No sense could be compared."} This is a simple text-overlap hint, not proof of intended meaning. All returned senses remain listed below.</p></div>`:""}${meanings}<p class="dict-note">Definitions: Free Dictionary API. Hindi translation: MyMemory service when available. Context ranking uses transparent word overlap only; it does not establish the intended meaning or alter the dictionary record.</p>`;
    $("dictAudio").onclick=()=>playPronunciation(audio,entry.word);
   }catch(error){showError(error.message||"Please check your connection and try again.");}
   finally{$("dictSearchBtn").disabled=false;$("dictSearchBtn").textContent="🔎 Explore word";}
