@@ -23,7 +23,7 @@ let warnings = 0;
 for (const file of files) {
   const html = await fs.readFile(file, "utf8");
   // Redirect aliases are not article content and should not enter editorial QA counts.
-  if (/noindex\\s*,\\s*follow/i.test(html)) continue;
+  if (/noindex/i.test(html)) continue;
   const body = html.match(/<div class="body">([\s\S]*?)<\/div>\s*<\/article>/i)?.[1] || html;
   const text = body.replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
