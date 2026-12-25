@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const root = process.cwd();
-const articlesRoot = path.join(root, "_site", "articles");
+const articlesRoot = path.join(root, "_site", "reader", "articles");
 const standardPath = "docs/GYANBHOOMI-ARTICLE-STANDARD.md";
 
 async function walk(dir) {
