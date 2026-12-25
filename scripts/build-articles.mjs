@@ -1530,43 +1530,68 @@ async function addPublicHtmlPages(directory, relative = "") {
     const url = publicPath ? `${SITE_URL}/${publicPath}` : `${SITE_URL}/`;
 
     let html = await fs.readFile(absolute, "utf8");
-    const headClose = html.search(/<\/head\s*>/i);
-    if (headClose >= 0) {
-      // Download/export copies are useful files, but should not compete with the
-      // canonical article pages in Search. Keep them crawlable so Google can see noindex.
-      if (duplicateExportPath.test(normalized)) {
-        if (!/<meta\b[^>]*name=["']robots["'][^>]*>/i.test(html)) {
-          html = html.replace(/<\/head\s*>/i, '<meta name="robots" content="noindex,follow">\n</head>');
-        } else if (!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) {
-          html = html.replace(/(<meta\b[^>]*name=["']robots["'][^>]*content=["'])([^"']*)(["'][^>]*>)/i,
-            (_, a, value, z) => a + (value + ",noindex").replace(/^,|,,/g, "") + z);
-        }
-        await fs.writeFile(absolute, html, "utf8");
-        continue;
-      }
+    const head = html.match(/<head\\b[^>]*>([\\s\\S]*?)<\\/head\\s*>/i)?.[1];
+    if (!head) continue;
 
-      const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
-        || html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
-        || "GyanBhoomi Knowledge Library";
-      const tags = [];
-      if (!/<link\b[^>]*rel=["']canonical["']/i.test(html)) {
-        tags.push(`<link rel="canonical" href="${esc(url)}">`);
-      }
-      if (!/<meta\b[^>]*name=["']robots["']/i.test(html)) {
-        tags.push('<meta name="robots" content="index,follow,max-image-preview:large">');
-      }
-      if (!/<meta\b[^>]*name=["']description["']/i.test(html)) {
-        const description = shortDescription(html, title);
-        tags.push(`<meta name="description" content="${esc(description)}">`);
-      }
-      if (!/<title\b/i.test(html)) tags.push(`<title>${esc(title)} | GyanBhoomi</title>`);
-      if (tags.length) {
-        html = html.replace(/<\/head\s*>/i, tags.join("\n") + "\n</head>");
+    // Redirect-only aliases are not canonical landing pages. Keep them out of
+    // the sitemap and mark them noindex so they cannot compete with destinations.
+    const isRedirect = /<meta\\b[^>]*http-equiv\\s*=\\s*["']?refresh["']?/i.test(head)
+      || /(?:window\\.)?location\\.(?:replace|assign)\\s*\\(/i.test(head)
+      || /(?:window\\.)?location\\.href\\s*=/i.test(head);
+    const robotsTag = head.match(/<meta\\b(?=[^>]*\\bname\\s*=\\s*["']robots["'])[^>]*>/i)
+      || head.match(/<meta\\b(?=[^>]*\\bcontent\\s*=)[^>]*\\bname\\s*=\\s*["']robots["'][^>]*>/i);
+    const robotsContent = robotsTag?.[0].match(/\\bcontent\\s*=\\s*["']([^"']*)["']/i)?.[1] || "";
+    if (isRedirect) {
+      if (!/noindex/i.test(robotsContent)) {
+        const updatedHead = head.replace(/<\\/head\\s*>/i, '<meta name="robots" content="noindex,follow">\\n</head>');
+        html = html.replace(head, updatedHead);
         await fs.writeFile(absolute, html, "utf8");
       }
-      const robots = html.match(/<meta\b[^>]*name=["']robots["'][^>]*content=["']([^"']*)["'][^>]*>/i)?.[1] || "";
-      if (/noindex/i.test(robots)) continue;
+      continue;
     }
+
+    // Download/export copies are useful files, but should not compete with the
+    // canonical article pages in Search.
+    if (duplicateExportPath.test(normalized)) {
+      if (!/noindex/i.test(robotsContent)) {
+        html = html.replace(/<\\/head\\s*>/i, '<meta name="robots" content="noindex,follow">\\n</head>');
+        await fs.writeFile(absolute, html, "utf8");
+      }
+      continue;
+    }
+
+    const title = html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]?.replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim()
+      || html.match(/<h1\\b[^>]*>([\\s\\S]*?)<\\/h1>/i)?.[1]?.replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim()
+      || "GyanBhoomi Knowledge Library";
+    const canonicalTag = head.match(/<link\\b(?=[^>]*\\brel\\s*=\\s*["']canonical["'])[^>]*>/i);
+    const canonicalHref = canonicalTag?.[0].match(/\\bhref\\s*=\\s*["']([^"']+)["']/i)?.[1];
+    const canonicalUrl = canonicalHref ? new URL(canonicalHref, SITE_URL).href : url;
+    const normalizeComparable = value => {
+      try {
+        const parsed = new URL(value);
+        parsed.hash = "";
+        if (parsed.pathname !== "/" && !/\\.[a-z0-9]{1,8}$/i.test(parsed.pathname)) parsed.pathname = parsed.pathname.replace(/\\/?$/, "/");
+        return parsed.origin + parsed.pathname + parsed.search;
+      } catch { return ""; }
+    };
+
+    // Only list pages whose canonical is this exact clean public URL.
+    // Do not silently rewrite a deliberate canonical pointing elsewhere.
+    if (normalizeComparable(canonicalUrl) !== normalizeComparable(url)) continue;
+
+    const tags = [];
+    if (!canonicalTag) tags.push(`<link rel="canonical" href="${esc(url)}">`);
+    if (!robotsTag) tags.push('<meta name="robots" content="index,follow,max-image-preview:large">');
+    if (!/<meta\\b[^>]*name=["']description["']/i.test(head)) {
+      const description = shortDescription(html, title);
+      tags.push(`<meta name="description" content="${esc(description)}">`);
+    }
+    if (!/<title\\b/i.test(head)) tags.push(`<title>${esc(title)} | GyanBhoomi</title>`);
+    if (tags.length) {
+      html = html.replace(/<\\/head\\s*>/i, tags.join("\\n") + "\\n</head>");
+      await fs.writeFile(absolute, html, "utf8");
+    }
+    if (/noindex/i.test(robotsContent)) continue;
     urls.push(url);
   }
 }
