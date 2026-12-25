@@ -1565,7 +1565,11 @@ async function addPublicHtmlPages(directory, relative = "") {
       || "GyanBhoomi Knowledge Library";
     const canonicalTag = head.match(/<link\b(?=[^>]*\brel\s*=\s*["']canonical["'])[^>]*>/i);
     const canonicalHref = canonicalTag?.[0].match(/\bhref\s*=\s*["']([^"']+)["']/i)?.[1];
-    const canonicalUrl = canonicalHref ? new URL(canonicalHref, SITE_URL).href : url;
+    let canonicalUrl = url;
+    if (canonicalHref) {
+      try { canonicalUrl = new URL(canonicalHref, SITE_URL).href; }
+      catch { continue; } // malformed canonical: do not publish this URL in the sitemap
+    }
     const normalizeComparable = value => {
       try {
         const parsed = new URL(value);
