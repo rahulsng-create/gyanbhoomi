@@ -2263,6 +2263,31 @@ main #ask #askResults{
 </style>
 
 \n<style id="gb-free-dictionary-pronunciation">.dict-alpha-word{display:inline-flex;align-items:center;gap:3px;margin:3px}.dict-alpha-word .dict-chip{padding:6px 9px;min-height:34px}.dict-wotd-word [data-speak-word],.dict-word [data-speak-word]{vertical-align:middle;margin-left:7px;padding:7px 11px;font-size:13px}.dict-word [data-speak-word]{font-size:12px}.dict-alpha-speak{background:#174b40!important;color:#fff!important}</style>\n</head><body>
+<script id="gb-remove-stray-newline-token">
+(()=> {
+  const clean=(root)=>{
+    if(!root)return;
+    for(const node of [...root.childNodes]){
+      if(node.nodeType===Node.TEXT_NODE && node.textContent.trim()==="\\n\\n") node.remove();
+    }
+  };
+  const start=()=>{
+    const body=document.body;
+    if(!body)return;
+    clean(body);
+    new MutationObserver(records=>{
+      for(const record of records){
+        for(const node of record.addedNodes){
+          if(node.nodeType===Node.TEXT_NODE && node.textContent.trim()==="\\n\\n") node.remove();
+          else if(node.nodeType===Node.ELEMENT_NODE) clean(node);
+        }
+      }
+    }).observe(body,{childList:true,subtree:true});
+  };
+  if(document.body)start();else document.addEventListener("DOMContentLoaded",start,{once:true});
+})();
+</script>
+
 <div id="gbGlobalLoadingOverlay" aria-hidden="true"><div class="gb-global-loader-mark" role="status" aria-label="GyanBhoomi is loading"><span class="gb-global-loader-ring" aria-hidden="true"></span><img src="assets/gyanbhoomi-orbit-animated.svg?v=2" alt=""></div></div>
 <div id="gbNetProgress" aria-hidden="true"></div><div id="gbNetNotice" role="status" aria-live="polite"><span class="gb-net-dot" aria-hidden="true"></span><span id="gbNetNoticeText">Checking internet connection…</span></div>
 
