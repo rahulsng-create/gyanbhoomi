@@ -395,7 +395,7 @@ async function fetchDatabaseSnapshot() {
   const dictionaryEntries = [];
   const pageSize = 500;
   for (let offset = 0; ; offset += pageSize) {
-    const dictionaryUrl = `${SUPABASE_URL}/rest/v1/dictionary_entries?select=id,word,language,translation,meaning,part_of_speech,example,pronunciation&order=word.asc,id.asc&limit=${pageSize}&offset=${offset}`;
+    const dictionaryUrl = `${SUPABASE_URL}/rest/v1/dictionary_entries?select=id,word,language,translation,meaning,part_of_speech,example,pronunciation,level&order=word.asc,id.asc&limit=${pageSize}&offset=${offset}`;
     const page = await fetchSupabasePage(dictionaryUrl, "dictionary", headers);
     dictionaryEntries.push(...page);
     console.log(`Fetched ${dictionaryEntries.length} dictionary entries from Supabase.`);
