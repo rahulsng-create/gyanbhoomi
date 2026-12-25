@@ -20,7 +20,7 @@
   if(!response.ok)throw new Error("Article lookup failed");
   const rows=await response.json();
   if(!rows.length)throw new Error("Article unavailable");
-  location.replace("./articles/"+slug(rows[0].title)+"-"+slug(rows[0].id)+"/");
+  location.replace("./reader/articles/"+slug(rows[0].title)+"-"+slug(rows[0].id)+"/");
  }catch(error){status.textContent="This article link may be outdated or unavailable. Return to the Knowledge Library and search for the article.";console.warn(error);}
 })();
 </script></body></html>
