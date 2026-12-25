@@ -2272,7 +2272,7 @@ main #ask #askResults{
     while(walker.nextNode()){
       const node=walker.currentNode;
       if(node.parentElement?.closest("script,style,textarea,pre,code"))continue;
-      if(/^(?:\\\\n)+$/.test(node.nodeValue.trim()))remove.push(node);
+      if(/^(?:\\n)+$/.test(node.nodeValue.trim()))remove.push(node);
     }
     remove.forEach(node=>node.remove());
   };
