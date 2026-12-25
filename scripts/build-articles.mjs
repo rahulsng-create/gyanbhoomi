@@ -1530,7 +1530,7 @@ async function addPublicHtmlPages(directory, relative = "") {
     const url = publicPath ? `${SITE_URL}/${publicPath}` : `${SITE_URL}/`;
 
     let html = await fs.readFile(absolute, "utf8");
-    const head = html.match(/<head\\b[^>]*>([\\s\\S]*?)<\\/head\\s*>/i)?.[1];
+    const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)?.[1];
     if (!head) continue;
 
     // Redirect-only aliases are not canonical landing pages. Keep them out of
