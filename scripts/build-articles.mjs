@@ -479,6 +479,7 @@ const { articles, dictionaryEntries } = await loadDatabaseSnapshot();
 // Venus encyclopedia content was refreshed in Supabase; rebuild from the live approved article set.
 // Final Venus charts and supplementary chapters included in this build.
 const REMOVED_ARTICLE_IDS = new Set(["07cf6268-2ce5-44b9-a7ad-647063d6b335"]);
+const LEGACY_SOLAR_SYSTEM_ARTICLE_ID = "af159c83-756a-4152-96ca-bf36c2fafcb3";
 const publishedArticles = articles.filter(article => !REMOVED_ARTICLE_IDS.has(String(article.id)));
 // Restore the complete reviewed ISRO chapter from its repository recovery source.
 const isroSourceHtml = await fs.readFile(path.join(ROOT, "scripts", "data", "isro-article.html"), "utf8");
@@ -487,12 +488,16 @@ if (isroArticle) isroArticle.content = MARKER + isroSourceHtml;
 
 const urls = [`${SITE_URL}/`];
 const articleIndex = [];
+// Clear copied legacy article exports; clean canonical pages and redirect aliases are rebuilt below.
+await fs.rm(path.join(OUT, "articles"), { recursive: true, force: true });
 for (const article of publishedArticles) {
   if (article.id == null || !article.title) continue;
   const id = String(article.id);
   const slug = `${slugify(article.title)}-${slugify(id)}`;
-  // Keep the physical GitHub Pages file at index.html, but publish the clean directory URL everywhere.
-  const pageUrl = `${SITE_URL}/articles/${slug}/`;
+  // The older Solar System record is a duplicate alias; keep it as a redirect, not a second article.
+  if (id === LEGACY_SOLAR_SYSTEM_ARTICLE_ID) continue;
+  // Canonical article URL system: /reader/articles/<title>-<id>/.
+  const pageUrl = `${SITE_URL}/reader/articles/${slug}/`;
   const title = String(article.title);
   const fullText = plainText(article.content);
   const description = shortDescription(article.content, title);
@@ -544,7 +549,7 @@ for (const article of publishedArticles) {
   const keywords = extractKeywords(title, String(article.content || ""), article.category);
   articleIndex.push({ id, title, author: article.author_name || "GyanBhoomi", category: article.category || "Knowledge", url: pageUrl, description, keywords });
   const published = dateText(article.created_at);
-  const folder = path.join(OUT, "articles", slug);
+  const folder = path.join(OUT, "reader", "articles", slug);
   await fs.mkdir(folder, { recursive: true });
   const jsonLd = {
     "@context": "https://schema.org",
@@ -1358,16 +1363,24 @@ originalButton?.addEventListener("click",()=>{
 </body></html>`;
 
   await fs.writeFile(path.join(folder, "index.html"), html, "utf8");
+  // Preserve every previously published /articles/ URL as a crawlable redirect alias.
+  const legacyFolder = path.join(OUT, "articles", slug);
+  await fs.mkdir(legacyFolder, { recursive: true });
+  const legacyRedirect = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${esc(pageUrl)}"><meta http-equiv="refresh" content="0;url=${esc(pageUrl)}"><title>Article moved — GyanBhoomi</title><script>location.replace(${JSON.stringify(pageUrl)});</script></head><body><p>This article has moved. <a href="${esc(pageUrl)}">Open the current GyanBhoomi article</a>.</p></body></html>`;
+  await fs.writeFile(path.join(legacyFolder, "index.html"), legacyRedirect, "utf8");
   urls.push(pageUrl);
 }
 
 // Keep the legacy Solar System URL available, but serve no duplicate article content.
 // This runs after all article pages are generated so it does not depend on article ordering.
-const currentSolarSystemUrl = `${SITE_URL}/articles/our-solar-system-a-complete-illustrated-explorer-s-guide-5bcb584d-1ee6-4afb-b81d-1dd37502fe3a/`;
+const currentSolarSystemUrl = `${SITE_URL}/reader/articles/our-solar-system-a-complete-illustrated-explorer-s-guide-5bcb584d-1ee6-4afb-b81d-1dd37502fe3a/`;
 const legacySolarFolder = path.join(OUT, "articles", "the-solar-system-af159c83-756a-4152-96ca-bf36c2fafcb3");
+const newSolarAliasFolder = path.join(OUT, "reader", "articles", "the-solar-system-af159c83-756a-4152-96ca-bf36c2fafcb3");
 await fs.mkdir(legacySolarFolder, { recursive: true });
 const redirectHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${esc(currentSolarSystemUrl)}"><meta http-equiv="refresh" content="0;url=${esc(currentSolarSystemUrl)}"><title>Article moved — GyanBhoomi</title><script>location.replace(${JSON.stringify(currentSolarSystemUrl)});</script></head><body><p>This article has moved. <a href="${esc(currentSolarSystemUrl)}">Open the current Solar System article on GyanBhoomi</a>.</p></body></html>`;
 await fs.writeFile(path.join(legacySolarFolder, "index.html"), redirectHtml, "utf8");
+await fs.mkdir(newSolarAliasFolder, { recursive: true });
+await fs.writeFile(path.join(newSolarAliasFolder, "index.html"), redirectHtml, "utf8");
 
 // Generate public contributor pages from authors of approved articles only.
 const contributors = new Map();
