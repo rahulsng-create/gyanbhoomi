@@ -1535,15 +1535,15 @@ async function addPublicHtmlPages(directory, relative = "") {
 
     // Redirect-only aliases are not canonical landing pages. Keep them out of
     // the sitemap and mark them noindex so they cannot compete with destinations.
-    const isRedirect = /<meta\\b[^>]*http-equiv\\s*=\\s*["']?refresh["']?/i.test(head)
-      || /(?:window\\.)?location\\.(?:replace|assign)\\s*\\(/i.test(head)
-      || /(?:window\\.)?location\\.href\\s*=/i.test(head);
-    const robotsTag = head.match(/<meta\\b(?=[^>]*\\bname\\s*=\\s*["']robots["'])[^>]*>/i)
-      || head.match(/<meta\\b(?=[^>]*\\bcontent\\s*=)[^>]*\\bname\\s*=\\s*["']robots["'][^>]*>/i);
-    const robotsContent = robotsTag?.[0].match(/\\bcontent\\s*=\\s*["']([^"']*)["']/i)?.[1] || "";
+    const isRedirect = /<meta\b[^>]*http-equiv\s*=\s*["']?refresh["']?/i.test(head)
+      || /(?:window\.)?location\.(?:replace|assign)\s*\(/i.test(head)
+      || /(?:window\.)?location\.href\s*=/i.test(head);
+    const robotsTag = head.match(/<meta\b(?=[^>]*\bname\s*=\s*["']robots["'])[^>]*>/i)
+      || head.match(/<meta\b(?=[^>]*\bcontent\s*=)[^>]*\bname\s*=\s*["']robots["'][^>]*>/i);
+    const robotsContent = robotsTag?.[0].match(/\bcontent\s*=\s*["']([^"']*)["']/i)?.[1] || "";
     if (isRedirect) {
       if (!/noindex/i.test(robotsContent)) {
-        const updatedHead = head.replace(/<\\/head\\s*>/i, '<meta name="robots" content="noindex,follow">\\n</head>');
+        const updatedHead = head.replace(/<\/head\s*>/i, '<meta name="robots" content="noindex,follow">\n</head>');
         html = html.replace(head, updatedHead);
         await fs.writeFile(absolute, html, "utf8");
       }
@@ -1554,23 +1554,23 @@ async function addPublicHtmlPages(directory, relative = "") {
     // canonical article pages in Search.
     if (duplicateExportPath.test(normalized)) {
       if (!/noindex/i.test(robotsContent)) {
-        html = html.replace(/<\\/head\\s*>/i, '<meta name="robots" content="noindex,follow">\\n</head>');
+        html = html.replace(/<\/head\s*>/i, '<meta name="robots" content="noindex,follow">\n</head>');
         await fs.writeFile(absolute, html, "utf8");
       }
       continue;
     }
 
-    const title = html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]?.replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim()
-      || html.match(/<h1\\b[^>]*>([\\s\\S]*?)<\\/h1>/i)?.[1]?.replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim()
+    const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
+      || html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
       || "GyanBhoomi Knowledge Library";
-    const canonicalTag = head.match(/<link\\b(?=[^>]*\\brel\\s*=\\s*["']canonical["'])[^>]*>/i);
-    const canonicalHref = canonicalTag?.[0].match(/\\bhref\\s*=\\s*["']([^"']+)["']/i)?.[1];
+    const canonicalTag = head.match(/<link\b(?=[^>]*\brel\s*=\s*["']canonical["'])[^>]*>/i);
+    const canonicalHref = canonicalTag?.[0].match(/\bhref\s*=\s*["']([^"']+)["']/i)?.[1];
     const canonicalUrl = canonicalHref ? new URL(canonicalHref, SITE_URL).href : url;
     const normalizeComparable = value => {
       try {
         const parsed = new URL(value);
         parsed.hash = "";
-        if (parsed.pathname !== "/" && !/\\.[a-z0-9]{1,8}$/i.test(parsed.pathname)) parsed.pathname = parsed.pathname.replace(/\\/?$/, "/");
+        if (parsed.pathname !== "/" && !/\.[a-z0-9]{1,8}$/i.test(parsed.pathname)) parsed.pathname = parsed.pathname.replace(/\/?$/, "/");
         return parsed.origin + parsed.pathname + parsed.search;
       } catch { return ""; }
     };
@@ -1582,13 +1582,13 @@ async function addPublicHtmlPages(directory, relative = "") {
     const tags = [];
     if (!canonicalTag) tags.push(`<link rel="canonical" href="${esc(url)}">`);
     if (!robotsTag) tags.push('<meta name="robots" content="index,follow,max-image-preview:large">');
-    if (!/<meta\\b[^>]*name=["']description["']/i.test(head)) {
+    if (!/<meta\b[^>]*name=["']description["']/i.test(head)) {
       const description = shortDescription(html, title);
       tags.push(`<meta name="description" content="${esc(description)}">`);
     }
-    if (!/<title\\b/i.test(head)) tags.push(`<title>${esc(title)} | GyanBhoomi</title>`);
+    if (!/<title\b/i.test(head)) tags.push(`<title>${esc(title)} | GyanBhoomi</title>`);
     if (tags.length) {
-      html = html.replace(/<\\/head\\s*>/i, tags.join("\\n") + "\\n</head>");
+      html = html.replace(/<\/head\s*>/i, tags.join("\n") + "\n</head>");
       await fs.writeFile(absolute, html, "utf8");
     }
     if (/noindex/i.test(robotsContent)) continue;
