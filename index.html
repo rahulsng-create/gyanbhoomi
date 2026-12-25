@@ -4990,7 +4990,7 @@ if(window.gbApplyLanguage)window.gbApplyLanguage();
    const audio=entry.phonetics?.find(x=>x.audio)?.audio||"";
    const hindiMeaning=await translateToHindi(entry.word);
    const contextText=$("dictContext")?.value?.trim()||"";
-   const contextTokens=[...new Set((contextText.toLocaleLowerCase().match(/[\\p{L}\\p{N}]{3,}/gu)||[]))];
+   const contextTokens=[...new Set((contextText.toLocaleLowerCase().match(/[\p{L}\p{N}]{3,}/gu)||[]))];
    const rankedMeanings=(entry.meanings||[]).map((m,index)=>{
     const defs=m.definitions||[];
     const searchable=(m.partOfSpeech+" "+defs.map(d=>(d.definition||"")+" "+(d.example||"")).join(" ")).toLocaleLowerCase();
