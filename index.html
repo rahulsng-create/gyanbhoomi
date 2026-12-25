@@ -2267,24 +2267,20 @@ main #ask #askResults{
 (()=> {
   const clean=(root)=>{
     if(!root)return;
-    for(const node of [...root.childNodes]){
-      if(node.nodeType===Node.TEXT_NODE && node.textContent.trim()==="\\n\\n") node.remove();
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    const remove=[];
+    while(walker.nextNode()){
+      const node=walker.currentNode;
+      if(node.parentElement?.closest("script,style,textarea,pre,code"))continue;
+      if(/^(?:\\\\n)+$/.test(node.nodeValue.trim()))remove.push(node);
     }
+    remove.forEach(node=>node.remove());
   };
   const start=()=>{
-    const body=document.body;
-    if(!body)return;
-    clean(body);
-    new MutationObserver(records=>{
-      for(const record of records){
-        for(const node of record.addedNodes){
-          if(node.nodeType===Node.TEXT_NODE && node.textContent.trim()==="\\n\\n") node.remove();
-          else if(node.nodeType===Node.ELEMENT_NODE) clean(node);
-        }
-      }
-    }).observe(body,{childList:true,subtree:true});
+    clean(document.body);
+    new MutationObserver(()=>clean(document.body)).observe(document.documentElement,{childList:true,subtree:true});
   };
-  if(document.body)start();else document.addEventListener("DOMContentLoaded",start,{once:true});
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
 </script>
 
