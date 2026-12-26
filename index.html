@@ -2265,6 +2265,10 @@ main #ask #askResults{
 \n<style id="gb-free-dictionary-pronunciation">.dict-alpha-word{display:inline-flex;align-items:center;gap:3px;margin:3px}.dict-alpha-word .dict-chip{padding:6px 9px;min-height:34px}.dict-wotd-word [data-speak-word],.dict-word [data-speak-word]{vertical-align:middle;margin-left:7px;padding:7px 11px;font-size:13px}.dict-word [data-speak-word]{font-size:12px}.dict-alpha-speak{background:#174b40!important;color:#fff!important}</style>\n</head><body>
 <script id="gb-remove-stray-newline-token">
 (()=> {
+  const isStray=(value)=> {
+    const normalized=String(value||"").replace(/\\\\n/g,"").replace(/[\\u200B\\uFEFF]/g,"").trim();
+    return normalized==="";
+  };
   const clean=(root)=>{
     if(!root)return;
     const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
@@ -2272,13 +2276,13 @@ main #ask #askResults{
     while(walker.nextNode()){
       const node=walker.currentNode;
       if(node.parentElement?.closest("script,style,textarea,pre,code"))continue;
-      if(/^(?:\\n)+$/.test(node.nodeValue.trim()))remove.push(node);
+      if(/^(?:\\\\n|\\\\r|\\\\t|\\s)+$/.test(node.nodeValue)||isStray(node.nodeValue))remove.push(node);
     }
     remove.forEach(node=>node.remove());
   };
   const start=()=>{
-    clean(document.body);
-    new MutationObserver(()=>clean(document.body)).observe(document.documentElement,{childList:true,subtree:true});
+    clean(document.documentElement);
+    new MutationObserver(()=>clean(document.documentElement)).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
