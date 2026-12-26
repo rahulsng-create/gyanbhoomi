@@ -4,14 +4,14 @@
 <meta property="og:site_name" content="GyanBhoomi">
 <meta property="og:title" content="GyanBhoomi — The Universal Knowledge Library">
 <meta property="og:description" content="Explore knowledge. Discover articles, world facts, learning tools, quizzes and educational resources for curious minds.">
-<meta property="og:url" content="https://rahulsng-create.github.io/gyanbhoomi/">
-<meta property="og:image" content="https://rahulsng-create.github.io/gyanbhoomi/assets/gb-welcome-cover.webp">
+<meta property="og:url" content="https://thegyanbhoomi.com/">
+<meta property="og:image" content="https://thegyanbhoomi.com/assets/gb-welcome-cover.webp">
 <meta property="og:image:alt" content="GyanBhoomi — The Universal Knowledge Library">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GyanBhoomi — The Universal Knowledge Library">
 <meta name="twitter:description" content="Explore knowledge, world facts, learning tools, quizzes and educational resources.">
-<meta name="twitter:image" content="https://rahulsng-create.github.io/gyanbhoomi/assets/gb-welcome-cover.webp">
-<link rel="canonical" href="https://rahulsng-create.github.io/gyanbhoomi/">
+<meta name="twitter:image" content="https://thegyanbhoomi.com/assets/gb-welcome-cover.webp">
+<link rel="canonical" href="https://thegyanbhoomi.com/">
 <title>GyanBhoomi — The Universal Knowledge Library</title>
 <script type="application/ld+json">
 {
@@ -19,7 +19,7 @@
   "@type": "WebSite",
   "name": "GyanBhoomi",
   "alternateName": ["GyanBhoomi Knowledge Library", "GyanBhoomi Universal Knowledge Library"],
-  "url": "https://rahulsng-create.github.io/gyanbhoomi/"
+  "url": "https://thegyanbhoomi.com/"
 }
 </script>
 <script id="gb-global-golden-loader-v1">
@@ -3543,7 +3543,7 @@ function openArticle(id){
     .slice(0, 70) || "article";
 
   const slug = `${slugify(a.title)}-${slugify(a.id)}`;
-  window.location.href = `https://rahulsng-create.github.io/gyanbhoomi/articles/${slug}/`;
+  window.location.href = `https://thegyanbhoomi.com/articles/${slug}/`;
 }
 
 function showAskLibraryFallback(question,status,results){
@@ -3602,7 +3602,7 @@ async function askGyanBhoomi(){
   title:String(a.title||"").slice(0,180),
   category:String(a.category||"Knowledge").slice(0,80),
   excerpt:articlePlainText(a.content).slice(0,2200),
-  url:"https://rahulsng-create.github.io/gyanbhoomi/article.html?id="+encodeURIComponent(a.id),
+  url:"https://thegyanbhoomi.com/article.html?id="+encodeURIComponent(a.id),
   type:"GyanBhoomi article"
  }));
 
@@ -4703,7 +4703,7 @@ $("gbGoogleLogin").addEventListener("click",async()=>{
   try{
     const {error}=await db.auth.signInWithOAuth({
       provider:"google",
-      options:{redirectTo:"https://rahulsng-create.github.io/gyanbhoomi/"}
+      options:{redirectTo:"https://thegyanbhoomi.com/"}
     });
     if(error)throw error;
   }catch(error){
@@ -5077,7 +5077,7 @@ if(window.gbApplyLanguage)window.gbApplyLanguage();
  const globalEsc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  async function getCountryIndex(){
   if(countryIndexReady)return countryIndex;
-  try{const response=await fetch("https://rahulsng-create.github.io/gyanbhoomi/world-knowledge/countries.json");if(!response.ok)throw new Error("Country list unavailable");countryIndex=await response.json();countryIndexReady=true;}
+  try{const response=await fetch("https://thegyanbhoomi.com/world-knowledge/countries.json");if(!response.ok)throw new Error("Country list unavailable");countryIndex=await response.json();countryIndexReady=true;}
   catch(error){console.warn("GyanBhoomi country search:",error);}
   return countryIndex;
  }
@@ -5105,12 +5105,12 @@ if(window.gbApplyLanguage)window.gbApplyLanguage();
  window.gyanBhoomiSearch.register("world-knowledge",async query=>{
   const countries=await getCountryIndex(),needle=query.toLocaleLowerCase();
   return countries.filter(c=>[c.name,c.nativeName,c.capital,c.region,...(c.currencyCodes||[])].some(v=>String(v||"").toLocaleLowerCase().includes(needle))).slice(0,8)
-   .map(c=>gbSearchItem(c.name,[c.region,c.capital?"Capital: "+c.capital:""].filter(Boolean).join(" · ")||"Country profile",c.slug==="india"?"https://rahulsng-create.github.io/gyanbhoomi/world-knowledge/india/":"https://rahulsng-create.github.io/gyanbhoomi/world-knowledge/?q="+encodeURIComponent(c.name),"World Knowledge","🌍"));
+   .map(c=>gbSearchItem(c.name,[c.region,c.capital?"Capital: "+c.capital:""].filter(Boolean).join(" · ")||"Country profile",c.slug==="india"?"https://thegyanbhoomi.com/world-knowledge/india/":"https://thegyanbhoomi.com/world-knowledge/?q="+encodeURIComponent(c.name),"World Knowledge","🌍"));
  });
  window.gyanBhoomiSearch.register("quiz-arena",async query=>{
   // Read the public Quiz Arena page itself so newly added static quiz links/titles
   // can be discovered without maintaining a second hard-coded list here.
-  const url="https://rahulsng-create.github.io/gyanbhoomi/quiz-arena/";
+  const url="https://thegyanbhoomi.com/quiz-arena/";
   try{
    const response=await fetch(url,{cache:"no-cache"});if(!response.ok)throw new Error("Quiz Arena page unavailable");
    const html=await response.text(),doc=new DOMParser().parseFromString(html,"text/html");
@@ -5137,7 +5137,7 @@ if(window.gbApplyLanguage)window.gbApplyLanguage();
   if(gbSitePageIndex)return gbSitePageIndex;
   if(gbSitePageIndexPromise)return gbSitePageIndexPromise;
   gbSitePageIndexPromise=(async()=>{
-   const base="https://rahulsng-create.github.io/gyanbhoomi/";
+   const base="https://thegyanbhoomi.com/";
    const queue=[{url:base,depth:0}],seen=new Set(),pages=[];
    while(queue.length&&seen.size<120){
     const next=queue.shift(),url=new URL(next.url,base);
@@ -5894,7 +5894,7 @@ if(window.gbApplyLanguage)window.gbApplyLanguage();
      setBusy(true,"Connecting…");
      const {error}=await requireAuth().signInWithOAuth({
        provider:"google",
-       options:{redirectTo:"https://rahulsng-create.github.io/gyanbhoomi/"}
+       options:{redirectTo:"https://thegyanbhoomi.com/"}
      });
      if(error)throw error;
      message("Redirecting to Google…","success");
