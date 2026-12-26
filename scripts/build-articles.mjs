@@ -3,7 +3,7 @@ import path from "node:path";
 import sanitizeHtml from "sanitize-html";
 import sharp from "sharp";
 
-const SITE_URL = "https://rahulsng-create.github.io/gyanbhoomi";
+const SITE_URL = "https://thegyanbhoomi.com";
 const SUPABASE_URL = "https://opqgrhfweyppcxvzkttp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_M6SPrnOO7UFsBgG7qjlYHQ_d1tA1YAn";
 const MARKER = "GBHTML1:";
