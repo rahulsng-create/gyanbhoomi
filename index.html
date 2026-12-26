@@ -2520,11 +2520,44 @@ main #ask #askResults{
     </div>
    </div>
    <div class="gb-library-stats" aria-label="GyanBhoomi library at a glance">
- <div class="gb-library-stat"><strong>24+</strong><span>Published articles</span></div>
+ <div class="gb-library-stat"><strong id="gbPublishedArticleCount" aria-live="polite">—</strong><span>Published articles</span></div>
  <div class="gb-library-stat"><strong>10</strong><span>Knowledge categories</span></div>
  <div class="gb-library-stat"><strong>19</strong><span>Language options</span></div>
  <div class="gb-library-stat"><strong>5</strong><span>Country encyclopedias</span></div>
 </div>
+<script id="gb-live-library-stats">
+(()=> {
+ const el=()=>document.getElementById("gbPublishedArticleCount");
+ let timer=null,channel=null;
+ async function refresh(){
+  const node=el(); if(!node)return;
+  const db=window.gyanBhoomiDB;
+  if(!db?.from){node.textContent="—";return;}
+  try{
+   const {count,error}=await db.from("articles").select("id",{count:"exact",head:true}).eq("status","approved");
+   if(error)throw error;
+   node.textContent=String(count??0);
+   node.dataset.lastUpdated=new Date().toISOString();
+   node.title="Live count of approved articles in the GyanBhoomi library";
+  }catch(error){
+   console.warn("Could not refresh GyanBhoomi article count:",error);
+   if(!node.dataset.lastUpdated)node.textContent="—";
+  }
+ }
+ function start(){
+  refresh();
+  if(!channel&&window.gyanBhoomiDB?.channel){
+   channel=window.gyanBhoomiDB.channel("gb-home-article-count")
+    .on("postgres_changes",{event:"*",schema:"public",table:"articles"},refresh)
+    .subscribe();
+  }
+  if(!timer)timer=setInterval(refresh,300000);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
+ window.addEventListener("focus",refresh);
+})();
+</script>
 <div class="gb-language-coverage" aria-label="Translation languages available for articles and country encyclopedias">
  <section class="gb-language-coverage-card">
   <div class="gb-language-coverage-heading"><span aria-hidden="true">📖</span><div><strong>Article translation</strong><small>Choose from 15 languages inside an article</small></div></div>
