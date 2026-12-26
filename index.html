@@ -2527,31 +2527,40 @@ main #ask #askResults{
 </div>
 <script id="gb-live-library-stats">
 (()=> {
- const el=()=>document.getElementById("gbPublishedArticleCount");
- let timer=null,channel=null;
+ const getNode=()=>document.getElementById("gbPublishedArticleCount");
+ let timer=null,channel=null,attempts=0,busy=false;
  async function refresh(){
-  const node=el(); if(!node)return;
+  const node=getNode(); if(!node||busy)return;
   const db=window.gyanBhoomiDB;
-  if(!db?.from){node.textContent="—";return;}
-  try{
-   const {count,error}=await db.from("articles").select("id",{count:"exact",head:true}).eq("status","approved");
-   if(error)throw error;
-   node.textContent=String(count??0);
-   node.dataset.lastUpdated=new Date().toISOString();
-   node.title="Live count of approved articles in the GyanBhoomi library";
-  }catch(error){
-   console.warn("Could not refresh GyanBhoomi article count:",error);
-   if(!node.dataset.lastUpdated)node.textContent="—";
+  if(!db?.from){
+   attempts++;
+   if(attempts<60)setTimeout(refresh,1000);
+   else {node.textContent="70+";node.title="Live count temporarily unavailable; showing the last verified library count.";}
+   return;
   }
+  busy=true;
+  try{
+   const result=await db.from("articles").select("id",{count:"exact"}).eq("status","approved");
+   if(result.error)throw result.error;
+   const count=Number.isFinite(result.count)?result.count:(Array.isArray(result.data)?result.data.length:null);
+   if(count===null)throw new Error("Supabase did not return an article count.");
+   node.textContent=count.toLocaleString();
+   node.dataset.lastUpdated=new Date().toISOString();
+   node.title="Live count of approved articles. Last refreshed "+new Date().toLocaleTimeString()+".";
+  }catch(error){
+   console.error("GyanBhoomi live article statistic failed:",error);
+   node.title="Article count could not be refreshed: "+String(error?.message||error);
+   if(!node.dataset.lastUpdated)node.textContent="70+";
+  }finally{busy=false;}
  }
  function start(){
   refresh();
   if(!channel&&window.gyanBhoomiDB?.channel){
    channel=window.gyanBhoomiDB.channel("gb-home-article-count")
-    .on("postgres_changes",{event:"*",schema:"public",table:"articles"},refresh)
+    .on("postgres_changes",{event:"*",schema:"public",table:"articles"},()=>refresh())
     .subscribe();
   }
-  if(!timer)timer=setInterval(refresh,300000);
+  if(!timer)timer=setInterval(refresh,60000);
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
