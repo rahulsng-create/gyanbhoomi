@@ -2266,8 +2266,9 @@ main #ask #askResults{
 <script id="gb-remove-stray-newline-token">
 (()=> {
   const isStray=(value)=> {
-    const normalized=String(value||"").replace(/\\\\n/g,"").replace(/[\\u200B\\uFEFF]/g,"").trim();
-    return normalized==="";
+    const raw=String(value||"");
+    const normalized=raw.replace(/\\[nrt]/g,"").replace(/[\u200B\uFEFF]/g,"").trim();
+    return normalized==="" && /\\[nrt]/.test(raw);
   };
   const clean=(root)=>{
     if(!root)return;
@@ -2276,7 +2277,7 @@ main #ask #askResults{
     while(walker.nextNode()){
       const node=walker.currentNode;
       if(node.parentElement?.closest("script,style,textarea,pre,code"))continue;
-      if(/^(?:\\\\n|\\\\r|\\\\t|\\s)+$/.test(node.nodeValue)||isStray(node.nodeValue))remove.push(node);
+      if(isStray(node.nodeValue))remove.push(node);
     }
     remove.forEach(node=>node.remove());
   };
