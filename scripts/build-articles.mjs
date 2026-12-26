@@ -1651,6 +1651,13 @@ if (!home.includes('name="robots"')) home = home.replace("</head>", '<meta name=
 if (!home.includes('sitemap.xml')) home = home.replace("</head>", `<link rel="sitemap" type="application/xml" href="${SITE_URL}/sitemap.xml">\n</head>`);
 await fs.writeFile(homePath, home, "utf8");
 
+// Build a static legacy article-ID router so old Google-indexed
+// article.html?id=<uuid> URLs resolve without depending on a live Supabase request.
+const legacyArticleMap = Object.fromEntries(articleIndex.map(item => [String(item.id), item.url]));
+const legacyRouterHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Article moved — GyanBhoomi</title><script>const routes=${JSON.stringify(legacyArticleMap)};const id=new URLSearchParams(location.search).get("id");const target=id&&routes[id];if(target){location.replace(target)}else{document.addEventListener("DOMContentLoaded",()=>{document.getElementById("status").textContent="This article link could not be matched. Please use the GyanBhoomi Knowledge Library."})}</script></head><body><main><h1>Opening GyanBhoomi article…</h1><p id="status">Finding the current article page.</p><a href="/">Return to GyanBhoomi</a></main></body></html>`;
+await fs.writeFile(path.join(OUT, "article.html"), legacyRouterHtml, "utf8");
+
+
 console.log(`Generated ${articleIndex.length} approved article pages and ${dictionaryIndex.length} dictionary pages (${indexableDictionaryUrls.size} eligible for indexing); sitemap contains ${publicUrls.length} URLs.`);
 
 // Rebuild trigger: restore pre-Health-article rendering and publish Sleep Science with image elements.
