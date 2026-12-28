@@ -1,8 +1,8 @@
 # Country intelligence — admin review queue
 
-Generated: 2026-12-07T11:49:36.351Z
-Countries monitored: 4
-Unverified candidate reports: 36
+Generated: 2026-12-28T10:04:21.029Z
+Countries monitored: 6
+Unverified candidate reports: 41
 
 > **NOT PUBLISHED.** These are discovery leads from GDELT news monitoring, not verified facts. Confirm dates and claims with official records or other authoritative primary sources. Do not copy headlines as encyclopedia facts.
 
@@ -16,50 +16,63 @@ Unverified candidate reports: 36
 
 ## Candidate reports
 
+### China (12)
+
+- **[Taiwan protests Trump  part of China  claim](https://www.taipeitimes.com/News/taiwan/archives/2026/12/28/2003870227)** — taipeitimes.com · 20261228T093000Z · English. Topic scan: government OR election OR parliament OR president OR law OR court.
+- **[BYD offre sa conduite urbaine sur 3 millions de voitures](https://www.linformatique.org/byd-conduite-urbaine-gratuite-vie-gods-eye-c-seagull-3-millions/)** — linformatique.org · 20261228T093000Z · French. Topic scan: government OR election OR parliament OR president OR law OR court.
+- **[揭开利用  科技概念  实施  精神控制  有害培训犯罪真面目 _ 光明网](https://politics.gmw.cn/2026-12/28/content_39179002.htm)** — politics.gmw.cn · 20261228T093000Z · Chinese. Topic scan: government OR election OR parliament OR president OR law OR court.
+- **[Artificial intelligence in Switzerland : four challenges for 2027](https://www.swissinfo.ch/eng/ai-governance/artificial-intelligence-in-switzerland-four-challenges-for-2027/92566299)** — swissinfo.ch · 20261228T093000Z · English. Topic scan: government OR election OR parliament OR president OR law OR court.
+- **[School Admission Tests : Is Competition Hurting Our Children ? ](https://www.thedailystar.net/opinion/views/news/the-race-grades-comes-the-cost-our-children-4371231)** — thedailystar.net · 20261228T093000Z · English. Topic scan: government OR election OR parliament OR president OR law OR court.
+- **[Trump :  Una legge sui chip ? Porterebbe alla Terza guerra mondiale . Il nostro nemico più pericoloso non sono la Cina o la Russia  ](https://www.sassarinotizie.com/2026/12/28/trump-una-legge-sui-chip-porterebbe-alla-terza-guerra-mondiale-il-nostro-nemico-piu-pericoloso-non-sono-la-cina-o-la-russia/)** — sassarinotizie.com · 20261228T093000Z · Italian. Topic scan: government OR election OR parliament OR president OR law OR court.
+- **[黃國昌為藍白合 「 表態不選2028 」 喊話鄭麗文 ： 不要有私心 \| 政治 \| 三立新聞網 SETN . COM](https://www.setn.com/news/1962883)** — setn.com · 20261228T093000Z · Chinese. Topic scan: government OR election OR parliament OR president OR law OR court.
+- **[قناة النيل للأخبار \| الراي الكويتية .. إيران تنفذ انقلاباً على وضع إقليمي ! ](https://www.nile.eg/%D8%A7%D9%84%D8%B1%D8%A7%D9%8A-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%D9%8A%D8%A9-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%AA%D9%86%D9%81%D8%B0-%D8%A7%D9%86%D9%82%D9%84%D8%A7%D8%A8%D8%A7%D9%8B-%D8%B9%D9%84)** — nile.eg · 20261228T093000Z · Arabic. Topic scan: government OR election OR parliament OR president OR law OR court.
+- **[消費者信心指數連3降 ! 就業機會信心跌最多 \| 金融](https://news.ustv.com.tw/newsdetail/20261228A043?newsall=true&type=144)** — news.ustv.com.tw · 20261228T093000Z · Chinese. Topic scan: government OR election OR parliament OR president OR law OR court.
+- **[Prosecutors Charge Megaspeed In Singapore Over Nvidia Chips](https://710wor.iheart.com/content/2026-12-28-prosecutors-charge-megaspeed-in-singapore-over-nvidia-chips/)** — 710wor.iheart.com · 20261228T093000Z · English. Topic scan: government OR election OR parliament OR president OR law OR court.
+- **[军地同育 邵阳军分区举行  八一爱民学校  揭牌仪式](https://baijiahao.baidu.com/s?id=1885805011342355614)** — baijiahao.baidu.com · 20261228T093000Z · Chinese. Topic scan: government OR election OR parliament OR president OR law OR court.
+- **[藍營彰化立委補選 「 4搶1 」 啟動民調 ！ 王惠美現身關切曝下一步 \| 政治 \| 三立新聞網 SETN . COM](https://www.setn.com/news/1962920)** — setn.com · 20261228T093000Z · Chinese. Topic scan: government OR election OR parliament OR president OR law OR court.
+
 ### India (12)
 
-- **[परमार्थ निकेतन में गायक सुखविंदर सिंह ने समर्पित किया  नमामि गंगे  ](https://www.tarunmitra.in/state/uttarakhand/singer-sukhwinder-singh-dedicated-namami-gange-in-parmarth-niketan/article-175391)** — tarunmitra.in · 20261206T160000Z · Hindi. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[6 दिसंबर की स्मृतियों में दर्ज अनिल विज की यादें ... बन रही इतिहास का पन्ना , 1990 की गिरफ्तारी और 18 दिन की जेल ने भी नहीं डिगाया कदम - anil vij s recollections of december 6th are becoming a page in history neither](https://haryana.punjabkesari.in/haryana/news/anil-vij-s-recollections-of-december-6th-are-becoming-a-page-in-history-neither-2406410)** — haryana.punjabkesari.in · 20261206T160000Z · Hindi. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[4 házilag is könnyen elkészíthető probiotikus étel , ami támogatja a bélrendszered](https://www.mindmegette.hu/praktikus/probiotikus-etelek-hazilag-is-elkeszithetoek)** — mindmegette.hu · 20261206T160000Z · Hungarian. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[東吳國際超馬24小時賽落幕 印度選手跑出290 . 819公里破亞洲紀錄 \| 文教新訊 \| 文教](https://udn.com/news/story/6885/9923334)** — udn.com · 20261206T073000Z · Chinese. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[樂高聖誕工作坊北中南開跑 ！ 12 / 4至27日週末闖關 、 寫信與滿額贈整理 - 輕旅行](https://travel.yam.com/article/141841)** — travel.yam.com · 20261206T073000Z · Chinese. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[  Tata sons feud shouldnt play out in public : Nirmala Sitharaman seeks Parsi community , corporate leader intervention](https://www.hindustantimes.com/business/settle-it-indoors-nirmala-sitharaman-urges-parsi-elders-to-help-resolve-tata-sons-noel-tata-chandrasekaran-row-101796526311204.html)** — hindustantimes.com · 20261206T041500Z · English. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[Colombo Plan : Building the region common wealth of knowledge and opportunity \| Print Edition](https://www.sundaytimes.lk/261206/news/colombo-plan-building-the-regions-common-wealth-of-knowledge-and-opportunity-665997.html)** — sundaytimes.lk · 20261206T041500Z · English. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[银河证券钢铁行业2027年度策略 ： 需求有望触底回升 ， 静待业绩改善](https://finance.jrj.com.cn/2026/12/06094559391994.shtml)** — finance.jrj.com.cn · 20261206T041500Z · Chinese. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[How a priest resolve led to the building of an important bridge to Jaffna \| Print Edition](https://www.sundaytimes.lk/261206/sunday-times-2/how-a-priests-resolve-led-to-the-building-of-an-important-bridge-to-jaffna-665938.html)** — sundaytimes.lk · 20261206T041500Z · English. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[Altkleider von H & M und Primark : Beim Recycling in Indien verlieren Arbeiter Arme der Freitag](https://www.freitag.de/autoren/the-guardian/indien-taeglich-gehen-ein-bein-ein-arm-oder-eine-hand-verloren)** — freitag.de · 20261206T041500Z · German. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[国际劳工组织专家 ： AI重组就业 ， 企业竞争力取决于组织进化](https://www.163.com/dy/article/LDFBPC7005129QAF.html)** — 163.com · 20261206T041500Z · Chinese. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[韩国行政安全部长提名人曾发表歧视新加坡族群言论 公开道歉](https://www.zaobao.com.sg/news/world/story20261206-10111832)** — zaobao.com.sg · 20261206T041500Z · Chinese. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
+- **[World shares are mixed and US futures slip after US launches strikes on Cuba](https://www.newsday.com/business/stocks-markets-ai-trump-oil-u55834)** — newsday.com · 20261228T093000Z · English. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[Nothing Phone 4c vs Redmi Note 15 SE vs Vivo T5x : Price in India , display , processor , battery and more](https://www.digit.in/news/mobile-phones/nothing-phone-4c-vs-redmi-note-15-se-vs-vivo-t5x-price-in-india-display-processor-battery-and-more.html)** — digit.in · 20261228T093000Z · English. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[  Reservation is not a favour or a concession : KC Venugopal moves adjournment motion in Lok Sabha , seeks debate](http://www.calcuttanews.net/news/279528985/reservation-is-not-a-favour-or-a-concession-kc-venugopal-moves-adjournment-motion-in-lok-sabha-seeks-debate)** — calcuttanews.net · 20261228T093000Z · English. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[బంగ్లాదేశ్‌లో ఉద్రిక్తతలు .. భారతీయులకు కేంద్రం కీలక సూచనలు \| Sheikh Hasina Enters Bangladesh Through Petrapole Border BSB](https://www.andhrajyothy.com/2026/international/sheikh-hasina-enters-bangladesh-through-petrapole-border-bsb-1590094.html)** — andhrajyothy.com · 20261228T093000Z · Telugu. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[Nothing Phone 4c with MediaTek Dimensity 6300 chip launched in India : Check price , specs and more details](https://www.digit.in/news/mobile-phones/nothing-phone-4c-with-mediatek-dimensity-6300-chip-launched-in-india-check-price-specs-and-more-details.html)** — digit.in · 20261228T093000Z · English. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[Gold record rally reshapes Indian buying trends in 2026 ; experts see Rs 2 lakh / 10gm as possible but not base case in 2027](http://www.srilankasource.com/news/279529018/gold-record-rally-reshapes-indian-buying-trends-in-2026-experts-see-rs-2-lakh10gm-as-possible-but-not-base-case-in-2027)** — srilankasource.com · 20261228T093000Z · English. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[Share Market Today : शुरुआती झटके के बाद बाजार का जोरदार कमबैक ! निफ्टी 25 , 368 के पार , बैंकिंग और ऑटो शेयरों ने संभाला मोर्चा \| Economy](https://www.aajsamaaj.com/economy/stock-market-today-sensex-rises-378-points-to-82557-nifty-at-25368-after-sharp-intraday-recovery/547974/)** — aajsamaaj.com · 20261228T093000Z · Hindi. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[CM के प्रधान सलाहकार से राज्य चुनाव आयुक्त तक ! जानें कौन हैं राम सुभग सिंह , जिन्हें राज्यपाल ने सौंपी बड़ी कमान \| State](https://www.aajsamaaj.com/state/himachal-pradesh-news-who-is-ram-subhag-singh-ex-chief-secretary-cm-principal-advisor-now-takes-charge-of-himachal-local-body-polls/547981/)** — aajsamaaj.com · 20261228T093000Z · Hindi. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[From crisis management to energy security : India oil sector outlook 2027](https://idrw.org/from-crisis-management-to-energy-security-indias-oil-sector-outlook-2027/)** — idrw.org · 20261228T093000Z · English. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[Ousted Bangladesh Prime Minister Sheikh Hasina says she was turned back from border crossing](https://www.newsday.com/news/nation/bangladesh-sheikh-hasina-return-india-q80540)** — newsday.com · 20261228T093000Z · English. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[Bangladesh ousted prime minister turned away from border](https://www.halesowennews.co.uk/news/national/26849090.bangladeshs-ousted-prime-minister-turned-away-border/)** — halesowennews.co.uk · 20261228T093000Z · English. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[Equitas Small Finance Bank raises $80 million , with $50 million from IFC](https://www.business-standard.com/companies/news/equitas-sfb-raises-80-million-50-million-ifc-funding-mse-lending-126122800444_1.html)** — business-standard.com · 20261228T093000Z · English. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
 
-### Pakistan (12)
+### North Korea (17)
 
-- **[伊朗拒绝  非战非和  特朗普考虑恢复打击 美民众不愿战事扩大](https://baijiahao.baidu.com/s?id=1883783347787636441)** — baijiahao.baidu.com · 20261206T073000Z · Chinese. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[VinFuture 2026 honors four breakthroughs driving global prosperity](https://www.manilatimes.net/2026/12/06/business/%20/vinfuture-2026-honors-four-breakthroughs-driving-global-prosperity/2484391)** — manilatimes.net · 20261206T073000Z · English. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[白鹿趙露思都輸了 ！ 仙俠陸劇最美女演員TOP10冠軍是她 ： 絕美濃顏高貴冷艷 、 頂級古裝女神 \| 蔡惠芯 \| 風生活](https://www.storm.mg/lifestyle/11188129)** — storm.mg · 20261206T041500Z · Chinese. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[Colombo Plan : Building the region common wealth of knowledge and opportunity \| Print Edition](https://www.sundaytimes.lk/261206/news/colombo-plan-building-the-regions-common-wealth-of-knowledge-and-opportunity-665997.html)** — sundaytimes.lk · 20261206T041500Z · English. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[  拧巴  和  闷骚  \| www . wenxuecity . com](https://www.wenxuecity.com/blog/202612/13032/2817.html)** — wenxuecity.com · 20261206T041500Z · Chinese. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[AJA Newsbites – December 6 , 2026](https://theasian.asia/archives/205738)** — theasian.asia · 20261206T041500Z · English. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[Pakistan says all attackers dead following mining camp attack that killed 8 hostages](https://www.koreatimes.co.kr/world/20261206/pakistan-says-all-attackers-dead-following-mining-camp-attack-that-killed-8-hostages)** — koreatimes.co.kr · 20261206T041500Z · English. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[关键球员 ： 伯恩利前锋拉马扎尼 ， 本季进5球却两轮没进球](https://www.163.com/dy/article/LDFB98BH0549BAP0.html)** — 163.com · 20261206T041500Z · Chinese. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[男子小印度盘坐有盖走廊烧冥纸 网民批缺公德心](https://www.zaobao.com.sg/news/singapore/story20261206-10111800)** — zaobao.com.sg · 20261206T041500Z · Chinese. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[Ganga Waters Treaty Might Lapse Due Go India - Bangladesh Standoff Over Hasina - Analysis](https://www.eurasiareview.com/06122026-ganga-waters-treaty-might-lapse-due-go-india-bangladesh-standoff-over-hasina-analysis/)** — eurasiareview.com · 20261206T041500Z · English. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[Ahsan Iqbal calls for human - centric cities , mandatory green standards](https://arynews.tv/ahsan-iqbal-calls-for-human-centric-cities-mandatory-green-standards)** — arynews.tv · 20261205T213000Z · English. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
-- **[От Черно море до Близкия изток : Доха чертае новата карта на сигурността](https://www.standartnews.com/svyat/ot-cherno-more-do-blizkiya-iztok-doha-chertae-novata-karta-na-sigurnostta-655461.html)** — standartnews.com · 20261205T213000Z · Bulgarian. Topic scan: climate OR environment OR earthquake OR flood OR disaster OR energy.
+- **[Kim Jong - un attends North Korea Constitution Day ceremony for second consecutive year](https://www.orissapost.com/kim-jong-un-attends-north-koreas-constitution-day-ceremony-for-second-consecutive-year/)** — orissapost.com · 20261228T093000Z · English. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[2026  ya İsrailin Gazzedeki soykırımı , ABD / İsrail - İran Savaşı , çatışmalar ve gerilimler damgasını vurdu](https://www.aa.com.tr/tr/dunya/2026ya-israilin-gazze-deki-soykirimi-abd-israil-iran-savasi-catismalar-ve-gerilimler-damgasini-vurdu/4173013)** — aa.com.tr · 20261228T093000Z · Turkish. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[Çin ve ABD liderleri 2026  da yapıcı stratejik istikrar formülü konusunda anlaştı](https://www.haberler.com/guncel/cin-ve-abd-liderleri-2026-da-yapici-stratejik-20568177-haberi/)** — haberler.com · 20261228T090000Z · Turkish. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[North Korea Kim attends Constitution Day ceremony for second straight year](https://www.prokerala.com/news/articles/a1854378.html)** — prokerala.com · 20261228T083000Z · English. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[קים ג  ונג און בתמונה עם 6 , 000 חיילים בפתיחת אתר סקי חדש](https://www.kikar.co.il/world-news/kim-jong-un-ski-resort-group-photo)** — kikar.co.il · 20261228T083000Z · Hebrew. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[Letters to the editor , Dec . 23 :  Pierre Poilievre continues to do his job , something we should all respect  ](https://www.theglobeandmail.com/opinion/letters/article-pierre-poilievre-continues-to-do-his-job-something-we-should-respect/)** — theglobeandmail.com · 20261228T083000Z · English. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[İsrailin Gazze soykırımı ve ABD / İsrail - İran savaşı 2026  da dünyada öne çıktı](https://www.haberler.com/guncel/israil-in-gazze-soykirimi-ve-abd-israil-iran-20568020-haberi/)** — haberler.com · 20261228T083000Z · Turkish. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[Iran i SAD pred 2027 : Blokada , dogovor ili novi rat ? :: DW :: RTCG - Radio Televizija Crne Gore](https://rtcg.me/vijesti/dw/917700/iran-i-sad-pred-2027-blokada-dogovor-ili-novi-rat.html)** — rtcg.me · 20261228T081500Z · Serbian. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[Trump claim on North Korean nukes may underestimate program](https://www.militarytimes.com/news/pentagon-congress/2017/01/03/trump-claim-on-north-korean-nukes-may-underestimate-program/)** — militarytimes.com · 20261228T081500Z · English. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[第一学习丨习近平外交思想理论新发展与实践新突破](http://www.81.cn/yw_208727/16508263.html)** — 81.cn · 20261228T080000Z · Chinese. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[Հայաստանի անձնագրով 32 երկիր կարելի է մեկնել առանց վիզայի](https://www.aravot.am/2026/12/28/1602972/)** — aravot.am · 20261228T080000Z · Armenian. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[김정일은 안 챙겼던  헌법절  챙기는 김정은 …  정상국가  연출 행보 - 정치ㅣ한국일보](https://www.hankookilbo.com/news/article/A2026122815250002007)** — hankookilbo.com · 20261228T080000Z · Korean. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- **[Today in history Dec . 28](https://www.journal-news.net/news/lifestyle/history/today-in-history-dec-28/article_c107241b-ae70-5e8c-8e30-928a973c3508.html)** — journal-news.net · 20261228T093000Z · English. Topic scan: diplomacy OR treaty OR border OR conflict OR security OR sanctions.
+- **[Today in History : December 28 , U . S . Afghan war formally ends](https://www.texarkanagazette.com/news/2026/dec/27/today-in-history-december-28-us-afghan-war/)** — texarkanagazette.com · 20261228T083000Z · English. Topic scan: diplomacy OR treaty OR border OR conflict OR security OR sanctions.
+- **[The AI bill Trump team warned could end in  World War III  is about to become law](https://www.thepinknews.com/2026/12/28/ai-chip-bill-trump-world-war-iii-explained/)** — thepinknews.com · 20261228T080000Z · English. Topic scan: diplomacy OR treaty OR border OR conflict OR security OR sanctions.
+- **[第一学习丨习近平外交思想理论新发展与实践新突破](http://www.legaldaily.com.cn/index_article/content/2026-12/28/content_9516008.html)** — legaldaily.com.cn · 20261228T080000Z · Chinese. Topic scan: diplomacy OR treaty OR border OR conflict OR security OR sanctions.
+- **[Ucraina anunță o premieră militară în războiul cu Rusia . Zelenski avertizează asupra unui atac de amploare înainte de Anul Nou](https://www.mediafax.ro/externe/ucraina-anunta-o-premiera-militara-in-razboiul-cu-rusia-zelenski-avertizeaza-asupra-unui-atac-de-amploare-inainte-de-anul-nou-23866321)** — mediafax.ro · 20261228T080000Z · Romanian. Topic scan: diplomacy OR treaty OR border OR conflict OR security OR sanctions.
 
-### Russia (12)
+### Pakistan (0)
 
-- **[Zelenski : Tko je šef , Putin ili Trump ? ](https://www.index.hr/vijesti/clanak/zelenski-tko-je-sef-putin-ili-trump/2865204.aspx?index_tid=1246684&index_ref=naslovnica_vijesti_ostalo_d_0)** — index.hr · 20261206T160000Z · Croatian. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
-- **[Inside a growing fight over regulating political influencers](https://www.stcatharinesstandard.ca/news/world/inside-the-growing-fight-over-how-to-regulate-political-influencers/article_797943f8-e4a9-5fb4-af04-41cd258d8661.html)** — stcatharinesstandard.ca · 20261206T160000Z · English. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
-- **[Wissenschaftler rechnen vor : Der Traum von weißen Weihnachten schmilzt](https://www.bild.de/news/wetter/wissenschaftler-rechnen-vor-schock-prognose-fuer-weisse-weihnachten-6b151b51a267554989bb938f)** — bild.de · 20261206T160000Z · German. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
-- **[Rusko chystá nové útoky , chce úplný black - out na Ukrajině , varoval Zelenskyj](https://www.ceskenoviny.cz/zpravy/rusko-chysta-nove-utoky-chce-uplny-black-out-na-ukrajine-varoval-zelenskyj/2911598)** — ceskenoviny.cz · 20261206T160000Z · Czech. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
-- **[2027 m . rinkimai : jautrios temos ir politikų manipuliacijos](https://www.delfi.lt/projektai/pulsas/demokratija/del-valdzios-purvini-zaidimai-esame-politines-kovos-irankiai-120342030)** — delfi.lt · 20261206T160000Z · Lithuanian. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
-- **[Зачем спортивным клубам штатные астрологи ? ](https://www.bfm.ru/news/626073)** — bfm.ru · 20261206T160000Z · Russian. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
-- **[Csányi Péter váratlanul őszintén vallott az OTP helyzetéről : egy kérdésben nagyon nem értenek egyet Csányi Sándorral – teljes fordulat látszik Oroszország](https://www.vg.hu/vilaggazdasag-magyar-gazdasag/2026/12/csanyi-peter-otp-helyzete-csanyi-sandor-oroszorszag)** — vg.hu · 20261206T160000Z · Hungarian. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
-- **[США заявляют , что Китай впервые испытал новое оружие космического базирования](https://www.bfm.ru/news/626071)** — bfm.ru · 20261206T160000Z · Russian. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
-- **[Új autópályát terveznek , Ausztriából jönnek vonatok a MÁV - hoz : Magyarországot is elérte a világ egyik legnagyobb élelmiszercégének botránya](https://www.vg.hu/vilaggazdasag-magyar-gazdasag/2026/12/januar-legolvasottabb-cikkei-putyin-autopalya-nestle)** — vg.hu · 20261206T160000Z · Hungarian. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
-- **[Προϋπολογισμό - μαμούθ 1 , 5 τρισ . δολαρίων ζητά ο Χέγκσεθ από το Κογκρέσο](https://www.euro2day.gr/news/world/article/2383464/proypologismomamoyth-15-tris-dolarion-zhta-o-hegks.html)** — euro2day.gr · 20261206T160000Z · Greek. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
-- **[Armenia ties with Iran draw scrutiny on Capitol Hill amid US sanctions push](http://www.jpost.com/middle-east/iran-news/article-917289)** — jpost.com · 20261206T160000Z · English. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
-- **[Мурманские кикбоксёры завоевали медали на чемпионате России и чемпионате мира : итоги выступлений](https://vmnews.ru/novosti/2026/12/06/murmanskie-kikboksery-zavoevali-medali-na-chempionate-rossii-i-chempionate-mira-itogi-vystupleniy)** — vmnews.ru · 20261206T160000Z · Russian. Topic scan: economy OR inflation OR central bank OR trade OR employment OR budget.
+- No candidate reports returned in this scan.
+
+### Russia (0)
+
+- No candidate reports returned in this scan.
 
 ### United States (0)
 
@@ -67,22 +80,31 @@ Unverified candidate reports: 36
 
 ## Collection errors
 
+- China — economy OR inflation OR central bank OR trade OR employment OR budget: Error: HTTP 429
+- China — diplomacy OR treaty OR border OR conflict OR security OR sanctions: Error: HTTP 429
+- China — climate OR environment OR earthquake OR flood OR disaster OR energy: TypeError: fetch failed
+- China — health OR education OR science OR technology OR infrastructure OR culture: Error: HTTP 429
 - India — government OR election OR parliament OR president OR law OR court: Error: HTTP 429
-- India — economy OR inflation OR central bank OR trade OR employment OR budget: Error: HTTP 429
 - India — diplomacy OR treaty OR border OR conflict OR security OR sanctions: Error: HTTP 429
+- India — climate OR environment OR earthquake OR flood OR disaster OR energy: Error: HTTP 429
 - India — health OR education OR science OR technology OR infrastructure OR culture: Error: HTTP 429
+- North Korea — government OR election OR parliament OR president OR law OR court: Error: HTTP 429
+- North Korea — climate OR environment OR earthquake OR flood OR disaster OR energy: Error: HTTP 429
+- North Korea — health OR education OR science OR technology OR infrastructure OR culture: TypeError: fetch failed
 - Pakistan — government OR election OR parliament OR president OR law OR court: TypeError: fetch failed
-- Pakistan — economy OR inflation OR central bank OR trade OR employment OR budget: Error: HTTP 429
+- Pakistan — economy OR inflation OR central bank OR trade OR employment OR budget: TypeError: fetch failed
 - Pakistan — diplomacy OR treaty OR border OR conflict OR security OR sanctions: TypeError: fetch failed
+- Pakistan — climate OR environment OR earthquake OR flood OR disaster OR energy: TypeError: fetch failed
 - Pakistan — health OR education OR science OR technology OR infrastructure OR culture: TypeError: fetch failed
 - Russia — government OR election OR parliament OR president OR law OR court: TypeError: fetch failed
-- Russia — diplomacy OR treaty OR border OR conflict OR security OR sanctions: Error: HTTP 429
-- Russia — climate OR environment OR earthquake OR flood OR disaster OR energy: Error: HTTP 429
+- Russia — economy OR inflation OR central bank OR trade OR employment OR budget: TypeError: fetch failed
+- Russia — diplomacy OR treaty OR border OR conflict OR security OR sanctions: TypeError: fetch failed
+- Russia — climate OR environment OR earthquake OR flood OR disaster OR energy: TypeError: fetch failed
 - Russia — health OR education OR science OR technology OR infrastructure OR culture: TypeError: fetch failed
-- United States — government OR election OR parliament OR president OR law OR court: Error: HTTP 429
-- United States — economy OR inflation OR central bank OR trade OR employment OR budget: Error: HTTP 429
+- United States — government OR election OR parliament OR president OR law OR court: TypeError: fetch failed
+- United States — economy OR inflation OR central bank OR trade OR employment OR budget: TypeError: fetch failed
 - United States — diplomacy OR treaty OR border OR conflict OR security OR sanctions: Error: HTTP 429
-- United States — climate OR environment OR earthquake OR flood OR disaster OR energy: Error: HTTP 429
-- United States — health OR education OR science OR technology OR infrastructure OR culture: Error: HTTP 429
+- United States — climate OR environment OR earthquake OR flood OR disaster OR energy: TypeError: fetch failed
+- United States — health OR education OR science OR technology OR infrastructure OR culture: TypeError: fetch failed
 
 Data discovery: [GDELT Project](https://www.gdeltproject.org/). GDELT coverage is not exhaustive and does not establish truth.
