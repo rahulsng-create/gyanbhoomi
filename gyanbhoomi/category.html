@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Redirecting to GyanBhoomi</title>
+<script>
+  // Keep legacy project-base URLs working on the custom-domain root.
+  window.location.replace('/category.html' + window.location.search + window.location.hash);
+</script>
+</head>
+<body>
+<p>This GyanBhoomi page has moved. <a id="continue" href="/category.html">Continue to the category page</a>.</p>
+<script>
+  document.getElementById('continue').href = '/category.html' + window.location.search + window.location.hash;
+</script>
+</body>
+</html>
