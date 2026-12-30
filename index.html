@@ -302,6 +302,18 @@ footer{text-align:center;padding:28px 16px;color:#738078;font-size:13px;border-t
 .article-full .back-btn{background:#edf5ef;color:#17483d;box-shadow:none;margin-bottom:15px}
 .article-full h2{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:0 0 8px}
 .article-full .article-body{max-width:790px;margin:24px auto 0;font-size:17px;line-height:1.9;color:#293a33}
+/* Apply the reader preferences saved in the Settings drawer to the actual article. */
+.article-full .article-body{
+ width:100%;
+ max-width:var(--gb-reader-width,900px);
+ font-size:var(--gb-reader-font,18px);
+}
+.article-full .article-body p,
+.article-full .article-body li,
+.article-full .article-body blockquote{
+ font-size:inherit;
+}
+
 .article-full .article-body img{max-height:600px;border-radius:14px}
 .article-full .reading-meta{max-width:790px;margin:auto;color:#708077;font-size:13px}
 .no-articles{padding:25px;text-align:center;color:#69776f;background:#f8fbf8;border-radius:14px}
