@@ -92,12 +92,6 @@ Nor should the dark centre of a black-hole image be described as a photograph of
 ## 2. Gravity, escape speed and the event horizon
 
 
-![Artist's concept of the Cygnus X-1 black-hole binary, showing a companion star feeding an accretion disk and polar jets.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/outreach/migrated/2017/STScI-01EVT0DDGYZ1GTYH6B20175QN8.png?fit=clip&h=1415&w=2000)
-
-*NASA/CXC/Melissa Weiss — artist's illustration of Cygnus X-1; not a direct photograph of the event horizon.*
-
-
-
 In Newtonian physics, escape speed is the minimum speed an object needs, at a given distance from a mass, to escape without further propulsion if no other forces act. The familiar expression is:
 
 \[
@@ -749,7 +743,7 @@ The most accurate picture is therefore both remarkable and measured: black holes
 
 ### Editorial and media record
 
-This review-ready draft contains approximately 11,400 whitespace-delimited words, 25 distinct inline raster-image references, a single H1, 33 H2 headings, a glossary, a source list and five explanatory diagram tables. The 25 visuals are distributed through the relevant sections and include NASA simulations, an artist's concept, and telescope/instrument imagery. Each is captioned to distinguish simulation from observation. The full item-by-item source register is maintained in `black-holes-visual-assets.md`.
+This review-ready draft contains approximately 11,400 whitespace-delimited words, 25 distinct raster visuals including the cover (24 inline body visuals), a single H1, 33 H2 headings, a glossary, a source list and five explanatory diagram tables. The 25 visuals are distributed through the relevant sections and include NASA simulations, an artist's concept, and telescope/instrument imagery. Each is captioned to distinguish simulation from observation. The full item-by-item source register is maintained in `black-holes-visual-assets.md`.
 
 The source register records source-page URLs, creator credits and the image's scientific type. The production build is configured to cache approved NASA/Chandra image URLs into same-origin WebP/GIF assets; the local asset files are generated during the site build, not committed as duplicate binary copies in this editorial draft. Any third-party contribution remains subject to its source-page credit and usage terms. No SVG artwork is used.
 
