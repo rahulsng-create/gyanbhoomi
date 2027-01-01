@@ -449,9 +449,7 @@ The centre of the Milky Way is crowded with stars, gas and dust. Observations at
 
 *NASA and the Hubble Heritage Team (STScI/AURA) — Hubble observation of M87's optical jet.*
 
-![Chandra X-ray image of M87 showing the energetic jet and hot gas around its central supermassive black hole.](https://www.chandra.si.edu/photo/2019/black_hole/black_hole_xray.jpg)
 
-*NASA/CXC/Villanova University/J. Neilsen — Chandra X-ray observation; false colour encodes X-ray intensity.*
 
 
 
@@ -580,6 +578,12 @@ The detector does not report a mass with no assumptions. Parameter estimation us
 Gravitational-wave catalogues also have selection effects. A detector is more likely to observe a loud nearby merger than a quiet distant one. It may be more sensitive to some masses and spins than others. Therefore, the observed sample is not a simple census of all black holes. Population studies model the detection probability and compare the observed distribution with possible underlying populations.
 
 ## 20C. Accretion states, spectra and variability
+
+![NASA visualisation of a black hole's accretion disk and hot corona, illustrating the environment studied by NICER around MAXI J1820+070.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a012800/a012854/Black_Hole_Corona_Still.jpg)
+
+*NASA's Goddard Space Flight Center — scientific visualisation accompanying NICER research; not a direct photograph of the black hole.*
+
+
 
 
 ![NASA simulation detail showing a narrow forward view as a camera approaches the black hole at 99.2% of light speed.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014585/7_BH_Viz_012rg_0992c.jpg)
