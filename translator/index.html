@@ -185,6 +185,8 @@ function splitTranslationText(value,limit=3200){
   if(cut<1)cut=limit;
   else if(remaining.slice(cut,cut+2)==="\n\n")cut+=2;
   else if(remaining[cut]===" ")cut+=1;
+  // Keep UTF-16 surrogate pairs (for example, many emoji) intact across chunks.
+  if(cut<remaining.length){const before=remaining.charCodeAt(cut-1),after=remaining.charCodeAt(cut);if(before>=0xD800&&before<=0xDBFF&&after>=0xDC00&&after<=0xDFFF)cut--;}
   chunks.push(remaining.slice(0,cut));remaining=remaining.slice(cut);
  }
  if(remaining)chunks.push(remaining);
