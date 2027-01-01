@@ -107,7 +107,7 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
   if (!legacyRemoteImageArticles.has(String(articleId)) && !isBlackHolesFlagship) return { html, imageCount: 0 };
   const imageDir = path.join(OUT, "assets", "article-images", slugify(articleId));
   const imageUrlBase = `${SITE_URL}/assets/article-images/${slugify(articleId)}`;
-  const pattern = /\b(src|poster)=(["'])(https:\/\/(?:assets\.science\.nasa\.gov|images-assets\.nasa\.gov|svs\.gsfc\.nasa\.gov|science\.nasa\.gov|photojournal\.jpl\.nasa\.gov|commons\.wikimedia\.org|www\.chandra\.si\.edu|chandra\.si\.edu)\/[^"']+)\2/gi;
+  const pattern = /\b(src|poster)=(["'])(https:\/\/(?:assets\.science\.nasa\.gov|images-assets\.nasa\.gov|svs\.gsfc\.nasa\.gov|science\.nasa\.gov|photojournal\.jpl\.nasa\.gov|commons\.wikimedia\.org)\/[^"']+)\2/gi;
   const matches = [...html.matchAll(pattern)];
   if (!matches.length) return { html, imageCount: 0 };
 
