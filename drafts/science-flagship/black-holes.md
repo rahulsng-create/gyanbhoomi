@@ -16,11 +16,6 @@ excludes: "No Human Brain article"
 *How gravity reshapes space and time, how astronomers find objects that emit no light from within their horizons, and what black holes can teach us about the universe.*
 
 **GyanBhoomi · Science · Astronomy and Astrophysics**  
-Editorial status: review-ready draft · 1 January 2027  
-Cover note: the cover is a NASA artist's concept of an accreting black-hole binary; it is not an observational photograph.
-
-> **Editorial status:** The article's substantive content, 25-image selection, source-credit register, diagrams, references and reader HTML are assembled for review. The production build must still fetch and verify all 25 image files, and the generated reader page must pass the final mobile/desktop rendering check. This staging draft is not yet an approved or published article.
-
 ## Introduction: a dark object revealed by everything around it
 
 Black holes occupy an unusual position in science. They are among the most extreme predictions of general relativity, yet their existence is now supported by several independent kinds of observation. Astronomers have measured stars moving around compact, unseen masses; studied hot gas radiating as it falls inward; recorded gravitational waves from merging black holes; and reconstructed horizon-scale radio images of the environments surrounding two supermassive examples. Each method probes a different part of the problem. Together they make the black-hole picture much stronger than a single dramatic image could.
