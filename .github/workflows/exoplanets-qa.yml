@@ -1,4 +1,4 @@
-name: Exoplanets draft QA # Batch verification trigger for the current staging draft
+name: Exoplanets draft QA # Final self-contained preview and asset verification
 
 on:
   push:
