@@ -31,7 +31,7 @@ Policy: no SVG artwork. Do not count alternate crops, resolutions or file format
 | 21 | Accretion states | Black-hole accretion disk and corona visualisation | https://science.nasa.gov/svs/nicer-charts-the-area-around-a-new-black-hole/ | NASA's Goddard Space Flight Center — scientific visualisation accompanying NICER research |
 | 22 | Tidal forces | Star disrupted by a massive black hole | https://science.nasa.gov/svs/massive-black-hole-shreds-passing-star/ | NASA Goddard Space Flight Center/CI Lab — artist's rendering from a scientific visualisation |
 | 23 | Accretion states | Cygnus X-1 X-ray binary | https://commons.wikimedia.org/wiki/File:Chandra_image_of_Cygnus_X-1.jpg | NASA/CXC — Chandra X-ray observation; distributed via Wikimedia Commons |
-| 24 | Galaxy evolution | M87 jet multiwavelength composite | https://www.chandra.harvard.edu/photo/2026/m87/ | X-ray: NASA/CXC/Univ. Laval/C. Poitras et al.; IR: NASA/CSA/STScI; radio: NSF/NRAO/VLA; optical: NASA/ESA/STScI; processing: NASA/CXC/SAO/L. Frattare |
+| 24 | Galaxy evolution | M87 X-ray jet image | https://www.chandra.harvard.edu/photo/2001/0134/more.html | NASA/CXC/MIT/H. Marshall et al. — Chandra-only X-ray image; reuse under Chandra/NASA image-use guidance |
 | 25 | Accretion states | Possible oscillation of a corona and jet base | https://science.nasa.gov/svs/astronomers-track-jet-launch-fluctuating-x-rays-from-brink-of-active-black-hole/ | NASA/Aurore Simonnet, Sonoma State University — artist's concept of a proposed explanation, not a direct observation |
 
 ## Source and usage notes
