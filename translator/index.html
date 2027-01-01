@@ -312,6 +312,7 @@ voiceStart.addEventListener("click",()=>{
  }catch(err){setVoiceState(false);voiceHint.textContent="Could not start the microphone. Check browser permission and try again."}
 });
 voiceStop.addEventListener("click",()=>{if(recognition&&voiceActive){voiceHint.textContent="Finishing speech…";recognition.stop();}});
+window.addEventListener("pagehide",()=>{if(recognition&&voiceActive){voiceRecognitionFailed=true;voiceCapturedText=false;try{recognition.abort()}catch(e){}setVoiceState(false);}});
 let speechPlaybackId=0;
 function speakTranslation(){
  const stopSpeechButton=document.getElementById("stopSpeakingText");
