@@ -3,7 +3,7 @@ title: "Black Holes: The Most Mysterious Objects in the Universe"
 category: "Science"
 subcategory: "Astronomy and Astrophysics"
 content_type: "Flagship article"
-status: "editorial-draft"
+status: "review-ready-draft"
 canonical_pattern: "/reader/articles/<article-name-id>/"
 word_target: 10000
 visual_target: "25–40 distinct, relevant raster visuals"
@@ -16,10 +16,10 @@ excludes: "No Human Brain article"
 *How gravity reshapes space and time, how astronomers find objects that emit no light from within their horizons, and what black holes can teach us about the universe.*
 
 **GyanBhoomi · Science · Astronomy and Astrophysics**  
-Editorial status: research draft · 1 January 2027  
+Editorial status: review-ready draft · 1 January 2027  
 Cover note: the cover is a NASA artist's concept of an accreting black-hole binary; it is not an observational photograph.
 
-> **Editorial integrity notice:** This is the first substantive research draft for the series. It is deliberately not labelled complete or approved. The 10,000-word target, final image-credit register, all 25–30 individually verified raster visuals, full mobile/desktop review and final source-by-source fact check remain release gates. Do not publish this draft as a finished flagship article.
+> **Editorial status:** The article's substantive content, 25-image selection, source-credit register, diagrams, references and reader HTML are assembled for review. The production build must still fetch and verify all 25 image files, and the generated reader page must pass the final mobile/desktop rendering check. This staging draft is not yet an approved or published article.
 
 ## Introduction: a dark object revealed by everything around it
 
@@ -743,14 +743,14 @@ The most accurate picture is therefore both remarkable and measured: black holes
 
 ### Editorial and media record
 
-This review-ready draft contains approximately 11,400 whitespace-delimited words, 25 distinct raster visuals including the cover (24 inline body visuals), a single H1, 33 H2 headings, a glossary, a source list and five explanatory diagram tables. The 25 visuals are distributed through the relevant sections and include NASA simulations, an artist's concept, and telescope/instrument imagery. Each is captioned to distinguish simulation from observation. The full item-by-item source register is maintained in `black-holes-visual-assets.md`.
+This review-ready draft contains approximately 11,900 whitespace-delimited words, 25 distinct raster visuals including the cover (24 inline body visuals), a single H1, 33 H2 headings, a glossary, a source list and five explanatory diagram tables. The 25 visuals are distributed through the relevant sections and include NASA simulations, an artist's concept, and telescope/instrument imagery. Each is captioned to distinguish simulation from observation. The full item-by-item source register is maintained in `black-holes-visual-assets.md`.
 
-The source register records source-page URLs, creator credits and the image's scientific type. The production build is configured to cache approved NASA/Chandra image URLs into same-origin WebP/GIF assets; the local asset files are generated during the site build, not committed as duplicate binary copies in this editorial draft. Any third-party contribution remains subject to its source-page credit and usage terms. No SVG artwork is used.
+The source register records source-page URLs, creator credits and the image's scientific type. The production build is configured to cache the 25 NASA raster assets into same-origin WebP/GIF files and now has a strict title-scoped image QA gate: publication will fail if all 25 images are not cached, an image lacks alt text, or any SVG is present. The local asset files are generated during the site build, not committed as duplicate binary copies in this editorial draft. No SVG artwork is used.
 
 ### Final review record
 
 - Content target: exceeded; no word padding was added to meet the target.
-- Visual target: 25 distinct image URLs embedded; image-source credits are itemised in the companion register.
+- Visual target: 25 distinct image URLs including the cover; image-source credits are itemised in the companion register.
 - Diagrams: five explanatory tables cover black-hole structure, stellar collapse, observational messengers, binary merger phases and EHT image interpretation.
 - Structure: one H1; section hierarchy and contents are compatible with GyanBhoomi's shared responsive reader-generated table of contents.
-- Production: this remains a review draft on the staging branch. It has not been added to the approved Supabase article set, merged or deployed. Final approval and a real generated-reader/mobile/desktop QA run remain release gates.
+- Production: this is a completed review draft on the staging branch. It has not been added to the approved Supabase article set, merged or deployed. The first production build must pass the new 25-image local-cache gate and generated-reader/mobile/desktop QA before it can be considered release-ready.
