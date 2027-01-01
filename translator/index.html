@@ -253,7 +253,7 @@ const voiceStop=document.getElementById("voiceStop");
 const voiceHint=document.getElementById("voiceHint");
 const voicePanel=document.querySelector(".voice-panel");
 const SpeechRecognitionAPI=window.SpeechRecognition||window.webkitSpeechRecognition;
-let recognition=null,voiceActive=false,voiceBaseText="";
+let recognition=null,voiceActive=false,voiceBaseText="",voiceRecognitionFailed=false;
 const speechLocales={"auto":navigator.language||"en-US","zh-CN":"zh-CN","zh-TW":"zh-TW","fil":"fil-PH","jw":"jv-ID","no":"nb-NO","pa":"pa-IN","hi":"hi-IN","gu":"gu-IN","bn":"bn-IN","mr":"mr-IN","ta":"ta-IN","te":"te-IN","kn":"kn-IN","ml":"ml-IN","or":"or-IN","as":"as-IN","ur":"ur-PK","en":"en-IN","ar":"ar-SA","fr":"fr-FR","de":"de-DE","es":"es-ES","pt":"pt-PT","ru":"ru-RU","ja":"ja-JP","ko":"ko-KR"};
 function setVoiceState(active){voiceActive=active;voiceStart.disabled=active;voiceStop.disabled=!active;voicePanel.classList.toggle("listening",active)}
 voiceStart.addEventListener("click",()=>{
@@ -264,6 +264,7 @@ voiceStart.addEventListener("click",()=>{
   const selected=src.value;
   recognition.lang=speechLocales[selected]||selected;
   voiceBaseText=input.value.trim();
+  voiceRecognitionFailed=false;
   setVoiceState(true);voiceHint.textContent="Listening… Speak naturally. Tap Stop when finished.";
   recognition.onresult=(event)=>{
    let interim="",finalText="";
@@ -276,9 +277,10 @@ voiceStart.addEventListener("click",()=>{
    if(interim)voiceHint.textContent="Hearing: "+interim;
    else if(current)voiceHint.textContent="Recognized: "+current;
   };
-  recognition.onerror=(event)=>{setVoiceState(false);voiceHint.textContent=event.error==="not-allowed"?"Microphone permission was denied. Allow microphone access in your browser settings.":"Voice recognition issue ("+event.error+"). Try selecting the spoken language manually.";};
+  recognition.onerror=(event)=>{voiceRecognitionFailed=true;setVoiceState(false);voiceHint.textContent=event.error==="not-allowed"?"Microphone permission was denied. Allow microphone access in your browser settings.":"Voice recognition issue ("+event.error+"). Try selecting the spoken language manually.";};
   recognition.onend=async()=>{
    setVoiceState(false);
+   if(voiceRecognitionFailed){voiceRecognitionFailed=false;return;}
    if(input.value.trim()){
     voiceHint.textContent="Speech captured. Translating…";
     await translate();
