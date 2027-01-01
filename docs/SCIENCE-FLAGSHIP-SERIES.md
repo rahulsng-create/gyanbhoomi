@@ -9,11 +9,11 @@ Exclusion: **The Human Brain** article is not part of this series.
 
 Progress as of 1 January 2027:
 
-- **Article 1 — Black Holes:** editorial content is complete as a review-ready draft (approximately 11,900 words), with 25 distinct raster visuals including the cover, five explanatory diagram tables, 33 H2 sections, a glossary, references, a reader-ready `GBHTML1:` file and an itemised visual-credit register.
+- **Article 1 — Black Holes:** complete as a review-ready staging article (11,637 public-article words), with 25 distinct raster visuals including the cover, five explanatory diagram tables, 33 H2 sections, a glossary, references, a reader-ready `GBHTML1:` file and an itemised visual-credit register. Final staging QA passed.
 - A title-scoped build gate now requires all 25 images to be fetched, decoded, cached locally and alt-text checked; it fails rather than publishing if an image is missing or an SVG is present.
 - **Staging QA passed** on 1 January 2027 (run `53169953629`): 11,637 public-article words, 25 unique source images successfully fetched and decoded, 24 WebP plus one animated GIF, one H1, 33 H2, no SVG, complete Markdown-to-HTML image/alt mapping, and no internal editorial notes in the public HTML. A standalone responsive review bundle with all local assets and an asset report was generated (artifact `18413637029`). [Open the QA run](https://github.com/rahulsng-create/gyanbhoomi/actions/runs/53170168472).
 - This workflow does not deploy the website. Actual GyanBhoomi reader integration remains subject to your review and approval.
-- **Article 2 — The Observable Universe:** an existing working draft is retained, but it is incomplete and paused. No further work on it will begin until Article 1 has been reviewed and approved for the next stage.
+- **Article 2 — The Observable Universe:** next in sequence. Its earlier working draft is retained; completion work starts only after Article 1 passed its staging QA. It must reach the same word, visual, credit, formatting and automated QA standards before Article 3 begins.
 - Articles 3–19 have not been started. No article has been inserted into the approved Supabase content set, and no live deployment has been made.
 
 ## Editorial source of truth
