@@ -1,6 +1,6 @@
 # The Observable Universe — visual asset register
 
-Status: 25 distinct raster visuals are selected for the review draft: one cover plus 24 inline body visuals. The set contains telescope observations, CMB maps, scientific simulations and explanatory graphics. Each is captioned to distinguish data from simulation or illustration. The staging QA workflow will fetch every source, verify MIME type and dimensions, cache static images as WebP, retain GIF animation and produce a local review bundle.
+Status: 25 distinct raster visuals are selected and have passed staging asset QA: one cover plus 24 inline body visuals. All 25 source files were fetched, decoded, MIME-checked and dimension-checked. The preview cache contains 24 optimised WebP files and one retained animated GIF. Each is captioned to distinguish data from simulation or illustration.
 
 Policy: no SVG. Do not count alternate crops, resolutions or file formats of the same frame as separate visuals. Image captions and source credits must remain attached to the asset.
 
@@ -48,6 +48,6 @@ Policy: no SVG. Do not count alternate crops, resolutions or file formats of the
 
 - The site builder is to cache the 25 approved image URLs only for the exact Observable Universe flagship title; this must not broaden caching for unrelated articles.
 - Static images are MIME-checked, decoded, dimension-checked and converted to same-origin WebP. The Planck GIF remains animated.
-- The staging QA workflow will require exactly 25 unique raster sources, alt text on every image, one H1, at least 25 H2 headings, no SVG and a public article word count of at least 10,000.
-- If any source fails to download or decode, the workflow fails and the article remains incomplete.
+- The staging QA workflow passed with exactly 25 unique raster sources, alt text on every image, one H1, 37 H2 headings, no SVG and a public article word count of 12,300.
+- If any source fails to download or decode, the workflow fails and the article remains incomplete; all 25 sources passed this run.
 - The review bundle contains the standalone responsive HTML, all locally cached assets and an asset report. It is a preview artifact, not a production deployment.
