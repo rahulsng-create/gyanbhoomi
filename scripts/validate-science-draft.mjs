@@ -30,6 +30,10 @@ const images = imageTags.map((tag, index) => {
 });
 
 const uniqueUrls = new Set(images.map(image => image.src));
+const markdownImages = [...markdown.matchAll(/^!\[([^\]]*)\]\((https?:\/\/[^)]+)\)$/gm)].map(match => ({ alt: match[1], src: match[2] }));
+const coverSrc = "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/outreach/migrated/2017/STScI-01EVT0DDGYZ1GTYH6B20175QN8.png?fit=clip&h=1415&w=2000";
+const bodyImages = images.filter(image => image.src !== coverSrc);
+const unmatchedBodyImages = bodyImages.filter(image => !markdownImages.some(markdownImage => markdownImage.src === image.src && markdownImage.alt === image.alt));
 const h1Count = (htmlRaw.match(/<h1\b/gi) || []).length;
 const h2Count = (htmlRaw.match(/<h2\b/gi) || []).length;
 const svgFound = /<svg\b|\.svg(?:[?#"']|$)/i.test(htmlRaw);
@@ -39,6 +43,10 @@ if (wordCount < 10000) throw new Error("Word target failed: " + wordCount + " wo
 if (images.length !== EXPECTED_IMAGES || uniqueUrls.size !== EXPECTED_IMAGES) {
   throw new Error("Image target failed: tags=" + images.length + ", unique URLs=" + uniqueUrls.size + ", expected=" + EXPECTED_IMAGES + ".");
 }
+if (markdownImages.length !== 24 || bodyImages.length !== 24 || unmatchedBodyImages.length) {
+  throw new Error("Markdown/HTML image mismatch: markdown=" + markdownImages.length + ", HTML body=" + bodyImages.length + ", mismatched=" + unmatchedBodyImages.length + ".");
+}
+if (!images.some(image => image.src === coverSrc)) throw new Error("The expected NASA cover image is missing.");
 if (h1Count !== 1) throw new Error("Heading hierarchy failed: expected one H1, found " + h1Count + ".");
 if (h2Count < 25) throw new Error("Heading hierarchy failed: only " + h2Count + " H2 sections.");
 if (svgFound) throw new Error("SVG markup or SVG asset reference found; this series requires raster-only visuals.");
