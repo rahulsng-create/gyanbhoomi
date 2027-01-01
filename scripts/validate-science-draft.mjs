@@ -152,7 +152,7 @@ for (const item of images) {
   previewBody = previewBody.replaceAll(htmlEscapedSrc, localAsset);
   previewBody = previewBody.replaceAll(item.src, localAsset);
 }
-const remainingRemoteImages = [...previewBody.matchAll(/<img\\b[^>]*\\bsrc=["']https?:\\/\\//gi)];
+const remainingRemoteImages = [...previewBody.matchAll(/<img\b[^>]*\bsrc=["']https?:\/\//gi)];
 if (remainingRemoteImages.length) {
   throw new Error("Preview is not self-contained: " + remainingRemoteImages.length + " remote image URLs remain.");
 }
