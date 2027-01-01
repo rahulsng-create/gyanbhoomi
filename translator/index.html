@@ -201,7 +201,7 @@ async function translate(){
  output.value="";
  button.disabled=true;translationCancelled=false;translationInvalidated=false;activeTranslationRequest=new AbortController();document.getElementById("cancelTranslateBtn").disabled=false;
  const chunks=splitTranslationText(text);progressPanel.hidden=false;progressBar.style.width="0%";progressText.textContent="Starting "+chunks.length+" part"+(chunks.length===1?"":"s")+"…";
- const translatedParts=[];let detectedLanguage=from;
+ const translatedParts=[];let detectedLanguage=from,deviceTranslator=null,deviceTranslatorChecked=false;
  try{
   for(let index=0;index<chunks.length;index++){
    if(translationCancelled)throw new Error("Translation cancelled.");
@@ -209,15 +209,16 @@ async function translate(){
    let translatedPart="";
    if(from!=="auto"&&"Translator"in self){
     try{
-     const availability=await Translator.availability({sourceLanguage:from,targetLanguage:to});
-     if(translationCancelled)throw new Error("Translation cancelled.");
-     if(availability==="available"||availability==="downloadable"||availability==="downloading"){
-      const translator=await Translator.create({sourceLanguage:from,targetLanguage:to});
+     if(!deviceTranslatorChecked){
+      deviceTranslatorChecked=true;
+      const availability=await Translator.availability({sourceLanguage:from,targetLanguage:to});
       if(translationCancelled)throw new Error("Translation cancelled.");
-      translatedPart=await translator.translate(chunks[index]);
-      if(translationCancelled)throw new Error("Translation cancelled.");
+      if(availability==="available"||availability==="downloadable"||availability==="downloading")deviceTranslator=await Translator.create({sourceLanguage:from,targetLanguage:to});
      }
-    }catch(deviceError){if(translationCancelled)throw new Error("Translation cancelled.");console.warn("On-device translation unavailable:",deviceError)}
+     if(translationCancelled)throw new Error("Translation cancelled.");
+     if(deviceTranslator)translatedPart=await deviceTranslator.translate(chunks[index]);
+     if(translationCancelled)throw new Error("Translation cancelled.");
+    }catch(deviceError){if(translationCancelled)throw new Error("Translation cancelled.");deviceTranslator=null;console.warn("On-device translation unavailable:",deviceError)}
    }
    if(!translatedPart||!translatedPart.trim()){
     if(translationCancelled)throw new Error("Translation cancelled.");
