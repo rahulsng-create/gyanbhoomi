@@ -366,7 +366,7 @@ function addTranslationToHistory(source,result,from,to){
 document.getElementById("gbExportTranslationHistory")?.addEventListener("click",()=>{
  const items=readTranslationHistory();
  if(!items.length){say("There is no translation history to export");return;}
- const cell=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
+ const cell=value=>{let text=String(value??"");if(/^[\\s]*[=+\\-@]/u.test(text))text="'"+text;return '"' + text.replace(/"/g,'""') + '"' };
  const rows=[["Date","Source language","Target language","Original text","Translation"],...items.map(item=>[item.at?new Date(item.at).toISOString():"",names[item.from]||item.from,names[item.to]||item.to,item.source,item.result])];
  const csv="\uFEFF"+rows.map(row=>row.map(cell).join(",")).join("\r\n");
  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
