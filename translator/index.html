@@ -272,6 +272,8 @@ const SpeechRecognitionAPI=window.SpeechRecognition||window.webkitSpeechRecognit
 let recognition=null,voiceActive=false,voiceBaseText="",voiceRecognitionFailed=false,voiceCapturedText=false;
 const speechLocales={"auto":navigator.language||"en-US","zh-CN":"zh-CN","zh-TW":"zh-TW","fil":"fil-PH","jw":"jv-ID","no":"nb-NO","pa":"pa-IN","hi":"hi-IN","gu":"gu-IN","bn":"bn-IN","mr":"mr-IN","ta":"ta-IN","te":"te-IN","kn":"kn-IN","ml":"ml-IN","or":"or-IN","as":"as-IN","ur":"ur-PK","en":"en-IN","ar":"ar-SA","fr":"fr-FR","de":"de-DE","es":"es-ES","pt":"pt-PT","ru":"ru-RU","ja":"ja-JP","ko":"ko-KR"};
 function setVoiceState(active){voiceActive=active;voiceStart.disabled=active;voiceStop.disabled=!active;voicePanel.classList.toggle("listening",active)}
+function stopVoiceForLanguageChange(){if(!voiceActive||!recognition)return;voiceRecognitionFailed=true;voiceCapturedText=false;try{recognition.abort()}catch(e){}setVoiceState(false);voiceHint.textContent="Voice input stopped because the selected language changed. Start speaking again in the new language.";}
+src.addEventListener("change",stopVoiceForLanguageChange);dst.addEventListener("change",stopVoiceForLanguageChange);
 voiceStart.addEventListener("click",()=>{
  if(activeTranslationRequest){voiceHint.textContent="A translation is already running. Cancel it before starting voice input.";say("Cancel the current translation before starting voice input.");return}
  if(!SpeechRecognitionAPI){voiceHint.textContent="Voice input is not supported in this browser. Try an updated Chrome browser, or type your text.";return}
