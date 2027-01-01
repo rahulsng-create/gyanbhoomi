@@ -112,7 +112,7 @@ const workers = Array.from({ length: 4 }, async () => {
           throw new Error("Unsupported raster format: " + (metadata.format || "unknown"));
         }
         const isGif = metadata.format === "gif";
-        const filename = "black-holes-" + String(item.index + 1).padStart(2, "0") + (isGif ? ".gif" : ".webp");
+        const filename = ARTICLE_SLUG + "-" + String(item.index + 1).padStart(2, "0") + (isGif ? ".gif" : ".webp");
         const outputPath = path.join(ASSETS, filename);
         if (isGif) {
           await fs.writeFile(outputPath, bytes);
