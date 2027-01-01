@@ -196,6 +196,7 @@ document.getElementById("cancelTranslateBtn").addEventListener("click",()=>{if(!
 async function translate(){
  if(activeTranslationRequest){say("A translation is already running. Cancel it before starting another.");return;}
  const text=input.value.trim();if(!text){say("Enter text to translate");return}
+ if(text.length>20000){say("Text is over the 20,000-character limit. Shorten it before translating.");return;}
  const from=src.value,to=dst.value,button=document.getElementById("translateBtn");
  if(from!=="auto"&&from===to){say("Choose two different languages to translate.");return;}
  output.value="";
