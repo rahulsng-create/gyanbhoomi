@@ -254,6 +254,10 @@ Direct imaging is not limited to taking a picture. A spectrum can reveal molecul
 
 *NASA/ESA — Hubble observation of HR 8799; the central starlight is suppressed to reveal faint companions.*
 
+![JWST spectrum of the directly imaged planet HR 8799 e, showing atmospheric features used to study its composition.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JQ502X86Q079GJA23K9AJCZ0.jpg?fit=clip&h=2000&w=2000)
+
+*NASA/ESA/CSA/STScI — NIRSpec spectrum of HR 8799 e; spectral features are measured data interpreted through atmospheric models.*
+
 Direct imaging also helps astronomers test planet-formation models. The planets' wide orbits and large masses challenge simple versions of core accretion, especially where the disk may not have contained enough solid material at large distances. Disk instability, outward migration, gravitational scattering and formation in a dense disk are among the ideas investigated. The correct explanation may differ from planet to planet.
 
 ## 9. Microlensing, astrometry and timing methods
@@ -415,6 +419,10 @@ Tidal locking does not automatically make a planet uninhabitable. If the atmosph
 ![Artist's concept of Kepler-452 b, a planet orbiting a star similar to the Sun near the outer part of its star's habitable zone.](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia19/pia19824/PIA19824.jpg?fit=clip&h=1536&w=1536)
 
 *NASA Ames/JPL-Caltech/T. Pyle — artist's concept of Kepler-452 b. Its location in a habitable-zone estimate does not establish surface water or life.*
+
+![Artist's concept of Kepler-22 b, a planet orbiting within the habitable-zone region of its star.](https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA14883.jpg)
+
+*NASA/Ames/JPL-Caltech — artist's concept of Kepler-22 b; the planet's actual surface and atmosphere are unknown.*
 
 Kepler-452 b is often described as an Earth cousin because it orbits a Sun-like star at a distance where liquid water might be possible under some atmospheric assumptions. Its radius is larger than Earth's, and its mass and composition are not known precisely enough to call it an Earth twin. Its star is older and somewhat more luminous than the Sun, so the planet may receive more energy than Earth. The case illustrates why “in the habitable zone” is not the same as “habitable.”
 
