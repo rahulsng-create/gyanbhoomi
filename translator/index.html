@@ -149,7 +149,7 @@ document.getElementById("swapLang").onclick=()=>{if(src.value==="auto")return;co
 document.getElementById("clearText").onclick=()=>{input.value="";output.value="";input.dispatchEvent(new Event("input"));say("Text cleared")};
 document.getElementById("pasteText").onclick=async()=>{try{input.value=await navigator.clipboard.readText();input.dispatchEvent(new Event("input"));say("Text pasted")}catch(e){say("Clipboard permission unavailable")}};
 document.getElementById("copyText").onclick=async()=>{if(!output.value)return;try{await navigator.clipboard.writeText(output.value);say("Translation copied")}catch(e){say("Could not access clipboard")}};
-document.getElementById("speakText").onclick=()=>{if(!output.value||!("speechSynthesis"in window)){say("Speech playback is unavailable");return}const u=new SpeechSynthesisUtterance(output.value);u.lang=dst.value; speechSynthesis.speak(u)};
+document.getElementById("speakText").onclick=()=>speakTranslation();
 document.getElementById("downloadText").onclick=()=>{
  const translated=output.value.trim();
  if(!translated){say("Translate some text before downloading.");return;}
