@@ -22,6 +22,15 @@ const ARTICLE_CONFIG = {
     expectedImages: 25,
     expectedBodyImages: 24,
     coverSrc: "https://svs.gsfc.nasa.gov/vis/a030000/a030500/a030569/slide_04-A1_millennium.png"
+  },
+  "exoplanets": {
+    title: "Exoplanets: Worlds Beyond Our Solar System",
+    markdown: "drafts/science-flagship/exoplanets.md",
+    html: "drafts/science-flagship/exoplanets.html",
+    output: "exoplanets-preview",
+    expectedImages: 26,
+    expectedBodyImages: 25,
+    coverSrc: "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/tess/news/2026/all-sky-2025/TESS_both_bin4_planets_3870x1950.png?fit=clip&h=1950&w=2048"
   }
 };
 const config = ARTICLE_CONFIG[ARTICLE_SLUG];
