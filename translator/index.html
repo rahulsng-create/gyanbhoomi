@@ -173,11 +173,16 @@ document.getElementById("offlineBtn").onclick=offlineTranslate;
 function splitTranslationText(value,limit=3200){
  const chunks=[];let remaining=value.trim();
  while(remaining.length>limit){
-  let cut=remaining.lastIndexOf("\\n\\n",limit);
-  if(cut<limit*.45)cut=remaining.lastIndexOf(". ",limit);
+  let cut=remaining.lastIndexOf("\n\n",limit);
+  if(cut<limit*.45){
+   const sentenceEnds=[". ","? ","! ","。","？","！"];
+   let sentenceCut=-1;
+   for(const ending of sentenceEnds)sentenceCut=Math.max(sentenceCut,remaining.lastIndexOf(ending,limit));
+   if(sentenceCut>=limit*.45)cut=sentenceCut+(remaining[sentenceCut]==="。"||remaining[sentenceCut]==="？"||remaining[sentenceCut]==="！"?1:1);
+  }
   if(cut<limit*.45)cut=remaining.lastIndexOf(" ",limit);
   if(cut<1)cut=limit;
-  else if(remaining.slice(cut,cut+2)==="\\n\\n")cut+=2;
+  else if(remaining.slice(cut,cut+2)==="\n\n")cut+=2;
   else if(remaining[cut]===" ")cut+=1;
   chunks.push(remaining.slice(0,cut));remaining=remaining.slice(cut);
  }
