@@ -49,6 +49,7 @@ a{color:inherit;text-decoration:none}.top{max-width:1080px;margin:auto;padding:2
 <style id="gb-translator-history-style">
 .gb-translation-library{margin:18px 0 0;padding:19px 20px;background:#fffefa;border:1px solid #dfe8e1;border-radius:19px;box-shadow:0 8px 22px rgba(16,61,54,.045)}
 .gb-library-head{display:flex;justify-content:space-between;align-items:center;gap:14px}.gb-history-actions{display:flex;gap:8px;flex-wrap:wrap}.gb-library-kicker{font-size:10px;letter-spacing:1.4px;font-weight:850;color:#9a712c}.gb-library-head h2{font:700 22px Georgia,serif;color:#17483c;margin:5px 0}.gb-library-head p,.gb-history-empty{font-size:13px;color:#65756e;margin:0}
+.gb-history-search-label{display:block;margin-top:16px;color:#9a712c;font-size:10px;font-weight:850;letter-spacing:1px}.gb-history-search{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid #dfe8e1;border-radius:11px;background:#f8faf7;color:#263a33;font:14px system-ui;outline:none}.gb-history-search:focus{border-color:#8aa997;box-shadow:0 0 0 3px rgba(49,94,80,.1)}
 .gb-history-list{display:grid;gap:8px;margin-top:14px}.gb-history-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border:1px solid #e2eae3;border-radius:12px;background:#f8faf7}.gb-history-item button{border:0;background:transparent;color:#315e50;text-align:left;cursor:pointer;font:inherit;min-width:0}.gb-history-item strong{display:block;font-size:12px;color:#315e50}.gb-history-item span{display:block;font-size:13px;color:#65756e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gb-history-item .gb-history-remove{font-size:12px;color:#8a5b4f;padding:7px}
 @media(max-width:650px){.gb-translation-library{padding:16px}.gb-library-head{align-items:flex-start;flex-direction:column}.gb-history-actions{width:100%}.gb-history-actions button{flex:1}.gb-history-item{grid-template-columns:minmax(0,1fr) auto}}
 </style>
@@ -77,7 +78,7 @@ a{color:inherit;text-decoration:none}.top{max-width:1080px;margin:auto;padding:2
 </section>
 <section class="gb-translation-library" aria-labelledby="gbTranslationLibraryTitle">
  <div class="gb-library-head"><div><span class="gb-library-kicker">YOUR LANGUAGE WORKSPACE</span><h2 id="gbTranslationLibraryTitle">Recent translations</h2><p>Saved on this device so you can revisit useful translations.</p></div><div class="gb-history-actions"><button class="secondary" id="gbExportTranslationHistory" type="button">Export history .csv</button><button class="secondary" id="gbClearTranslationHistory" type="button">Clear history</button></div></div>
- <div id="gbTranslationHistory" class="gb-history-list" aria-live="polite"><p class="gb-history-empty">Your recent translations will appear here.</p></div>
+ <label class="gb-history-search-label" for="gbTranslationHistorySearch">SEARCH SAVED TRANSLATIONS</label><input id="gbTranslationHistorySearch" class="gb-history-search" type="search" placeholder="Search original text, translation or language…" autocomplete="off"><div id="gbTranslationHistory" class="gb-history-list" aria-live="polite"><p class="gb-history-empty">Your recent translations will appear here.</p></div>
 </section>
 <section class="info">
 <article><b>🌐 Broad language choice</b><p>Choose from a wide list of world languages, including regional languages and major scripts.</p></article>
@@ -286,12 +287,13 @@ function speakTranslation(){
 // Local translation history: stores only text the user translated on this device.
 const historyKey="gb_translator_history_v1";
 const historyHost=document.getElementById("gbTranslationHistory");
+ const historySearch=document.getElementById("gbTranslationHistorySearch");
 function readTranslationHistory(){try{const v=JSON.parse(localStorage.getItem(historyKey)||"[]");return Array.isArray(v)?v.slice(0,20):[]}catch(e){return[]}}
 function saveTranslationHistory(items){try{localStorage.setItem(historyKey,JSON.stringify(items.slice(0,20)))}catch(e){}}
 function renderTranslationHistory(){
  if(!historyHost)return;
- const items=readTranslationHistory();historyHost.replaceChildren();
- if(!items.length){const p=document.createElement("p");p.className="gb-history-empty";p.textContent="Your recent translations will appear here.";historyHost.append(p);return;}
+ const query=(historySearch?.value||"").trim().toLocaleLowerCase();const items=readTranslationHistory().filter(item=>!query||[item.source,item.result,names[item.from]||item.from,names[item.to]||item.to].join(" ").toLocaleLowerCase().includes(query));historyHost.replaceChildren();
+ if(!items.length){const p=document.createElement("p");p.className="gb-history-empty";p.textContent=query?"No saved translations match your search.":"Your recent translations will appear here.";historyHost.append(p);return;}
  items.forEach((item,index)=>{
   const row=document.createElement("div");row.className="gb-history-item";
   const open=document.createElement("button");open.type="button";
@@ -316,7 +318,8 @@ document.getElementById("gbExportTranslationHistory")?.addEventListener("click",
  const link=document.createElement("a");link.href=url;link.download="gyanbhoomi-translation-history.csv";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  say("Translation history exported");
 });
-document.getElementById("gbClearTranslationHistory")?.addEventListener("click",()=>{saveTranslationHistory([]);renderTranslationHistory();say("Translation history cleared");});
+historySearch?.addEventListener("input",renderTranslationHistory);
+ document.getElementById("gbClearTranslationHistory")?.addEventListener("click",()=>{saveTranslationHistory([]);renderTranslationHistory();say("Translation history cleared");});
 renderTranslationHistory();
 
 try{const palette=localStorage.getItem("gb_site_palette");if(palette)document.documentElement.dataset.gbPalette=palette}catch(e){}
