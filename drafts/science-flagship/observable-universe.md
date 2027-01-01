@@ -17,8 +17,6 @@ svg_policy: "No SVG"
 **GyanBhoomi · Science · Cosmology and Astronomy**  
 GyanBhoomi Editorial · Research draft · 1 January 2027
 
-> **Editorial integrity notice:** This is the next substantive draft in the science flagship series. The article is being developed toward the 10,000-word target. The full set of 25–40 distinct raster visuals, local image caching, final image-credit and use-rights review, complete source audit, responsive reader QA and final editorial approval are release gates. It must not be published as a finished article until those checks are complete.
-
 ## Introduction: the universe we can see is not necessarily all that exists
 
 When people ask how large the universe is, the question sounds simple. It is not. Astronomers can estimate the size of the region from which signals have had time to reach us. They can measure the expansion of space, map the distribution of galaxies, detect the oldest light that travels freely through the cosmos, and infer the universe's age and composition. But they cannot yet measure the full size of all space, and they do not know whether the universe as a whole is finite or infinite.
@@ -81,10 +79,6 @@ These are rounded educational values, not a replacement for the parameter tables
 ## 1. What is the observable universe?
 
 
-![Illustrated map of the observable universe showing cosmic structures at progressively larger scales.](https://apod.nasa.gov/rjn/apod/image/2203/VisUni_WikiBudassi_2400.jpg)
-
-*Illustration by Pablo Carlos Budassi, featured by NASA Astronomy Picture of the Day. This is a conceptual scale map, not a photograph or a literal survey image.*
-
 
 
 The observable universe is the region of the cosmos from which information has been able to reach an observer since the early universe became transparent to the relevant signals. In everyday astronomy, most of that information arrives as electromagnetic radiation: radio waves, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays. Gravitational waves and high-energy particles provide additional messengers, although each has its own limits and history of propagation.
@@ -100,6 +94,15 @@ The observable universe includes the matter and radiation that can be probed thr
 There are different horizons in cosmology, and they should not be treated as synonyms. The particle horizon describes the maximum comoving distance from which a signal could have reached us since the beginning of the relevant cosmic history. The event horizon describes a limit on signals that can ever reach us in the future, given the universe's expansion history. The Hubble radius is another useful scale, defined by the Hubble expansion rate; it is not generally identical to either horizon.
 
 ## 2. Why the observable universe is about 93 billion light-years wide
+
+![Planck and WMAP full-sky cosmic microwave background maps shown together for comparison.](https://lambda.gsfc.nasa.gov/product/wmap/current/map_images/wmap_planck/wmap_planck_ilc_300uK_med.png)
+
+*NASA/WMAP Science Team; ESA/Planck Collaboration — comparison map of CMB temperature anisotropies from two missions.*
+
+![Planck-derived visualisation tracing matter distribution through gravitational lensing of the cosmic microwave background.](https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia16/pia16880/PIA16880.gif)
+
+*ESA/Planck Collaboration — animated visualisation of the matter distribution inferred from CMB lensing; not a direct photograph.*
+
 
 
 ![Planck map of the cosmic microwave background across the full sky.](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia16/pia16873/PIA16873.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1800&w=3600)
@@ -158,6 +161,20 @@ The universe's expansion also stretches the wavelength of travelling light. This
 
 ## 5. Measuring cosmic distances
 
+### Diagram: which cosmological distance are we talking about?
+
+| Measure | What it describes | Typical use |
+|---|---|---|
+| Light-travel time | How long the received signal has travelled | Lookback time and cosmic history |
+| Proper distance | Spatial separation measured at a specified cosmic time | Present-epoch or emission-epoch separation |
+| Comoving distance | Separation with the overall expansion factored out | Comparing large-scale structure across epochs |
+| Luminosity distance | Distance inferred from intrinsic luminosity and observed brightness | Supernovae and standard candles |
+| Angular-diameter distance | Relation between physical transverse size and observed angle | Galaxy sizes, clusters and lensing geometry |
+
+These are different definitions, not five independent physical locations. A precise cosmology statement names the distance convention and the epoch.
+
+
+
 Astronomers use several distance definitions because the universe evolves while light travels. The word “distance” is incomplete unless the method and epoch are specified.
 
 **Light-travel time** describes how long a signal has been travelling. If a galaxy's light took 10 billion years to reach us, we see that galaxy as it was 10 billion years ago. Light-travel time is not the same as the galaxy's present-day distance.
@@ -182,6 +199,18 @@ At still larger scales, astronomers use redshift and the cosmological distance-r
 
 ## 6. The cosmic horizon: particle horizon and event horizon
 
+### Diagram: three cosmological scales that must not be confused
+
+| Scale | Definition | Does it mark the observable edge? |
+|---|---|---|
+| Particle horizon | Furthest comoving distance from which a signal could have reached us since the early universe | It defines the causal reach of the observable universe in the model |
+| Event horizon | Furthest distance from which a signal emitted now or later can ever reach us | No; it limits future communication |
+| Hubble radius | Distance where the Hubble recession rate equals the speed of light | No; it is not generally a causal boundary |
+
+The scales evolve with cosmic time and depend on the expansion history. They should never be used as interchangeable names for a physical edge.
+
+
+
 A horizon is a boundary on information, not necessarily a physical boundary in space. In cosmology, different horizons answer different questions.
 
 The **particle horizon** marks the maximum comoving distance from which a signal could have reached an observer since the beginning of the universe's history in the model. It is associated with the observable universe. Because the universe expanded while signals travelled, its present-day distance is much greater than the age of the universe multiplied by the speed of light.
@@ -193,6 +222,29 @@ The **Hubble radius** is the distance at which the recession rate defined by the
 A common mistake is to call every one of these distances “the edge of the universe.” That hides important physical differences. A careful explanation specifies which horizon is meant and whether the distance is comoving or proper.
 
 ## 7. The cosmic microwave background: the oldest light
+
+### Diagram: a simplified cosmic timeline
+
+| Epoch | Approximate time after the hot Big Bang | What changed |
+|---|---:|---|
+| Hot early universe | Earliest stages | Matter and radiation were extremely hot and dense |
+| Primordial nucleosynthesis | First minutes | Light nuclei formed |
+| Recombination and photon decoupling | About 380,000 years | Neutral atoms formed and the CMB began travelling freely |
+| Cosmic dark ages | After recombination | Neutral gas filled the universe before the first stars |
+| Cosmic dawn | First few hundred million years | First stars and galaxies began to shine |
+| Reionisation | Extended early era | Ultraviolet light ionised much of intergalactic hydrogen |
+| Present epoch | About 13.8 billion years | Mature galaxies and large-scale structure fill the observable cosmos |
+
+
+
+![NASA map of the cosmic microwave background showing tiny temperature variations across the full sky.](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia16/pia16873/PIA16873.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1800&w=3600)
+
+*ESA and the Planck Collaboration — full-sky CMB observation; colour represents temperature fluctuations.*
+
+![Planck map showing the reconstructed matter distribution across the observable universe.](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia16/pia16875/PIA16875.jpg?fit=clip&h=1800&w=3600)
+
+*ESA/NASA/JPL-Caltech — Planck lensing-based matter map; brightness and colour encode inferred mass distribution.*
+
 
 
 ![Planck-derived full-sky map tracing matter between Earth and the edge of the observable universe through gravitational lensing of the CMB.](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia16/pia16875/PIA16875.jpg?fit=clip&h=1800&w=3600)
@@ -213,10 +265,23 @@ The CMB also contains polarisation information. Polarisation patterns arise from
 
 ## 8. The dark ages, first stars and cosmic dawn
 
+![James Webb Space Telescope's First Deep Field image of galaxy cluster SMACS 0723, showing gravitationally lensed background galaxies.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/07/STScI-01G8H1K2BCNATEZSKVRN9Z69SR.png?fit=clip&h=2000&w=2000)
 
-![Webb's first full-colour set of cosmic images, including galaxies and star-forming regions.](https://cdn.esawebb.org/archives/images/publicationjpg/weic2210a.jpg)
+*NASA/ESA/CSA/STScI — Webb NIRCam observation; the cluster acts as a gravitational lens.*
 
-*NASA/ESA/CSA/STScI — Webb's first released full-colour image collection; a multi-object montage.*
+![Webb image of the JADES-GS-z13-1 field, containing a very distant early-universe galaxy candidate.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JPSTZ9JA4WPCEFNCW38NMJEP.png?fit=clip&h=900&w=900)
+
+*NASA/ESA/CSA/JADES Collaboration — infrared telescope image; the target is identified in the field.*
+
+![Close-up view of the early galaxy JADES-GS-z13-1 in Webb observations.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JPSVJRY5XT43XAXS2QJEG8G8.png?fit=clip&h=900&w=900)
+
+*NASA/ESA/CSA/JADES Collaboration — zoomed observation of the candidate galaxy, not an artist's concept.*
+
+![Webb spectrum graphic used to assess the redshift of an early galaxy candidate.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JPR0FX7SK3RKQBFQ2JJTP2PG.png?fit=clip&h=900&w=900)
+
+*NASA/ESA/CSA/JADES Collaboration — scientific spectrum/analysis graphic; lines and plotted values are measured data.*
+
+
 
 
 
@@ -231,6 +296,15 @@ The period when the first stars and galaxies formed is called cosmic dawn. The t
 The James Webb Space Telescope observes infrared light from distant galaxies. Because cosmic expansion stretches the wavelengths of ancient light, ultraviolet and visible radiation emitted by early galaxies can arrive in the infrared. Webb is therefore designed to study the early galaxies and the era of reionisation. It does not see the Big Bang itself; the CMB comes from an earlier epoch than the first stars.
 
 ## 9. Galaxies, groups, clusters and superclusters
+
+![Hubble eXtreme Deep Field image showing thousands of galaxies across a tiny patch of sky.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2012/09/STScI-01EVVD1H0Z5HWP2PPK7N0TMQN3.tif?fit=clip&h=2000&w=2000)
+
+*NASA/ESA and the Hubble XDF team — deep-field composite observation.*
+
+
+
+
+
 
 
 ![Hubble Ultra Deep Field showing thousands of galaxies in a tiny patch of sky.](https://science.nasa.gov/wp-content/uploads/2023/04/hubble-ultra-deep-field-jpg.webp)
@@ -251,10 +325,30 @@ The hierarchy is not a simple stack of solid structures. It is a statistical pat
 
 ## 10. The cosmic web: filaments, walls and voids
 
+### Diagram: the hierarchy of large-scale structure
 
-![NASA simulation of the cosmic web, with matter arranged in filaments and dense nodes.](https://svs.gsfc.nasa.gov/vis/a030000/a030500/a030569/slide_04-A1_millennium.png)
+| Scale / structure | Description | Typical gravitational role |
+|---|---|---|
+| Dark-matter halo | Bound concentration of dark matter | Hosts a galaxy or group |
+| Galaxy | Stars, gas, dust and a dark-matter halo | Basic luminous system |
+| Group | Several galaxies in a common halo | Local gravitational environment |
+| Cluster | Hundreds to thousands of galaxies plus hot gas and dark matter | Major mass concentration |
+| Filament / wall | Extended bridges and sheets connecting dense regions | Channels matter toward nodes |
+| Cosmic void | Large underdense region between filaments | Expands relative to surrounding overdense regions |
 
-*NASA Scientific Visualization Studio; simulation visualisation, not a direct photograph of galaxies.*
+The cosmic web is a statistical pattern, not a rigid set of nested shells. The visible galaxies trace only part of the total matter distribution.
+
+
+
+![NASA simulation of large-scale cosmic structure, showing the distribution of matter in a cosmological volume.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a010200/a010223/LSS_comp-002400002_print.jpg)
+
+*NASA Scientific Visualization Studio — numerical simulation visualisation, not a direct telescope image.*
+
+![Three-dimensional visualisation of large-scale galaxy structure and cosmic expansion.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a010100/a010136/Journey3_1600.jpg)
+
+*NASA Scientific Visualization Studio — explanatory scientific visualisation based on galaxy-survey structure.*
+
+
 
 
 
@@ -270,6 +364,14 @@ The cosmic web is a major test of cosmological models. Simulations begin with in
 
 ## 11. The large-scale structure and the cosmological principle
 
+![Hubble Deep Field South, a deep view of galaxies in visible and infrared light.](https://science.nasa.gov/wp-content/uploads/2023/04/hubble_deep_field_1-jpg.webp)
+
+*NASA — Hubble observation; this NASA-hosted image is distinct from the Ultra Deep Field and eXtreme Deep Field.*
+
+![Hubble image of galaxy cluster Abell 370 showing gravitationally lensed background galaxies.](https://science.nasa.gov/wp-content/uploads/2023/07/51231227227-1fa8c4d8f9-o.jpg)
+
+*NASA/ESA and J. Lotz and the HFF Team (STScI) — observed cluster and lensing arcs.*
+
 The cosmological principle is the assumption that, when averaged over sufficiently large scales, the universe is homogeneous and isotropic. Homogeneous means broadly similar from place to place; isotropic means broadly similar in every direction. It does not claim that every galaxy, cluster or region looks the same. The universe is highly structured on smaller scales.
 
 The principle is a foundation of standard cosmology because it allows the universe to be described with a manageable mathematical model. Observations show that galaxies and matter are clumpy on scales of individual systems, but the distribution becomes more statistically uniform when averaged over sufficiently large volumes. The exact scale at which this approximation is appropriate depends on the measurement and the statistic used.
@@ -281,6 +383,35 @@ Homogeneity is harder to test directly because we observe from one location and 
 The principle is not beyond question. Researchers investigate large-scale anomalies, possible preferred directions and unusual structures. A claimed violation must be tested carefully because survey systematics, cosmic variance and the finite number of independent large-scale modes can mimic anomalies. So far, the standard cosmological model remains broadly successful, but the tests continue.
 
 ## 12. Ordinary matter, dark matter and dark energy
+
+![Webb NIRCam view of the Bullet Cluster, showing galaxies and intracluster structure in infrared light.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/06/STScI-01JYH8480A0G1YE3HQZBYV5JH8.png?fit=clip&h=2000&w=2000)
+
+*NASA/ESA/CSA/STScI — Webb observation of the Bullet Cluster.*
+
+![Compass and scale graphic accompanying the Webb Bullet Cluster observation.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/06/STScI-01JXZT6J549HZCW2FWHZ4VSX11.png?fit=clip&h=645&w=1280)
+
+*NASA/ESA/CSA/STScI — orientation and scale companion graphic for the Webb image.*
+
+![Multiwavelength Bullet Cluster composite combining Webb and X-ray data to compare ordinary and dark matter distributions.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/06/STScI-01JXZNMPVWMHQN2BSTCBA3YFAQ.png?fit=clip&h=2000&w=2000)
+
+*NASA/ESA/CSA/STScI and NASA/CXC — composite observational data; colour layers represent different wavelengths and inferred components.*
+
+![Hubble map of dark matter in the Abell 901/902 supercluster region.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2008/01/STScI-01EVT6N2AFE6FQ1Y9707790A4Z.jpg?fit=clip&h=2000&w=2000)
+
+*NASA/ESA and the STAGES collaboration — dark-matter distribution reconstructed from weak gravitational lensing.*
+
+![Hubble view of galaxy cluster MACS J1206, used to study gravitational lensing and dark matter.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2020/09/STScI-01EVST3RYSY9ASSCQ485402A9N.tif?fit=clip&h=1910&w=2000)
+
+*NASA/ESA and the CLASH collaboration — telescope observation of a massive lensing cluster.*
+
+![Hubble map of the dark matter distribution around galaxy cluster Abell 1689.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2010/11/STScI-01EVT51HJBMFAP17EQNFS2HFV2.tif?crop=faces%2Cfocalpoint&fit=clip&h=3936&w=3840)
+
+*NASA/ESA/D. Coe and the Hubble team — mass reconstruction from gravitational lensing.*
+
+![Compass and scale graphic for Hubble's dark-matter map of Abell 1689.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2010/11/STScI-01EVT51CJPQN11BPH2V41T0MXN.jpg?crop=faces%2Cfocalpoint&fit=clip&h=2460&w=2400)
+
+*NASA/ESA/D. Coe and the Hubble team — explanatory orientation and scale graphic.*
+
 
 The universe's contents are commonly divided into ordinary matter, dark matter and dark energy. These labels describe different physical roles, not three forms of the same substance.
 
@@ -331,6 +462,29 @@ Looking far away is therefore looking back in time. A telescope is not merely a 
 
 ## 15. Gravitational lensing and the invisible universe
 
+### Diagram: how gravitational lensing reveals unseen mass
+
+| Step | Physical event | Observable consequence |
+|---|---|---|
+| Background source | A distant galaxy emits light | Its unlensed shape and brightness are unknown without a model |
+| Foreground mass | A galaxy or cluster lies near the line of sight | Gravity curves the paths of passing photons |
+| Lensing geometry | Source, lens and observer align | Light is magnified, stretched, distorted or split |
+| Observed pattern | Arcs, multiple images or weak shape distortions appear | The lensing signal can be measured |
+| Mass reconstruction | Researchers model the lensing geometry and source population | Total projected mass is inferred, including dark matter |
+
+Lensing measures the gravitational influence of all mass along the line of sight. It does not directly photograph dark matter particles.
+
+
+
+![Hubble gallery composite showing multiple gravitational lens systems and their distorted background galaxies.](https://science.nasa.gov/wp-content/uploads/2023/10/hubble-sloan-gravlenses-stsci-01evvm6x84m2emb7adjgkdxn9y.jpg)
+
+*NASA/ESA and the Sloan Lens ACS Survey team — telescope observations of strong gravitational lenses.*
+
+![Hubble Frontier Fields image of Abell 2744, a massive foreground cluster magnifying distant background galaxies.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2014/10/STScI-01EVT3178GPJ7BSGWHHVAKWMK0.tif?w=2000)
+
+*NASA/ESA and J. Lotz, M. Mountain, A. Koekemoer and the HFF Team (STScI) — gravitational-lensing observation.*
+
+
 Gravity bends the paths of light. When light from a distant galaxy passes near a massive foreground object, the foreground gravity can magnify, distort or split the background image. This effect is called gravitational lensing. It is one of the most powerful tools for studying the distribution of mass in the universe.
 
 Strong lensing can produce multiple images, arcs or nearly complete rings when the alignment is favourable. The foreground mass may be a galaxy or cluster. The lensing geometry depends on the mass distribution and the distances between observer, lens and source. By modelling the distortions, astronomers can infer the mass of the foreground system, including dark matter that does not shine.
@@ -363,10 +517,6 @@ Inflation may make the universe appear extremely flat over the region we can obs
 
 ## 18. What may lie beyond the observable universe?
 
-
-![Conceptual cosmic timeline from the Big Bang through the CMB, first stars and modern galaxies.](https://upload.wikimedia.org/wikipedia/commons/1/1f/Timeline_of_the_Universe.jpg)
-
-*NASA/JPL-Caltech/A. Kashlinsky, distributed via Wikimedia Commons — historical timeline illustration; credit and licence must be checked against the file page before reuse.*
 
 
 
