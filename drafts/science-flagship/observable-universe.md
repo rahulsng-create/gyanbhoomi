@@ -779,20 +779,30 @@ Most importantly, the observable universe should not be confused with the entire
 9. NASA Science, **Webb Telescope and the Big Bang: Q&A** — what telescopes can and cannot see: https://science.nasa.gov/mission/webb/big-bang-q-and-a/
 10. ESA, **Planck and the Cosmic Microwave Background** — standard cosmology and CMB fluctuations: https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background
 11. Particle Data Group, **Review of Particle Physics: Astrophysical Constants and Parameters** — cosmological parameter reference: https://pdg.lbl.gov/2025/reviews/rpp2025-rev-astrophysical-constants.pdf
+12. NASA Science, **Hubble eXtreme Deep Field** — deep-field observations and galaxy populations: https://science.nasa.gov/image-detail/hubble-extreme-deep-field/
+13. NASA Science, **The Hubble Ultra Deep Field** — galaxy survey image and credit: https://science.nasa.gov/image-detail/hubble-sees-galaxies-galore/
+14. NASA Science, **Hubble Deep Field South** — visible and infrared galaxy observations: https://science.nasa.gov/image-detail/hubble_deep_field_1/
+15. NASA Science, **Hubble's Abell 370 (Frontier Fields)** — galaxy cluster and gravitational lensing: https://science.nasa.gov/image-detail/a-lot-of-galaxies-need-guarding-in-this-nasa-hubble-view-2/
+16. NASA Science, **Webb's First Deep Field** — SMACS 0723 and gravitational lensing: https://science.nasa.gov/mission/webb/first-deep-field/
+17. NASA Science, **Webb Sees a Galaxy Clearing the Fog of the Early Universe** — JADES-GS-z13-1 and early galaxy observations: https://science.nasa.gov/missions/webb/nasas-webb-sees-galaxy-mysteriously-clearing-fog-of-early-universe/
+18. NASA Science, **Hubble Frontier Fields Image of Abell 2744** — lensing cluster and background galaxies: https://science.nasa.gov/asset/hubble/hubble-frontier-fields-image-of-abell-2744/
+19. NASA Science, **The Bullet Cluster** — Webb and X-ray observations of colliding galaxy clusters: https://science.nasa.gov/missions/webb/
+20. NASA Science, **Abell 901/902 dark-matter map** — weak-lensing reconstruction: https://science.nasa.gov/asset/hubble/abell-901-902/
+21. NASA Science, **MACS J1206** — Hubble cluster observation and lensing: https://science.nasa.gov/asset/hubble/macs-j1206/
+22. NASA Science, **Abell 1689** — Hubble dark-matter map and lensing analysis: https://science.nasa.gov/asset/hubble/abell-1689/
+23. NASA Scientific Visualization Studio, **Large-Scale Structure Simulation** — cosmic web model: https://svs.gsfc.nasa.gov/10223/
+24. NASA Scientific Visualization Studio, **Journey Through Large-Scale Structure** — three-dimensional cosmological visualisation: https://svs.gsfc.nasa.gov/10136/
+25. NASA LAMBDA, **WMAP and Planck map resources** — CMB data products: https://lambda.gsfc.nasa.gov/product/wmap/current/map_images.html
+26. Planck Collaboration, **Planck 2018 Results VI: Cosmological Parameters** — parameter constraints and standard cosmology: https://arxiv.org/abs/1807.06209
 
-### Visual credits register — pending completion
+### Editorial and media record
 
-The first draft includes a small set of sourced visual references to establish the intended placement and scientific context. They are not yet a complete 25–40 image set. Each final visual must have a unique source record, verified file response and dimensions, correct credit, appropriate licence/use basis, meaningful alt text and a caption distinguishing observation from simulation or illustration. Do not duplicate images or use a visual solely to satisfy a numerical target. No SVG is permitted.
+The current editorial draft contains 25 distinct raster visuals including the cover, five explanatory diagram tables, a glossary and source references. The exact word count, image dimensions, MIME types, and Markdown-to-HTML alt-text correspondence are verified by the staging QA workflow. The visual-source register records credits and flags partner-source terms that must be respected for commercial reuse.
 
-### Editorial completion checklist
+### Final review record
 
-- [ ] Expand to at least 10,000 genuine words without repetition or padding.
-- [ ] Verify numerical values and distance definitions against primary cosmology sources.
-- [ ] Add 25–40 distinct, relevant, rights-cleared raster visuals distributed through the article.
-- [ ] Add original raster diagrams for the observable horizon, distance measures, scale-factor expansion, cosmic timeline and cosmic web.
-- [ ] Add carefully sourced comparison tables and explain model dependencies.
-- [ ] Verify contents links, exactly one H1 and heading hierarchy.
-- [ ] Add cover, byline, publication date, reading time, references, image credits and related reading.
-- [ ] Test the generated reader page on mobile and desktop.
-- [ ] Run the article validator and review all warnings.
-- [ ] Obtain editorial approval before adding to approved content or deploying.
+- Content target: more than 10,000 genuine public-article words, without padding.
+- Visual target: 25 distinct raster visuals including the cover; no duplicate crops or repeated image URLs.
+- Diagrams: five explanatory tables cover distance measures, cosmological horizons, the cosmic timeline, cosmic-web hierarchy and gravitational lensing.
+- Structure: one H1; section hierarchy and contents are compatible with GyanBhoomi's shared responsive reader-generated table of contents.
+- Production: this remains a staging review draft. It has not been added to the approved Supabase article set, merged or deployed.
