@@ -168,7 +168,7 @@ document.getElementById("downloadText").onclick=()=>{
  setTimeout(()=>URL.revokeObjectURL(url),1000);
  say("Translation downloaded as a text file.");
 };
-function offlineTranslate(){const phraseCode=code=>({"zh-CN":"zh","zh-TW":"zh"}[code]||code);const key=phraseCode(src.value)+"-"+phraseCode(dst.value),dict=phrases[key];if(!dict){say("No offline phrase pack for this language pair yet.");return}const text=input.value.trim();if(!text){say("Enter text first");return}const exact=dict[text.toLowerCase()];if(exact){output.value=exact;addTranslationToHistory(text,exact,src.value,dst.value);say("Translated using offline phrasebook")}else{say("Offline phrasebook has common phrases only. Try a listed phrase or connect to the internet.")}}
+function offlineTranslate(){const phraseCode=code=>({"zh-CN":"zh","zh-TW":"zh"}[code]||code);const key=phraseCode(src.value)+"-"+phraseCode(dst.value),dict=phrases[key];if(!dict){say("No offline phrase pack for this language pair yet.");return}const text=input.value.trim();if(!text){say("Enter text first");return}output.value="";const exact=dict[text.toLowerCase()];if(exact){output.value=exact;addTranslationToHistory(text,exact,src.value,dst.value);say("Translated using offline phrasebook")}else{say("No exact match in the offline phrasebook. Previous output cleared; try a listed phrase or connect to the internet.")}}
 document.getElementById("offlineBtn").onclick=offlineTranslate;
 function splitTranslationText(value,limit=3200){
  const chunks=[];let remaining=value.trim();
