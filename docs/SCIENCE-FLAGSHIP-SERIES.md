@@ -12,6 +12,12 @@ Progress as of 1 January 2027:
 - The draft contains 25 unique inline NASA raster-image references with alt text and captions. Local asset caching, file-integrity checks, complete credit/licensing review and final reader QA remain outstanding.
 - Articles 2–19 have not yet been drafted. No article has been moved into the approved content set.
 
+
+Progress update — 1 January 2027:
+- **Article 1 — Black Holes:** substantive draft and reader-ready `GBHTML1:` file are staged. It is approximately 11,000 words with 25 unique inline raster image URLs and a cover. Remote asset caching, per-file verification, full image-credit/use-rights review, reader QA and final editorial sign-off remain pending.
+- **Article 2 — The Observable Universe:** substantive draft and reader-ready `GBHTML1:` file are staged. It is approximately 11,544 words with 8 distinct inline raster image sources plus a cover that reuses one of those sources. The target of 25–40 distinct visuals is not yet met; additional verified visuals and the same asset/QA checks remain pending.
+- Neither article has been inserted into the approved Supabase content set. No live deployment has been made.
+
 ## Editorial source of truth
 
 Follow `docs/GYANBHOOMI-ARTICLE-STANDARD.md` and the existing Venus article's visual hierarchy as the reference for the shared reader. Preserve the existing GyanBhoomi dark-teal, gold and warm-neutral identity, reader navigation, responsive behaviour, canonical URL system and all unrelated site features.
