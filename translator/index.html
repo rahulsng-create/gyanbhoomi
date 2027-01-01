@@ -337,7 +337,7 @@ function renderTranslationHistory(){
   const open=document.createElement("button");open.type="button";
   const title=document.createElement("strong");title.textContent=(names[item.from]||item.from)+" → "+(names[item.to]||item.to);
   const sample=document.createElement("span");sample.textContent=item.source+"  →  "+item.result;
-  open.append(title,sample);open.addEventListener("click",()=>{src.value=item.from;dst.value=item.to;input.value=item.source;input.dispatchEvent(new Event("input"));output.value=item.result;say("Translation restored from history");});
+  open.append(title,sample);open.addEventListener("click",()=>{sourceSearch.value="";targetSearch.value="";fill(src,item.from);fill(dst,item.to);src.value=item.from;dst.value=item.to;input.value=item.source;input.dispatchEvent(new Event("input"));output.value=item.result;say("Translation restored from history");});
   const remove=document.createElement("button");remove.type="button";remove.className="gb-history-remove";remove.textContent="Remove";remove.setAttribute("aria-label","Remove translation from history");remove.addEventListener("click",()=>{const next=readTranslationHistory();const index=next.findIndex(saved=>saved.at===item.at&&saved.source===item.source&&saved.result===item.result&&saved.from===item.from&&saved.to===item.to);if(index>=0)next.splice(index,1);saveTranslationHistory(next);renderTranslationHistory();});
   row.append(open,remove);historyHost.append(row);
  });
