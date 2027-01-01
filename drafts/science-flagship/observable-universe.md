@@ -195,9 +195,9 @@ A common mistake is to call every one of these distances “the edge of the univ
 ## 7. The cosmic microwave background: the oldest light
 
 
-![The cosmic microwave background measured by Planck, showing tiny early-universe temperature variations.](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia16/pia16873/PIA16873.jpg?fit=clip&w=3000&h=1500)
+![Planck-derived full-sky map tracing matter between Earth and the edge of the observable universe through gravitational lensing of the CMB.](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia16/pia16875/PIA16875.jpg?fit=clip&h=1800&w=3600)
 
-*ESA and the Planck Collaboration — same underlying Planck map presented in a different crop; this is not counted as a separate visual asset.*
+*ESA/NASA/JPL-Caltech — Planck lensing-based matter map; colour and brightness encode reconstructed mass distribution, not visible-light emission.*
 
 
 
