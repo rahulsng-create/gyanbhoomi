@@ -17,7 +17,7 @@ Policy: no SVG artwork. Do not count alternate crops, resolutions or file format
 | 7 | Accretion | Orbiting view of the disk and lensed background | Same as #5 | NASA Goddard Space Flight Center — scientific visualisation |
 | 8 | Accretion | Close-up of the inner disk | Same as #5 | NASA Goddard Space Flight Center — scientific visualisation |
 | 9 | Stellar-mass systems | White dwarf orbiting within the inner disk of 1ES 1927+654 | https://science.nasa.gov/svs/astronomers-track-jet-launch-fluctuating-x-rays-from-brink-of-active-black-hole/ | NASA/Aurore Simonnet, Sonoma State University — artist's concept |
-| 10 | Binary systems | Binary black holes in a gas-rich environment, side/top simulation | https://science.nasa.gov/svs/swift-studies-gas-churning-monster-black-holes/ | F. Goicovic et al. 2016 — numerical simulation frame |
+| 10 | Binary systems and mergers | Black holes spiralling together and emitting gravitational waves | https://science.nasa.gov/svs/gravitational-wave-simulations-of-merging-black-holes-1080-and-8k-resolutions/ | NASA/Bernard J. Kelly, Chris Henze and Tim Sandstrom — NASA Ames/Goddard numerical simulation |
 | 11 | Binary systems | Two supermassive black holes in a gas cloud | Same as #10 | NASA/Aurore Simonnet, Sonoma State University — artist's concept |
 | 12 | Mass populations | Relative sizes of supermassive black-hole shadows | https://science.nasa.gov/svs/nasa-animation-sizes-up-the-universes-biggest-black-holes/ | NASA Goddard Space Flight Center Conceptual Image Lab — comparison visualisation |
 | 13 | Detection | NICER instrument installed on the International Space Station | https://science.nasa.gov/svs/nicer-charts-the-area-around-a-new-black-hole/ | NASA — instrument photograph |
