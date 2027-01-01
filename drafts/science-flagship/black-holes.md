@@ -584,9 +584,9 @@ Gravitational-wave catalogues also have selection effects. A detector is more li
 
 *NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulated view near the event horizon; not an observed photograph.*
 
-![Pan-STARRS wide-field image identifying the active galaxy 1ES 1927+654, whose central black hole has shown unusual X-ray variability and jet activity.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014576/14576_BHPlunge_Explain_Still.jpg)
+![NASA explanatory still showing a simulated camera crossing the event horizon of a supermassive black hole.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014576/14576_BHPlunge_Explain_Still.jpg)
 
-*Pan-STARRS — survey image; the marked galaxy is the host system, not a resolved image of the black hole.*
+*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — explanatory simulation still; it is not a telescope photograph.*
 
 ![NASA artist's concept showing a possible oscillation of the corona and jet base above a supermassive black hole's accretion disk.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014700/a014753/aurore_BH_Dwarf_corona_oscillation_ac.gif)
 
