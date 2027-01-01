@@ -1,6 +1,6 @@
 # Black Holes — visual asset sourcing register
 
-Status: candidate sources identified; not yet downloaded, compressed, placed in article, or rights-cleared for the final deployment.
+Status: 25 distinct NASA raster-image URLs are now placed inline in the HTML and Markdown staging drafts. Local caching, HTTP/file-integrity checks, final source-credit confirmation and licensing review remain pending before publication.
 Policy: raster only (JPG/PNG/GIF/WebP). Do not use SVG. Use original-resolution source files where practical, then create optimised WebP derivatives. Do not count alternate file formats or thumbnails of the same frame as separate visuals.
 
 NASA source collections:
@@ -14,7 +14,11 @@ NASA source collections:
 - https://science.nasa.gov/svs/milky-way-center-in-multiple-wavelengths/
 - https://science.nasa.gov/svs/radio-telescopes-capture-best-ever-snapshot-of-a-black-holes-jets/
 
-## 25 distinct raster visual candidates
+## Embedded raster visuals in the current draft (25 unique URLs)
+
+The current article contains 25 unique external image URLs. The table below records the intended placements and credits. These are not yet locally cached in the repository. The final build should download and optimise them into local WebP/JPEG/PNG assets only after checking source response, dimensions, provenance and use terms.
+
+## Candidate register
 
 | # | Planned placement / purpose | Candidate file | Source page / attribution |
 |---:|---|---|---|
