@@ -118,7 +118,7 @@ const languages=[
 ];
 const src=document.getElementById("sourceLang"),dst=document.getElementById("targetLang"),input=document.getElementById("sourceText"),output=document.getElementById("translatedText"),status=document.getElementById("status");
 const names=Object.fromEntries(languages);
-function fill(select,selected,query=""){const q=query.trim().toLocaleLowerCase();const current=selected||select.value;select.replaceChildren();languages.forEach(([code,name])=>{if(code==="auto"&&select===dst)return;if(q&&!name.toLocaleLowerCase().includes(q)&&!code.toLocaleLowerCase().includes(q))return;const o=document.createElement("option");o.value=code;o.textContent=name;select.append(o)});if([...select.options].some(o=>o.value===current))select.value=current;else if(select.options.length)select.selectedIndex=0;}
+function fill(select,selected,query=""){const q=query.trim().toLocaleLowerCase();const current=selected||select.value;select.replaceChildren();const matches=languages.filter(([code,name])=>!(code==="auto"&&select===dst)&&(!q||name.toLocaleLowerCase().includes(q)||code.toLocaleLowerCase().includes(q)));if(current&&!matches.some(([code])=>code===current)){const keep=languages.find(([code])=>code===current);if(keep)matches.unshift(keep)}matches.forEach(([code,name])=>{const o=document.createElement("option");o.value=code;o.textContent=name;select.append(o)});if([...select.options].some(o=>o.value===current))select.value=current;else if(select.options.length)select.selectedIndex=0;}
 fill(src,"auto");fill(dst,"hi");
 const sourceSearch=document.getElementById("sourceSearch"),targetSearch=document.getElementById("targetSearch");
 sourceSearch.addEventListener("input",()=>fill(src,src.value,sourceSearch.value));
