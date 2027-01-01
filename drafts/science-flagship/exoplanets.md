@@ -212,7 +212,7 @@ A transit is also a natural experiment in atmospheric spectroscopy. During a tra
 
 The method has important limitations. A planet that does not transit may still be present. A binary star can create an eclipse that resembles a planetary transit. A background eclipsing binary blended with the target star can produce a shallow dip. Star spots and flares can distort the light curve. Astronomers therefore use repeated observations, high-resolution imaging, spectroscopy and statistical validation before accepting a candidate.
 
-![NASA visualisation of the Kepler and TESS missions observing stars for transiting exoplanets.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a010700/a010765/TESS-Kepler_0718_GIF_PNGSeq00013_print.jpg)
+![NASA visualisation of the Kepler and TESS missions observing stars for transiting exoplanets.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a020000/a020200/a020284/TESS-Kepler_0718_GIF_PNGSeq00013_print.jpg)
 
 *NASA Scientific Visualization Studio — mission visualisation illustrating the space-based transit-survey approach; not a measured light curve.*
 
