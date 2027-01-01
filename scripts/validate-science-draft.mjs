@@ -6,7 +6,7 @@ const ROOT = process.cwd();
 const ARTICLE_SLUG = process.env.ARTICLE_SLUG || "black-holes";
 const ARTICLE_CONFIG = {
   "black-holes": {
-    title: config.title,
+    title: "Black Holes: The Most Mysterious Objects in the Universe",
     markdown: "drafts/science-flagship/black-holes.md",
     html: "drafts/science-flagship/black-holes.html",
     output: "science-draft-preview",
@@ -144,8 +144,8 @@ for (const item of images) {
 const preview = [
   "<!doctype html>",
   '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
-  "<title>${config.title} | GyanBhoomi Review Preview</title>",
-  '<meta name="description" content="GyanBhoomi flagship science article review preview: Black Holes.">',
+  "<title>" + config.title + " | GyanBhoomi Review Preview</title>",
+  '<meta name="description" content="GyanBhoomi flagship science article review preview.">',
   "<style>",
   ":root{color-scheme:dark;--bg:#071b18;--panel:#102c27;--gold:#e4c47c;--ink:#f5f0e4;--muted:#c3cec7;--line:#38534a}",
   "*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#173d33 0,#071b18 48rem);color:var(--ink);font:17px/1.75 system-ui,-apple-system,Segoe UI,sans-serif}",
@@ -162,7 +162,7 @@ const preview = [
 
 await fs.writeFile(path.join(OUT, "index.html"), preview, "utf8");
 await fs.writeFile(path.join(OUT, "asset-report.json"), JSON.stringify({
-  title: "Black Holes: The Most Mysterious Objects in the Universe",
+  title: config.title,
   wordCount,
   imageCount: report.length,
   uniqueImageUrls: uniqueUrls.size,
