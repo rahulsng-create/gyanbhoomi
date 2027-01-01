@@ -8,15 +8,12 @@ Exclusion: **The Human Brain** article is not part of this series.
 
 
 Progress as of 1 January 2027:
-- Article 1, **Black Holes**, has a substantive draft of approximately 11,000 words and a reader-ready `GBHTML1:` HTML draft in `drafts/science-flagship/`.
-- The draft contains 25 unique inline NASA raster-image references with alt text and captions. Local asset caching, file-integrity checks, complete credit/licensing review and final reader QA remain outstanding.
-- Articles 2–19 have not yet been drafted. No article has been moved into the approved content set.
 
-
-Progress update — 1 January 2027:
-- **Article 1 — Black Holes:** substantive draft and reader-ready `GBHTML1:` file are staged. It is approximately 11,000 words with 25 unique inline raster image URLs and a cover. Remote asset caching, per-file verification, full image-credit/use-rights review, reader QA and final editorial sign-off remain pending.
-- **Article 2 — The Observable Universe:** substantive draft and reader-ready `GBHTML1:` file are staged. It is approximately 11,544 words with 8 distinct inline raster image sources plus a cover that reuses one of those sources. The target of 25–40 distinct visuals is not yet met; additional verified visuals and the same asset/QA checks remain pending.
-- Neither article has been inserted into the approved Supabase content set. No live deployment has been made.
+- **Article 1 — Black Holes:** editorial content is complete as a review-ready draft (approximately 11,900 words), with 25 distinct raster visuals including the cover, five explanatory diagram tables, 33 H2 sections, a glossary, references, a reader-ready `GBHTML1:` file and an itemised visual-credit register.
+- A title-scoped build gate now requires all 25 images to be fetched, decoded, cached locally and alt-text checked; it fails rather than publishing if an image is missing or an SVG is present.
+- A staging-only GitHub Actions workflow is currently validating the 25 source files and assembling a standalone review-preview artifact. Its result is the remaining technical completion gate; this workflow does not deploy the website.
+- **Article 2 — The Observable Universe:** an existing working draft is retained, but it is incomplete and paused. No further work on it will begin until Article 1 passes its checks and is reviewed.
+- Articles 3–19 have not been started. No article has been inserted into the approved Supabase content set, and no live deployment has been made.
 
 ## Editorial source of truth
 
