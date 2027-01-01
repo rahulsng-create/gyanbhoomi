@@ -3,7 +3,7 @@ title: "The Observable Universe: Structure, Size and Mysteries"
 category: "Science"
 subcategory: "Cosmology and Astronomy"
 content_type: "Flagship article"
-status: "editorial-draft"
+status: "review-ready-draft"
 canonical_pattern: "/reader/articles/<article-name-id>/"
 word_target: 10000
 visual_target: "25–40 distinct, relevant, rights-cleared raster visuals"
@@ -800,12 +800,22 @@ Most importantly, the observable universe should not be confused with the entire
 
 ### Editorial and media record
 
-The current editorial draft contains 25 distinct raster visuals including the cover, five explanatory diagram tables, a glossary and source references. The exact word count, image dimensions, MIME types, and Markdown-to-HTML alt-text correspondence are verified by the staging QA workflow. The visual-source register records credits and flags partner-source terms that must be respected for commercial reuse.
+This article is complete as a review-ready staging draft. It contains 25 distinct raster visuals including the cover, five explanatory diagram tables, a glossary and source references. Partner credits and source-specific usage terms are recorded in the companion asset register; those terms must be respected before commercial publication.
+
+### Staging QA run — passed
+
+The staging-only GitHub Actions review build completed successfully on 1 January 2027 (run ID `53171234924`, commit `7859988829a7f4e253b839b688b36caa29d5eba9`). It fetched and decoded all 25 distinct source images, verified MIME types and dimensions, generated 24 optimised WebP files and retained the one animated GIF. The preview bundle contains the public HTML page, asset report and all 25 locally cached images. Internal editorial notes are excluded from the public HTML.
+
+Automated results: **12,300 public-article words · 25 unique images · 1 H1 · 37 H2 · 0 SVG · all image alt text present · Markdown/HTML image mapping passed · no editorial notes leaked.** The compressed review bundle is approximately 4.3 MB. This workflow creates a review artifact only; it does not publish or deploy the website.
+
+Review run: https://github.com/rahulsng-create/gyanbhoomi/actions/runs/53171234924
+Preview artifact: https://github.com/rahulsng-create/gyanbhoomi/actions/runs/53171234924/artifacts/18414277103
 
 ### Final review record
 
-- Content target: more than 10,000 genuine public-article words, without padding.
-- Visual target: 25 distinct raster visuals including the cover; no duplicate crops or repeated image URLs.
+- Content target: passed at 12,300 genuine public-article words, without padding.
+- Visual target: passed at 25 distinct raster visuals including the cover; all 25 source files fetched, decoded and dimension-checked.
 - Diagrams: five explanatory tables cover distance measures, cosmological horizons, the cosmic timeline, cosmic-web hierarchy and gravitational lensing.
-- Structure: one H1; section hierarchy and contents are compatible with GyanBhoomi's shared responsive reader-generated table of contents.
+- Structure: one H1; 37 H2 sections; the article uses GyanBhoomi's GBHTML1 reader format and shared responsive-reader conventions.
+- Rights: credits are recorded; partner-specific commercial-use terms must be honoured before publication.
 - Production: this remains a staging review draft. It has not been added to the approved Supabase article set, merged or deployed.
