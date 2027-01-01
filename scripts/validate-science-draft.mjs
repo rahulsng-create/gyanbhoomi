@@ -3,11 +3,34 @@ import path from "node:path";
 import sharp from "sharp";
 
 const ROOT = process.cwd();
-const DRAFT = path.join(ROOT, "drafts/science-flagship/black-holes.md");
-const HTML_FILE = path.join(ROOT, "drafts/science-flagship/black-holes.html");
-const OUT = path.join(ROOT, "science-draft-preview");
+const ARTICLE_SLUG = process.env.ARTICLE_SLUG || "black-holes";
+const ARTICLE_CONFIG = {
+  "black-holes": {
+    title: config.title,
+    markdown: "drafts/science-flagship/black-holes.md",
+    html: "drafts/science-flagship/black-holes.html",
+    output: "science-draft-preview",
+    expectedImages: 25,
+    expectedBodyImages: 24,
+    coverSrc: "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/outreach/migrated/2017/STScI-01EVT0DDGYZ1GTYH6B20175QN8.png?fit=clip&h=1415&w=2000"
+  },
+  "observable-universe": {
+    title: "The Observable Universe: Structure, Size and Mysteries",
+    markdown: "drafts/science-flagship/observable-universe.md",
+    html: "drafts/science-flagship/observable-universe.html",
+    output: "observable-universe-preview",
+    expectedImages: 25,
+    expectedBodyImages: 24,
+    coverSrc: "https://svs.gsfc.nasa.gov/vis/a030000/a030500/a030569/slide_04-A1_millennium.png"
+  }
+};
+const config = ARTICLE_CONFIG[ARTICLE_SLUG];
+if (!config) throw new Error("Unknown science article slug: " + ARTICLE_SLUG);
+const DRAFT = path.join(ROOT, config.markdown);
+const HTML_FILE = path.join(ROOT, config.html);
+const OUT = path.join(ROOT, config.output);
 const ASSETS = path.join(OUT, "assets");
-const EXPECTED_IMAGES = 25;
+const EXPECTED_IMAGES = config.expectedImages;
 
 const markdownRaw = await fs.readFile(DRAFT, "utf8");
 const htmlRaw = await fs.readFile(HTML_FILE, "utf8");
@@ -32,7 +55,7 @@ const images = imageTags.map((tag, index) => {
 
 const uniqueUrls = new Set(images.map(image => image.src));
 const markdownImages = [...articleMarkdown.matchAll(/^!\[([^\]]*)\]\((https?:\/\/[^)]+)\)$/gm)].map(match => ({ alt: match[1], src: match[2] }));
-const coverSrc = "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/outreach/migrated/2017/STScI-01EVT0DDGYZ1GTYH6B20175QN8.png?fit=clip&h=1415&w=2000";
+const coverSrc = config.coverSrc;
 const bodyImages = images.filter(image => image.src !== coverSrc);
 const unmatchedBodyImages = bodyImages.filter(image => !markdownImages.some(markdownImage => markdownImage.src === image.src && markdownImage.alt === image.alt));
 const h1Count = (htmlRaw.match(/<h1\b/gi) || []).length;
@@ -45,7 +68,7 @@ if (wordCount < 10000) throw new Error("Word target failed: " + wordCount + " wo
 if (images.length !== EXPECTED_IMAGES || uniqueUrls.size !== EXPECTED_IMAGES) {
   throw new Error("Image target failed: tags=" + images.length + ", unique URLs=" + uniqueUrls.size + ", expected=" + EXPECTED_IMAGES + ".");
 }
-if (markdownImages.length !== 24 || bodyImages.length !== 24 || unmatchedBodyImages.length) {
+if (markdownImages.length !== config.expectedBodyImages || bodyImages.length !== config.expectedBodyImages || unmatchedBodyImages.length) {
   throw new Error("Markdown/HTML image mismatch: markdown=" + markdownImages.length + ", HTML body=" + bodyImages.length + ", mismatched=" + unmatchedBodyImages.length + ".");
 }
 if (!images.some(image => image.src === coverSrc)) throw new Error("The expected NASA cover image is missing.");
@@ -121,7 +144,7 @@ for (const item of images) {
 const preview = [
   "<!doctype html>",
   '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
-  "<title>Black Holes | GyanBhoomi Review Preview</title>",
+  "<title>${config.title} | GyanBhoomi Review Preview</title>",
   '<meta name="description" content="GyanBhoomi flagship science article review preview: Black Holes.">',
   "<style>",
   ":root{color-scheme:dark;--bg:#071b18;--panel:#102c27;--gold:#e4c47c;--ink:#f5f0e4;--muted:#c3cec7;--line:#38534a}",
@@ -159,5 +182,5 @@ console.log(JSON.stringify({
   h2Count,
   svgFound,
   internalNotesLeaked,
-  preview: "science-draft-preview/index.html"
+  preview: config.output + "/index.html"
 }, null, 2));
