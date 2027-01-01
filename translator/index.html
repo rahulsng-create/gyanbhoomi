@@ -269,7 +269,7 @@ const voiceStop=document.getElementById("voiceStop");
 const voiceHint=document.getElementById("voiceHint");
 const voicePanel=document.querySelector(".voice-panel");
 const SpeechRecognitionAPI=window.SpeechRecognition||window.webkitSpeechRecognition;
-let recognition=null,voiceActive=false,voiceBaseText="",voiceRecognitionFailed=false,voiceCapturedText=false;
+let recognition=null,voiceActive=false,voiceBaseText="",voiceRecognitionFailed=false,voiceCapturedText=false,voiceLimitReached=false;
 const speechLocales={"auto":navigator.language||"en-US","zh-CN":"zh-CN","zh-TW":"zh-TW","fil":"fil-PH","jw":"jv-ID","no":"nb-NO","pa":"pa-IN","hi":"hi-IN","gu":"gu-IN","bn":"bn-IN","mr":"mr-IN","ta":"ta-IN","te":"te-IN","kn":"kn-IN","ml":"ml-IN","or":"or-IN","as":"as-IN","ur":"ur-PK","en":"en-IN","ar":"ar-SA","fr":"fr-FR","de":"de-DE","es":"es-ES","pt":"pt-PT","ru":"ru-RU","ja":"ja-JP","ko":"ko-KR"};
 function setVoiceState(active){voiceActive=active;voiceStart.disabled=active;voiceStop.disabled=!active;voicePanel.classList.toggle("listening",active)}
 function stopVoiceForLanguageChange(){if(!voiceActive||!recognition)return;voiceRecognitionFailed=true;voiceCapturedText=false;try{recognition.abort()}catch(e){}setVoiceState(false);voiceHint.textContent="Voice input stopped because the selected language changed. Start speaking again in the new language.";}
@@ -283,7 +283,7 @@ voiceStart.addEventListener("click",()=>{
   const selected=src.value;
   recognition.lang=speechLocales[selected]||selected;
   voiceBaseText=input.value.trim();
-  voiceRecognitionFailed=false;voiceCapturedText=false;
+  voiceRecognitionFailed=false;voiceCapturedText=false;voiceLimitReached=false;
   setVoiceState(true);voiceHint.textContent="Listening… Speak naturally. Tap Stop when finished.";
   recognition.onresult=(event)=>{
    let interim="",finalText="";
@@ -292,7 +292,7 @@ voiceStart.addEventListener("click",()=>{
     if(event.results[i].isFinal)finalText+=transcript+" ";else interim+=transcript;
    }
    const current=finalText.trim();
-   if(current){voiceCapturedText=true;input.value=(voiceBaseText?voiceBaseText+" ":"")+current;voiceBaseText=input.value.trim();input.dispatchEvent(new Event("input"));}
+   if(current){const combined=(voiceBaseText?voiceBaseText+" ":"")+current;let accepted=combined.slice(0,20000);if(accepted.length<combined.length&&accepted.length&&accepted.charCodeAt(accepted.length-1)>=0xD800&&accepted.charCodeAt(accepted.length-1)<=0xDBFF)accepted=accepted.slice(0,-1);input.value=accepted;voiceBaseText=accepted.trim();voiceCapturedText=!!voiceBaseText;input.dispatchEvent(new Event("input"));if(accepted.length<combined.length){voiceLimitReached=true;voiceHint.textContent="The 20,000-character limit was reached. Finishing the captured text…";if(voiceActive)recognition.stop();}}
    if(interim)voiceHint.textContent="Hearing: "+interim;
    else if(current)voiceHint.textContent="Recognized: "+current;
   };
@@ -305,7 +305,7 @@ voiceStart.addEventListener("click",()=>{
     voiceHint.textContent="Speech captured. Translating…";
     await translate();
     if(output.value&&document.getElementById("voiceOutputMode").value==="both")speakTranslation();
-    voiceHint.textContent=output.value?"Voice translation complete.":"Speech captured, but translation did not complete.";
+    voiceHint.textContent=voiceLimitReached?(output.value?"The 20,000-character limit was reached. The captured text was translated.":"The 20,000-character limit was reached. Translation did not complete."):output.value?"Voice translation complete.":"Speech captured, but translation did not complete.";
    }else{voiceHint.textContent="No speech was detected. Tap Start speaking to try again."}
   };
   recognition.start();
