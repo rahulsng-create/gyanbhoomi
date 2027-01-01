@@ -167,7 +167,12 @@ async function translate(){
   // Google Translate public web endpoint. This is not the authenticated Cloud Translation API;
   // language availability can vary by pair, so validate the returned payload before displaying it.
   const params=new URLSearchParams({client:"gtx",sl:from==="auto"?"auto":from,tl:to,dt:"t",q:text});
-  const response=await fetch("https://translate.googleapis.com/translate_a/single?"+params.toString());
+  const controller=new AbortController();
+  const requestTimer=setTimeout(()=>controller.abort(),20000);
+  let response;
+  try{response=await fetch("https://translate.googleapis.com/translate_a/single?"+params.toString(),{signal:controller.signal});}
+  catch(requestError){if(requestError?.name==="AbortError")throw new Error("Translation timed out after 20 seconds. Check your connection and try again.");throw requestError;}
+  finally{clearTimeout(requestTimer);}
   if(!response.ok)throw new Error("Translation service unavailable (HTTP "+response.status+")");
   const data=await response.json();
   if(data?.error)throw new Error(data.error.message||"Translation service rejected this language pair");
@@ -179,7 +184,7 @@ async function translate(){
   say("Translated online"+detected);
  }catch(error){
   console.error("GyanBhoomi translation error:",error);
-  say("Translation service unavailable. Check your connection and try again; offline phrasebook is limited.");
+  say(error?.message?.includes("timed out")?error.message:"Translation service unavailable. Check your connection and try again; offline phrasebook is limited.");
  }finally{button.disabled=false}
 }
 
