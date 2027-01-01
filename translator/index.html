@@ -243,8 +243,11 @@ async function translate(){
   addTranslationToHistory(text,translated,detectedLanguage,to);
   say((chunks.length>1?"Translated "+chunks.length+" parts":"Translation complete")+(from==="auto"&&detectedLanguage!=="auto"?" · detected "+detectedLanguage:""));
  }catch(error){
-  if(translationCancelled)say("Translation cancelled.");
-  else{console.error("GyanBhoomi translation error:",error);say(error?.message||"Translation service unavailable. Check your connection and try again.");}
+  const completed=translatedParts.length;
+  if(completed){progressText.textContent="Incomplete translation: "+completed+" of "+chunks.length+" parts completed. The output above is partial.";progressBar.style.width=Math.round(completed/chunks.length*100)+"%";}
+  else{progressText.textContent="Translation did not complete.";progressBar.style.width="0%";}
+  if(translationCancelled)say(completed?"Translation cancelled. The output is partial.":"Translation cancelled.");
+  else{console.error("GyanBhoomi translation error:",error);say((error?.message||"Translation service unavailable. Check your connection and try again.")+(completed?" Partial output is shown above.":""));}
  }finally{activeTranslationRequest=null;translationCancelled=false;button.disabled=false;document.getElementById("cancelTranslateBtn").disabled=true}
 }
 document.getElementById("translateBtn").onclick=translate;
