@@ -329,7 +329,7 @@ document.getElementById("gbExportTranslationHistory")?.addEventListener("click",
  if(!items.length){say("There is no translation history to export");return;}
  const cell=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
  const rows=[["Date","Source language","Target language","Original text","Translation"],...items.map(item=>[item.at?new Date(item.at).toISOString():"",names[item.from]||item.from,names[item.to]||item.to,item.source,item.result])];
- const csv="\\uFEFF"+rows.map(row=>row.map(cell).join(",")).join("\\r\\n");
+ const csv="\uFEFF"+rows.map(row=>row.map(cell).join(",")).join("\r\n");
  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
  const link=document.createElement("a");link.href=url;link.download="gyanbhoomi-translation-history.csv";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  say("Translation history exported");
