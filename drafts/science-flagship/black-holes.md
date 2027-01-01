@@ -586,11 +586,11 @@ Gravitational-wave catalogues also have selection effects. A detector is more li
 
 *NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulated view near the event horizon; not an observed photograph.*
 
-![Pan-STARRS wide-field image identifying the active galaxy 1ES 1927+654, whose central black hole has shown unusual X-ray variability and jet activity.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014585/1ES1927_PanSTARRS_2160.jpg)
+![Pan-STARRS wide-field image identifying the active galaxy 1ES 1927+654, whose central black hole has shown unusual X-ray variability and jet activity.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014700/a014753/1ES1927_PanSTARRS_2160.jpg)
 
 *Pan-STARRS — survey image; the marked galaxy is the host system, not a resolved image of the black hole.*
 
-![NASA artist's concept showing a possible oscillation of the corona and jet base above a supermassive black hole's accretion disk.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014585/aurore_BH_Dwarf_corona_oscillation_ac.gif)
+![NASA artist's concept showing a possible oscillation of the corona and jet base above a supermassive black hole's accretion disk.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014700/a014753/aurore_BH_Dwarf_corona_oscillation_ac.gif)
 
 *NASA/Aurore Simonnet, Sonoma State University — artist's concept of one possible explanation for observed X-ray fluctuations; the proposed motion is not directly imaged.*
 
