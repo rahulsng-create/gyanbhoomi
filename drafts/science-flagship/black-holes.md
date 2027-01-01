@@ -449,9 +449,9 @@ The centre of the Milky Way is crowded with stars, gas and dust. Observations at
 
 *NASA and the Hubble Heritage Team (STScI/AURA) — Hubble observation of M87's optical jet.*
 
-![Chandra X-ray image of M87 showing the energetic jet and hot gas around its central supermassive black hole.](https://www.chandra.si.edu/photo/2019/black_hole/black_hole_lg.jpg)
+![Chandra X-ray image of M87 showing the energetic jet and hot gas around its central supermassive black hole.](https://www.chandra.si.edu/photo/2019/black_hole/black_hole_xray.jpg)
 
-*X-ray: NASA/CXC/Villanova University/J. Neilsen; radio: Event Horizon Telescope Collaboration — multiwavelength context image, with colour encoding the observed data.*
+*NASA/CXC/Villanova University/J. Neilsen — Chandra X-ray observation; false colour encodes X-ray intensity.*
 
 
 
