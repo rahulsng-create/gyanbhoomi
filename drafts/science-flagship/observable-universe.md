@@ -405,6 +405,54 @@ The sixth concerns the global universe. We do not know whether space is finite o
 
 Future observatories will improve the data. Euclid and the Nancy Grace Roman Space Telescope are designed to map large samples of galaxies and weak gravitational lensing. Ground-based surveys will measure galaxy clustering and baryon acoustic oscillations. New CMB experiments will map temperature and polarisation with greater sensitivity. Together, these projects will test how structure grows and how the expansion rate changes over time.
 
+
+
+## 23A. Baryon acoustic oscillations: a fossil ruler in galaxy positions
+
+Before neutral atoms formed, the early universe contained a hot plasma of photons, electrons and nuclei. Gravity pulled matter toward slightly denser regions, while the pressure of tightly coupled radiation pushed outward. The competition produced sound waves that travelled through the plasma. When the universe cooled enough for neutral atoms to form and photons to travel freely, the radiation pressure no longer drove the same waves through the baryonic matter. The pattern left a preferred scale in the distribution of matter.
+
+That scale is called the sound horizon. It is a statistical feature, not a rigid shell around every galaxy. Galaxies are slightly more likely to be separated by the characteristic scale than by nearby separations, leaving a small feature in the galaxy correlation function and in the clustering power spectrum. The effect is subtle, so astronomers need very large galaxy samples and careful correction for survey geometry, redshift errors and the way galaxies trace the underlying matter.
+
+Baryon acoustic oscillations are valuable because the physical scale can be calibrated using early-universe physics and then measured at different redshifts. Comparing the observed angular and radial scale with the calibrated sound horizon provides information about the expansion history. In this sense, BAO acts as a standard ruler. It complements supernovae, which are standardisable candles, and the CMB, which constrains the early universe.
+
+The ruler is not entirely independent of cosmological assumptions. Its calibration depends on the early-universe model and physical parameters such as the baryon and radiation densities. Researchers therefore combine BAO measurements with CMB data, supernova distances and other probes. Agreement across these different observations strengthens the model; disagreement can reveal calibration problems or new physics.
+
+## 23B. The cosmic neutrino background and other invisible messengers
+
+The CMB is the oldest light that can be directly mapped across the sky, but it is not the earliest relic signal predicted by standard cosmology. Neutrinos decoupled from ordinary matter much earlier, when the universe was only about a second old. The universe should therefore contain a cosmic neutrino background, a relic population of low-energy neutrinos left over from the early hot plasma.
+
+Detecting this background directly is extraordinarily difficult. The neutrinos are expected to have very low energies and interact only weakly with matter. Their existence is supported indirectly through the effects of relativistic particles on the expansion rate and the CMB. Precision measurements of the CMB and primordial element abundances constrain the effective number of relativistic species in the early universe.
+
+The cosmic neutrino background is distinct from high-energy astrophysical neutrinos detected by observatories such as IceCube. Those high-energy neutrinos are produced by energetic processes in cosmic sources and carry information about extreme environments. The relic background is a thermal population from the early universe, with energies far below the neutrinos typically detected from astrophysical accelerators.
+
+Gravitational waves offer another possible window into the early universe. A stochastic gravitational-wave background could be produced by processes such as inflation, phase transitions or networks of cosmic defects. Different mechanisms predict different spectra and polarisation patterns. No primordial background has yet been confirmed. The gravitational waves detected from compact-object mergers are real, but they are not evidence by themselves for a primordial inflationary background.
+
+These invisible messengers matter because electromagnetic radiation cannot reveal every epoch. Before recombination, photons scattered repeatedly and did not travel freely across the universe. Neutrinos and gravitational waves interact differently and could, in principle, preserve information from earlier times. Their detection would extend the observational history of the cosmos beyond the last-scattering surface of the CMB.
+
+## 23C. Cosmic variance: why better telescopes cannot answer every question
+
+Cosmologists often study the CMB and the largest structures using statistical patterns across the sky. But there is a fundamental limitation called cosmic variance. We observe only one universe and have only a finite number of large-scale modes available within our observable volume. Even a perfect instrument cannot measure an infinite number of independent realisations of the largest patterns.
+
+For example, the CMB contains only a limited number of independent modes at the largest angular scales. Instrument noise can be reduced with better detectors and more observations, but cosmic variance remains. This means some cosmological parameters and large-scale anomalies have an irreducible uncertainty when inferred from our one observable sky.
+
+The same issue affects very large galaxy structures. A survey covering a larger volume can reduce sample variance by including more independent regions, but it cannot observe beyond the cosmic horizon. The finite observable volume places a fundamental limit on how well we can determine the global properties of the entire universe from local observations.
+
+Cosmic variance is not a flaw in a telescope or a failure of data processing. It is a consequence of having one finite observable region. It also explains why a surprising pattern on the largest scales should be interpreted cautiously. A feature may be a genuine property of our observable patch without representing the entire universe.
+
+The distinction between statistical uncertainty and systematic error is important. A systematic error comes from calibration, instrument behaviour, foreground modelling or an incorrect analysis assumption. Cosmic variance remains even when these practical errors are eliminated. Good cosmological analyses quantify both rather than treating every uncertainty as a technical problem that a larger telescope can solve.
+
+## 23D. Foregrounds: separating the early universe from the Milky Way
+
+The CMB fills the sky, but telescopes do not receive only primordial radiation. Our own galaxy emits radio, microwave and infrared signals through synchrotron radiation, free-free emission and thermal radiation from dust. Unresolved radio sources and distant galaxies also contribute. These foregrounds can be brighter than the tiny primordial temperature variations cosmologists want to measure.
+
+Separating the CMB from foreground emission requires observations at multiple frequencies. The CMB has a characteristic blackbody spectrum, while many foreground components change with frequency in different ways. By comparing maps at several bands, researchers estimate and remove the foreground contribution. The process is difficult because the foregrounds vary across the sky and can have complex spectra.
+
+Polarisation measurements are especially sensitive to foregrounds. Galactic magnetic fields align dust grains, producing polarised thermal emission. Synchrotron radiation is also polarised. These foregrounds can mimic or obscure the subtle polarisation patterns that researchers seek when testing inflationary models. A claimed primordial signal must therefore survive multiple component-separation methods and independent data checks.
+
+Foreground removal is not simply painting over the Milky Way. It requires physical models, statistical methods and uncertainty propagation. Researchers compare alternative cleaning methods and test whether the inferred cosmological parameters remain stable. The grey or masked regions in some full-sky maps indicate areas where foreground emission is too strong or uncertain for a reliable measurement.
+
+This is a useful lesson for interpreting colourful cosmology images. A map is a scientific data product, not a literal photograph of the universe. Its colours encode a measured or reconstructed quantity, and its mask, frequency combination and processing method are part of the scientific meaning.
+
 ## 24. Conclusion: a measurable horizon around an unknown whole
 
 The observable universe is the region of space from which information has had time to reach us. It is about 13.8 billion years old, yet its present-day diameter is roughly 93 billion light-years because space expanded while ancient light travelled toward us. Its boundary is a horizon, not a wall or the edge of all existence.
