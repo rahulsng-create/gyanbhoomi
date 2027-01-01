@@ -144,12 +144,13 @@ document.getElementById("clearText").onclick=()=>{input.value="";output.value=""
 document.getElementById("pasteText").onclick=async()=>{try{input.value=await navigator.clipboard.readText();input.dispatchEvent(new Event("input"));say("Text pasted")}catch(e){say("Clipboard permission unavailable")}};
 document.getElementById("copyText").onclick=async()=>{if(!output.value)return;try{await navigator.clipboard.writeText(output.value);say("Translation copied")}catch(e){say("Could not access clipboard")}};
 document.getElementById("speakText").onclick=()=>{if(!output.value||!("speechSynthesis"in window)){say("Speech playback is unavailable");return}const u=new SpeechSynthesisUtterance(output.value);u.lang=dst.value; speechSynthesis.speak(u)};
-function offlineTranslate(){const key=src.value+"-"+dst.value,dict=phrases[key];if(!dict){say("No offline phrase pack for this language pair yet.");return}const text=input.value.trim();if(!text){say("Enter text first");return}const exact=dict[text.toLowerCase()];if(exact){output.value=exact;addTranslationToHistory(text,exact,src.value,dst.value);say("Translated using offline phrasebook")}else{say("Offline phrasebook has common phrases only. Try a listed phrase or connect to the internet.")}}
+function offlineTranslate(){const phraseCode=code=>({"zh-CN":"zh","zh-TW":"zh"}[code]||code);const key=phraseCode(src.value)+"-"+phraseCode(dst.value),dict=phrases[key];if(!dict){say("No offline phrase pack for this language pair yet.");return}const text=input.value.trim();if(!text){say("Enter text first");return}const exact=dict[text.toLowerCase()];if(exact){output.value=exact;addTranslationToHistory(text,exact,src.value,dst.value);say("Translated using offline phrasebook")}else{say("Offline phrasebook has common phrases only. Try a listed phrase or connect to the internet.")}}
 document.getElementById("offlineBtn").onclick=offlineTranslate;
 async function translate(){
  const text=input.value.trim();if(!text){say("Enter text to translate");return}
  output.value="";
  const from=src.value,to=dst.value,button=document.getElementById("translateBtn");
+ if(from!=="auto"&&from===to){say("Choose two different languages to translate.");return;}
  button.disabled=true;say("Translating…");
  try{
   // Use the browser's on-device translator only for explicitly selected source languages.
