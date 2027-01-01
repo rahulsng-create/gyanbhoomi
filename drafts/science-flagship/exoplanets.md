@@ -449,7 +449,7 @@ A planet may also have water in the atmosphere as vapour, in clouds, or in a sup
 
 Kepler-62 f is one example of a planet that has been discussed in the context of possible habitability. It is larger than Earth and orbits in the habitable-zone region of a cooler star. Climate models explore whether a sufficiently thick atmosphere and appropriate surface conditions could allow liquid water. Those models are conditional scenarios, not observations of oceans or clouds on the planet.
 
-![Artist's concept of Kepler-62 f, a planet whose possible climate depends on its atmosphere and surface composition.](https://photojournal.jpl.nasa.gov/jpeg/PIA17002.jpg)
+![Artist's concept of Kepler-62 f, a planet whose possible climate depends on its atmosphere and surface composition.](https://upload.wikimedia.org/wikipedia/commons/2/2f/This_artist%27s_concept_depicts_Kepler-62f.jpg)
 
 *NASA Ames/JPL-Caltech — artist's concept of Kepler-62 f; its real surface and atmosphere are unknown.*
 
