@@ -518,9 +518,9 @@ for (const article of publishedArticles) {
   }
   const rasterized = await rasterizeLocalSvgAssets(hosted.html, id);
   if (title.trim() === "Black Holes: The Most Mysterious Objects in the Universe") {
-    const imageTags = [...rasterized.html.matchAll(/<img\\b[^>]*>/gi)].map(match => match[0]);
-    const missingAlt = imageTags.filter(tag => !/\\balt=["'][^"']+["']/i.test(tag));
-    const containsSvg = /<svg\\b|\\.svg(?:[?#"']|$)/i.test(rasterized.html);
+    const imageTags = [...rasterized.html.matchAll(/<img\b[^>]*>/gi)].map(match => match[0]);
+    const missingAlt = imageTags.filter(tag => !/\balt=["'][^"']+["']/i.test(tag));
+    const containsSvg = /<svg\b|\.svg(?:[?#"']|$)/i.test(rasterized.html);
     if (hosted.imageCount !== 25 || imageTags.length !== 25 || missingAlt.length || containsSvg) {
       throw new Error(`Black Holes image QA failed: expected 25 locally cached raster images with alt text and no SVG; cached=${hosted.imageCount}, tags=${imageTags.length}, missingAlt=${missingAlt.length}, containsSvg=${containsSvg}. Refusing to publish an incomplete flagship article.`);
     }
