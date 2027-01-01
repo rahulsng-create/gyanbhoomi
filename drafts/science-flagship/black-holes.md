@@ -349,6 +349,72 @@ X-ray observatories can probe the innermost accretion flow through spectral feat
 
 The next major theoretical advance may come from better simulations of magnetised plasma, radiation transport and relativistic turbulence. Simulations must be compared with observations rather than treated as pictures of reality. A successful model should reproduce multiple independent measurements, including spectra, variability, polarisation and image structure.
 
+
+
+## 20A. Binary systems: the long road from two stars to two black holes
+
+A binary black-hole merger is often described as a simple collision, but the history of the system may begin billions of years earlier with two ordinary stars. Their initial masses, separation, chemical composition and orbital geometry determine how they evolve. Each star can expand, lose mass through winds, transfer gas to its companion or enter a shared-envelope phase. These processes alter the orbit and the mass of the future compact remnants.
+
+One proposed route is isolated binary evolution. Two massive stars are born close enough to interact. The more massive star evolves first and may transfer mass to its companion. The system can pass through a common-envelope phase in which the companion orbits inside the extended outer layers of the giant star. Drag can shrink the orbit dramatically, although the details of envelope ejection remain uncertain. If both stars eventually collapse to black holes and the binary remains bound, gravitational radiation can bring the pair together.
+
+Another route is dynamical assembly in dense stellar environments. In a globular cluster or a dense nuclear star cluster, black holes can exchange partners through gravitational encounters. A black hole that becomes part of a binary can harden through interactions with other stars and compact remnants. The binary may eventually merge inside the cluster or be ejected and merge later. These channels can produce different spin alignments, eccentricities and mass distributions.
+
+Neither pathway is expected to explain every observed event. Some gravitational-wave detections may come from isolated binaries, others from dynamical environments, and still others from more complex histories. The challenge is to infer formation history from population patterns rather than to assign a single origin to each event based on one uncertain measurement.
+
+Metallicity—the abundance of elements heavier than helium—matters because massive stars with different metallicities can lose different amounts of mass through stellar winds. Lower-metallicity stars may retain more mass before collapse, potentially producing heavier black-hole remnants. This connection links black-hole populations to the chemical history of their host galaxies and to the cosmic evolution of star formation.
+
+The binary's orbit also matters. A circular binary produces a relatively predictable waveform, while an eccentric binary can carry additional structure. In many isolated binaries, gravitational radiation circularises the orbit before the signal enters the frequency band of ground-based detectors. Dynamical encounters can produce systems with residual eccentricity, making eccentricity measurements a possible clue to formation environment. Current sensitivity and signal strength limit how often this can be measured reliably.
+
+## 20B. Reading a gravitational-wave signal: chirp, merger and ringdown
+
+A gravitational-wave signal is not a direct image of two black holes. It is a time series of tiny changes in the relative lengths of detector arms. To infer the source, scientists compare the measured data with waveform templates calculated from general relativity and numerical simulations. The best-fitting waveforms encode the component masses, spins, distance, inclination and other parameters.
+
+During inspiral, the orbital frequency increases as the black holes lose energy. The wave amplitude and frequency rise together, creating the characteristic chirp. The rate of frequency increase depends strongly on a combination of the component masses called the chirp mass. This is often measured more precisely than either individual mass because it dominates the leading-order phase evolution of the waveform.
+
+As the black holes approach one another, their orbital velocities become a significant fraction of the speed of light. Newtonian approximations are no longer adequate. Post-Newtonian methods describe the earlier inspiral through successive corrections, while numerical relativity solves the full nonlinear Einstein equations for the late inspiral and merger. Modern waveform models combine these approaches and are calibrated against numerical simulations.
+
+The merger produces a distorted remnant. The remnant emits gravitational waves in a set of damped oscillation modes during ringdown. In principle, measuring several modes can test whether the remnant is consistent with the Kerr black-hole family. This idea is sometimes called black-hole spectroscopy. In practice, the signal-to-noise ratio and the overlap between modes make such tests difficult, especially for distant or low-mass-ratio systems.
+
+The detector does not report a mass with no assumptions. Parameter estimation uses Bayesian inference or related statistical methods, calibrated detector data and waveform families. Some parameters are correlated: distance and inclination can be difficult to separate, and spin components can trade off against mass ratio. A scientifically responsible article should report uncertainties and avoid treating the central value as exact.
+
+Gravitational-wave catalogues also have selection effects. A detector is more likely to observe a loud nearby merger than a quiet distant one. It may be more sensitive to some masses and spins than others. Therefore, the observed sample is not a simple census of all black holes. Population studies model the detection probability and compare the observed distribution with possible underlying populations.
+
+## 20C. Accretion states, spectra and variability
+
+Black-hole accretion systems do not all look alike. Their observable state depends on the rate at which matter is supplied, the geometry of the flow, the strength and configuration of magnetic fields, and how efficiently the plasma radiates. Stellar-mass black-hole binaries can change state over days, weeks or months as the accretion rate rises or falls. Supermassive systems evolve on much longer characteristic timescales because their central masses are vastly larger.
+
+A relatively cool, optically thick disk can produce a thermal spectrum that peaks in soft X-rays for many stellar-mass systems. A hot, optically thin region can scatter lower-energy photons to higher energies through inverse Compton processes, creating a hard X-ray component. Reflection from the disk can produce fluorescent iron emission and a broad spectral feature shaped by relativistic motion and gravitational redshift.
+
+At low accretion rates, the inner flow may become geometrically thick and radiatively inefficient. The plasma can retain much of its energy and carry it inward rather than emitting it locally. Such flows are relevant to low-luminosity systems including Sagittarius A*. A high accretion rate can instead produce a luminous disk and strong radiation pressure, sometimes accompanied by winds.
+
+Variability is a major source of information. Rapid changes can arise from turbulent fluctuations, magnetic reconnection, orbiting hot spots, instabilities or changes in the supply of gas. Quasi-periodic oscillations have been observed in some accreting compact objects, but their physical origin is not settled in every case. Timing studies complement spectroscopy because they probe how quickly different regions respond.
+
+The spectrum also depends on the observer's viewing angle and the absorption and scattering between the source and telescope. A dusty or gas-rich environment can hide optical emission while allowing X-rays or radio waves to escape. Jets can beam radiation toward some viewing directions, making a source appear much brighter than it would from another angle. These effects must be considered before interpreting luminosity as a direct measure of accretion rate.
+
+## 20D. Jets, winds and the energy budget
+
+Jets are among the most spectacular features associated with some black-hole systems. They are narrow, collimated outflows that can travel at relativistic speeds and extend far beyond the central engine. In radio galaxies, the jets inflate lobes of magnetised plasma that can span hundreds of thousands of light-years. The visible radio emission is often produced by energetic electrons spiralling around magnetic field lines.
+
+The launch mechanism is an active research topic. Magnetic fields anchored in the accretion flow can help accelerate and collimate plasma. In a rotating black-hole spacetime, magnetic fields may also extract rotational energy from the black hole. The Blandford–Znajek mechanism is an influential theoretical framework for this process. It does not mean the jet originates from inside the horizon; the electromagnetic fields and plasma operate in the surrounding magnetosphere.
+
+Not all outflows are narrow jets. Accretion disks can also launch broad winds. Radiation pressure, magnetic forces and thermal processes may contribute. Winds can carry away mass, energy and angular momentum, changing the amount of material that reaches the horizon. This is one reason the mass supply at large distances is not equal to the rate at which the black hole grows.
+
+The energy budget of an active galactic nucleus can be distributed among radiation, jets, winds and energy advected inward. A powerful jet may deposit energy into the surrounding hot gas, creating cavities and shocks. The work done inflating these cavities can be estimated from observations of X-ray-emitting gas, providing a way to study feedback even when the jet itself is difficult to observe.
+
+The relation between jet power and black-hole spin is not a simple one-to-one rule. Magnetic flux near the horizon, accretion geometry, plasma supply and environmental conditions matter. Two black holes with similar masses and spins may have very different observed jet strengths because their accretion environments differ. A complete explanation requires both relativistic gravity and plasma physics.
+
+## 20E. How black-hole research tests general relativity
+
+General relativity has passed many tests in weak gravitational fields, including precision measurements in the Solar System and timing observations of binary pulsars. Black holes offer a different regime: strong curvature, rapid orbital motion and highly dynamical spacetime. They allow scientists to ask whether the theory continues to describe gravity accurately under extreme conditions.
+
+Gravitational-wave observations test the inspiral, merger and ringdown of compact binaries. The inspiral phase measures how the orbit evolves; the merger probes nonlinear gravity; the ringdown tests the remnant's oscillation spectrum. Consistency across these stages is a stringent test because the physics changes from relatively slow orbital motion to a strongly dynamical spacetime.
+
+Horizon-scale imaging tests the apparent size and shape of the shadow-like region and the structure of emission near the compact object. The comparison requires care: plasma physics influences the brightness distribution, and the measured ring is not a perfect geometric outline of the event horizon. Researchers therefore compare many simulated models rather than relying on one idealised picture.
+
+Stellar orbits around Sagittarius A* provide another test. Their trajectories probe the gravitational potential around a compact mass. In combination with horizon-scale imaging, they connect measurements over very different distance scales. Future precision astrometry may detect relativistic effects such as orbital precession and help constrain deviations from simple Newtonian models.
+
+A failure of a model to match data would not automatically mean general relativity is wrong. The discrepancy could arise from calibration, astrophysical assumptions, incomplete plasma models or statistical fluctuations. Robust tests require independent observations and careful accounting for systematics. This is how strong-field gravity research progresses: by testing precise predictions, not by treating every surprising signal as evidence for new physics.
+
 ## 21. Conclusion: black holes as laboratories of extreme physics
 
 Black holes are among the strongest laboratories for testing gravity and high-energy astrophysics. Their existence is supported by stellar orbits, accretion emission, gravitational lensing, gravitational waves and horizon-scale imaging. Each line of evidence has limitations, but their agreement makes the overall case compelling.
