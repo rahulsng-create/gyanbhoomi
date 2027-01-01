@@ -72,6 +72,7 @@ Values and classifications in black-hole astronomy evolve as catalogues improve.
 18. Black holes in the early universe
 19. Common myths and scientific misconceptions
 20. The next generation of observations
+20A–20G. Advanced topics and observational tests
 21. Conclusion and key takeaways
 22. Glossary
 23. References and further reading
@@ -430,6 +431,30 @@ Horizon-scale polarisation measurements can reveal the orientation and organisat
 The most fundamental change would come from a reliable observational signature that cannot be explained by a classical black-hole exterior or by known astrophysical foregrounds. Such a claim would demand extraordinary scrutiny. Researchers would need to rule out instrumental effects, calibration errors, plasma variability, alternative compact-object models and statistical coincidences. The history of astronomy shows that transformative discoveries become durable when independent teams and instruments reproduce them.
 
 For now, the strongest approach is cumulative. Black-hole science advances when stellar dynamics, electromagnetic observations, gravitational waves, numerical simulations and theoretical physics constrain the same objects from different directions. No single image or headline replaces that process.
+
+
+
+## 20G. Measuring mass: why the answer depends on the method
+
+Mass is one of the most important properties of a black hole, but it is rarely measured by weighing the object directly. Astronomers infer mass from the gravitational influence it has on orbiting stars, gas or a companion object, or from the way it shapes a gravitational-wave signal. Each technique is powerful in a different setting and carries its own assumptions.
+
+For a star orbiting a compact central mass, the orbital period and size of the orbit constrain the gravitational parameter. In a simple two-body approximation, Kepler's laws relate the orbital period to the total mass and the semi-major axis. In a galactic centre, many stars may be tracked over time, allowing researchers to fit a central potential and account for the gravitational influence of the surrounding stellar population. The most informative stars have well-measured positions and velocities over a substantial fraction of their orbits.
+
+Gas can also act as a tracer. If a disk rotates around a central object, its velocity profile can reveal the mass required to support the observed motion. Spectral lines are shifted by the Doppler effect, and high-resolution observations can map the velocity field. However, gas is not a collection of perfect test particles. Pressure gradients, turbulence, magnetic fields, radiation forces and non-circular motion can change its dynamics. A mass estimate based on gas therefore depends on whether the model correctly describes the physical state of the gas.
+
+In a binary system, the orbital motion of the visible companion can constrain the mass of an unseen compact object. The mass function provides a lower limit based on the orbital period and the companion's velocity amplitude. To obtain a more precise mass, astronomers need information about the inclination of the orbit, the companion's mass and the system's geometry. Eclipses, ellipsoidal variations and spectral modelling can help, but uncertainties in distance, extinction and stellar atmosphere models may propagate into the final result.
+
+For gravitational-wave sources, the waveform's phase evolution contains information about the component masses. The chirp mass is especially well constrained in many inspiral signals. Recovering the individual masses requires additional information from higher-order waveform structure, spin effects and the late inspiral. If the signal is weak, the posterior probability distributions can be broad and correlated. The quoted result should therefore include credible intervals rather than a single exact number.
+
+For supermassive black holes, astronomers may use stellar velocity dispersion in the central region of a galaxy, spatially resolved stellar orbits, gas dynamics or reverberation mapping in active nuclei. Reverberation mapping measures the time delay between changes in the central continuum emission and the response of gas clouds that produce broad emission lines. The delay estimates a characteristic distance, while line widths estimate velocities. Combining them yields a virial mass estimate that depends on the geometry and dynamics of the broad-line region.
+
+Different methods can disagree without one necessarily being fraudulent or useless. They may probe different spatial scales, rely on different assumptions or be affected by distinct systematic errors. For example, an unresolved stellar population can bias a dynamical model; a disturbed gas disk can mimic a different central mass; and an uncertain inclination can change the inferred binary mass. A good measurement paper explains its method, uncertainty budget, calibration and model limitations.
+
+Mass estimates are also affected by selection bias. A survey that detects bright X-ray binaries preferentially finds systems with active accretion, while a gravitational-wave detector preferentially finds mergers whose signals are loud enough for detection. The observed sample is therefore not a neutral representation of every black hole that exists. Population analyses must model which systems could have been detected and how likely each detection would be.
+
+This methodological detail matters for public explanations. A statement such as “this black hole has exactly a certain number of solar masses” can imply a precision that the observation does not support. It is better to say that the estimated mass is a value with an uncertainty range, name the measurement method and identify whether the result is a direct dynamical constraint, a model-dependent inference or a candidate classification.
+
+The broader lesson is that black-hole astronomy is an exercise in inference. The horizon is not weighed or photographed like a solid object. Researchers measure the motions, radiation and spacetime disturbances that the black hole produces, then test whether a black-hole model explains the complete set of observations better than alternatives. Independent measurements are especially valuable because they expose hidden assumptions and make the final picture more reliable.
 
 ## 21. Conclusion: black holes as laboratories of extreme physics
 
