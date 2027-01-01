@@ -26,7 +26,7 @@ Policy: no SVG. Do not count alternate crops, resolutions or formats of the same
 | 16 | 55 Cancri e with atmosphere | https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia22/pia22069/PIA22069.jpg?fit=clip&h=1536&w=1536 | NASA/JPL-Caltech — artist's concept based on Spitzer-era interpretation |
 | 17 | LHS 3844 b | https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/05/STScI-01G3H9RE2N4V1867RDR71RN2VG.png?crop=faces%2Cfocalpoint&fit=clip&h=2160&w=3840 | NASA/ESA/CSA/Dani Player (STScI) — artist's concept |
 | 18 | Kepler-452 b | https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia19/pia19824/PIA19824.jpg?fit=clip&h=1536&w=1536 | NASA Ames/JPL-Caltech/T. Pyle — artist's concept |
-| 19 | Kepler-62 f | https://photojournal.jpl.nasa.gov/jpeg/PIA17002.jpg | NASA Ames/JPL-Caltech — artist's concept |
+| 19 | Kepler-62 f | https://upload.wikimedia.org/wikipedia/commons/2/2f/This_artist%27s_concept_depicts_Kepler-62f.jpg | NASA Ames/JPL-Caltech — artist's concept |
 | 20 | Proxima Centauri b | https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004777/thermo-0026__cameraShape1_beauty-2000_print.jpg | NASA Scientific Visualization Studio — climate-model scenario, not an observation |
 | 21 | TOI-700 system | https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia23/pia23408/PIA23408.jpg?fit=clip&h=1536&w=1080 | NASA/JPL-Caltech — artist's illustration of the planetary system |
 | 22 | Kepler-16 b | https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia14/pia14725/PIA14725.jpg?fit=clip&h=1536&w=1536 | NASA/JPL-Caltech/T. Pyle — artist's concept of a circumbinary planet |
