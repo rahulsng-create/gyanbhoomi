@@ -786,14 +786,15 @@ Most importantly, the observable universe should not be confused with the entire
 16. NASA Science, **Webb's First Deep Field** — SMACS 0723 and gravitational lensing: https://science.nasa.gov/mission/webb/first-deep-field/
 17. NASA Science, **Webb Sees a Galaxy Clearing the Fog of the Early Universe** — JADES-GS-z13-1 and early galaxy observations: https://science.nasa.gov/missions/webb/nasas-webb-sees-galaxy-mysteriously-clearing-fog-of-early-universe/
 18. NASA Science, **Hubble Frontier Fields Image of Abell 2744** — lensing cluster and background galaxies: https://science.nasa.gov/asset/hubble/hubble-frontier-fields-image-of-abell-2744/
-19. NASA Science, **The Bullet Cluster** — Webb and X-ray observations of colliding galaxy clusters: https://science.nasa.gov/missions/webb/
-20. NASA Science, **Abell 901/902 dark-matter map** — weak-lensing reconstruction: https://science.nasa.gov/asset/hubble/abell-901-902/
+19. NASA Science, **Bullet Cluster (Webb NIRCam Image)** — Webb observation and related multiwavelength Bullet Cluster assets: https://science.nasa.gov/asset/webb/bullet-cluster-nircam-image/
+20. NASA Science, **Hubble Maps Dark Matter Web in a Large Galaxy Cluster** — Abell 901/902 weak-lensing reconstruction: https://science.nasa.gov/asset/hubble/hubble-maps-dark-matter-web-in-a-large-galaxy-cluster/
 21. NASA Science, **MACS J1206** — Hubble cluster observation and lensing: https://science.nasa.gov/asset/hubble/macs-j1206/
-22. NASA Science, **Abell 1689** — Hubble dark-matter map and lensing analysis: https://science.nasa.gov/asset/hubble/abell-1689/
+22. NASA Science, **Dark Matter Map in Galaxy Cluster Abell 1689** — Hubble lensing reconstruction: https://science.nasa.gov/asset/hubble/dark-matter-map-in-galaxy-cluster-abell-1689/
 23. NASA Scientific Visualization Studio, **Large-Scale Structure Simulation** — cosmic web model: https://svs.gsfc.nasa.gov/10223/
 24. NASA Scientific Visualization Studio, **Journey Through Large-Scale Structure** — three-dimensional cosmological visualisation: https://svs.gsfc.nasa.gov/10136/
 25. NASA LAMBDA, **WMAP and Planck map resources** — CMB data products: https://lambda.gsfc.nasa.gov/product/wmap/current/map_images.html
 26. Planck Collaboration, **Planck 2018 Results VI: Cosmological Parameters** — parameter constraints and standard cosmology: https://arxiv.org/abs/1807.06209
+27. NASA Science, **A Hubble Gallery of Einstein Rings** — SLACS strong-lensing observations: https://science.nasa.gov/image-detail/hubble-sloan-gravlenses-stsci-01evvm6x84m2emb7adjgkdxn9y/
 
 ### Editorial and media record
 
