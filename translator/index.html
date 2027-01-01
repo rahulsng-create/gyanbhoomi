@@ -146,7 +146,7 @@ const phrases={
 };
 function say(msg){status.textContent=msg}
 document.getElementById("charCount").textContent="0 / 20000";
-function invalidateTranslation(){if(activeTranslationRequest){translationInvalidated=true;translationCancelled=true;activeTranslationRequest.abort();}if("speechSynthesis"in window){speechSynthesis.cancel();document.getElementById("stopSpeakingText").disabled=true;voiceHint.textContent="Speech playback stopped because the translation changed.";}progressPanel.hidden=true;progressBar.style.width="0%";progressText.textContent="";if(output.value){output.value="";say("Input or language changed. Current translation cancelled; translate again to refresh the result.");}else if(activeTranslationRequest){say("Input or language changed. Cancelling the previous translation…");}}
+function invalidateTranslation(){speechPlaybackId++;if(activeTranslationRequest){translationInvalidated=true;translationCancelled=true;activeTranslationRequest.abort();}if("speechSynthesis"in window){speechSynthesis.cancel();document.getElementById("stopSpeakingText").disabled=true;voiceHint.textContent="Speech playback stopped because the translation changed.";}progressPanel.hidden=true;progressBar.style.width="0%";progressText.textContent="";if(output.value){output.value="";say("Input or language changed. Current translation cancelled; translate again to refresh the result.");}else if(activeTranslationRequest){say("Input or language changed. Cancelling the previous translation…");}}
 input.addEventListener("input",()=>{document.getElementById("charCount").textContent=input.value.length+" / 20000";invalidateTranslation();});
 src.addEventListener("change",invalidateTranslation);dst.addEventListener("change",invalidateTranslation);
 document.getElementById("swapLang").onclick=()=>{if(src.value==="auto"){say("Select a source language before swapping.");return;}if(!output.value.trim()){say("Translate the text first, then swap languages and text.");return;}const v=src.value;src.value=dst.value;dst.value=v;sourceSearch.value="";targetSearch.value="";fill(src,src.value);fill(dst,dst.value);const t=input.value;input.value=output.value;output.value=t;document.getElementById("charCount").textContent=input.value.length+" / 20000";say("Languages and text swapped. Translate again to refresh the result.");};
@@ -156,7 +156,7 @@ document.getElementById("copyText").onclick=async()=>{if(!output.value)return;tr
 document.getElementById("clearTranslationText").onclick=()=>{if(activeTranslationRequest){translationCancelled=true;translationInvalidated=true;activeTranslationRequest.abort();}output.value="";progressPanel.hidden=true;progressBar.style.width="0%";progressText.textContent="";say("Translation cleared. Original text is preserved.");};
 document.getElementById("copySourceText").onclick=async()=>{if(!input.value.trim()){say("Enter text before copying.");return}try{await navigator.clipboard.writeText(input.value);say("Original text copied")}catch(e){say("Could not access clipboard. Check browser permission.");}};
 document.getElementById("speakText").onclick=()=>speakTranslation();
-document.getElementById("stopSpeakingText").onclick=()=>{if("speechSynthesis"in window){speechSynthesis.cancel();document.getElementById("stopSpeakingText").disabled=true;voiceHint.textContent="Speech playback stopped.";}};
+document.getElementById("stopSpeakingText").onclick=()=>{speechPlaybackId++;if("speechSynthesis"in window)speechSynthesis.cancel();document.getElementById("stopSpeakingText").disabled=true;voiceHint.textContent="Speech playback stopped.";};
 document.getElementById("downloadText").onclick=()=>{
  const translated=output.value.trim();
  if(!translated){say("Translate some text before downloading.");return;}
@@ -309,20 +309,30 @@ voiceStart.addEventListener("click",()=>{
  }catch(err){setVoiceState(false);voiceHint.textContent="Could not start the microphone. Check browser permission and try again."}
 });
 voiceStop.addEventListener("click",()=>{if(recognition&&voiceActive){voiceHint.textContent="Finishing speech…";recognition.stop();}});
+let speechPlaybackId=0;
 function speakTranslation(){
  const stopSpeechButton=document.getElementById("stopSpeakingText");
  if(!output.value||!("speechSynthesis"in window)){voiceHint.textContent="Text translated. Speech output is unavailable on this device.";return}
- speechSynthesis.cancel();stopSpeechButton.disabled=true;
- const utterance=new SpeechSynthesisUtterance(output.value);
+ speechSynthesis.cancel();
+ const playbackId=++speechPlaybackId;
+ const parts=splitTranslationText(output.value,1800);
  const locale=speechLocales[dst.value]||dst.value;
- utterance.lang=locale;
  const voices=speechSynthesis.getVoices();
  const match=voices.find(v=>v.lang.toLowerCase()===locale.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(dst.value.toLowerCase()));
- if(match)utterance.voice=match;
- utterance.onstart=()=>{stopSpeechButton.disabled=false;voiceHint.textContent="Reading the translation aloud…";};
- utterance.onend=()=>{stopSpeechButton.disabled=true;voiceHint.textContent="Finished reading the translation.";};
- utterance.onerror=()=>{stopSpeechButton.disabled=true;voiceHint.textContent="Text translated, but the selected language voice is unavailable on this device."};
- speechSynthesis.speak(utterance);
+ let index=0;
+ stopSpeechButton.disabled=false;
+ const speakNext=()=>{
+  if(playbackId!==speechPlaybackId)return;
+  if(index>=parts.length){stopSpeechButton.disabled=true;voiceHint.textContent="Finished reading the translation.";return;}
+  const utterance=new SpeechSynthesisUtterance(parts[index++]);
+  utterance.lang=locale;
+  if(match)utterance.voice=match;
+  utterance.onstart=()=>{if(playbackId===speechPlaybackId)voiceHint.textContent="Reading part "+index+" of "+parts.length+" aloud…";};
+  utterance.onend=()=>{if(playbackId===speechPlaybackId)speakNext();};
+  utterance.onerror=()=>{if(playbackId===speechPlaybackId){speechPlaybackId++;stopSpeechButton.disabled=true;voiceHint.textContent="Speech playback stopped because this device could not read the next part.";}};
+  speechSynthesis.speak(utterance);
+ };
+ speakNext();
 }
 
 // Local translation history: stores only text the user translated on this device.
