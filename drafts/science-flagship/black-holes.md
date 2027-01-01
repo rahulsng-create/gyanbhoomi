@@ -91,6 +91,13 @@ Nor should the dark centre of a black-hole image be described as a photograph of
 
 ## 2. Gravity, escape speed and the event horizon
 
+
+![Artist's concept of the Cygnus X-1 black-hole binary, showing a companion star feeding an accretion disk and polar jets.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/outreach/migrated/2017/STScI-01EVT0DDGYZ1GTYH6B20175QN8.png?fit=clip&h=1415&w=2000)
+
+*NASA/CXC/Melissa Weiss — artist's illustration of Cygnus X-1; not a direct photograph of the event horizon.*
+
+
+
 In Newtonian physics, escape speed is the minimum speed an object needs, at a given distance from a mass, to escape without further propulsion if no other forces act. The familiar expression is:
 
 \[
@@ -111,6 +118,17 @@ The horizon is therefore a global causal boundary. Its definition depends on the
 
 ## 3. The geometry of a black hole
 
+
+![NASA simulation still showing the distorted background sky around a black hole during a camera plunge.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014576/Plunge_Rectilinear_Still_03528.jpg)
+
+*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulated camera-plunge view.*
+
+![NASA visualisation still highlighting the photon-ring region around a black hole.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014576/Plunge_Zoom_Still_03607.jpg)
+
+*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulation frame; photon-ring structure is modelled.*
+
+
+
 Einstein's field equations connect spacetime curvature with the distribution of mass-energy and momentum. They are nonlinear equations, and exact solutions exist only for special idealised cases. The Schwarzschild solution describes the exterior spacetime of a static, spherical, uncharged mass. It provides the first standard mathematical model of a black hole.
 
 The Schwarzschild geometry has a horizon at the Schwarzschild radius. In older coordinate descriptions, mathematical expressions appear singular there, but that coordinate problem can be removed by changing coordinates. The horizon is not a curvature singularity in the same sense as the classical central singularity. It is a boundary in the causal structure. The classical solution predicts a singularity at the centre, where curvature becomes unbounded, signalling that the classical description is incomplete.
@@ -123,6 +141,13 @@ A real astrophysical environment adds complexity: magnetic fields, plasma, radia
 
 ## 4. The Schwarzschild radius and the meaning of compactness
 
+
+![NASA simulation frame showing a black-hole flyby and the distortion of the star field.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014576/FlyBy_Rectilinear_01787.jpg)
+
+*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulated view, not telescope data.*
+
+
+
 For a non-rotating black hole, the Schwarzschild radius scales directly with mass. A useful approximate conversion is about 2.95 kilometres per solar mass. This means a black hole with ten times the Sun's mass has a Schwarzschild radius of roughly 29.5 kilometres. A supermassive black hole with millions of solar masses has a horizon millions of times larger in linear scale, although still tiny compared with its host galaxy.
 
 The radius is not the radius of a solid object. It is the radius of the event horizon in the Schwarzschild model. It is useful because it expresses how much mass must be compressed for a horizon to form. The Sun's Schwarzschild radius is only a few kilometres, but the Sun is hundreds of thousands of kilometres across. The Sun is nowhere near the required compactness and will not become a black hole through its ordinary evolution.
@@ -132,6 +157,13 @@ Compactness can be expressed through dimensionless combinations of mass, size an
 The simple radius formula applies to a non-rotating, uncharged black hole. For a rotating black hole, the horizon structure depends on mass and angular momentum. Astrophysical black holes are generally expected to have negligible net electric charge because surrounding plasma rapidly neutralises large charge imbalances. Rotation, however, is important and is actively studied.
 
 ## 5. Rotation, spin and the Kerr picture
+
+
+![NASA simulation visualising a black hole and the warped coordinate grid around it.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014600/a014619/5-Black_hole_grid_approach-4K-00001_print.jpg)
+
+*NASA Goddard Space Flight Center — explanatory visualisation of strong-gravity light bending.*
+
+
 
 Spin is one of the fundamental properties used to describe an astrophysical black hole. It is not the same as a solid sphere spinning with a visible surface. In relativity, angular momentum changes the geometry of spacetime. The Kerr solution describes an idealised rotating black hole in vacuum. Its exterior geometry includes frame dragging and an ergoregion.
 
@@ -151,6 +183,21 @@ A reported spin estimate should therefore be read together with its method, unce
 
 ## 6. What surrounds a black hole
 
+
+![NASA simulation showing an accretion disk as a camera approaches a black hole.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014600/a014619/1-Approaching_a_black_hole-HD-00001_print.jpg)
+
+*NASA Goddard Space Flight Center — simulated accretion-disk view.*
+
+![NASA simulation showing the appearance of an accretion disk from an orbiting viewpoint.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014600/a014619/2-Orbiting_a_black_hole-HD-00001_print.jpg)
+
+*NASA Goddard Space Flight Center — simulated view; the disk and lensing are modelled.*
+
+![NASA close view of the inner region of a simulated black-hole accretion disk.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014600/a014619/4-Black_hole_up_close-4K-00001_print.jpg)
+
+*NASA Goddard Space Flight Center — simulation illustrating relativistic motion and brightness.*
+
+
+
 The phrase “black-hole environment” can refer to a wide range of structures. A black hole in a binary system may draw gas from a companion star. A supermassive black hole may be embedded in a galaxy's dense central region and fed by gas, dust and stars. Some black holes are surrounded by thin disks, others by geometrically thick hot flows, and some are relatively starved.
 
 An accretion disk forms when material with angular momentum moves inward while redistributing angular momentum outward. The gas cannot simply fall radially inward if it retains substantial angular momentum. Collisions, turbulence and magnetic stresses help transfer angular momentum. As material moves to smaller orbits, gravitational binding energy is released and can be converted into heat and radiation.
@@ -162,6 +209,13 @@ The innermost stable circular orbit is a useful theoretical reference for disk m
 Magnetic fields are not decorative features. They can drive turbulence, influence accretion and help collimate outflows. Numerical simulations of magnetised plasma around black holes are important for interpreting observations, but they are computationally demanding and require assumptions about plasma behaviour at scales that cannot be directly resolved by telescopes.
 
 ## 7. How stellar-mass black holes form
+
+
+![NASA artist's concept of a black-hole system with material drawn from a nearby star.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014700/a014753/DwarfBH103024.jpg)
+
+*NASA/Aurore Simonnet, Sonoma State University — conceptual illustration of an accreting black-hole system.*
+
+
 
 Stars spend much of their lives in a balance between gravity pulling inward and pressure supporting the interior. In ordinary stars, energy released by nuclear fusion helps maintain that pressure. As the core's fuel supply changes, the star's internal structure evolves. The final outcome depends on initial mass, chemical composition, rotation, mass loss, binary interaction and the complex physics of the late stages of stellar evolution.
 
@@ -175,6 +229,17 @@ The observed population of stellar-mass black holes is therefore a record of ste
 
 ## 8. How black holes grow and merge
 
+
+![NASA simulation of a binary black-hole system embedded in gas.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014700/a014719/BinaryBlackHoles_BHBxz_b015_xz_4kStill.jpg)
+
+*F. Goicovic et al. 2016 — numerical simulation frame distributed by NASA Goddard SVS.*
+
+![NASA illustration of a pair of black holes orbiting in a gas-rich environment.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014700/a014719/TidalBH24.jpg)
+
+*NASA/Aurore Simonnet, Sonoma State University — artist's concept, not an observed image.*
+
+
+
 After formation, a black hole can gain mass by accreting gas or merging with another compact object. Accretion does not mean every nearby particle is captured. Gas must lose sufficient orbital energy and angular momentum to move inward. Some material may be expelled in winds or jets before it crosses the horizon.
 
 In a binary system, a black hole can draw material from a companion star. The gas may form an accretion disk and produce X-rays. The observed X-ray spectrum, timing variability and orbital motion can help estimate the compact object's mass. These systems are valuable, but the inferred mass depends on the binary geometry and the properties of the companion.
@@ -186,6 +251,13 @@ The total mass of the final black hole is less than the sum of the original mass
 Mergers also provide a way to study black-hole populations across cosmic time. The distribution of masses and spins can constrain stellar evolution, binary formation and possible dynamical assembly in dense star clusters. As detector sensitivity improves, the number of observed events grows and population models can be tested more sharply.
 
 ## 9. The different mass populations
+
+
+![NASA visualisation comparing the relative scales of supermassive black holes.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014300/a014335/SMBH_Textless_Still.jpg)
+
+*NASA Goddard Space Flight Center — size-comparison visualisation; not a photograph.*
+
+
 
 ### Stellar-mass black holes
 
@@ -211,6 +283,17 @@ No primordial black hole has been confirmed. Observations of gravitational lensi
 
 ## 10. How astronomers detect black holes
 
+
+![The NICER instrument installed on the International Space Station.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a012800/a012854/NICER_on_station_corona.jpg)
+
+*NASA — photograph of the Neutron star Interior Composition Explorer (NICER) instrument.*
+
+![Swift X-ray image of the black-hole binary MAXI J1820+070.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a012800/a012854/Swift_J1820_X-ray.png)
+
+*NASA/Swift — X-ray observation; false-colour rendering represents detected X-ray intensity.*
+
+
+
 No single telescope takes a conventional photograph of a black hole in the way a camera photographs a planet. Astronomers combine several methods, each sensitive to different physics.
 
 **Stellar dynamics** measures how stars move under gravity. If stars orbit an unseen compact mass and their paths require a very large mass inside a very small region, a black hole can be the best explanation. This technique was central to establishing the compact object at the Milky Way's centre.
@@ -227,6 +310,17 @@ The strength of black-hole science comes from the agreement of independent metho
 
 ## 11. Gravitational waves: listening to spacetime
 
+
+![NASA visualisation of two black holes in a simulated binary system, viewed from above.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014700/a014719/BinaryBlackHoles_BHBxy_b015_xy_4kStill.jpg)
+
+*F. Goicovic et al. 2016 — numerical simulation frame; not a direct gravitational-wave detector image.*
+
+![NASA still illustrating time and frequency effects in a simulated black-hole plunge.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014576/Plunge_Times_Still_03900.jpg)
+
+*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulation graphic.*
+
+
+
 General relativity predicts that accelerating masses can produce propagating disturbances in spacetime called gravitational waves. The strongest signals accessible to ground-based detectors come from compact binaries: pairs of black holes or neutron stars orbiting one another. As the pair loses orbital energy through gravitational radiation, the orbit tightens and the emitted wave frequency rises.
 
 The first direct detection of gravitational waves, GW150914, was made by the LIGO detectors in September 2015 and announced in February 2016. The signal was consistent with the merger of two black holes. This discovery opened a new observational channel. Instead of relying on light emitted by hot gas, astronomers could measure the motion of massive compact objects through the strain their waves produce in spacetime.
@@ -238,6 +332,17 @@ A binary black-hole waveform contains several stages. During inspiral, the objec
 Gravitational-wave astronomy is not free of uncertainty. The inferred parameters depend on waveform models, detector calibration, signal-to-noise ratio and correlations among parameters. A distant system viewed face-on can sometimes resemble a closer system viewed at a different angle. Population studies therefore combine many events and account for selection effects: detectors are more likely to observe some systems than others.
 
 ## 12. The Event Horizon Telescope and black-hole shadows
+
+
+![NASA simulation of light bending around a black hole and its accretion disk.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014600/a014619/3-Pulling_back_from_a_black_hole-4K-00001_print.jpg)
+
+*NASA Goddard Space Flight Center — simulation of gravitational lensing around a black hole.*
+
+![NASA simulation showing a coordinate grid warped around a black hole.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014600/a014619/6-Black_hole_grid_flyover-4K-00001_print.jpg)
+
+*NASA Goddard Space Flight Center — conceptual visualisation of curved spacetime.*
+
+
 
 The Event Horizon Telescope is a global collaboration using very-long-baseline interferometry. By combining radio observations from telescopes separated across Earth, it achieves an angular resolution comparable to that of a planet-sized instrument. The data are recorded at each site and later combined through precise timing and calibration.
 
@@ -251,6 +356,13 @@ The images do not end the scientific work. Researchers continue to study polaris
 
 ## 13. Sagittarius A* and the Milky Way's centre
 
+
+![NASA all-sky simulation still showing a flyby around a black hole.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014576/14576_BHFlyBy_360_Still.jpg)
+
+*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — 360-degree simulation still.*
+
+
+
 Sagittarius A* is the compact radio source associated with the supermassive black hole at the centre of the Milky Way. Its mass is about four million times the mass of the Sun. The strongest evidence for its compact mass came from tracking stars on tight orbits around an invisible central object. Those stellar paths show that a very large mass is concentrated in a very small volume.
 
 The star-orbit measurements are particularly important because they do not rely on interpreting a bright accretion disk. By repeatedly measuring the positions and velocities of stars, astronomers reconstruct their orbits and infer the central gravitational potential. The object is too compact and massive to be plausibly explained by a stable cluster of ordinary stars or stellar remnants with the same properties.
@@ -263,6 +375,17 @@ The centre of the Milky Way is crowded with stars, gas and dust. Observations at
 
 ## 14. Supermassive black holes and galaxy evolution
 
+
+![Hubble image of the optical jet emerging from the centre of galaxy M87.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/1999/10/STScI-01EVVPBB8SC8S55KSQ8Q5MK1FK.tif?fit=clip&h=281&w=521)
+
+*F. Duccio Macchetto/NASA/ESA — Hubble observation of M87's optical jet.*
+
+![Radio image of the compact jet-forming region near M87's central black hole.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/1999/10/STScI-01EVVPB47KNY422R42MPN3DBKK.tif?w=2000)
+
+*National Radio Astronomy Observatory/Associated Universities, Inc. — VLBA radio image; false colour represents radio intensity.*
+
+
+
 Supermassive black holes are not isolated curiosities placed at the centre of galaxies by coincidence. Their masses correlate statistically with properties of their host galaxies, including the central stellar velocity dispersion and the mass of the galactic bulge. These relationships suggest a connection between black-hole growth and galaxy evolution, although the exact causal pathways are complex.
 
 An actively accreting supermassive black hole can power an active galactic nucleus (AGN). Gas falling toward the central object releases gravitational energy and can produce intense radiation. Some AGN are observed as quasars, among the most luminous persistent sources in the universe. Their brightness can outshine the combined light of the stars in their host galaxies.
@@ -274,6 +397,13 @@ The relationship is not a simple one-way control system. Galaxies provide the ga
 The earliest known quasars challenge models of black-hole growth because some already host enormous central masses when the universe was relatively young. Explaining them may require massive initial seeds, rapid accretion episodes, reduced feedback in some phases or combinations of growth channels. The observations do not yet select one universal pathway.
 
 ## 15. Tidal forces, time dilation and falling observers
+
+
+![NASA visualisation still showing the warped view of a black hole during a flyby.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014576/14576_BHFlyBy_Explain_Still.jpg)
+
+*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — explanatory simulation still.*
+
+
 
 Gravity varies with distance from a mass. The difference in gravitational acceleration across an extended object produces tidal forces. Near a black hole, those differences can become extreme. An object falling feet-first may experience a stronger gravitational pull on its feet than on its head, stretching it along the radial direction and compressing it in other directions.
 
@@ -381,6 +511,21 @@ The detector does not report a mass with no assumptions. Parameter estimation us
 Gravitational-wave catalogues also have selection effects. A detector is more likely to observe a loud nearby merger than a quiet distant one. It may be more sensitive to some masses and spins than others. Therefore, the observed sample is not a simple census of all black holes. Population studies model the detection probability and compare the observed distribution with possible underlying populations.
 
 ## 20C. Accretion states, spectra and variability
+
+
+![NASA simulation of soft X-ray emission from the inner accretion disk of a stellar-mass black hole.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a011200/a011206/image_disk000333.png)
+
+*NASA Goddard Space Flight Center/J. Schnittman, J. Krolik and S. Noble — supercomputer simulation, not a direct image.*
+
+![NASA simulation of hard X-ray emission from a black-hole corona.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a011200/a011206/image_coro000333.png)
+
+*NASA Goddard Space Flight Center/J. Schnittman, J. Krolik and S. Noble — simulated high-energy emission.*
+
+![NASA combined simulation of a black-hole accretion disk and corona.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a011200/a011206/image_both000333.png)
+
+*NASA Goddard Space Flight Center/J. Schnittman, J. Krolik and S. Noble — simulation combining disk and corona emission.*
+
+
 
 Black-hole accretion systems do not all look alike. Their observable state depends on the rate at which matter is supplied, the geometry of the flow, the strength and configuration of magnetic fields, and how efficiently the plasma radiates. Stellar-mass black-hole binaries can change state over days, weeks or months as the accretion rate rises or falls. Supermassive systems evolve on much longer characteristic timescales because their central masses are vastly larger.
 
