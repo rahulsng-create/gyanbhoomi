@@ -194,6 +194,7 @@ const progressPanel=document.getElementById("gbTranslationProgress"),progressBar
 function updateTranslationProgress(done,total){progressPanel.hidden=false;progressBar.style.width=Math.round(done/total*100)+"%";progressText.textContent="Completed "+done+" of "+total+" parts ("+Math.round(done/total*100)+"%)";}
 document.getElementById("cancelTranslateBtn").addEventListener("click",()=>{if(!activeTranslationRequest)return;translationCancelled=true;activeTranslationRequest.abort();say("Cancelling translation…");});
 async function translate(){
+ if(activeTranslationRequest){say("A translation is already running. Cancel it before starting another.");return;}
  const text=input.value.trim();if(!text){say("Enter text to translate");return}
  const from=src.value,to=dst.value,button=document.getElementById("translateBtn");
  if(from!=="auto"&&from===to){say("Choose two different languages to translate.");return;}
