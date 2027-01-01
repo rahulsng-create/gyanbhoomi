@@ -104,10 +104,11 @@ async function materializeInlineImages(html, articleId) {
 async function materializeRemoteArticleImages(html, articleId, articleTitle = "") {
   const legacyRemoteImageArticles = new Set(["43d729d9-19a4-4a2c-937c-84044e150a40", "adb43f07-94ab-462a-8a04-ce08bef31081", "320b1896-eb34-45d0-bd22-e5e7ba7bf52f", "0b723418-f856-42fb-b6c6-8282a52c8b34"]);
   const isBlackHolesFlagship = String(articleTitle).trim() === "Black Holes: The Most Mysterious Objects in the Universe";
-  if (!legacyRemoteImageArticles.has(String(articleId)) && !isBlackHolesFlagship) return { html, imageCount: 0 };
+  const isObservableUniverseFlagship = String(articleTitle).trim() === "The Observable Universe: Structure, Size and Mysteries";
+  if (!legacyRemoteImageArticles.has(String(articleId)) && !isBlackHolesFlagship && !isObservableUniverseFlagship) return { html, imageCount: 0 };
   const imageDir = path.join(OUT, "assets", "article-images", slugify(articleId));
   const imageUrlBase = `${SITE_URL}/assets/article-images/${slugify(articleId)}`;
-  const pattern = /\b(src|poster)=(["'])(https:\/\/(?:assets\.science\.nasa\.gov|images-assets\.nasa\.gov|svs\.gsfc\.nasa\.gov|science\.nasa\.gov|photojournal\.jpl\.nasa\.gov|commons\.wikimedia\.org)\/[^"']+)\2/gi;
+  const pattern = /\b(src|poster)=(["'])(https:\/\/(?:assets\.science\.nasa\.gov|images-assets\.nasa\.gov|svs\.gsfc\.nasa\.gov|science\.nasa\.gov|lambda\.gsfc\.nasa\.gov|photojournal\.jpl\.nasa\.gov|commons\.wikimedia\.org)\/[^"']+)\2/gi;
   const matches = [...html.matchAll(pattern)];
   if (!matches.length) return { html, imageCount: 0 };
 
@@ -517,14 +518,19 @@ for (const article of publishedArticles) {
     }
   }
   const rasterized = await rasterizeLocalSvgAssets(hosted.html, id);
-  if (title.trim() === "Black Holes: The Most Mysterious Objects in the Universe") {
+  const flagshipImageTargets = {
+    "Black Holes: The Most Mysterious Objects in the Universe": 25,
+    "The Observable Universe: Structure, Size and Mysteries": 25
+  };
+  const expectedFlagshipImages = flagshipImageTargets[title.trim()] || 0;
+  if (expectedFlagshipImages) {
     const imageTags = [...rasterized.html.matchAll(/<img\b[^>]*>/gi)].map(match => match[0]);
     const missingAlt = imageTags.filter(tag => !/\balt=["'][^"']+["']/i.test(tag));
     const containsSvg = /<svg\b|\.svg(?:[?#"']|$)/i.test(rasterized.html);
-    if (hosted.imageCount !== 25 || imageTags.length !== 25 || missingAlt.length || containsSvg) {
-      throw new Error(`Black Holes image QA failed: expected 25 locally cached raster images with alt text and no SVG; cached=${hosted.imageCount}, tags=${imageTags.length}, missingAlt=${missingAlt.length}, containsSvg=${containsSvg}. Refusing to publish an incomplete flagship article.`);
+    if (hosted.imageCount !== expectedFlagshipImages || imageTags.length !== expectedFlagshipImages || missingAlt.length || containsSvg) {
+      throw new Error(`Science flagship image QA failed for "${title}": expected ${expectedFlagshipImages} locally cached raster images with alt text and no SVG; cached=${hosted.imageCount}, tags=${imageTags.length}, missingAlt=${missingAlt.length}, containsSvg=${containsSvg}. Refusing to publish an incomplete flagship article.`);
     }
-    console.log(`Black Holes image QA passed: ${hosted.imageCount} raster assets cached locally.`);
+    console.log(`Science flagship image QA passed for "${title}": ${hosted.imageCount} raster assets cached locally.`);
   }
   // Repair compact chapter indexes from older submissions where chapter numbers
   // were concatenated to the previous title (for example, "Environment02. Earth's Formation").
