@@ -249,9 +249,9 @@ The observed population of stellar-mass black holes is therefore a record of ste
 ## 8. How black holes grow and merge
 
 
-![NASA simulation of a binary black-hole system embedded in gas.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014700/a014719/BinaryBlackHoles_BHBxz_b015_xz_4kStill.jpg)
+![NASA simulation of two black holes spiralling together and merging, with ripples representing gravitational waves.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a012200/a012216/Merger_Fixed_Still.png)
 
-*F. Goicovic et al. 2016 — numerical simulation frame distributed by NASA Goddard SVS.*
+*NASA/Bernard J. Kelly (Goddard and University of Maryland Baltimore County), Chris Henze (Ames) and Tim Sandstrom (CSC Government Solutions LLC) — numerical simulation of a black-hole merger and its gravitational waves.*
 
 ![NASA illustration of a pair of black holes orbiting in a gas-rich environment.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014700/a014719/TidalBH24.jpg)
 
@@ -754,6 +754,7 @@ The most accurate picture is therefore both remarkable and measured: black holes
 22. NASA Brand Center, **Images and Media Usage Guidelines** — editorial reuse, attribution, third-party copyright and non-endorsement requirements: https://www.nasa.gov/nasa-brand-center/images-and-media/
 23. European Southern Observatory, **Copyright and Reuse** — Creative Commons Attribution 4.0 terms for ESO media: https://www.eso.org/public/outreach/copyright/
 24. Chandra X-ray Center, **Image Use Policy** — reuse and credit guidance for Chandra imagery: https://www.chandra.harvard.edu/photo/image_use.html
+25. NASA Scientific Visualization Studio, **Gravitational Wave Simulations of Merging Black Holes** — NASA Ames/Goddard simulation, image credits and still frames: https://science.nasa.gov/svs/gravitational-wave-simulations-of-merging-black-holes-1080-and-8k-resolutions/
 
 ### Editorial and media record
 
