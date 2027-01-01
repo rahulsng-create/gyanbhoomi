@@ -237,9 +237,9 @@ async function translate(){
     if(index===0&&from==="auto"&&data?.[2])detectedLanguage=data[2];
    }
    translatedParts.push(translatedPart);
-   output.value=translatedParts.join("\\n");updateTranslationProgress(index+1,chunks.length);
+   output.value=translatedParts.join("\n");updateTranslationProgress(index+1,chunks.length);
   }
-  const translated=translatedParts.join("\\n");
+  const translated=translatedParts.join("\n");
   addTranslationToHistory(text,translated,detectedLanguage,to);
   say((chunks.length>1?"Translated "+chunks.length+" parts":"Translation complete")+(from==="auto"&&detectedLanguage!=="auto"?" · detected "+detectedLanguage:""));
  }catch(error){
