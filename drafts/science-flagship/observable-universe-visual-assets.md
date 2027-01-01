@@ -23,15 +23,15 @@ Policy: no SVG. Do not count alternate crops, resolutions or file formats of the
 | 13 | Galaxy clusters | Hubble Abell 370 / Frontier Fields cluster | https://science.nasa.gov/image-detail/a-lot-of-galaxies-need-guarding-in-this-nasa-hubble-view-2/ | NASA/ESA and J. Lotz and the HFF Team (STScI) — cluster and lensing arcs |
 | 14 | Cosmic web | Large-scale structure simulation composite | https://svs.gsfc.nasa.gov/10223/ | NASA Scientific Visualization Studio — numerical simulation |
 | 15 | Cosmic web | Three-dimensional large-scale structure visualisation | https://svs.gsfc.nasa.gov/10136/ | NASA Scientific Visualization Studio — explanatory scientific visualisation |
-| 16 | Dark matter | Webb NIRCam view of the Bullet Cluster | https://science.nasa.gov/missions/webb/ | NASA/ESA/CSA/STScI — infrared observation |
+| 16 | Dark matter | Webb NIRCam view of the Bullet Cluster | https://science.nasa.gov/asset/webb/bullet-cluster-nircam-image/ | NASA/ESA/CSA/STScI — infrared observation |
 | 17 | Dark matter | Webb Bullet Cluster compass and scale graphic | Same as #16 | NASA/ESA/CSA/STScI — orientation and scale companion graphic |
 | 18 | Dark matter | Multiwavelength Bullet Cluster composite | Same as #16 | NASA/ESA/CSA/STScI and NASA/CXC — composite observational data; colours distinguish components |
-| 19 | Dark matter | Abell 901/902 weak-lensing dark-matter map | https://science.nasa.gov/asset/hubble/abell-901-902/ | NASA/ESA and STAGES collaboration — reconstructed mass distribution |
+| 19 | Dark matter | Abell 901/902 weak-lensing dark-matter map | https://science.nasa.gov/asset/hubble/hubble-maps-dark-matter-web-in-a-large-galaxy-cluster/ | NASA/ESA and STAGES collaboration — reconstructed mass distribution |
 | 20 | Dark matter | Hubble view of MACS J1206 | https://science.nasa.gov/asset/hubble/macs-j1206/ | NASA/ESA and CLASH collaboration — galaxy-cluster observation |
-| 21 | Dark matter | Abell 1689 dark-matter distribution map | https://science.nasa.gov/asset/hubble/abell-1689/ | NASA/ESA/D. Coe and Hubble team — lensing-based mass reconstruction |
+| 21 | Dark matter | Abell 1689 dark-matter distribution map | https://science.nasa.gov/asset/hubble/dark-matter-map-in-galaxy-cluster-abell-1689/ | NASA/ESA/D. Coe and Hubble team — lensing-based mass reconstruction |
 | 22 | Dark matter | Abell 1689 compass and scale graphic | Same as #21 | NASA/ESA/D. Coe and Hubble team — explanatory orientation and scale graphic |
 | 23 | Cosmic history | Hubble/NASA cosmic timeline | https://science.nasa.gov/asset/hubble/cosmic-timeline/ | NASA/ESA — explanatory illustration |
-| 24 | Gravitational lensing | Hubble/SLACS gallery of strong gravitational lenses | https://science.nasa.gov/missions/hubble/ | NASA/ESA and Sloan Lens ACS Survey team — telescope observations of lens systems |
+| 24 | Gravitational lensing | Hubble/SLACS gallery of strong gravitational lenses | https://science.nasa.gov/image-detail/hubble-sloan-gravlenses-stsci-01evvm6x84m2emb7adjgkdxn9y/ | NASA/ESA and Sloan Lens ACS Survey team — telescope observations of lens systems |
 | 25 | Gravitational lensing | Hubble Frontier Fields image of Abell 2744 | https://science.nasa.gov/asset/hubble/hubble-frontier-fields-image-of-abell-2744/ | NASA/ESA and J. Lotz, M. Mountain, A. Koekemoer and the HFF Team (STScI) — lensing observation |
 
 ## Rights, credits and usage notes
