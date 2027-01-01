@@ -65,7 +65,7 @@ a{color:inherit;text-decoration:none}.top{max-width:1080px;margin:auto;padding:2
 <div class="field language-picker"><label for="targetSearch">TRANSLATE TO</label><input class="language-search" id="targetSearch" type="search" placeholder="Search target language…" autocomplete="off" aria-label="Search target languages"><select class="select" id="targetLang" aria-label="Target language"></select></div>
 </div>
 <div class="textgrid">
-<div class="field textpane"><label for="sourceText">YOUR TEXT</label><textarea id="sourceText" maxlength="20000" placeholder="Type or paste text here…"></textarea><span class="counter" id="charCount">0 / 20000</span><div class="tools"><button class="tool" id="clearText" type="button">Clear text</button><button class="tool" id="pasteText" type="button">Paste</button></div></div>
+<div class="field textpane"><label for="sourceText">YOUR TEXT</label><textarea id="sourceText" maxlength="20000" placeholder="Type or paste text here…"></textarea><span class="counter" id="charCount">0 / 20000</span><div class="tools"><button class="tool" id="clearText" type="button">Clear text</button><button class="tool" id="copySourceText" type="button">Copy original</button><button class="tool" id="pasteText" type="button">Paste</button></div></div>
 <div class="field textpane"><label for="translatedText">TRANSLATION</label><textarea id="translatedText" placeholder="Your translation will appear here…" readonly></textarea><div class="tools"><button class="tool" id="copyText" type="button">Copy translation</button><button class="tool" id="speakText" type="button">🔊 Listen</button><button class="tool" id="stopSpeakingText" type="button" disabled>■ Stop speaking</button><button class="tool" id="downloadText" type="button">↓ Download .txt</button></div></div>
 </div>
 <section class="voice-panel" aria-label="Voice translator">
@@ -152,6 +152,7 @@ document.getElementById("swapLang").onclick=()=>{if(src.value==="auto")return;co
 document.getElementById("clearText").onclick=()=>{input.value="";output.value="";input.dispatchEvent(new Event("input"));say("Text cleared")};
 document.getElementById("pasteText").onclick=async()=>{try{input.value=await navigator.clipboard.readText();input.dispatchEvent(new Event("input"));say("Text pasted")}catch(e){say("Clipboard permission unavailable")}};
 document.getElementById("copyText").onclick=async()=>{if(!output.value)return;try{await navigator.clipboard.writeText(output.value);say("Translation copied")}catch(e){say("Could not access clipboard")}};
+document.getElementById("copySourceText").onclick=async()=>{if(!input.value.trim()){say("Enter text before copying.");return}try{await navigator.clipboard.writeText(input.value);say("Original text copied")}catch(e){say("Could not access clipboard. Check browser permission.");}};
 document.getElementById("speakText").onclick=()=>speakTranslation();
 document.getElementById("stopSpeakingText").onclick=()=>{if("speechSynthesis"in window){speechSynthesis.cancel();document.getElementById("stopSpeakingText").disabled=true;voiceHint.textContent="Speech playback stopped.";}};
 document.getElementById("downloadText").onclick=()=>{
