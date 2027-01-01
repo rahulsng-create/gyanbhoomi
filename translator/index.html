@@ -65,7 +65,7 @@ a{color:inherit;text-decoration:none}.top{max-width:1080px;margin:auto;padding:2
 </div>
 <div class="textgrid">
 <div class="field textpane"><label for="sourceText">YOUR TEXT</label><textarea id="sourceText" maxlength="20000" placeholder="Type or paste text here…"></textarea><span class="counter" id="charCount">0 / 20000</span><div class="tools"><button class="tool" id="clearText" type="button">Clear text</button><button class="tool" id="pasteText" type="button">Paste</button></div></div>
-<div class="field textpane"><label for="translatedText">TRANSLATION</label><textarea id="translatedText" placeholder="Your translation will appear here…" readonly></textarea><div class="tools"><button class="tool" id="copyText" type="button">Copy translation</button><button class="tool" id="speakText" type="button">🔊 Listen</button></div></div>
+<div class="field textpane"><label for="translatedText">TRANSLATION</label><textarea id="translatedText" placeholder="Your translation will appear here…" readonly></textarea><div class="tools"><button class="tool" id="copyText" type="button">Copy translation</button><button class="tool" id="speakText" type="button">🔊 Listen</button><button class="tool" id="downloadText" type="button">↓ Download .txt</button></div></div>
 </div>
 <section class="voice-panel" aria-label="Voice translator">
 <div class="voice-heading"><div><span class="voice-kicker">SPEAK NATURALLY</span><h2>Live Voice Translator</h2><p>Speak in your language. Your speech is transcribed, translated into the selected language, and can be read aloud.</p></div><span class="mic-orb" aria-hidden="true">🎙️</span></div>
@@ -148,6 +148,18 @@ document.getElementById("clearText").onclick=()=>{input.value="";output.value=""
 document.getElementById("pasteText").onclick=async()=>{try{input.value=await navigator.clipboard.readText();input.dispatchEvent(new Event("input"));say("Text pasted")}catch(e){say("Clipboard permission unavailable")}};
 document.getElementById("copyText").onclick=async()=>{if(!output.value)return;try{await navigator.clipboard.writeText(output.value);say("Translation copied")}catch(e){say("Could not access clipboard")}};
 document.getElementById("speakText").onclick=()=>{if(!output.value||!("speechSynthesis"in window)){say("Speech playback is unavailable");return}const u=new SpeechSynthesisUtterance(output.value);u.lang=dst.value; speechSynthesis.speak(u)};
+document.getElementById("downloadText").onclick=()=>{
+ const translated=output.value.trim();
+ if(!translated){say("Translate some text before downloading.");return;}
+ const blob=new Blob([translated],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+ const language=(names[dst.value]||dst.value||"translation").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ link.href=url;link.download="gyanbhoomi-translation-"+(language||"text")+".txt";
+ document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ say("Translation downloaded as a text file.");
+};
 function offlineTranslate(){const phraseCode=code=>({"zh-CN":"zh","zh-TW":"zh"}[code]||code);const key=phraseCode(src.value)+"-"+phraseCode(dst.value),dict=phrases[key];if(!dict){say("No offline phrase pack for this language pair yet.");return}const text=input.value.trim();if(!text){say("Enter text first");return}const exact=dict[text.toLowerCase()];if(exact){output.value=exact;addTranslationToHistory(text,exact,src.value,dst.value);say("Translated using offline phrasebook")}else{say("Offline phrasebook has common phrases only. Try a listed phrase or connect to the internet.")}}
 document.getElementById("offlineBtn").onclick=offlineTranslate;
 function splitTranslationText(value,limit=3200){
