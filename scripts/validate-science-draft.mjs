@@ -46,8 +46,8 @@ const wordCount = (plainText.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu) |
 
 const imageTags = [...htmlRaw.matchAll(/<img\b[^>]*>/gi)].map(match => match[0]);
 const images = imageTags.map((tag, index) => {
-  const src = tag.match(/\bsrc="([^"]+)"/i)?.[1];
-  const alt = tag.match(/\balt="([^"]*)"/i)?.[1] ?? "";
+  const src = tag.match(/\bsrc="([^"]+)"/i)?.[1]?.replace(/&amp;/g, "&");
+  const alt = (tag.match(/\balt="([^"]*)"/i)?.[1] ?? "").replace(/&amp;/g, "&").replace(/&quot;/g, '"');
   if (!src) throw new Error("Image " + (index + 1) + " has no src.");
   if (!alt.trim()) throw new Error("Image " + (index + 1) + " has no meaningful alt text.");
   return { src, alt, index };
