@@ -147,7 +147,10 @@ await Promise.all(workers);
 
 let previewBody = htmlRaw.replace(/^GBHTML1:\s*/, "");
 for (const item of images) {
-  previewBody = previewBody.replaceAll(item.src, report[item.index].file);
+  const localAsset = report[item.index].file;
+  const htmlEscapedSrc = item.src.replace(/&/g, "&amp;");
+  previewBody = previewBody.replaceAll(htmlEscapedSrc, localAsset);
+  previewBody = previewBody.replaceAll(item.src, localAsset);
 }
 
 const preview = [
