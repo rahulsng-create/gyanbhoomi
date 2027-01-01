@@ -235,6 +235,7 @@ async function translate(){
  }finally{activeTranslationRequest=null;translationCancelled=false;button.disabled=false;document.getElementById("cancelTranslateBtn").disabled=true}
 }
 document.getElementById("translateBtn").onclick=translate;
+input.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.key==="Enter"){event.preventDefault();if(!document.getElementById("translateBtn").disabled)translate();}});
 
 // Voice recognition transcribes speech in the selected source language.
 // With Detect language selected, the browser's locale is used for recognition,
