@@ -27,7 +27,7 @@ Policy: no SVG artwork. Do not count alternate crops, resolutions or file format
 | 17 | EHT and shadows | Pulling back from a black hole and its lensed disk | https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/ | NASA Goddard Space Flight Center — scientific visualisation |
 | 18 | EHT and shadows | Warped grid flyover | Same as #17 | NASA Goddard Space Flight Center — scientific visualisation |
 | 19 | Milky Way centre | Camera view at 69% of light speed | https://science.nasa.gov/svs/beyond-the-brink-tracking-a-simulated-plunge-into-a-black-hole/ | NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulation |
-| 20 | Galaxy evolution | Hubble image of the optical jet in M87 | https://science.nasa.gov/image-detail/m87jet/ | NASA and the Hubble Heritage Team (STScI/AURA) — telescope observation |
+| 20 | Galaxy evolution | Hubble image of the optical jet in M87 | https://science.nasa.gov/image-detail/m87-jet/ | NASA and the Hubble Heritage Team (STScI/AURA) — telescope observation |
 | 21 | Accretion states | Black-hole accretion disk and corona visualisation | https://science.nasa.gov/svs/nicer-charts-the-area-around-a-new-black-hole/ | NASA's Goddard Space Flight Center — scientific visualisation accompanying NICER research |
 | 22 | Tidal forces | Camera view at 76% of light speed | https://science.nasa.gov/svs/beyond-the-brink-tracking-a-simulated-plunge-into-a-black-hole/ | NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulation |
 | 23 | Accretion states | Close forward view at 99.2% of light speed | Same as #22 | NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulation |
