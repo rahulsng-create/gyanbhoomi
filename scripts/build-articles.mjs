@@ -109,7 +109,7 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
   if (!legacyRemoteImageArticles.has(String(articleId)) && !isBlackHolesFlagship && !isObservableUniverseFlagship && !isExoplanetsFlagship) return { html, imageCount: 0 };
   const imageDir = path.join(OUT, "assets", "article-images", slugify(articleId));
   const imageUrlBase = `${SITE_URL}/assets/article-images/${slugify(articleId)}`;
-  const pattern = /\b(src|poster)=([\"'])(https:\/\/(?:assets\.science\.nasa\.gov|images-assets\.nasa\.gov|svs\.gsfc\.nasa\.gov|science\.nasa\.gov|lambda\.gsfc\.nasa\.gov|photojournal\.jpl\.nasa\.gov|spitzer\.caltech\.edu|chandra\.harvard\.edu|d2pn8kiwq2w21t\.cloudfront\.net|commons\.wikimedia\.org|upload\.wikimedia\.org|raw\.githubusercontent\.com)\/[^\"']+)\2/gi;
+  const pattern = /\b(src|poster)=([\"'])(https:\/\/(?:assets\.science\.nasa\.gov|images-assets\.nasa\.gov|svs\.gsfc\.nasa\.gov|science\.nasa\.gov|lambda\.gsfc\.nasa\.gov|photojournal\.jpl\.nasa\.gov|spitzer\.caltech\.edu|chandra\.harvard\.edu|d2pn8kiwq2w21t\.cloudfront\.net|cdn\.eso\.org|commons\.wikimedia\.org|upload\.wikimedia\.org|raw\.githubusercontent\.com)\/[^\"']+)\2/gi;
   const matches = [...html.matchAll(pattern)];
   if (!matches.length) return { html, imageCount: 0 };
 
