@@ -80,6 +80,13 @@ These are rounded educational values, not a replacement for the parameter tables
 
 ## 1. What is the observable universe?
 
+
+![Illustrated map of the observable universe showing cosmic structures at progressively larger scales.](https://apod.nasa.gov/rjn/apod/image/2203/VisUni_WikiBudassi_2400.jpg)
+
+*Illustration by Pablo Carlos Budassi, featured by NASA Astronomy Picture of the Day. This is a conceptual scale map, not a photograph or a literal survey image.*
+
+
+
 The observable universe is the region of the cosmos from which information has been able to reach an observer since the early universe became transparent to the relevant signals. In everyday astronomy, most of that information arrives as electromagnetic radiation: radio waves, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays. Gravitational waves and high-energy particles provide additional messengers, although each has its own limits and history of propagation.
 
 The word “observable” is important. It does not mean that every object in this region has already been detected. Some galaxies are too faint, too small in angular size, too distant, too obscured or too short-lived for present instruments to identify. The observable universe is defined by what could in principle have sent a signal that reaches us, not by the current sensitivity of a particular telescope.
@@ -93,6 +100,13 @@ The observable universe includes the matter and radiation that can be probed thr
 There are different horizons in cosmology, and they should not be treated as synonyms. The particle horizon describes the maximum comoving distance from which a signal could have reached us since the beginning of the relevant cosmic history. The event horizon describes a limit on signals that can ever reach us in the future, given the universe's expansion history. The Hubble radius is another useful scale, defined by the Hubble expansion rate; it is not generally identical to either horizon.
 
 ## 2. Why the observable universe is about 93 billion light-years wide
+
+
+![Planck map of the cosmic microwave background across the full sky.](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia16/pia16873/PIA16873.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1800&w=3600)
+
+*ESA and the Planck Collaboration — full-sky CMB temperature map; colours encode tiny temperature fluctuations.*
+
+
 
 The universe is about 13.8 billion years old, but the present-day radius of the observable universe is roughly 46 billion light-years. At first this can appear to violate the speed of light. It does not. The apparent contradiction comes from mixing two different ideas: the time light has been travelling and the present-day distance to the region from which it was emitted.
 
@@ -180,6 +194,13 @@ A common mistake is to call every one of these distances “the edge of the univ
 
 ## 7. The cosmic microwave background: the oldest light
 
+
+![The cosmic microwave background measured by Planck, showing tiny early-universe temperature variations.](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia16/pia16873/PIA16873.jpg?fit=clip&w=3000&h=1500)
+
+*ESA and the Planck Collaboration — same underlying Planck map presented in a different crop; this is not counted as a separate visual asset.*
+
+
+
 The cosmic microwave background is a faint radiation field that arrives from every direction in the sky. It is the cooled remnant of the hot early universe. The radiation was released when the universe was about 380,000 years old, after it cooled enough for electrons and nuclei to combine into neutral atoms. Before that time, photons scattered repeatedly from free electrons and could not travel freely across large distances.
 
 When the universe became transparent, photons began travelling through space. The expansion stretched their wavelengths, shifting the radiation from much shorter wavelengths to the microwave band. Today the CMB has a temperature of about 2.7 kelvin, only a few degrees above absolute zero.
@@ -191,6 +212,13 @@ COBE established the near-perfect blackbody spectrum and detected the first anis
 The CMB also contains polarisation information. Polarisation patterns arise from how photons scattered in the early universe and from later gravitational effects. Measurements of temperature and polarisation provide complementary information about the density fluctuations, reionisation and possible signatures of inflation. A primordial gravitational-wave signal in the CMB polarisation would be important evidence about the earliest moments, but a definitive detection has not yet been established.
 
 ## 8. The dark ages, first stars and cosmic dawn
+
+
+![Webb's first full-colour set of cosmic images, including galaxies and star-forming regions.](https://cdn.esawebb.org/archives/images/publicationjpg/weic2210a.jpg)
+
+*NASA/ESA/CSA/STScI — Webb's first released full-colour image collection; a multi-object montage.*
+
+
 
 After the CMB was released, the universe entered a period without stars. Neutral hydrogen and helium filled space, and there were no bright stellar sources to illuminate the cosmic gas. This interval is known as the cosmic dark ages. It ended when the first stars formed and began producing ultraviolet radiation.
 
@@ -204,6 +232,13 @@ The James Webb Space Telescope observes infrared light from distant galaxies. Be
 
 ## 9. Galaxies, groups, clusters and superclusters
 
+
+![Hubble Ultra Deep Field showing thousands of galaxies in a tiny patch of sky.](https://science.nasa.gov/wp-content/uploads/2023/04/hubble-ultra-deep-field-jpg.webp)
+
+*NASA, ESA, H. Teplitz and M. Rafelski (IPAC/Caltech); A. Koekemoer (STScI), R. Windhorst (Arizona State University) and Z. Levay (STScI) — composite Hubble observation.*
+
+
+
 Galaxies are gravitationally bound systems containing stars, gas, dust, stellar remnants and dark matter. They range from small dwarf galaxies to giant ellipticals and large spiral systems. The Milky Way is one galaxy among many in the observable universe.
 
 Galaxies are not distributed uniformly on every scale. They often occur in groups and clusters. A galaxy group may contain a relatively small number of large galaxies and many dwarfs. A rich galaxy cluster can contain hundreds or thousands of galaxies, hot gas and a large dark-matter halo. The hot intracluster gas emits X-rays and can be studied with space-based observatories.
@@ -215,6 +250,13 @@ The Local Group contains the Milky Way, Andromeda and many smaller galaxies. It 
 The hierarchy is not a simple stack of solid structures. It is a statistical pattern produced by gravity acting on the initial density fluctuations. Galaxies form in dark-matter halos, halos cluster, and the distribution of matter develops a web-like pattern. The visible galaxies trace only part of the underlying mass distribution.
 
 ## 10. The cosmic web: filaments, walls and voids
+
+
+![NASA simulation of the cosmic web, with matter arranged in filaments and dense nodes.](https://svs.gsfc.nasa.gov/vis/a030000/a030500/a030569/slide_04-A1_millennium.png)
+
+*NASA Scientific Visualization Studio; simulation visualisation, not a direct photograph of galaxies.*
+
+
 
 When astronomers map millions of galaxy positions, the distribution does not resemble a random sprinkling of points. Galaxies gather along filaments and sheets, with dense clusters at some intersections. Large underdense regions called cosmic voids occupy the spaces between these structures. The resulting pattern is known as the cosmic web.
 
@@ -266,6 +308,13 @@ The map is also a map of the past. A galaxy at high redshift is seen at an earli
 
 ## 14. Redshift and looking back in time
 
+
+![NASA illustration of the cosmic timeline, showing how observatories look back toward earlier cosmic epochs.](https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2003/06/STScI-01EVVJNER0HBR258SBWQWSFTJ3.tif)
+
+*NASA/ESA — cosmic timeline illustration. The original asset is TIFF; confirm browser support or create a credited raster derivative during local asset processing.*
+
+
+
 Redshift describes how the wavelength of light is shifted toward longer wavelengths. In cosmology, the redshift of a distant galaxy is mainly associated with the expansion of space during the photon's journey. If a spectral line is emitted at wavelength \(\lambda_{\rm emit}\) and observed at wavelength \(\lambda_{\rm obs}\), the redshift is:
 
 \[
@@ -313,6 +362,13 @@ The geometry of space can be described as positively curved, negatively curved o
 Inflation may make the universe appear extremely flat over the region we can observe, even if the global geometry is more complicated. The observable patch could be only a tiny part of a much larger space. Testing inflation requires measurements of primordial fluctuations, their statistical properties and possible signatures in CMB polarisation or gravitational waves.
 
 ## 18. What may lie beyond the observable universe?
+
+
+![Conceptual cosmic timeline from the Big Bang through the CMB, first stars and modern galaxies.](https://upload.wikimedia.org/wikipedia/commons/1/1f/Timeline_of_the_Universe.jpg)
+
+*NASA/JPL-Caltech/A. Kashlinsky, distributed via Wikimedia Commons — historical timeline illustration; credit and licence must be checked against the file page before reuse.*
+
+
 
 The observable horizon is a limit on information that has reached us, not proof that space ends there. If the universe is larger than the observable region, then more galaxies and structures may exist beyond the horizon. Their light simply has not had time to reach us.
 
@@ -452,6 +508,56 @@ Polarisation measurements are especially sensitive to foregrounds. Galactic magn
 Foreground removal is not simply painting over the Milky Way. It requires physical models, statistical methods and uncertainty propagation. Researchers compare alternative cleaning methods and test whether the inferred cosmological parameters remain stable. The grey or masked regions in some full-sky maps indicate areas where foreground emission is too strong or uncertain for a reliable measurement.
 
 This is a useful lesson for interpreting colourful cosmology images. A map is a scientific data product, not a literal photograph of the universe. Its colours encode a measured or reconstructed quantity, and its mask, frequency combination and processing method are part of the scientific meaning.
+
+
+
+## 23E. Why the observable boundary is not a telescope limit
+
+The observable universe is sometimes confused with the reach of the most powerful telescope. A telescope's detection limit is an engineering and observing problem: a source may be too faint, too diffuse or too close to a foreground object to be identified. The cosmic horizon is a different kind of limit. It is imposed by the finite history and causal structure of spacetime. A more sensitive telescope can reveal fainter sources inside the observable region, but it cannot collect a signal that has not had a causal path to us.
+
+The distinction can be illustrated with a simple analogy. A person standing on a beach may see only as far as the horizon because the curvature of Earth blocks the line of sight. A better pair of binoculars can reveal more detail on the visible ocean, but it cannot see through the planet. The cosmological horizon is not caused by Earth's curvature, and the analogy is limited, but it helps separate an instrument's sensitivity from a physical visibility boundary.
+
+There is another difference: the cosmic horizon is not a single fixed distance for all possible signals. Electromagnetic radiation was trapped before recombination, so the CMB is the earliest light that can travel freely across the universe in the standard picture. Neutrinos decoupled earlier, and gravitational waves can propagate through matter with far less interaction. Different messengers therefore have different effective observational windows into cosmic history.
+
+The CMB is often called the surface of last scattering. This phrase describes the epoch when photons last scattered frequently enough that the universe became transparent. It is not a solid surface in space. The radiation comes from a shell in our past light cone, and every direction points toward a different region of that early plasma. Another observer elsewhere would see a different last-scattering sphere.
+
+This is why the observable universe should be understood as a causal volume rather than a physical shell. Its shape and scale depend on the observer and on the expansion history. The concept is central to cosmology because it defines which evidence is available to test models of the whole universe.
+
+## 23F. The difference between the observable universe and the visible universe
+
+In popular writing, “visible universe” and “observable universe” are sometimes used interchangeably. In a strict scientific discussion, the distinction can matter. The visible universe may refer to what can be seen in visible wavelengths, or more loosely to objects detected with electromagnetic radiation. The observable universe includes information carried by all usable messengers and across the entire electromagnetic spectrum, not just the wavelengths human eyes can detect.
+
+Many distant galaxies are brightest in infrared because their light has been redshifted. Some cosmic structures are best mapped in radio wavelengths, while hot gas in galaxy clusters is prominent in X-rays. The CMB is observed in microwaves. Gravitational waves are measured through interferometers rather than conventional telescopes. Neutrino observatories detect particles through rare interactions in large detectors.
+
+The observable universe is also not the same as the set of objects already catalogued. A galaxy can lie inside the causal horizon and still remain undetected because it is too faint, too diffuse or obscured by foreground emission. Future observatories may reveal many more objects within the same observable region.
+
+The phrase “we can see to the edge of the universe” is therefore misleading. We can observe to a horizon defined by the universe's history and expansion, but we do not see a material edge. We also do not observe every object inside the horizon. The horizon is a theoretical boundary on causal access; the catalogue of known galaxies is a practical and changing record of our instruments and surveys.
+
+## 23G. How simulations turn early-universe physics into cosmic maps
+
+Cosmological simulations begin with an initial distribution of matter and radiation that is consistent with measurements of the early universe. Researchers then calculate how gravity and other physical processes evolve that distribution. A simulation can follow dark matter particles, gas dynamics, star formation, feedback from supernovae and black holes, and the formation of galaxies across billions of years of cosmic time.
+
+The largest simulations often focus on gravity and dark matter because these dominate the formation of large-scale structure. More detailed simulations include gas cooling, chemistry, radiation and feedback, but those processes span a huge range of scales. A simulation that models a large cosmic volume cannot resolve every star-forming cloud, while a small high-resolution simulation cannot contain a representative sample of the largest structures. Researchers therefore use different simulations for different scientific questions.
+
+A simulated cosmic web is not a photograph of the universe. It is a numerical prediction based on initial conditions, equations, approximations and computational choices. Its colours may represent density, temperature, gas phase or a selected particle population. A caption must state what the visual encodes. Otherwise, an attractive simulation can be mistaken for an observed map.
+
+Simulations are tested by comparing their predictions with galaxy clustering, cluster abundance, weak lensing, gas observations and the CMB. A model that reproduces one statistic but fails on others is incomplete. Researchers also run simulations with different cosmological parameters and physical prescriptions to determine which assumptions drive the result.
+
+Simulations are essential because the universe cannot be placed in a laboratory and rerun with different initial conditions. They let researchers explore possible histories and connect the simple early-universe fluctuations to the complex structures observed today. Their strength is not that they provide a perfect virtual universe, but that they make explicit predictions that can be tested against real data.
+
+## 23H. The role of the cosmic distance ladder in measuring the whole
+
+The cosmic distance ladder is not one instrument or one formula. It is a sequence of methods that connect geometric distances nearby to distances across the observable universe. Each rung is calibrated against the previous one, and every calibration has uncertainties that must be tracked.
+
+Parallax provides a geometric foundation for nearby stars. The apparent shift of a star against distant background objects is measured as Earth moves around the Sun. Space missions such as Gaia have greatly expanded the number and precision of stellar parallaxes. The method becomes less precise at large distances because the angular shifts become extremely small and the stars may be faint or crowded.
+
+Cepheid variables and other pulsating stars provide a link to more distant galaxies. Their pulsation periods correlate with intrinsic luminosity, allowing astronomers to estimate how bright they truly are. Comparing intrinsic and observed brightness yields a distance. Dust extinction, metallicity and crowding can affect the measurement, so astronomers observe in multiple bands and use careful calibration.
+
+Type Ia supernovae provide a further rung. They are not perfectly identical explosions, but their light curves and colours can be standardised. Once calibrated in galaxies with independent distance estimates, they can be used to measure distances across much larger volumes. At sufficiently large redshifts, the relationship between distance and redshift becomes sensitive to the expansion history.
+
+The ladder is checked against independent methods such as maser distances, surface-brightness fluctuations, gravitational lens time delays and BAO. No single method is free of assumptions. The strength of the modern programme is that different techniques can cross-check one another and expose hidden systematics.
+
+The Hubble tension is a reminder that precision cosmology is not finished. When local distance-ladder measurements and early-universe inferences disagree, scientists must investigate calibration, astrophysical assumptions and the cosmological model itself. The tension is not solved by choosing the number one prefers; it is resolved only when the independent evidence becomes mutually consistent or a better physical explanation is established.
 
 ## 24. Conclusion: a measurable horizon around an unknown whole
 
