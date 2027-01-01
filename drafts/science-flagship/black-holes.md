@@ -751,6 +751,9 @@ The most accurate picture is therefore both remarkable and measured: black holes
 19. Chandra X-ray Center, **X-ray Image of M87 Jet** — NASA/CXC/MIT/H. Marshall et al.; image-use policy: https://www.chandra.harvard.edu/photo/2001/0134/more.html and https://www.chandra.harvard.edu/photo/image_use.html
 20. NASA Scientific Visualization Studio, **Massive Black Hole Shreds Passing Star** — tidal-disruption visualisation and image credits: https://science.nasa.gov/svs/massive-black-hole-shreds-passing-star/
 21. Wikimedia Commons, **Chandra image of Cygnus X-1** — original image and credit details: https://commons.wikimedia.org/wiki/File:Chandra_image_of_Cygnus_X-1.jpg
+22. NASA Brand Center, **Images and Media Usage Guidelines** — editorial reuse, attribution, third-party copyright and non-endorsement requirements: https://www.nasa.gov/nasa-brand-center/images-and-media/
+23. European Southern Observatory, **Copyright and Reuse** — Creative Commons Attribution 4.0 terms for ESO media: https://www.eso.org/public/outreach/copyright/
+24. Chandra X-ray Center, **Image Use Policy** — reuse and credit guidance for Chandra imagery: https://www.chandra.harvard.edu/photo/image_use.html
 
 ### Editorial and media record
 
