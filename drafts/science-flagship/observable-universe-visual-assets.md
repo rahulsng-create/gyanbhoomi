@@ -1,25 +1,53 @@
 # The Observable Universe — visual asset register
 
-Status: 7 distinct inline raster visual sources are currently embedded in the editorial draft, plus one cover visual. These are research-stage source references, not yet cached locally or cleared for final publication. A second Planck-derived map replaces an earlier repeated crop so the current count does not inflate by counting the same CMB image twice.
+Status: 25 distinct raster visuals are selected for the review draft: one cover plus 24 inline body visuals. The set contains telescope observations, CMB maps, scientific simulations and explanatory graphics. Each is captioned to distinguish data from simulation or illustration. The staging QA workflow will fetch every source, verify MIME type and dimensions, cache static images as WebP, retain GIF animation and produce a local review bundle.
 
-| # | Subject / placement | Source | Credit / classification |
-|---:|---|---|---|
-| 1 | Scale-map illustration of the observable universe | https://apod.nasa.gov/apod/ap220316.html | Pablo Carlos Budassi; conceptual illustration featured by NASA APOD, not observational data |
-| 2 | Full-sky cosmic microwave background | https://science.nasa.gov/photojournal/best-map-ever-of-the-universe/ | ESA and the Planck Collaboration; observation |
-| 3 | Webb first-light image collection | https://esawebb.org/images/weic2210a/ | NASA/ESA/CSA/STScI; observational image montage |
-| 4 | Hubble Ultra Deep Field | https://science.nasa.gov/image-detail/hubble-ultra-deep-field/ | NASA/ESA and named Hubble team; observational composite |
-| 5 | Cosmic web filaments and nodes | https://svs.gsfc.nasa.gov/30569 | NASA Scientific Visualization Studio; simulation |
-| 6 | Cosmic timeline | https://science.nasa.gov/asset/hubble/cosmic-timeline/ | NASA/ESA; explanatory illustration |
-| 7 | Early-universe timeline / first light context | https://commons.wikimedia.org/wiki/File:Timeline_of_the_Universe.jpg | NASA/JPL-Caltech/A. Kashlinsky; verify exact file licence and attribution before use |
-| 8 | Cover: cosmic web simulation | https://svs.gsfc.nasa.gov/30569 | NASA Scientific Visualization Studio; same source as #5, so cover use is a crop/role, not an additional distinct visual |
+Policy: no SVG. Do not count alternate crops, resolutions or file formats of the same frame as separate visuals. Image captions and source credits must remain attached to the asset.
 
-## Completion requirements
+## Asset register
 
-- Current distinct inline visual count: 8. The cover shares one source with an inline visual, so do not count it as an additional unique image.
-- Target: 25–40 distinct relevant raster visuals, with meaningful alt text and captions.
-- Add separate, non-duplicate images for galaxy clusters, lensing arcs, large-scale survey maps, BAO, dark matter maps, deep-field comparisons, reionisation, first galaxies and CMB polarisation only when their scientific context is explained.
-- Download each selected image, verify HTTP response, actual file signature, dimensions and file size; cache it under a stable local path and optimise to WebP/JPEG/PNG as appropriate.
-- Verify source-specific credits and rights. NASA/ESA image assets can include third-party contributions; check each source page rather than assuming blanket reuse.
-- For Wikimedia assets, inspect the individual file's licence and attribution terms.
-- Do not count different crops, thumbnail sizes or file formats of the same underlying image as distinct visuals.
-- No SVG; any original diagrams should be raster PNG/WebP.
+| # | Placement / purpose | Asset | Source page | Credit and classification |
+|---:|---|---|---|---|
+| 1 | Cover | Cosmic web simulation across a large cosmological volume | https://svs.gsfc.nasa.gov/30569/ | NASA Scientific Visualization Studio — numerical simulation; not a telescope photograph |
+| 2 | Expansion / CMB comparison | WMAP and Planck full-sky CMB comparison map | https://lambda.gsfc.nasa.gov/product/wmap/current/map_images.html | NASA/WMAP Science Team; ESA/Planck Collaboration — comparison of two CMB data products |
+| 3 | Expansion / matter distribution | Planck lensing-based matter-distribution animation | https://science.nasa.gov/photojournal/through-the-universes-looking-glass/ | ESA/Planck Collaboration — animated visualisation based on CMB lensing |
+| 4 | CMB | Planck full-sky CMB temperature map | https://science.nasa.gov/photojournal/best-map-ever-of-the-universe/ | ESA and the Planck Collaboration — observation; colour encodes temperature fluctuations |
+| 5 | Dark matter | Planck-derived map of matter across the observable universe | https://science.nasa.gov/photojournal/map-of-matter-in-the-universe/ | ESA/NASA/JPL-Caltech — reconstructed mass distribution from CMB lensing |
+| 6 | Cosmic dawn | Webb First Deep Field, SMACS 0723 | https://science.nasa.gov/mission/webb/first-deep-field/ | NASA/ESA/CSA/STScI — NIRCam observation; foreground cluster lenses background galaxies |
+| 7 | Cosmic dawn | JADES-GS-z13-1 field image | https://science.nasa.gov/missions/webb/nasas-webb-sees-galaxy-mysteriously-clearing-fog-of-early-universe/ | NASA/ESA/CSA/JADES Collaboration — infrared observation |
+| 8 | Cosmic dawn | Close-up of JADES-GS-z13-1 | Same as #7 | NASA/ESA/CSA/JADES Collaboration — zoomed observation of the candidate galaxy |
+| 9 | Cosmic dawn | Webb spectrum / redshift analysis graphic | Same as #7 | NASA/ESA/CSA/JADES Collaboration — data-analysis graphic, not a photograph |
+| 10 | Deep galaxy surveys | Hubble eXtreme Deep Field | https://science.nasa.gov/image-detail/hubble-extreme-deep-field/ | NASA/ESA and Hubble XDF team — deep-field composite observation |
+| 11 | Deep galaxy surveys | Hubble Ultra Deep Field | https://science.nasa.gov/image-detail/hubble-sees-galaxies-galore/ | NASA/ESA, S. Beckwith and the HUDF Team (STScI), B. Mobasher (STScI) — observation |
+| 12 | Deep galaxy surveys | Hubble Deep Field South | https://science.nasa.gov/image-detail/hubble_deep_field_1/ | NASA — Hubble observation in visible and infrared light |
+| 13 | Galaxy clusters | Hubble Abell 370 / Frontier Fields cluster | https://science.nasa.gov/image-detail/a-lot-of-galaxies-need-guarding-in-this-nasa-hubble-view-2/ | NASA/ESA and J. Lotz and the HFF Team (STScI) — cluster and lensing arcs |
+| 14 | Cosmic web | Large-scale structure simulation composite | https://svs.gsfc.nasa.gov/10223/ | NASA Scientific Visualization Studio — numerical simulation |
+| 15 | Cosmic web | Three-dimensional large-scale structure visualisation | https://svs.gsfc.nasa.gov/10136/ | NASA Scientific Visualization Studio — explanatory scientific visualisation |
+| 16 | Dark matter | Webb NIRCam view of the Bullet Cluster | https://science.nasa.gov/missions/webb/ | NASA/ESA/CSA/STScI — infrared observation |
+| 17 | Dark matter | Webb Bullet Cluster compass and scale graphic | Same as #16 | NASA/ESA/CSA/STScI — orientation and scale companion graphic |
+| 18 | Dark matter | Multiwavelength Bullet Cluster composite | Same as #16 | NASA/ESA/CSA/STScI and NASA/CXC — composite observational data; colours distinguish components |
+| 19 | Dark matter | Abell 901/902 weak-lensing dark-matter map | https://science.nasa.gov/asset/hubble/abell-901-902/ | NASA/ESA and STAGES collaboration — reconstructed mass distribution |
+| 20 | Dark matter | Hubble view of MACS J1206 | https://science.nasa.gov/asset/hubble/macs-j1206/ | NASA/ESA and CLASH collaboration — galaxy-cluster observation |
+| 21 | Dark matter | Abell 1689 dark-matter distribution map | https://science.nasa.gov/asset/hubble/abell-1689/ | NASA/ESA/D. Coe and Hubble team — lensing-based mass reconstruction |
+| 22 | Dark matter | Abell 1689 compass and scale graphic | Same as #21 | NASA/ESA/D. Coe and Hubble team — explanatory orientation and scale graphic |
+| 23 | Cosmic history | Hubble/NASA cosmic timeline | https://science.nasa.gov/asset/hubble/cosmic-timeline/ | NASA/ESA — explanatory illustration |
+| 24 | Gravitational lensing | Hubble/SLACS gallery of strong gravitational lenses | https://science.nasa.gov/missions/hubble/ | NASA/ESA and Sloan Lens ACS Survey team — telescope observations of lens systems |
+| 25 | Gravitational lensing | Hubble Frontier Fields image of Abell 2744 | https://science.nasa.gov/asset/hubble/hubble-frontier-fields-image-of-abell-2744/ | NASA/ESA and J. Lotz, M. Mountain, A. Koekemoer and the HFF Team (STScI) — lensing observation |
+
+## Rights, credits and usage notes
+
+1. NASA-created material is generally reusable with attribution under NASA media-use guidance, but source pages may include ESA, CSA, STScI, survey-team or other partner contributions. Preserve the full source credit.
+2. The Planck images are credited to ESA and the Planck Collaboration. Follow ESA/Planck source-page usage terms and attribution requirements, particularly for commercial reuse.
+3. Webb and Hubble imagery is credited to NASA/ESA/CSA/STScI and the named survey teams where applicable. Do not remove partner credits or imply GyanBhoomi owns the underlying data.
+4. NASA SVS cosmic-web and large-scale-structure assets are simulations. They must be labelled as simulations and never presented as direct telescope photographs.
+5. The JADES spectrum is a scientific analysis graphic; captions must distinguish it from a telescope image.
+6. The Bullet Cluster compass and Abell 1689 compass are explanatory companion graphics, not independent observational data sets. They are separate visual assets but should be described as such.
+7. The source URLs are NASA-hosted assets or NASA archive resources. The final commercial-use review must still honour partner-specific source-page terms.
+
+## Build-time asset handling
+
+- The site builder is to cache the 25 approved image URLs only for the exact Observable Universe flagship title; this must not broaden caching for unrelated articles.
+- Static images are MIME-checked, decoded, dimension-checked and converted to same-origin WebP. The Planck GIF remains animated.
+- The staging QA workflow will require exactly 25 unique raster sources, alt text on every image, one H1, at least 25 H2 headings, no SVG and a public article word count of at least 10,000.
+- If any source fails to download or decode, the workflow fails and the article remains incomplete.
+- The review bundle contains the standalone responsive HTML, all locally cached assets and an asset report. It is a preview artifact, not a production deployment.
