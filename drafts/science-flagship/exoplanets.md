@@ -266,7 +266,9 @@ Gravitational microlensing occurs when a foreground star passes close to the lin
 
 Microlensing is valuable because it can detect planets at orbital distances that are difficult for transit and radial-velocity surveys. It can reveal cold planets, including worlds several astronomical units from their stars. In some cases, it can detect planets that are not easily seen in any other way. The drawback is that the alignment event is usually a one-time event; the lensing geometry moves on, and the same signal cannot normally be repeated for confirmation.
 
-![NASA animation illustrating gravitational microlensing: a foreground planetary system bends and magnifies light from a more distant star.](https://assets.science.nasa.gov/content/dam/science/psd/solar/internal_resources/3810/Animated_GIF_showing_how_spacecraft_detects_planet_passing_in_front_of_star.gif)
+![Still frame from NASA's microlensing animation showing gravitational bending of light and a temporary brightening of a background star.](https://raw.githubusercontent.com/rahulsng-create/gyanbhoomi/content/science-flagship-series/drafts/science-flagship/assets/exoplanets-microlensing-still.webp)
+
+*NASA Ames/JPL-Caltech/T. Pyle — static frame from the explanatory animation; it is a modelled illustration, not a telescope observation.*
 
 *NASA Scientific Visualization Studio — microlensing illustration. The temporary brightening is caused by gravity bending background starlight, not by the planet emitting a flash.*
 
