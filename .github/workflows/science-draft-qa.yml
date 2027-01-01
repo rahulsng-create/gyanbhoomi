@@ -5,10 +5,6 @@ on:
     branches:
       - content/science-flagship-series
     paths:
-      - "drafts/science-flagship/black-holes.md"
-      - "drafts/science-flagship/black-holes.html"
-      - "drafts/science-flagship/black-holes-visual-assets.md"
-      - "scripts/validate-science-draft.mjs"
       - ".github/workflows/science-draft-qa.yml"
   workflow_dispatch:
 
