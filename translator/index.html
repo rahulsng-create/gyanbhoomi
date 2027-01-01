@@ -321,7 +321,7 @@ function speakTranslation(){
 const historyKey="gb_translator_history_v1";
 const historyHost=document.getElementById("gbTranslationHistory");
  const historySearch=document.getElementById("gbTranslationHistorySearch");
-function readTranslationHistory(){try{const v=JSON.parse(localStorage.getItem(historyKey)||"[]");if(!Array.isArray(v))return[];return v.filter(item=>item&&typeof item==="object"&&!Array.isArray(item)&&typeof item.source==="string"&&item.source.trim()&&typeof item.result==="string"&&item.result.trim()&&typeof item.from==="string"&&item.from.trim()&&typeof item.to==="string"&&item.to.trim()).slice(0,20).map(item=>({...item,at:Number.isFinite(Number(item.at))?Number(item.at):0}));}catch(e){return[]}}
+function readTranslationHistory(){try{const v=JSON.parse(localStorage.getItem(historyKey)||"[]");if(!Array.isArray(v))return[];return v.filter(item=>item&&typeof item==="object"&&!Array.isArray(item)&&typeof item.source==="string"&&item.source.trim()&&typeof item.result==="string"&&item.result.trim()&&typeof item.from==="string"&&Object.prototype.hasOwnProperty.call(names,item.from)&&typeof item.to==="string"&&Object.prototype.hasOwnProperty.call(names,item.to)&&item.from!==item.to).slice(0,20).map(item=>({...item,at:Number.isFinite(Number(item.at))?Number(item.at):0}));}catch(e){return[]}}
 function saveTranslationHistory(items){try{localStorage.setItem(historyKey,JSON.stringify(items.slice(0,20)))}catch(e){}}
 function renderTranslationHistory(){
  if(!historyHost)return;
