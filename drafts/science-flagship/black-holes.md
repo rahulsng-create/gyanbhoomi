@@ -754,10 +754,18 @@ This review-ready draft contains approximately 11,900 whitespace-delimited words
 
 The source register records source-page URLs, creator credits and the image's scientific type. The production build is configured to cache the 25 NASA raster assets into same-origin WebP/GIF files and now has a strict title-scoped image QA gate: publication will fail if all 25 images are not cached, an image lacks alt text, or any SVG is present. The local asset files are generated during the site build, not committed as duplicate binary copies in this editorial draft. No SVG artwork is used.
 
+### Staging QA run — passed
+
+The staging-only GitHub Actions review build completed successfully on 1 January 2027 (run ID `53169953629`, commit `fbedbd1fe200c4e542f20563404070f8996f85ea`). It fetched and decoded all 25 distinct source images, verified their MIME types and dimensions, generated 24 optimised WebP files and retained the one animated GIF. The preview bundle contains the HTML page, asset report and all 25 locally cached images.
+
+Automated results: **11,995 words · 25 unique images · 1 H1 · 33 H2 · 0 SVG · all image alt text present · Markdown/HTML image mapping passed.** The compressed review bundle is approximately 3.2 MB. This workflow only creates a review artifact; it does not publish or deploy the website.
+
+Review run: https://github.com/rahulsng-create/gyanbhoomi/actions/runs/53169953629
+
 ### Final review record
 
-- Content target: exceeded; no word padding was added to meet the target.
-- Visual target: 25 distinct image URLs including the cover; image-source credits are itemised in the companion register.
+- Content target: passed at 11,995 words; no word padding was added to meet the target.
+- Visual target: passed at 25 distinct image URLs including the cover; all 25 source files downloaded, decoded and dimension-checked; image-source credits are itemised in the companion register.
 - Diagrams: five explanatory tables cover black-hole structure, stellar collapse, observational messengers, binary merger phases and EHT image interpretation.
 - Structure: one H1; section hierarchy and contents are compatible with GyanBhoomi's shared responsive reader-generated table of contents.
-- Production: this is a completed review draft on the staging branch. It has not been added to the approved Supabase article set, merged or deployed. The first production build must pass the new 25-image local-cache gate and generated-reader/mobile/desktop QA before it can be considered release-ready.
+- Production: this is a completed review draft on the staging branch. It has not been added to the approved Supabase article set, merged or deployed. The standalone responsive preview and asset cache passed; the actual GyanBhoomi reader integration still requires your review and approval before any production content change.
