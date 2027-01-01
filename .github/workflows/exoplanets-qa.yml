@@ -5,11 +5,6 @@ on:
     branches:
       - content/science-flagship-series
     paths:
-      - "drafts/science-flagship/exoplanets.md"
-      - "drafts/science-flagship/exoplanets.html"
-      - "drafts/science-flagship/exoplanets-visual-assets.md"
-      - "scripts/build-articles.mjs"
-      - "scripts/validate-science-draft.mjs"
       - ".github/workflows/exoplanets-qa.yml"
   workflow_dispatch:
 
