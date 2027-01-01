@@ -148,7 +148,7 @@ document.getElementById("charCount").textContent="0 / 20000";
 function invalidateTranslation(){if(output.value){output.value="";say("Input or language changed. Translate again to refresh the result.");}}
 input.addEventListener("input",()=>{document.getElementById("charCount").textContent=input.value.length+" / 20000";invalidateTranslation();});
 src.addEventListener("change",invalidateTranslation);dst.addEventListener("change",invalidateTranslation);
-document.getElementById("swapLang").onclick=()=>{if(src.value==="auto")return;const v=src.value;src.value=dst.value;dst.value=v;const t=input.value;input.value=output.value;output.value=t};
+document.getElementById("swapLang").onclick=()=>{if(src.value==="auto"){say("Select a source language before swapping.");return;}if(!output.value.trim()){say("Translate the text first, then swap languages and text.");return;}const v=src.value;src.value=dst.value;dst.value=v;const t=input.value;input.value=output.value;output.value=t;document.getElementById("charCount").textContent=input.value.length+" / 20000";say("Languages and text swapped. Translate again to refresh the result.");};
 document.getElementById("clearText").onclick=()=>{input.value="";output.value="";input.dispatchEvent(new Event("input"));say("Text cleared")};
 document.getElementById("pasteText").onclick=async()=>{try{input.value=await navigator.clipboard.readText();input.dispatchEvent(new Event("input"));say("Text pasted")}catch(e){say("Clipboard permission unavailable")}};
 document.getElementById("copyText").onclick=async()=>{if(!output.value)return;try{await navigator.clipboard.writeText(output.value);say("Translation copied")}catch(e){say("Could not access clipboard")}};
