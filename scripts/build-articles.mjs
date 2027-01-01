@@ -105,7 +105,8 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
   const legacyRemoteImageArticles = new Set(["43d729d9-19a4-4a2c-937c-84044e150a40", "adb43f07-94ab-462a-8a04-ce08bef31081", "320b1896-eb34-45d0-bd22-e5e7ba7bf52f", "0b723418-f856-42fb-b6c6-8282a52c8b34"]);
   const isBlackHolesFlagship = String(articleTitle).trim() === "Black Holes: The Most Mysterious Objects in the Universe";
   const isObservableUniverseFlagship = String(articleTitle).trim() === "The Observable Universe: Structure, Size and Mysteries";
-  if (!legacyRemoteImageArticles.has(String(articleId)) && !isBlackHolesFlagship && !isObservableUniverseFlagship) return { html, imageCount: 0 };
+  const isExoplanetsFlagship = String(articleTitle).trim() === "Exoplanets: Worlds Beyond Our Solar System";
+  if (!legacyRemoteImageArticles.has(String(articleId)) && !isBlackHolesFlagship && !isObservableUniverseFlagship && !isExoplanetsFlagship) return { html, imageCount: 0 };
   const imageDir = path.join(OUT, "assets", "article-images", slugify(articleId));
   const imageUrlBase = `${SITE_URL}/assets/article-images/${slugify(articleId)}`;
   const pattern = /\b(src|poster)=(["'])(https:\/\/(?:assets\.science\.nasa\.gov|images-assets\.nasa\.gov|svs\.gsfc\.nasa\.gov|science\.nasa\.gov|lambda\.gsfc\.nasa\.gov|photojournal\.jpl\.nasa\.gov|commons\.wikimedia\.org)\/[^"']+)\2/gi;
@@ -520,7 +521,8 @@ for (const article of publishedArticles) {
   const rasterized = await rasterizeLocalSvgAssets(hosted.html, id);
   const flagshipImageTargets = {
     "Black Holes: The Most Mysterious Objects in the Universe": 25,
-    "The Observable Universe: Structure, Size and Mysteries": 25
+    "The Observable Universe: Structure, Size and Mysteries": 25,
+    "Exoplanets: Worlds Beyond Our Solar System": 26
   };
   const expectedFlagshipImages = flagshipImageTargets[title.trim()] || 0;
   if (expectedFlagshipImages) {
