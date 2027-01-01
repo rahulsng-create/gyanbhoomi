@@ -392,9 +392,9 @@ Gravitational-wave astronomy is not free of uncertainty. The inferred parameters
 
 
 
-![NASA simulation of light bending around a black hole and its accretion disk.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014600/a014619/3-Pulling_back_from_a_black_hole-4K-00001_print.jpg)
+![Event Horizon Telescope radio image of M87*, showing the bright emission ring around the central black-hole shadow.](https://cdn.eso.org/images/publicationjpg/eso1907a.jpg)
 
-*NASA Goddard Space Flight Center — simulation of gravitational lensing around a black hole.*
+*EHT Collaboration — reconstructed 1.3 mm radio image of M87*. The bright ring and central depression are derived from interferometric observations and imaging algorithms, not a conventional photograph.*
 
 ![NASA simulation showing a coordinate grid warped around a black hole.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014600/a014619/6-Black_hole_grid_flyover-4K-00001_print.jpg)
 
@@ -415,9 +415,9 @@ The images do not end the scientific work. Researchers continue to study polaris
 ## 13. Sagittarius A* and the Milky Way's centre
 
 
-![NASA all-sky simulation showing relativistic brightening and distortion of the accretion disk and star field.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014585/5_BH_Viz_41rg_069c.jpg)
+![Side-by-side Event Horizon Telescope images of M87* and Sagittarius A*, the supermassive black holes at the centres of M87 and the Milky Way.](https://cdn.eso.org/images/large/eso2208-eht-mwd.jpg)
 
-*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulation at 69% of light speed.*
+*EHT Collaboration/ESO — radio reconstructions of the first two black-hole shadows. Their apparent ring sizes are similar in the images despite the very different masses and distances; this is not a scale comparison.*
 
 
 
@@ -438,6 +438,10 @@ The centre of the Milky Way is crowded with stars, gas and dust. Observations at
 
 *NASA and the Hubble Heritage Team (STScI/AURA) — Hubble observation of M87's optical jet.*
 
+![Multiwavelength composite image of the jet from the supermassive black hole at the centre of galaxy M87.](https://www.chandra.harvard.edu/photo/2026/m87/m87_lg.jpg)
+
+*X-ray: NASA/CXC/Univ. Laval/C. Poitras et al.; infrared: NASA/CSA/STScI; radio: NSF/NRAO/VLA; optical: NASA/ESA/STScI; image processing: NASA/CXC/SAO/L. Frattare. This is a multiwavelength data composite.*
+
 
 
 
@@ -455,9 +459,9 @@ The earliest known quasars challenge models of black-hole growth because some al
 ## 15. Tidal forces, time dilation and falling observers
 
 
-![NASA close-in simulation frame showing the brightened disk and photon-ring region near the event horizon.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014585/6_BH_Viz_3rg_076c.jpg)
+![NASA artist's rendering of stellar debris forming a hot accretion disk after a star is torn apart by a massive black hole.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a012000/a012005/Tidal_Disruption_4k.jpg)
 
-*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulation at 76% of light speed.*
+*NASA's Goddard Space Flight Center/CI Lab — artist's rendering of a tidal disruption event; the scene is a scientific visualisation, not a direct photograph.*
 
 
 
@@ -575,13 +579,11 @@ Gravitational-wave catalogues also have selection effects. A detector is more li
 
 
 
-![NASA simulation detail showing a narrow forward view as a camera approaches the black hole at 99.2% of light speed.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014585/7_BH_Viz_012rg_0992c.jpg)
+![Chandra X-ray image of the black-hole binary Cygnus X-1.](https://upload.wikimedia.org/wikipedia/commons/2/21/Chandra_image_of_Cygnus_X-1.jpg)
 
-*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulated view near the event horizon; not an observed photograph.*
+*NASA/CXC — Chandra X-ray image of Cygnus X-1; the displayed colour represents X-ray intensity, not visible-light colour.*
 
-![NASA explanatory still showing a simulated camera crossing the event horizon of a supermassive black hole.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014576/14576_BHPlunge_Explain_Still.jpg)
 
-*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — explanatory simulation still; it is not a telescope photograph.*
 
 ![NASA artist's concept showing a possible oscillation of the corona and jet base above a supermassive black hole's accretion disk.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014700/a014753/aurore_BH_Dwarf_corona_oscillation_ac.gif)
 
