@@ -1,0 +1,150 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import sharp from "sharp";
+
+const ROOT = process.cwd();
+const DRAFT = path.join(ROOT, "drafts/science-flagship/black-holes.md");
+const HTML_FILE = path.join(ROOT, "drafts/science-flagship/black-holes.html");
+const OUT = path.join(ROOT, "science-draft-preview");
+const ASSETS = path.join(OUT, "assets");
+const EXPECTED_IMAGES = 25;
+
+const markdownRaw = await fs.readFile(DRAFT, "utf8");
+const htmlRaw = await fs.readFile(HTML_FILE, "utf8");
+const markdown = markdownRaw.replace(/^---\n[\s\S]*?\n---\n/, "");
+const plainText = markdown
+  .replace(/^!\[[^\]]*\]\([^)]*\)$/gm, " ")
+  .replace(/https?:\/\/\S+/g, " ")
+  .replace(/\|/g, " ")
+  .replace(/^[\s:|-]+$/gm, " ")
+  .replace(/[\x60*_>#{}\[\]()]/g, " ");
+const wordCount = (plainText.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu) || []).length;
+
+const imageTags = [...htmlRaw.matchAll(/<img\b[^>]*>/gi)].map(match => match[0]);
+const images = imageTags.map((tag, index) => {
+  const src = tag.match(/\bsrc="([^"]+)"/i)?.[1];
+  const alt = tag.match(/\balt="([^"]*)"/i)?.[1] ?? "";
+  if (!src) throw new Error("Image " + (index + 1) + " has no src.");
+  if (!alt.trim()) throw new Error("Image " + (index + 1) + " has no meaningful alt text.");
+  return { src, alt, index };
+});
+
+const uniqueUrls = new Set(images.map(image => image.src));
+const h1Count = (htmlRaw.match(/<h1\b/gi) || []).length;
+const h2Count = (htmlRaw.match(/<h2\b/gi) || []).length;
+const svgFound = /<svg\b|\.svg(?:[?#"']|$)/i.test(htmlRaw);
+
+if (!htmlRaw.startsWith("GBHTML1:")) throw new Error("Reader HTML is missing the GBHTML1 marker.");
+if (wordCount < 10000) throw new Error("Word target failed: " + wordCount + " words.");
+if (images.length !== EXPECTED_IMAGES || uniqueUrls.size !== EXPECTED_IMAGES) {
+  throw new Error("Image target failed: tags=" + images.length + ", unique URLs=" + uniqueUrls.size + ", expected=" + EXPECTED_IMAGES + ".");
+}
+if (h1Count !== 1) throw new Error("Heading hierarchy failed: expected one H1, found " + h1Count + ".");
+if (h2Count < 25) throw new Error("Heading hierarchy failed: only " + h2Count + " H2 sections.");
+if (svgFound) throw new Error("SVG markup or SVG asset reference found; this series requires raster-only visuals.");
+
+await fs.rm(OUT, { recursive: true, force: true });
+await fs.mkdir(ASSETS, { recursive: true });
+
+const report = [];
+let cursor = 0;
+const workers = Array.from({ length: 4 }, async () => {
+  while (true) {
+    const item = images[cursor++];
+    if (!item) return;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const response = await fetch(item.src, {
+          headers: { Accept: "image/avif,image/webp,image/png,image/jpeg,image/gif,*/*" },
+          signal: AbortSignal.timeout(45000)
+        });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const mime = (response.headers.get("content-type") || "").split(";")[0].toLowerCase();
+        if (!mime.startsWith("image/")) throw new Error("Unexpected content type: " + (mime || "unknown"));
+        const bytes = Buffer.from(await response.arrayBuffer());
+        if (!bytes.length) throw new Error("Empty response body.");
+        const metadata = await sharp(bytes, { limitInputPixels: 40000000 }).metadata();
+        if (!metadata.width || !metadata.height) throw new Error("Image dimensions could not be decoded.");
+        if (!["jpeg", "png", "webp", "gif", "tiff", "avif"].includes(metadata.format || "")) {
+          throw new Error("Unsupported raster format: " + (metadata.format || "unknown"));
+        }
+        const isGif = metadata.format === "gif";
+        const filename = "black-holes-" + String(item.index + 1).padStart(2, "0") + (isGif ? ".gif" : ".webp");
+        const outputPath = path.join(ASSETS, filename);
+        if (isGif) {
+          await fs.writeFile(outputPath, bytes);
+        } else {
+          await sharp(bytes, { limitInputPixels: 40000000 })
+            .rotate()
+            .resize({ width: 1800, height: 1200, fit: "inside", withoutEnlargement: true })
+            .webp({ quality: 84, effort: 4 })
+            .toFile(outputPath);
+        }
+        const stat = await fs.stat(outputPath);
+        report[item.index] = {
+          index: item.index + 1,
+          source: item.src,
+          file: "assets/" + filename,
+          alt: item.alt,
+          sourceFormat: metadata.format,
+          outputFormat: isGif ? "gif" : "webp",
+          width: metadata.width,
+          height: metadata.height,
+          outputBytes: stat.size
+        };
+        break;
+      } catch (error) {
+        if (attempt === 3) throw new Error("Image " + (item.index + 1) + " failed after 3 attempts: " + item.src + " — " + error.message);
+        await new Promise(resolve => setTimeout(resolve, attempt * 1500));
+      }
+    }
+  }
+});
+await Promise.all(workers);
+
+let previewBody = htmlRaw.replace(/^GBHTML1:\s*/, "");
+for (const item of images) {
+  previewBody = previewBody.replaceAll(item.src, report[item.index].file);
+}
+
+const preview = [
+  "<!doctype html>",
+  '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
+  "<title>Black Holes | GyanBhoomi Review Preview</title>",
+  '<meta name="description" content="GyanBhoomi flagship science article review preview: Black Holes.">',
+  "<style>",
+  ":root{color-scheme:dark;--bg:#071b18;--panel:#102c27;--gold:#e4c47c;--ink:#f5f0e4;--muted:#c3cec7;--line:#38534a}",
+  "*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#173d33 0,#071b18 48rem);color:var(--ink);font:17px/1.75 system-ui,-apple-system,Segoe UI,sans-serif}",
+  "main{width:min(980px,calc(100% - 32px));margin:34px auto 70px;padding:clamp(18px,4vw,42px);background:rgba(8,29,25,.92);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 70px #0007}",
+  ".gb-article-identity{text-align:center;color:var(--gold);font-weight:800;letter-spacing:.12em;padding:8px 0 22px;border-bottom:1px solid var(--line)}.gb-article-identity span{display:block;font-size:12px;color:var(--muted);letter-spacing:.18em}.gb-article-identity p{font-size:11px;color:var(--muted)}",
+  ".gb-article-meta{color:var(--muted);font-size:13px}h1,h2,h3{line-height:1.22;color:var(--gold);font-family:Georgia,serif}h1{font-size:clamp(2rem,5vw,3.2rem)}h2{margin-top:2.3em;padding-bottom:.45em;border-bottom:1px solid var(--line);font-size:clamp(1.5rem,3vw,2.15rem)}h3{font-size:1.25rem}",
+  "p{margin:.85em 0}a{color:#f1d58e}strong{color:#fff4d7}figure{margin:26px 0;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px}figure img{display:block;width:100%;height:auto;max-height:720px;object-fit:contain;border-radius:9px}figcaption{font-size:13px;color:var(--muted);padding:10px 4px 2px}",
+  "table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}.table-wrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:10px}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#1a4037;color:var(--gold)}blockquote{border-left:3px solid var(--gold);margin:24px 0;padding:10px 18px;background:var(--panel);color:var(--muted)}ul,ol{padding-left:1.5em}li{margin:.35em 0}.equation-block{overflow:auto;padding:14px;background:var(--panel);border-radius:10px}hr{border:0;border-top:1px solid var(--line);margin:30px 0}",
+  "@media(max-width:620px){body{font-size:16px}main{width:100%;margin:0;padding:18px 15px;border-radius:0;border-left:0;border-right:0}figure{margin:20px 0;padding:8px}th,td{padding:8px;font-size:13px}}",
+  "</style></head><body><main>",
+  previewBody,
+  "</main></body></html>"
+].join("\n");
+
+await fs.writeFile(path.join(OUT, "index.html"), preview, "utf8");
+await fs.writeFile(path.join(OUT, "asset-report.json"), JSON.stringify({
+  title: "Black Holes: The Most Mysterious Objects in the Universe",
+  wordCount,
+  imageCount: report.length,
+  uniqueImageUrls: uniqueUrls.size,
+  h1Count,
+  h2Count,
+  svgFound,
+  assets: report
+}, null, 2), "utf8");
+
+console.log(JSON.stringify({
+  status: "passed",
+  wordCount,
+  imageCount: report.length,
+  uniqueImageUrls: uniqueUrls.size,
+  h1Count,
+  h2Count,
+  svgFound,
+  preview: "science-draft-preview/index.html"
+}, null, 2));
