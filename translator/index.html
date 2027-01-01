@@ -253,7 +253,7 @@ const voiceStop=document.getElementById("voiceStop");
 const voiceHint=document.getElementById("voiceHint");
 const voicePanel=document.querySelector(".voice-panel");
 const SpeechRecognitionAPI=window.SpeechRecognition||window.webkitSpeechRecognition;
-let recognition=null,voiceActive=false,voiceBaseText="",voiceRecognitionFailed=false;
+let recognition=null,voiceActive=false,voiceBaseText="",voiceRecognitionFailed=false,voiceCapturedText=false;
 const speechLocales={"auto":navigator.language||"en-US","zh-CN":"zh-CN","zh-TW":"zh-TW","fil":"fil-PH","jw":"jv-ID","no":"nb-NO","pa":"pa-IN","hi":"hi-IN","gu":"gu-IN","bn":"bn-IN","mr":"mr-IN","ta":"ta-IN","te":"te-IN","kn":"kn-IN","ml":"ml-IN","or":"or-IN","as":"as-IN","ur":"ur-PK","en":"en-IN","ar":"ar-SA","fr":"fr-FR","de":"de-DE","es":"es-ES","pt":"pt-PT","ru":"ru-RU","ja":"ja-JP","ko":"ko-KR"};
 function setVoiceState(active){voiceActive=active;voiceStart.disabled=active;voiceStop.disabled=!active;voicePanel.classList.toggle("listening",active)}
 voiceStart.addEventListener("click",()=>{
@@ -264,7 +264,7 @@ voiceStart.addEventListener("click",()=>{
   const selected=src.value;
   recognition.lang=speechLocales[selected]||selected;
   voiceBaseText=input.value.trim();
-  voiceRecognitionFailed=false;
+  voiceRecognitionFailed=false;voiceCapturedText=false;
   setVoiceState(true);voiceHint.textContent="Listening… Speak naturally. Tap Stop when finished.";
   recognition.onresult=(event)=>{
    let interim="",finalText="";
@@ -273,7 +273,7 @@ voiceStart.addEventListener("click",()=>{
     if(event.results[i].isFinal)finalText+=transcript+" ";else interim+=transcript;
    }
    const current=finalText.trim();
-   if(current){input.value=(voiceBaseText?voiceBaseText+" ":"")+current;voiceBaseText=input.value.trim();input.dispatchEvent(new Event("input"));}
+   if(current){voiceCapturedText=true;input.value=(voiceBaseText?voiceBaseText+" ":"")+current;voiceBaseText=input.value.trim();input.dispatchEvent(new Event("input"));}
    if(interim)voiceHint.textContent="Hearing: "+interim;
    else if(current)voiceHint.textContent="Recognized: "+current;
   };
@@ -281,7 +281,8 @@ voiceStart.addEventListener("click",()=>{
   recognition.onend=async()=>{
    setVoiceState(false);
    if(voiceRecognitionFailed){voiceRecognitionFailed=false;return;}
-   if(input.value.trim()){
+   if(voiceCapturedText&&input.value.trim()){
+    voiceCapturedText=false;
     voiceHint.textContent="Speech captured. Translating…";
     await translate();
     if(output.value&&document.getElementById("voiceOutputMode").value==="both")speakTranslation();
