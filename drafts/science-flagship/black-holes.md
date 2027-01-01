@@ -438,9 +438,9 @@ The centre of the Milky Way is crowded with stars, gas and dust. Observations at
 
 *NASA and the Hubble Heritage Team (STScI/AURA) — Hubble observation of M87's optical jet.*
 
-![Multiwavelength composite image of the jet from the supermassive black hole at the centre of galaxy M87.](https://www.chandra.harvard.edu/photo/2026/m87/m87_lg.jpg)
+![Chandra X-ray image of the jet emerging from the supermassive black hole in galaxy M87.](https://www.chandra.harvard.edu/photo/2001/0134/0134_xray.jpg)
 
-*X-ray: NASA/CXC/Univ. Laval/C. Poitras et al.; infrared: NASA/CSA/STScI; radio: NSF/NRAO/VLA; optical: NASA/ESA/STScI; image processing: NASA/CXC/SAO/L. Frattare. This is a multiwavelength data composite.*
+*NASA/CXC/MIT/H. Marshall et al. — Chandra X-ray observation of the M87 jet; the image shows high-energy emission, not visible-light colour.*
 
 
 
@@ -748,7 +748,7 @@ The most accurate picture is therefore both remarkable and measured: black holes
 16. NASA Science, **M87 Jet** — Hubble image and source credit: https://science.nasa.gov/image-detail/m87-jet/
 17. European Southern Observatory, **First image of the supermassive black hole at the heart of M87** — Event Horizon Telescope radio image and credits: https://www.eso.org/public/images/eso1907a/
 18. European Southern Observatory, **Side by side of the first two images of black holes** — EHT images of M87* and Sagittarius A*: https://www.eso.org/public/images/eso2208-eht-mwd/
-19. Chandra X-ray Center, **Chandra Tracks the Evolving Jet from M87's Black Hole** (15 June 2026) — multiwavelength composite and observation details: https://www.chandra.harvard.edu/photo/2026/m87/
+19. Chandra X-ray Center, **X-ray Image of M87 Jet** — NASA/CXC/MIT/H. Marshall et al.; image-use policy: https://www.chandra.harvard.edu/photo/2001/0134/more.html and https://www.chandra.harvard.edu/photo/image_use.html
 20. NASA Scientific Visualization Studio, **Massive Black Hole Shreds Passing Star** — tidal-disruption visualisation and image credits: https://science.nasa.gov/svs/massive-black-hole-shreds-passing-star/
 21. Wikimedia Commons, **Chandra image of Cygnus X-1** — original image and credit details: https://commons.wikimedia.org/wiki/File:Chandra_image_of_Cygnus_X-1.jpg
 
