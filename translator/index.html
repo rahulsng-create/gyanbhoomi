@@ -152,7 +152,7 @@ document.getElementById("swapLang").onclick=()=>{if(src.value==="auto"){say("Sel
 document.getElementById("clearText").onclick=()=>{input.value="";output.value="";input.dispatchEvent(new Event("input"));say("Text cleared")};
 document.getElementById("pasteText").onclick=async()=>{try{input.value=await navigator.clipboard.readText();input.dispatchEvent(new Event("input"));say("Text pasted")}catch(e){say("Clipboard permission unavailable")}};
 document.getElementById("copyText").onclick=async()=>{if(!output.value)return;try{await navigator.clipboard.writeText(output.value);say("Translation copied")}catch(e){say("Could not access clipboard")}};
-document.getElementById("clearTranslationText").onclick=()=>{output.value="";say("Translation cleared. Original text is preserved.");};
+document.getElementById("clearTranslationText").onclick=()=>{if(activeTranslationRequest){translationCancelled=true;activeTranslationRequest.abort();}output.value="";say("Translation cleared. Original text is preserved.");};
 document.getElementById("copySourceText").onclick=async()=>{if(!input.value.trim()){say("Enter text before copying.");return}try{await navigator.clipboard.writeText(input.value);say("Original text copied")}catch(e){say("Could not access clipboard. Check browser permission.");}};
 document.getElementById("speakText").onclick=()=>speakTranslation();
 document.getElementById("stopSpeakingText").onclick=()=>{if("speechSynthesis"in window){speechSynthesis.cancel();document.getElementById("stopSpeakingText").disabled=true;voiceHint.textContent="Speech playback stopped.";}};
