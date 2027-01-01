@@ -54,6 +54,16 @@ a{color:inherit;text-decoration:none}.top{max-width:1080px;margin:auto;padding:2
 .gb-history-date{display:block;margin-top:5px;color:#87948c;font-size:10px;font-weight:600}
 @media(max-width:650px){.gb-translation-library{padding:16px}.gb-library-head{align-items:flex-start;flex-direction:column}.gb-history-actions{width:100%}.gb-history-actions button{flex:1}.gb-history-item{grid-template-columns:minmax(0,1fr) auto}}
 </style>
+
+<style id="gb-document-translator-style">
+.gb-document-translator{margin:18px 0 0;padding:clamp(17px,3vw,25px);background:#fffefa;border:1px solid #dfe8e1;border-top:3px solid #c9a45e;border-radius:21px;box-shadow:0 12px 34px rgba(16,61,54,.06)}
+.gb-document-translator h2{margin:5px 0 6px;color:#17483c;font:700 24px Georgia,serif}.gb-document-translator p{color:#65756e;font-size:13px;margin:0 0 14px}
+.gb-document-upload{display:block;width:100%;padding:14px;border:1px dashed #9bb8a8;border-radius:13px;background:#f6faf6;color:#315b4c;font:14px system-ui}
+.gb-document-row{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:13px}.gb-document-row .field{flex:1;min-width:180px}.gb-document-row .select{background:#fbfdfb!important;color:#203b32!important;border-color:#d4dfd7!important}
+.gb-document-status{margin-top:12px;padding:10px 12px;border-radius:11px;background:#f1f6f1;color:#557164;font-size:12px;white-space:pre-wrap}
+.gb-document-note{margin-top:10px;color:#718078;font-size:11px!important}
+@media(max-width:650px){.gb-document-translator{padding:16px}.gb-document-row>*{width:100%}.gb-document-row .field{min-width:100%}}
+</style>
 </head>
 <body>
 <header class="top"><a class="back" href="../" aria-label="Back to GyanBhoomi">←</a><a class="brand gb-translator-brand" href="../" aria-label="GyanBhoomi home"><img class="gb-translator-brand-icon" src="../assets/gyanbhoomi-symbol.svg?v=6" alt="GyanBhoomi Gyan Globe"><span class="gb-translator-brand-copy"><strong>Gyan<span>Bhoomi</span></strong><small>UNIVERSAL KNOWLEDGE LIBRARY</small></span></a><span class="gb-translator-header-label">LANGUAGE · LEARNING · DISCOVERY</span></header>
@@ -81,6 +91,21 @@ a{color:inherit;text-decoration:none}.top{max-width:1080px;margin:auto;padding:2
 <section class="gb-translation-library" aria-labelledby="gbTranslationLibraryTitle">
  <div class="gb-library-head"><div><span class="gb-library-kicker">YOUR LANGUAGE WORKSPACE</span><h2 id="gbTranslationLibraryTitle">Recent translations</h2><p>Saved on this device so you can revisit useful translations.</p></div><div class="gb-history-actions"><button class="secondary" id="gbExportTranslationHistory" type="button">Export history .csv</button><button class="secondary" id="gbClearTranslationHistory" type="button">Clear history</button></div></div>
  <label class="gb-history-search-label" for="gbTranslationHistorySearch">SEARCH SAVED TRANSLATIONS</label><input id="gbTranslationHistorySearch" class="gb-history-search" type="search" placeholder="Search original text, translation or language…" autocomplete="off"><div id="gbTranslationHistory" class="gb-history-list" aria-live="polite"><p class="gb-history-empty">Your recent translations will appear here.</p></div>
+</section>
+
+<section class="gb-document-translator" aria-labelledby="gbDocumentTitle">
+ <span class="gb-library-kicker">DOCUMENT WORKSPACE</span>
+ <h2 id="gbDocumentTitle">Translate a document</h2>
+ <p>Upload a supported document, translate its extracted text using the language pair above, then download the translated content.</p>
+ <label class="field" for="gbDocumentFile" style="display:block;color:#315b4c;font-size:12px;font-weight:800;margin-bottom:7px">CHOOSE A DOCUMENT</label>
+ <input class="gb-document-upload" id="gbDocumentFile" type="file" accept=".pdf,.docx,.txt,.md,.markdown,.html,.htm,.csv,.rtf,text/plain,text/markdown,text/html,text/csv,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/rtf">
+ <div class="gb-document-row">
+  <div class="field"><label for="gbDocumentFormat">DOWNLOAD FORMAT</label><select class="select" id="gbDocumentFormat"><option value="txt">Plain text (.txt)</option><option value="html">Formatted web document (.html)</option><option value="pdf">PDF (.pdf)</option><option value="docx">Word document (.docx)</option></select></div>
+  <button class="primary" id="gbDocumentTranslate" type="button" disabled>Translate document →</button>
+  <button class="secondary" id="gbDocumentDownload" type="button" disabled>↓ Download translated file</button>
+ </div>
+ <div class="gb-document-status" id="gbDocumentStatus" role="status" aria-live="polite">Choose a document to begin. The selected source and target languages above will be used.</div>
+ <p class="gb-document-note">Supported input: PDF (text-based), DOCX, TXT, Markdown, HTML, CSV and RTF. Scanned/image-only PDFs need OCR and are not supported here. Tables, page layout, images and complex formatting may not be preserved; the download contains translated extracted text. Maximum upload size: 10 MB.</p>
 </section>
 <section class="info">
 <article><b>🌐 Broad language choice</b><p>Choose from a wide list of world languages, including regional languages and major scripts.</p></article>
@@ -260,6 +285,92 @@ async function translate(){
 }
 document.getElementById("translateBtn").onclick=translate;
 input.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.key==="Enter"){event.preventDefault();if(!document.getElementById("translateBtn").disabled)translate();}});
+
+
+async function gbLoadDocumentLibrary(src,ready){
+ if(ready())return;
+ await new Promise((resolve,reject)=>{const existing=[...document.scripts].find(s=>s.src===src);if(existing){if(ready())resolve();else{existing.addEventListener("load",resolve,{once:true});existing.addEventListener("error",reject,{once:true});}return;}const s=document.createElement("script");s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error("A required document library could not be loaded."));document.head.append(s);});
+ if(!ready())throw new Error("The document library loaded but is unavailable.");
+}
+const gbDocFile=document.getElementById("gbDocumentFile"),gbDocTranslate=document.getElementById("gbDocumentTranslate"),gbDocDownload=document.getElementById("gbDocumentDownload"),gbDocStatus=document.getElementById("gbDocumentStatus"),gbDocFormat=document.getElementById("gbDocumentFormat");
+let gbDocText="",gbDocTranslated="",gbDocName="document",gbDocBusy=false;
+function gbDocSay(message){gbDocStatus.textContent=message;}
+function gbEscapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+async function gbExtractDocument(file){
+ const ext=(file.name.split(".").pop()||"").toLowerCase();
+ if(["txt","md","markdown","csv"].includes(ext))return await file.text();
+ if(["html","htm"].includes(ext)){const raw=await file.text();const doc=new DOMParser().parseFromString(raw,"text/html");doc.querySelectorAll("script,style,noscript,template").forEach(el=>el.remove());return doc.body?.innerText||doc.body?.textContent||"";}
+ if(ext==="rtf"){const raw=await file.text();return raw.replace(/\\'[0-9a-f]{2}/gi," ").replace(/\\par[d]?\b/g,"\n").replace(/\\tab\b/g,"\t").replace(/\\[a-z]+-?\d* ?/gi," ").replace(/[{}]/g,"").replace(/\\\\/g,"\\").replace(/\s+\n/g,"\n");}
+ if(ext==="docx"){
+  await gbLoadDocumentLibrary("https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js",()=>!!window.mammoth);
+  const result=await window.mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});return result.value||"";
+ }
+ if(ext==="pdf"){
+  await gbLoadDocumentLibrary("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",()=>!!window.pdfjsLib);
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const pdf=await window.pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;let pages=[];
+  for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){const page=await pdf.getPage(pageNo);const content=await page.getTextContent();pages.push(content.items.map(item=>item.str||"").join(" "));}
+  return pages.join("\n\n");
+ }
+ throw new Error("This file type is not supported. Choose PDF, DOCX, TXT, MD, HTML, CSV or RTF.");
+}
+gbDocFile.addEventListener("change",async()=>{
+ const file=gbDocFile.files?.[0];gbDocText="";gbDocTranslated="";gbDocTranslate.disabled=true;gbDocDownload.disabled=true;
+ if(!file){gbDocSay("No document selected.");return;}
+ if(file.size>10*1024*1024){gbDocFile.value="";gbDocSay("This file is larger than 10 MB. Choose a smaller document.");return;}
+ gbDocName=(file.name.replace(/\.[^.]+$/,"").replace(/[^\p{L}\p{N}_-]+/gu,"-").slice(0,70)||"document");
+ gbDocSay("Reading "+file.name+"…");
+ try{gbDocText=(await gbExtractDocument(file)).replace(/\u0000/g,"").trim();if(!gbDocText)throw new Error("No readable text was found. This may be a scanned PDF or an image-only document.");if(gbDocText.length>500000)throw new Error("This document contains more than 500,000 extracted characters. Please split it into smaller files.");gbDocTranslate.disabled=false;gbDocSay("Ready: "+gbDocText.length.toLocaleString()+" characters extracted from "+file.name+". Select the target language above and translate.");}
+ catch(error){gbDocSay(error.message||"Could not read this document.");}
+});
+async function gbTranslateDocumentPart(part,from,to,signal){
+ const params=new URLSearchParams({client:"gtx",sl:from,tl:to,dt:"t",q:part});
+ const response=await fetch("https://translate.googleapis.com/translate_a/single?"+params.toString(),{signal});
+ if(!response.ok)throw new Error("Translation service returned HTTP "+response.status+".");
+ const data=await response.json();if(data?.error)throw new Error(data.error.message||"Translation service rejected the request.");
+ const translated=Array.isArray(data?.[0])?data[0].map(item=>item?.[0]||"").join(""):"";
+ if(!translated.trim())throw new Error("The translation service returned no text for a document section.");
+ return {text:translated,detected:data?.[2]||from};
+}
+gbDocTranslate.addEventListener("click",async()=>{
+ if(gbDocBusy||!gbDocText)return;
+ const from=src.value,to=dst.value;if(from!=="auto"&&from===to){gbDocSay("Choose two different languages above.");return;}
+ const parts=splitTranslationText(gbDocText,4500);const controller=new AbortController();gbDocBusy=true;gbDocTranslate.disabled=true;gbDocDownload.disabled=true;gbDocTranslated="";
+ const results=[];let detected=from;
+ try{
+  for(let i=0;i<parts.length;i++){
+   gbDocSay("Translating section "+(i+1)+" of "+parts.length+"…");
+   const result=await gbTranslateDocumentPart(parts[i],detected,to,controller.signal);
+   if(i===0&&from==="auto")detected=result.detected||"auto";
+   results.push(result.text);
+  }
+  gbDocTranslated=results.join("\n\n");gbDocDownload.disabled=false;
+  gbDocSay("Translation complete: "+parts.length+" section(s), "+gbDocTranslated.length.toLocaleString()+" translated characters. Download format: "+gbDocFormat.options[gbDocFormat.selectedIndex].text+".");
+ }catch(error){gbDocSay("Document translation did not complete: "+(error.message||"Check your connection and try again.")+(results.length?" "+results.length+" section(s) were completed but no partial file was offered.":""));}
+ finally{gbDocBusy=false;gbDocTranslate.disabled=!gbDocText;}
+});
+gbDocDownload.addEventListener("click",async()=>{
+ if(!gbDocTranslated){gbDocSay("Translate a document before downloading.");return;}
+ const format=gbDocFormat.value;const title=gbDocName+"-translated-"+(dst.value||"language");let blob;
+ try{
+  if(format==="txt")blob=new Blob(["\uFEFF"+gbDocTranslated],{type:"text/plain;charset=utf-8"});
+  else if(format==="html"){const html="<!doctype html><html lang=\""+gbEscapeHtml(dst.value)+"\"><head><meta charset=\"utf-8\"><title>"+gbEscapeHtml(title)+"</title><style>body{font:16px/1.7 system-ui,sans-serif;max-width:850px;margin:40px auto;padding:0 20px;color:#203b32}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><h1>"+gbEscapeHtml(title)+"</h1><pre>"+gbEscapeHtml(gbDocTranslated)+"</pre></body></html>";blob=new Blob([html],{type:"text/html;charset=utf-8"});}
+  else if(format==="pdf"){
+   await gbLoadDocumentLibrary("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",()=>!!window.jspdf?.jsPDF);
+   const pdf=new window.jspdf.jsPDF({unit:"pt",format:"a4"});const margin=48,width=pdf.internal.pageSize.getWidth()-margin*2;let y=margin;
+   pdf.setFont("helvetica","bold");pdf.setFontSize(15);const heading=pdf.splitTextToSize(title, width);pdf.text(heading,margin,y);y+=heading.length*20+12;
+   pdf.setFont("helvetica","normal");pdf.setFontSize(10.5);const lines=pdf.splitTextToSize(gbDocTranslated,width);
+   for(const line of lines){if(y>pdf.internal.pageSize.getHeight()-margin){pdf.addPage();y=margin;}pdf.text(line,margin,y);y+=15;}
+   blob=pdf.output("blob");
+  }else if(format==="docx"){
+   await gbLoadDocumentLibrary("https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js",()=>!!window.docx?.Document);
+   const paragraphs=gbDocTranslated.split(/\n+/).map(line=>new window.docx.Paragraph({children:[new window.docx.TextRun(line||" ")]}));
+   const doc=new window.docx.Document({sections:[{children:[new window.docx.Paragraph({heading:window.docx.HeadingLevel.TITLE,children:[new window.docx.TextRun(title)]}),...paragraphs]}]});
+   blob=await window.docx.Packer.toBlob(doc);
+  }
+  const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download=title+"."+format;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);gbDocSay("Downloaded "+title+"."+format+".");
+ }catch(error){gbDocSay("Could not create this download: "+(error.message||"Required export library unavailable. Try TXT or HTML."));}
+});
 
 // Voice recognition transcribes speech in the selected source language.
 // With Detect language selected, the browser's locale is used for recognition,
