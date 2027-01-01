@@ -52,3 +52,12 @@ Policy: no SVG artwork. Do not count alternate crops, resolutions or file format
 - Each successfully fetched file is written under the article's generated same-origin asset directory and the HTML URL is rewritten.
 - If a source returns an error or unexpected content type, the build logs the failure and retains the original URL; the article must not be declared release-ready until all 25 are successfully cached.
 - No Black Holes-specific source image binaries are committed into the staging branch; the review workflow caches and verifies the remote sources in the preview artifact. No production deployment has been triggered.
+
+
+## Rights, credit and editorial-use checks
+
+- **NASA imagery:** NASA's current media guidance says NASA content is generally not subject to U.S. copyright and may be used editorially in factual published works, provided NASA is acknowledged and no NASA endorsement is implied. Any asset explicitly marked as third-party copyrighted must be separately cleared with that rights holder; a NASA page displaying such material does not itself grant downstream reuse rights. Do not use NASA insignia or logos as branding. Guidance: https://www.nasa.gov/nasa-brand-center/images-and-media/
+- **Event Horizon Telescope images hosted by ESO:** the ESO image pages identify the EHT Collaboration as the source and provide the applicable Creative Commons Attribution 4.0 terms. Retain the full EHT Collaboration/ESO credit and link to the source page. Terms: https://www.eso.org/public/outreach/copyright/
+- **Cygnus X-1 image:** the Wikimedia Commons file page identifies the image as a NASA/CXC work and lists its reuse status. Preserve the NASA/CXC credit and the Commons source link: https://commons.wikimedia.org/wiki/File:Chandra_image_of_Cygnus_X-1.jpg
+- **Chandra M87 X-ray image:** use the Chandra-only X-ray image, not the multiwavelength composite containing additional observatory datasets. Preserve NASA/CXC/MIT/H. Marshall et al. credit and follow the Chandra image-use guidance: https://www.chandra.harvard.edu/photo/image_use.html
+- **General rule:** if a source page displays a specific copyright notice or a non-NASA contributor's material as copyrighted, omit that asset until permission is confirmed. Do not imply endorsement by NASA, ESO, Chandra, EHT or any observatory.
