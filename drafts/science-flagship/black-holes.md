@@ -583,6 +583,8 @@ Gravitational-wave catalogues also have selection effects. A detector is more li
 
 *NASA/CXC — Chandra X-ray image of Cygnus X-1; the displayed colour represents X-ray intensity, not visible-light colour.*
 
+Cygnus X-1 is one of the best-studied stellar-mass black-hole binaries. X-ray observations of the system help researchers compare accretion states, hot plasma and changes in the radiation produced near a compact object. The image traces high-energy emission from the surrounding system; it does not show the event horizon itself.
+
 
 
 ![NASA artist's concept showing a possible oscillation of the corona and jet base above a supermassive black hole's accretion disk.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014700/a014753/aurore_BH_Dwarf_corona_oscillation_ac.gif)
@@ -744,6 +746,11 @@ The most accurate picture is therefore both remarkable and measured: black holes
 14. NASA Scientific Visualization Studio, **Astronomers Track Jet Launch, Fluctuating X-Rays from Brink of Active Black Hole** (2025) — 1ES 1927+654 and a white-dwarf companion hypothesis: https://science.nasa.gov/svs/astronomers-track-jet-launch-fluctuating-x-rays-from-brink-of-active-black-hole/
 15. NASA Scientific Visualization Studio, **NASA Animation Sizes Up the Universe's Biggest Black Holes** (2023) — black-hole shadow size comparison: https://science.nasa.gov/svs/nasa-animation-sizes-up-the-universes-biggest-black-holes/
 16. NASA Science, **M87 Jet** — Hubble image and source credit: https://science.nasa.gov/image-detail/m87-jet/
+17. European Southern Observatory, **First image of the supermassive black hole at the heart of M87** — Event Horizon Telescope radio image and credits: https://www.eso.org/public/images/eso1907a/
+18. European Southern Observatory, **Side by side of the first two images of black holes** — EHT images of M87* and Sagittarius A*: https://www.eso.org/public/images/eso2208-eht-mwd/
+19. Chandra X-ray Center, **Chandra Tracks the Evolving Jet from M87's Black Hole** (15 June 2026) — multiwavelength composite and observation details: https://www.chandra.harvard.edu/photo/2026/m87/
+20. NASA Scientific Visualization Studio, **Massive Black Hole Shreds Passing Star** — tidal-disruption visualisation and image credits: https://science.nasa.gov/svs/massive-black-hole-shreds-passing-star/
+21. Wikimedia Commons, **Chandra image of Cygnus X-1** — original image and credit details: https://commons.wikimedia.org/wiki/File:Chandra_image_of_Cygnus_X-1.jpg
 
 ### Editorial and media record
 
