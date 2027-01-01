@@ -195,9 +195,9 @@ function updateTranslationProgress(done,total){progressPanel.hidden=false;progre
 document.getElementById("cancelTranslateBtn").addEventListener("click",()=>{if(!activeTranslationRequest)return;translationCancelled=true;activeTranslationRequest.abort();say("Cancelling translation…");});
 async function translate(){
  const text=input.value.trim();if(!text){say("Enter text to translate");return}
- output.value="";
  const from=src.value,to=dst.value,button=document.getElementById("translateBtn");
  if(from!=="auto"&&from===to){say("Choose two different languages to translate.");return;}
+ output.value="";
  button.disabled=true;translationCancelled=false;activeTranslationRequest=new AbortController();document.getElementById("cancelTranslateBtn").disabled=false;
  const chunks=splitTranslationText(text);progressPanel.hidden=false;progressBar.style.width="0%";progressText.textContent="Starting "+chunks.length+" part"+(chunks.length===1?"":"s")+"…";
  const translatedParts=[];let detectedLanguage=from;
