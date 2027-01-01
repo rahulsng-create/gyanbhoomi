@@ -415,6 +415,22 @@ Stellar orbits around Sagittarius A* provide another test. Their trajectories pr
 
 A failure of a model to match data would not automatically mean general relativity is wrong. The discrepancy could arise from calibration, astrophysical assumptions, incomplete plasma models or statistical fluctuations. Robust tests require independent observations and careful accounting for systematics. This is how strong-field gravity research progresses: by testing precise predictions, not by treating every surprising signal as evidence for new physics.
 
+
+
+## 20F. What measurements would change the picture?
+
+A useful scientific question is not only what researchers currently believe, but what future observation could make them revise that belief. For black holes, several measurements would be especially powerful. A large and well-characterised sample of intermediate-mass candidates could establish whether this population is common and whether it provides a bridge between stellar remnants and supermassive objects. The key is independent confirmation: a single unusual luminosity or a single mass estimate can be misleading if the source is a cluster, a binary, or an accreting neutron star.
+
+A population of gravitational-wave events with accurately measured component spins and eccentricities could distinguish formation channels. Binaries formed from two stars in isolation are expected to retain some memory of their shared evolution, while dynamically assembled binaries may have less aligned spins and a different eccentricity distribution. These are statistical tendencies, not absolute rules. Strong population inference requires many events and a careful model of detector selection effects.
+
+Better measurements of black-hole spin and accretion geometry would improve estimates of how efficiently black holes convert infalling matter into radiation and outflows. If independent methods converge on the same spin and disk structure, confidence in the physical interpretation increases. If they disagree, that disagreement may expose missing physics in the models, such as magnetic stresses near the innermost stable orbit or a more complicated flow geometry.
+
+Horizon-scale polarisation measurements can reveal the orientation and organisation of magnetic fields close to the black hole. Combined with multiwavelength observations of jets and surrounding gas, they can test models of how magnetic flux accumulates near the horizon and how energy is channelled into outflows. Time-resolved imaging could show whether bright structures orbit, shear or evolve as the plasma moves through the strong-gravity region.
+
+The most fundamental change would come from a reliable observational signature that cannot be explained by a classical black-hole exterior or by known astrophysical foregrounds. Such a claim would demand extraordinary scrutiny. Researchers would need to rule out instrumental effects, calibration errors, plasma variability, alternative compact-object models and statistical coincidences. The history of astronomy shows that transformative discoveries become durable when independent teams and instruments reproduce them.
+
+For now, the strongest approach is cumulative. Black-hole science advances when stellar dynamics, electromagnetic observations, gravitational waves, numerical simulations and theoretical physics constrain the same objects from different directions. No single image or headline replaces that process.
+
 ## 21. Conclusion: black holes as laboratories of extreme physics
 
 Black holes are among the strongest laboratories for testing gravity and high-energy astrophysics. Their existence is supported by stellar orbits, accretion emission, gravitational lensing, gravitational waves and horizon-scale imaging. Each line of evidence has limitations, but their agreement makes the overall case compelling.
