@@ -740,6 +740,13 @@ The most accurate picture is therefore both remarkable and measured: black holes
 7. Abbott et al., **Observation of Gravitational Waves from a Binary Black Hole Merger** (2016), *Physical Review Letters* 116, 061102: https://doi.org/10.1103/PhysRevLett.116.061102
 8. NASA JPL, **How Scientists Captured the First Image of a Black Hole**: https://www.jpl.nasa.gov/edu/resources/teachable-moment/how-scientists-captured-the-first-image-of-a-black-hole/
 9. NASA, **Sagittarius A*: NASA Telescopes Support Event Horizon Telescope**: https://www.nasa.gov/image-article/sagittarius-nasa-telescopes-support-event-horizon-telescope-studying-milky-ways-black-hole/
+10. NASA Scientific Visualization Studio, **Beyond the Brink: Tracking a Simulated Plunge into a Black Hole** (2024) — simulation frames and credits: https://science.nasa.gov/svs/beyond-the-brink-tracking-a-simulated-plunge-into-a-black-hole/
+11. NASA Scientific Visualization Studio, **Black Hole with Accretion Disk Visualization** (2024) — relativistic lensing and disk visualisations: https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/
+12. NASA Scientific Visualization Studio, **NICER Charts the Area Around a New Black Hole** (2019) — MAXI J1820+070, corona and X-ray reverberation: https://science.nasa.gov/svs/nicer-charts-the-area-around-a-new-black-hole/
+13. NASA Scientific Visualization Studio, **Swift Studies Gas-Churning Monster Black Holes** (2024) — binary supermassive black-hole simulations: https://science.nasa.gov/svs/swift-studies-gas-churning-monster-black-holes/
+14. NASA Scientific Visualization Studio, **Astronomers Track Jet Launch, Fluctuating X-Rays from Brink of Active Black Hole** (2025) — 1ES 1927+654 and a white-dwarf companion hypothesis: https://science.nasa.gov/svs/astronomers-track-jet-launch-fluctuating-x-rays-from-brink-of-active-black-hole/
+15. NASA Scientific Visualization Studio, **NASA Animation Sizes Up the Universe's Biggest Black Holes** (2023) — black-hole shadow size comparison: https://science.nasa.gov/svs/nasa-animation-sizes-up-the-universes-biggest-black-holes/
+16. NASA Science, **M87 Jet** — Hubble image and source credit: https://science.nasa.gov/image-detail/m87-jet/
 
 ### Editorial and media record
 
