@@ -204,22 +204,28 @@ async function translate(){
    if(from!=="auto"&&"Translator"in self){
     try{
      const availability=await Translator.availability({sourceLanguage:from,targetLanguage:to});
+     if(translationCancelled)throw new Error("Translation cancelled.");
      if(availability==="available"||availability==="downloadable"||availability==="downloading"){
       const translator=await Translator.create({sourceLanguage:from,targetLanguage:to});
+      if(translationCancelled)throw new Error("Translation cancelled.");
       translatedPart=await translator.translate(chunks[index]);
+      if(translationCancelled)throw new Error("Translation cancelled.");
      }
-    }catch(deviceError){console.warn("On-device translation unavailable:",deviceError)}
+    }catch(deviceError){if(translationCancelled)throw new Error("Translation cancelled.");console.warn("On-device translation unavailable:",deviceError)}
    }
    if(!translatedPart||!translatedPart.trim()){
+    if(translationCancelled)throw new Error("Translation cancelled.");
     const params=new URLSearchParams({client:"gtx",sl:detectedLanguage==="auto"?"auto":detectedLanguage,tl:to,dt:"t",q:chunks[index]});
-    const controller=new AbortController();
-    const requestTimer=setTimeout(()=>controller.abort(),20000);
+    const controller=activeTranslationRequest;
+    let timedOut=false;
+    const requestTimer=setTimeout(()=>{timedOut=true;controller?.abort();},20000);
     let response;
     try{response=await fetch("https://translate.googleapis.com/translate_a/single?"+params.toString(),{signal:controller.signal});}
-    catch(requestError){if(requestError?.name==="AbortError")throw new Error("Translation timed out. Check your connection and try again.");throw requestError;}
+    catch(requestError){if(translationCancelled)throw new Error("Translation cancelled.");if(timedOut)throw new Error("Translation timed out. Check your connection and try again.");throw requestError;}
     finally{clearTimeout(requestTimer);}
     if(!response.ok)throw new Error("Translation service unavailable (HTTP "+response.status+")");
     const data=await response.json();
+    if(translationCancelled)throw new Error("Translation cancelled.");
     if(data?.error)throw new Error(data.error.message||"Translation service rejected this language pair");
     translatedPart=Array.isArray(data?.[0])?data[0].map(part=>part?.[0]||"").join(""):"";
     if(!translatedPart.trim())throw new Error("No usable translation returned for part "+(index+1));
