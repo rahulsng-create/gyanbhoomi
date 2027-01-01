@@ -261,17 +261,17 @@ The CMB also contains polarisation information. Polarisation patterns arise from
 
 *NASA/ESA/CSA/STScI — Webb NIRCam observation; the cluster acts as a gravitational lens.*
 
-![Webb image of the JADES-GS-z13-1 field, containing a very distant early-universe galaxy candidate.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JPSTZ9JA4WPCEFNCW38NMJEP.png?fit=clip&h=900&w=900)
+![Webb NIRCam image of the GOODS-S field containing JADES-GS-z13-1, a galaxy observed about 330 million years after the Big Bang.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JPSTZ9JA4WPCEFNCW38NMJEP.png?fit=clip&h=900&w=900)
 
 *NASA/ESA/CSA/JADES Collaboration — infrared telescope image; the target is identified in the field.*
 
-![Close-up view of the early galaxy JADES-GS-z13-1 in Webb observations.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JPSVJRY5XT43XAXS2QJEG8G8.png?fit=clip&h=900&w=900)
+![Close-up view of JADES-GS-z13-1, the early galaxy confirmed by Webb spectroscopy.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JPSVJRY5XT43XAXS2QJEG8G8.png?fit=clip&h=900&w=900)
 
-*NASA/ESA/CSA/JADES Collaboration — zoomed observation of the candidate galaxy, not an artist's concept.*
+*NASA/ESA/CSA/JADES Collaboration — zoomed observation of the confirmed galaxy, not an artist's concept.*
 
-![Webb spectrum graphic used to assess the redshift of an early galaxy candidate.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JPR0FX7SK3RKQBFQ2JJTP2PG.png?fit=clip&h=900&w=900)
+![Webb NIRSpec spectrum of JADES-GS-z13-1, showing the Lyman-alpha feature used to confirm its extreme redshift.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JPR0FX7SK3RKQBFQ2JJTP2PG.png?fit=clip&h=900&w=900)
 
-*NASA/ESA/CSA/JADES Collaboration — scientific spectrum/analysis graphic; lines and plotted values are measured data.*
+*NASA/ESA/CSA/JADES Collaboration — NIRSpec spectrum and analysis graphic; the Lyman-alpha feature is measured data.*
 
 
 
@@ -282,6 +282,8 @@ After the CMB was released, the universe entered a period without stars. Neutral
 The first stars formed from gas collected in gravitationally growing structures. Dark matter provided much of the gravitational scaffolding, while ordinary hydrogen and helium cooled and gathered into dense regions. Once the gas became sufficiently dense and hot in its centre, nuclear fusion began. The first stars may have been more massive on average than many stars in the present universe, although their exact mass distribution remains an active research question.
 
 The first generations of stars changed their surroundings. Their ultraviolet light ionised neutral hydrogen, creating expanding ionised regions. Their short lives ended in stellar explosions or collapse, releasing heavier elements into the surrounding gas. Those elements later became part of new stars, planets and eventually the chemistry necessary for life.
+
+A particularly informative example is **JADES-GS-z13-1**. Webb imaging first identified it as an exceptionally distant source; follow-up NIRSpec observations confirmed a redshift of about 13.05. We observe the galaxy as it was roughly 330 million years after the hot Big Bang. Its spectrum contains unexpectedly strong Lyman-alpha emission from hydrogen. In the early universe, neutral hydrogen should have absorbed much of this radiation, so the signal suggests that the galaxy may sit inside a sufficiently large ionised region. The observation does not mean that the whole universe had already completed reionisation. It is a local clue about how early galaxies affected their surroundings. The team discussed possible explanations including unusually energetic early stars or activity from a growing black hole; the source of the emission is not yet settled. This is an example of a robust observation that challenges models without, by itself, resolving the wider history of reionisation.
 
 The period when the first stars and galaxies formed is called cosmic dawn. The transition from a largely neutral universe to one in which most intergalactic hydrogen was ionised is called reionisation. The process was extended and patchy rather than a single instant. Different regions became ionised at different times as galaxies formed and their radiation escaped into intergalactic space.
 
