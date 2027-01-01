@@ -344,3 +344,370 @@ Atmospheric interpretation is a model-comparison problem. A spectral feature may
 | Direct-imaging spectroscopy | Planet is spatially separated from star | Planetary spectrum, clouds and molecular features | Extreme star–planet contrast |
 | High-resolution spectroscopy | Detailed spectral lines during or outside transit | Wind speeds, rotation and molecular signatures | Requires very high spectral resolution and signal-to-noise |
 
+
+
+## 14. What JWST has revealed about exoplanet atmospheres
+
+The James Webb Space Telescope was designed to observe infrared light with exceptional sensitivity. That capability is valuable for exoplanet science because many atmospheric molecules have strong infrared absorption bands. Webb can observe transiting planets, measure their spectra and compare the data with atmospheric models. It cannot resolve most exoplanets as separate disks, but it can extract information from the small change in light during a transit or eclipse.
+
+WASP-39 b became one of the early benchmark targets. It is a hot gas giant orbiting a Sun-like star roughly 700 light-years away. Webb observations revealed carbon dioxide in its atmosphere and later provided evidence for sulfur dioxide, a molecule associated with photochemical processes in the planet's atmosphere. Other observations measured water vapour, sodium, potassium and clouds or hazes. The results demonstrated that different instruments and wavelength ranges can reveal complementary parts of an atmosphere.
+
+![Artist's concept of the hot gas giant WASP-39 b, illustrating its inflated atmosphere and close orbit around its star.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/08/STScI-01GB2S5HKVNRJ4CRBR9RKM9CEB.png?fit=clip&h=2000&w=2000)
+
+*NASA/ESA/CSA/STScI — artist's concept of WASP-39 b; the image is illustrative, while the atmospheric detections come from spectroscopic measurements.*
+
+![JWST NIRSpec spectrum of WASP-39 b showing a carbon-dioxide absorption feature.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/08/STScI-01GB31EW92W5933HYW7QSMWBQD.png?fit=clip&h=2000&w=2000)
+
+*NASA/ESA/CSA/STScI — measured NIRSpec transmission spectrum; the feature is interpreted as carbon dioxide absorption.*
+
+![Combined Webb spectra of WASP-39 b from several instruments, showing multiple atmospheric absorption features.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/11/STScI-01H32P2N5S5JQQZRM8VQT7MEYZ.png?fit=clip&h=2000&w=2000)
+
+*NASA/ESA/CSA/STScI — multi-instrument spectrum of WASP-39 b. Coloured bands identify wavelength regions associated with different atmospheric species.*
+
+A spectrum is not a chemical inventory collected in a laboratory. The observed light is interpreted through models that include temperature, pressure, clouds, chemistry, gravity and the planet's reference radius. If a molecule's absorption overlaps with another molecule's band, several compositions may fit the data. A robust result requires testing alternative models and reporting uncertainty.
+
+Webb has also begun to investigate smaller and cooler planets, but these are harder targets. Their atmospheric signals are often much weaker than those of hot gas giants. Repeated transits, careful calibration and detailed models are required. Stellar activity can change the apparent spectrum, particularly for planets orbiting red dwarfs. Researchers therefore observe the host star itself and compare data across multiple wavelengths and epochs.
+
+The significance of Webb is not that it has found life. It has shown that atmospheric chemistry can be studied in detail for selected exoplanets. Measuring carbon dioxide, sulfur dioxide or water vapour is a major step in comparative planetology, but none of these molecules alone demonstrates habitability or biology. A hot gas giant with carbon dioxide is not an Earth analogue. The same measurement techniques may eventually be applied to smaller rocky planets, where the scientific questions are more difficult and the interpretations more sensitive to the atmosphere and host star.
+
+## 15. Extreme weather and unusual worlds
+
+Many exoplanets experience conditions far outside the familiar range of the Solar System. A hot Jupiter may be tidally locked, with one hemisphere permanently facing its star. Its dayside can reach temperatures high enough to break apart molecules, while winds transport heat toward the nightside. Condensation can occur on the cooler hemisphere, and clouds may form from materials that would be rocks or metals at room temperature.
+
+WASP-121 b is an ultra-hot giant planet studied with Hubble and other observatories. Its atmosphere is exposed to intense stellar radiation. Observations and models investigate the distribution of water, metals and escaping gas. The planet's extreme temperature makes it a natural laboratory for studying atmospheric circulation, thermal dissociation, cloud formation and mass loss. An artist's concept can help explain the system, but the atmosphere is inferred from spectra and time-dependent measurements.
+
+![Hubble artist's concept associated with observations of the ultra-hot Jupiter WASP-121 b and its extended atmosphere.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2017/08/STScI-01EVVB5PK394KDYCDYWE738HFP.tif?w=2000)
+
+*NASA/ESA/STScI — explanatory artist's concept associated with WASP-121 b observations; the atmospheric structure is modelled rather than directly photographed.*
+
+HD 189733 b is a famous hot Jupiter about 63 light-years away. It has been studied at visible, infrared and X-ray wavelengths. Its blue appearance in some illustrations is not evidence of an ocean; the colour is associated with scattering by fine particles or hazes in its atmosphere. X-ray observations of the system have helped investigate how intense stellar radiation affects the planet's extended atmosphere. A planet can therefore look blue without being remotely similar to Earth.
+
+![Chandra and artist's-concept visualisation of the HD 189733 system, showing the hot Jupiter and its strongly irradiated environment.](https://chandra.harvard.edu/photo/2013/hd189733/hd189733_lg.jpg)
+
+*NASA/CXC/SAO and contributing researchers — X-ray observation and explanatory system visualisation; not a direct visible-light photograph of the planet's surface.*
+
+The super-Earth 55 Cancri e is an especially hot rocky planet on an orbit of less than one Earth day. Its dayside may contain molten rock, and its atmosphere has been the subject of competing interpretations. Some observations and models suggest that it may retain a volatile-rich atmosphere despite intense irradiation. Others explore how lava, outgassing and atmospheric escape interact. It is not correct to describe it simply as a permanent ocean of lava without acknowledging the uncertainties in its surface and atmospheric conditions.
+
+![Artist's concept of the extreme rocky exoplanet 55 Cancri e, a world on a very short orbit around its star.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/08/STScI-01G3HA1WWQ0B7VBRV531E7HRAW.png?fit=clip&h=2000&w=2000)
+
+*NASA/JPL-Caltech — artist's concept of 55 Cancri e; the surface is inferred from its extreme irradiation and planetary models.*
+
+![NASA visualisation associated with the atmosphere and surface interpretation of 55 Cancri e.](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia22/pia22069/PIA22069.jpg?fit=clip&h=1536&w=1536)
+
+*NASA/JPL-Caltech — conceptual visualisation of 55 Cancri e; it is not a photograph of the planet's surface.*
+
+![Comparison graphic illustrating the different possible surface and atmospheric environments of 55 Cancri e and LHS 3844 b.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/08/STScI-01G3HA022D0MKFFTZB56Q9NJY6.png?fit=clip&h=2000&w=2000)
+
+*NASA/JPL-Caltech — artist's comparison of two hot rocky exoplanets. The illustrated surface details are conceptual.*
+
+These extreme planets help test physics. They reveal how gases behave at high temperatures, how winds transport energy, how clouds form from unusual materials and how stellar radiation removes atmospheres. The lessons are relevant to cooler planets too, because atmospheric chemistry and climate depend on the same underlying physics.
+
+## 16. The habitable zone and planetary climate
+
+The **habitable zone** is the range of orbital distances around a star where a planet with a suitable atmosphere could maintain liquid water on its surface. It is sometimes called the circumstellar habitable zone. Its inner edge is associated with conditions where a planet may enter a runaway greenhouse state; its outer edge depends on how efficiently greenhouse gases can warm the surface before condensation and other limits become important.
+
+The habitable zone is not a ring in which every planet is habitable. It is a simplified climate framework. A planet may lie inside the zone and still be airless, too hot, too cold, dry, irradiated or geologically inactive. A planet outside the classical zone may still have subsurface water, tidal heating or a dense atmosphere that changes its climate. The zone is a useful first filter, not a verdict.
+
+The star matters. A cool red dwarf emits a larger fraction of its energy in infrared wavelengths than the Sun. Ice, clouds and atmospheric gases absorb and reflect different wavelengths, so the climate response depends on the star's spectrum. The habitable zone around a dim star lies much closer to the star than the Solar System's habitable zone. A planet in that region may be tidally locked, with one hemisphere facing the star continuously.
+
+Tidal locking does not automatically make a planet uninhabitable. If the atmosphere or ocean can transport heat efficiently, the nightside may remain above freezing. Some models allow stable climates with a broad range of atmospheric pressures and compositions. A thick atmosphere can redistribute heat; a thin atmosphere may allow the nightside to become very cold. The result depends on pressure, circulation, clouds, surface properties and the planet's rotation.
+
+![Artist's concept of Kepler-452 b, a planet orbiting a star similar to the Sun near the outer part of its star's habitable zone.](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia19/pia19824/PIA19824.jpg?fit=clip&h=1536&w=1536)
+
+*NASA Ames/JPL-Caltech/T. Pyle — artist's concept of Kepler-452 b. Its location in a habitable-zone estimate does not establish surface water or life.*
+
+Kepler-452 b is often described as an Earth cousin because it orbits a Sun-like star at a distance where liquid water might be possible under some atmospheric assumptions. Its radius is larger than Earth's, and its mass and composition are not known precisely enough to call it an Earth twin. Its star is older and somewhat more luminous than the Sun, so the planet may receive more energy than Earth. The case illustrates why “in the habitable zone” is not the same as “habitable.”
+
+The climate of an exoplanet depends on several interacting systems: stellar energy, atmospheric greenhouse gases, clouds, surface reflectivity, oceans, rotation, magnetic environment and geological cycling. The carbonate–silicate cycle is one possible long-term thermostat for rocky planets, linking volcanic carbon dioxide release with weathering and sedimentation. Whether an exoplanet has such a cycle is usually unknown.
+
+### Diagram: habitable zone versus actual habitability
+
+| Factor | Why it matters | What astronomers need to know |
+|---|---|---|
+| Stellar luminosity and spectrum | Sets the energy received and how the atmosphere absorbs it | Star type, age, brightness and activity |
+| Orbital distance and eccentricity | Controls average and seasonal irradiation | Period, semi-major axis and orbital shape |
+| Atmospheric pressure | Influences heat transport and liquid-water stability | Atmospheric mass and surface pressure |
+| Greenhouse gases | Warm the surface by absorbing outgoing infrared radiation | Composition and abundance |
+| Clouds and hazes | Reflect starlight or trap heat depending on altitude and wavelength | Cloud properties and atmospheric circulation |
+| Oceans and surface | Store and redistribute heat | Surface and interior composition |
+| Stellar activity | Flares and ultraviolet/X-ray radiation can erode atmospheres | Long-term activity and particle environment |
+| Geological cycling | May regulate climate over long timescales | Volcanism, weathering and interior heat |
+
+## 17. Water worlds, oceans and the limits of habitability
+
+Water is important for life as we know it, but a water-rich exoplanet is not automatically a habitable ocean planet. The amount of water, its pressure and temperature, the chemistry of the ocean and its contact with rock all matter. A planet with a deep global ocean may have high-pressure ice layers separating liquid water from the rocky mantle. That can limit the supply of nutrients and minerals from the interior.
+
+A planet may also have water in the atmosphere as vapour, in clouds, or in a supercritical fluid at high temperature and pressure. The phrase “water world” covers a broad range of possible interiors. Astronomers infer water-rich composition from mass and radius, but those measurements are degenerate with hydrogen–helium envelopes and other volatiles. Atmospheric spectroscopy can help, but clouds and hazes may hide the deeper atmosphere.
+
+Kepler-62 f is one example of a planet that has been discussed in the context of possible habitability. It is larger than Earth and orbits in the habitable-zone region of a cooler star. Climate models explore whether a sufficiently thick atmosphere and appropriate surface conditions could allow liquid water. Those models are conditional scenarios, not observations of oceans or clouds on the planet.
+
+![Artist's concept of Kepler-62 f, a planet whose possible climate depends on its atmosphere and surface composition.](https://photojournal.jpl.nasa.gov/jpeg/PIA17002.jpg)
+
+*NASA Ames/JPL-Caltech — artist's concept of Kepler-62 f; its real surface and atmosphere are unknown.*
+
+Proxima Centauri b orbits the nearest star to the Sun, a red dwarf about 4.2 light-years away. Its minimum mass is close to Earth's, and its orbit places it within a nominal habitable-zone estimate. But Proxima Centauri is an active star. Flares and high-energy radiation may affect the planet's atmosphere, especially if the planet is close to the star and tidally influenced. Whether it has an atmosphere, liquid water or a protective magnetic field is not yet established.
+
+![NASA climate-model visualisation showing one possible ocean-covered climate scenario for Proxima Centauri b.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004777/thermo-0026__cameraShape1_beauty-2000_print.jpg)
+
+*NASA Scientific Visualization Studio — modelled climate scenario for Proxima Centauri b; it is not an observation of the planet's surface.*
+
+The study of habitability must therefore be comparative. Earth is the only known inhabited planet, but it is not the only possible environment in which liquid water could exist. Mars may once have had rivers and lakes; Europa and Enceladus have subsurface oceans; Titan has a rich organic chemistry. Exoplanets may host different combinations of water, energy and chemistry. The scientific task is to determine which environments can persist and which can be observed.
+
+## 18. Biosignatures: how could we recognise life?
+
+A **biosignature** is a measurable feature that could indicate biological activity. On an exoplanet, a possible biosignature might be a gas in the atmosphere, a combination of gases far from chemical equilibrium, a surface pigment, or a seasonal change in reflectance. The challenge is that many apparently biological signals can also be produced by non-biological processes.
+
+Oxygen is an important example. On Earth, oxygen is abundant largely because photosynthetic life continually replenishes it. But oxygen can also accumulate abiotically if ultraviolet radiation splits water molecules and hydrogen escapes to space. Carbon dioxide photochemistry can produce oxygen under some conditions. A planet with high oxygen but little water and a history of atmospheric loss may therefore produce a false positive.
+
+Methane is another potentially interesting gas. On Earth, much methane is produced biologically, but geological processes can also generate it. A methane detection becomes more informative when interpreted with other gases, the star's ultraviolet spectrum, atmospheric pressure and the planet's climate. A combination such as oxygen and methane can be more interesting than either gas alone, but even disequilibrium chemistry must be tested against abiotic pathways.
+
+Ozone is sometimes discussed because it is linked to oxygen chemistry and has strong spectral features. Yet ozone abundance depends on ultraviolet radiation and atmospheric structure. A weak ozone signal does not necessarily mean life is absent, and a strong signal does not prove biology. The same caution applies to nitrous oxide, phosphine and other proposed biosignature gases: detection, interpretation and biological attribution are separate steps.
+
+The host star is part of the biosignature problem. Its ultraviolet and X-ray radiation can drive atmospheric photochemistry, strip gases and change the surface environment. A red dwarf may be quiet for long periods but produce strong flares. A planet's atmosphere may have evolved differently during the star's early active phase than it does today. A biosignature interpretation must therefore include stellar history, not just a spectrum of the planet.
+
+A strong claim of life would require multiple independent lines of evidence. Astronomers would want repeated observations, more than one diagnostic gas, a plausible climate, an understanding of abiotic alternatives, and consistency across instruments and models. Even then, the result would be a scientific inference with uncertainty, not a direct sample. No exoplanet has yet produced a confirmed detection of life.
+
+### Diagram: biosignature interpretation and false positives
+
+| Possible signal | Biological interpretation | Important abiotic alternative |
+|---|---|---|
+| Oxygen / ozone | Photosynthesis may replenish oxygen | Water photolysis followed by hydrogen escape; CO₂ photochemistry |
+| Methane | Microbial metabolism could produce it | Serpentinisation and other geological reactions |
+| Oxygen plus methane | Disequilibrium may require continuous replenishment | Unusual photochemistry or geologic sources under specific conditions |
+| Seasonal surface colour change | Biological pigment cycles may alter reflectance | Mineral dust, clouds, seasonal frost or vegetation-like abiotic surfaces |
+| Nitrous oxide | Could be produced by microbial processes | Photochemical or geochemical pathways, depending on atmosphere |
+| Phosphine | Could be biological in some environments | Unknown or poorly constrained atmospheric chemistry and geologic processes |
+
+A biosignature is a hypothesis to test, not a label to attach to a planet after one spectral feature.
+
+## 19. Notable planetary systems
+
+Exoplanet systems are valuable because they provide real examples of the diversity predicted by planetary-formation models. Some systems are compact and resonant; others contain hot Jupiters or wide-orbit giants. Some orbit active red dwarfs, while others orbit Sun-like stars. Comparing them helps identify which properties are common and which are unusual.
+
+**TRAPPIST-1** is a compact system around a cool red dwarf about 40 light-years away. It contains seven known roughly Earth-sized planets, several of which receive stellar energy levels that make them interesting for climate studies. The planets are tightly packed and have orbital periods measured in days. Their gravitational interactions create transit-timing variations that help constrain their masses. The system is a major target for atmospheric studies, but the survival and composition of each atmosphere remain uncertain because the star's radiation and activity can erode or alter them.
+
+**TOI-700** is a nearby M-dwarf system discovered by TESS. It contains multiple planets, including TOI-700 d and TOI-700 e, whose sizes and orbital distances make them interesting for climate modelling. Their actual surface conditions are not known. A planet's position relative to a habitable-zone estimate does not establish an atmosphere or liquid water.
+
+![NASA illustration of the TOI-700 planetary system, showing the relative orbits of its known planets.](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia23/pia23408/PIA23408.jpg?fit=clip&h=1536&w=1080)
+
+*NASA/JPL-Caltech — system illustration of TOI-700; the planet sizes and orbits are shown for comparison and are not a literal scale model.*
+
+**Kepler-16 b** is a circumbinary planet, orbiting two stars. It is often compared with the fictional world Tatooine because two suns appear in its sky. Its discovery showed that stable planetary orbits can exist around binary stars, provided the planet's orbit lies far enough from the binary pair. The system is important for testing orbital dynamics and planet formation in more complicated gravitational environments.
+
+![Artist's concept of Kepler-16 b, a planet orbiting a pair of stars.](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia14/pia14725/PIA14725.jpg?fit=clip&h=1536&w=1536)
+
+*NASA/JPL-Caltech/T. Pyle — artist's concept of the circumbinary planet Kepler-16 b.*
+
+**Kepler-452 b** and **Kepler-186 f** are examples of planets that attracted attention because of their size and orbital positions. Neither should be called a confirmed Earth twin. Their masses, atmospheres, surface conditions and compositions are not known well enough to establish that they resemble Earth. They are valuable targets for understanding how often small planets orbit in temperate regions around different kinds of stars.
+
+**HR 8799** is a young system with multiple directly imaged giant planets on wide orbits. It offers a rare opportunity to study the light from individual planets rather than relying only on a transit or a stellar wobble. JWST observations can investigate the planets' atmospheric chemistry and cloud properties. The system is also a test of how massive planets can form and remain on distant orbits.
+
+## 20. The missions transforming exoplanet science
+
+The exoplanet field has grown through a sequence of missions, each designed for a different task. Ground-based radial-velocity surveys established the first population of close-in giant planets. Space photometry made it possible to detect tiny, repeated transits across large samples of stars. Infrared observatories now measure atmospheric spectra. Astrometric missions and future microlensing surveys will expand the range of orbital distances and planet masses.
+
+**Kepler** monitored a fixed field for years, producing a statistical revolution in the frequency of small planets. Its extended K2 mission observed additional fields along the ecliptic. **TESS** surveys nearly the entire sky in sectors, focusing on bright, nearby stars that are easier to follow up. The mission has now passed 1,000 confirmed exoplanets, while its candidate list remains much larger.
+
+![TESS spacecraft in a clean-room photograph before launch.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a012700/a012782/TESS_alone_high_res.jpg)
+
+*NASA/MIT — photograph of the Transiting Exoplanet Survey Satellite, the space telescope that searches for transiting planets around bright nearby stars.*
+
+**Hubble** has observed exoplanet atmospheres in visible and ultraviolet wavelengths, including atmospheric escape and clouds. **JWST** adds high-sensitivity infrared spectroscopy. It can measure molecular features in hot gas giants and investigate selected smaller planets. The **Pandora** mission launched in January 2026 to study exoplanet atmospheres and their host stars together, helping separate planetary spectral features from stellar variability.
+
+The **Nancy Grace Roman Space Telescope** is designed to survey large areas of the sky and conduct a major microlensing programme. It will help find planets at orbital distances that are difficult for transit surveys. Roman's coronagraph technology demonstration will also test techniques relevant to future direct imaging. ESA's **PLATO** mission is designed to find and characterise planets around bright stars, while **Ariel** is planned to conduct a large survey of exoplanet atmospheres. Ground-based facilities with high-resolution spectrographs and adaptive optics will continue to provide follow-up measurements.
+
+### Diagram: major exoplanet missions and what they contribute
+
+| Mission / facility | Main strength | Exoplanet science role |
+|---|---|---|
+| Kepler / K2 | Long, precise brightness monitoring | Statistical census of transiting planets |
+| TESS | Nearly all-sky transit survey of bright stars | Nearby targets for mass and atmosphere follow-up |
+| Hubble | UV, visible and near-infrared observations | Atmospheric escape, clouds and selected transmission spectra |
+| JWST | Sensitive infrared spectroscopy | Atmospheric chemistry, thermal emission and direct-imaging spectra |
+| Pandora | Multiwavelength observations of planets and host stars | Separate stellar variability from planetary atmospheric signals |
+| Gaia | High-precision astrometry | Stellar motion and constraints on long-period companions |
+| Roman | Wide-field infrared survey and microlensing | Cold planets, population statistics and coronagraph technology |
+| PLATO | Long-duration high-precision photometry | Planets around bright stars and stellar ages |
+| Ariel | Dedicated atmospheric survey | Comparative chemistry of a large exoplanet sample |
+| Ground-based spectrographs | High-resolution stellar spectra | Radial velocities and atmospheric line measurements |
+
+The missions are complementary. A transit survey identifies a candidate; radial velocity measures its mass; astrometry can constrain its orbit; spectroscopy probes its atmosphere. The most complete description comes from combining observations rather than expecting one telescope to answer every question.
+
+## 21. Atmospheric escape and the star–planet relationship
+
+A planet's atmosphere is not fixed for its entire lifetime. High-energy radiation from the host star can heat the upper atmosphere, causing gas to expand and escape. Strong stellar winds and magnetic interactions can also affect the flow of charged particles. The rate of atmospheric loss depends on the planet's gravity, atmospheric composition, stellar activity, orbital distance and age.
+
+Hydrogen is particularly easy to lose because it is light. If a planet receives intense ultraviolet and X-ray radiation, the upper atmosphere can become hot enough for hydrogen to escape hydrodynamically. The escaping gas may drag heavier atoms and molecules with it. Over time, a planet can lose a substantial fraction of its primordial hydrogen–helium envelope, changing its radius and potentially moving it from the sub-Neptune population toward the super-Earth population.
+
+A recent example is **DS Tucanae A b**, a young Neptune-sized planet orbiting a young star. Hubble observations reported in December 2026 indicate that the host star's magnetic field can channel escaping hydrogen toward the star, rather than the gas flowing only outward into space. The result provides a new view of how stellar magnetic fields can shape atmospheric loss in young planetary systems. It does not mean that every planet loses its atmosphere in the same way; the effect depends on the star, planet and magnetic geometry.
+
+![Artist's concept showing atmospheric gas from the young planet DS Tucanae A b being channelled along the magnetic field of its host star.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?fit=clip&h=2000&w=2000)
+
+*NASA/ESA/STScI — artist's concept illustrating the proposed magnetic channeling of atmospheric gas from DS Tucanae A b; the flow is inferred from observations and models.*
+
+The star's age is important. Young stars can be more active and emit more high-energy radiation than older stars. A planet that formed with a thick atmosphere may lose much of it during its first hundreds of millions of years. Later, the loss rate may decline as the star becomes quieter. A planet's present atmosphere can therefore preserve a record of its early history.
+
+Atmospheric escape also affects habitability. A planet that loses its water vapour or hydrogen-rich atmosphere may become dry or airless. On the other hand, losing a primordial hydrogen envelope may expose a rocky surface. The result is not simply “escape is bad”; it depends on the planet's starting composition, the amount of water, the star's radiation and the planet's ability to replenish gases through volcanism or other processes.
+
+## 22. Rogue planets and worlds without suns
+
+A rogue planet is a planetary-mass object that is not currently bound to a star. Some may have formed in a protoplanetary disk and later been ejected through gravitational encounters with other planets or passing stars. Others may have formed in isolation through processes resembling star formation, although the boundary between a low-mass brown dwarf and a free-floating planet can be uncertain.
+
+Rogue planets are difficult to detect because they do not have a bright host star whose light can be monitored. Microlensing is one of the most promising methods. A free-floating planet can briefly magnify the light of a background star as it passes across the line of sight. The event may last only hours or days, depending on the mass and relative motion.
+
+Some rogue planets may retain internal heat for a long time, especially if they have thick atmospheres or internal energy sources. A sufficiently massive world could potentially keep liquid water beneath an insulating ice shell, though this is a theoretical possibility rather than an observed biosphere. The existence of rogue planets broadens the definition of a planetary environment beyond the familiar star–planet system.
+
+Finding a population of free-floating planets can test theories of planet formation and dynamical instability. If many are ejected from planetary systems, their numbers reveal how often young systems undergo strong gravitational encounters. If some form directly from collapsing clouds, they may share properties with the lowest-mass brown dwarfs. Distinguishing these pathways is an active research problem.
+
+## 23. The next generation of discoveries
+
+The next stage of exoplanet science is not simply finding more planets. It is measuring smaller worlds, colder worlds and atmospheres around planets that receive moderate amounts of stellar energy. That requires larger telescopes, more stable spectrographs, better stellar models and improved methods for separating a planet's signal from the activity of its host star.
+
+One major goal is to identify rocky planets around nearby stars and measure their atmospheres. Such observations are difficult because a rocky planet's atmospheric annulus is thin and its signal is small. The host star may be active, and clouds can hide molecular features. Future direct-imaging missions may use starshades or advanced coronagraphs to suppress starlight and search for faint reflected light from Earth-sized planets.
+
+A second goal is to build a comparative atmospheric sample. Instead of studying a few unusual planets in depth, Ariel and other surveys aim to measure the chemistry of many planets across a range of masses, temperatures and host stars. This will reveal whether atmospheric compositions follow predictable trends with formation location, mass and stellar environment.
+
+A third goal is to improve the census of cold planets and planets on long orbits. Microlensing and astrometry complement transit surveys, which are naturally biased toward short periods. Roman's microlensing programme and Gaia's astrometric measurements will help reveal planets that do not frequently transit their stars.
+
+The fourth goal is to connect planet formation with the final planetary system. Observations of protoplanetary disks, debris disks, young giant planets and mature systems provide different stages of the same story. A complete theory must explain the distribution of planet masses, radii, orbital periods, eccentricities, inclinations and atmospheric compositions—not merely the existence of individual planets.
+
+The search for life is a long-term objective, but it requires a disciplined sequence. First, identify a planet and measure its properties. Next, determine whether it has an atmosphere and what gases are present. Then test climate and geochemical models, evaluate abiotic pathways and seek independent evidence. A single intriguing molecule is not enough. The strongest result would combine multiple atmospheric signatures, a plausible environment and repeatable observations that survive alternative explanations.
+
+## 24. Common misconceptions
+
+**Misconception: every exoplanet is an Earth-like planet.**  
+Most known exoplanets are not Earth twins. The catalogue includes hot Jupiters, sub-Neptunes, super-Earths, giant planets, circumbinary worlds and many other classes.
+
+**Misconception: a super-Earth is a bigger Earth with continents and oceans.**  
+“Super-Earth” is mainly a mass or size label. It does not specify the planet's atmosphere, surface, geology or habitability.
+
+**Misconception: a planet in the habitable zone must contain life.**  
+The habitable zone is a climate estimate based on possible surface liquid water. It does not prove that a planet has an atmosphere, ocean or life.
+
+**Misconception: astronomers have photographed most exoplanets.**  
+Most are detected indirectly through their effects on starlight or stellar motion. Direct images exist for a small subset, mostly young giant planets at wide separations.
+
+**Misconception: a blue exoplanet must have oceans.**  
+A blue colour can be caused by atmospheric scattering, hazes or the way an image is rendered. Colour alone does not identify water.
+
+**Misconception: finding oxygen proves life.**  
+Oxygen can form through non-biological chemistry, including water photolysis and atmospheric escape. Context and independent evidence are essential.
+
+**Misconception: the number of confirmed planets is the total number in the Galaxy.**  
+The archive contains only detected and validated worlds. Many planets are too small, too distant, too cold or poorly aligned for current surveys.
+
+**Misconception: all planets orbit one star.**  
+Circumbinary planets orbit two stars, and rogue planets may not orbit a star at all.
+
+## 25. Conclusion: a Galaxy full of planetary possibilities
+
+Exoplanets have transformed our view of the Solar System. The planets around the Sun are not the only possible arrangement. Other stars host hot giants, compact chains of small worlds, water-rich candidates, planets orbiting two stars and objects that may have been ejected from their original systems. Some are directly imaged; most are inferred from subtle changes in light or motion.
+
+The methods of discovery reveal different parts of the population. Transits measure radii and enable atmospheric spectroscopy. Radial velocity estimates masses. Direct imaging captures light from young giant planets. Microlensing detects cold planets and sometimes free-floating worlds. Astrometry and timing add information about orbital motion and system dynamics. Each method has selection effects, so the catalogue must be interpreted as an incomplete survey rather than a census of every planet.
+
+The most important shift is from discovery to characterisation. Astronomers can now measure atmospheric molecules, map thermal emission, study clouds and investigate atmospheric escape. Webb's observations of WASP-39 b show that exoplanet atmospheres can be chemically analysed. Hubble's observations of young systems show that stellar magnetic fields and radiation can reshape atmospheres. These results are not evidence of extraterrestrial life, but they make the science of distant worlds increasingly quantitative.
+
+The habitable zone remains useful, but it is only a first filter. A planet's atmosphere, water inventory, geology, star, magnetic environment and climate all affect habitability. A planet can be in the right orbital range and still be sterile or airless. A planet outside the classical zone may contain subsurface water. The search for life therefore requires atmospheric context and careful testing of non-biological explanations.
+
+The central lesson is that planets are common, but planetary environments are diverse. Earth is the only known inhabited world, yet the Galaxy contains thousands of confirmed exoplanets and likely many more still undetected. Future missions will move from counting planets to comparing their atmospheres and searching for signs that could indicate biology. The answer to whether we are alone remains unknown, but the tools for asking the question are becoming much more powerful.
+
+### Key takeaways
+
+- An exoplanet is a planet beyond the Solar System; the first confirmed examples were announced in 1992 and 1995.
+- NASA's Exoplanet Archive reported 6,488 confirmed planets on 17 December 2026; the count changes as new discoveries are confirmed.
+- Transit, radial velocity, direct imaging, microlensing, astrometry and timing methods detect different parts of the planet population.
+- Super-Earth and sub-Neptune are broad size or mass classes, not guarantees of Earth-like conditions.
+- Combining mass and radius gives a bulk density, but several interior compositions can produce similar measurements.
+- Atmospheric spectra can reveal molecules, clouds and temperature structure, but interpretation depends on models and uncertainty.
+- The habitable zone is not proof of habitability, and no exoplanet has a confirmed detection of life.
+- JWST, TESS, Pandora, Roman, PLATO, Ariel and ground-based facilities will expand the study of planetary atmospheres and orbital systems.
+
+## 26. Glossary
+
+**Astrometry:** Measurement of a star's position and tiny movements across the sky.
+
+**Atmospheric escape:** Loss of gas from a planet's atmosphere into space.
+
+**Biosignature:** A measurable feature that could indicate biological activity but must be tested against non-biological explanations.
+
+**Brown dwarf:** A substellar object too low in mass to sustain ordinary hydrogen fusion; its boundary with massive planets is not perfectly sharp.
+
+**Circumbinary planet:** A planet that orbits two stars.
+
+**Direct imaging:** Detection of a planet's own light after suppressing or separating the glare of its host star.
+
+**Eccentricity:** A measure of how much an orbit differs from a perfect circle.
+
+**Emission spectroscopy:** Analysis of light emitted by a planet, often during a secondary eclipse or through direct imaging.
+
+**Exoplanet:** A planet beyond the Solar System.
+
+**Habitable zone:** The range of distances where a planet with suitable atmospheric conditions could maintain liquid water on its surface.
+
+**Hot Jupiter:** A giant planet on a very short-period orbit close to its star.
+
+**Microlensing:** Gravitational magnification of background light by a foreground star or planetary system.
+
+**Minimum mass:** The mass inferred from radial velocity when orbital inclination is not known; usually expressed as mass multiplied by the sine of inclination.
+
+**Photoevaporation:** Atmospheric loss driven by high-energy stellar radiation.
+
+**Protoplanetary disk:** A rotating disk of gas and dust around a young star from which planets can form.
+
+**Radial velocity:** The component of a star's motion toward or away from the observer.
+
+**Rogue planet:** A planetary-mass object not currently gravitationally bound to a star.
+
+**Secondary eclipse:** The event when a planet passes behind its star from the observer's viewpoint.
+
+**Spectroscopy:** Measurement of light as a function of wavelength to infer physical and chemical properties.
+
+**Sub-Neptune:** A planet smaller than Neptune in radius, often with a substantial volatile or hydrogen–helium envelope.
+
+**Super-Earth:** A planet more massive than Earth but smaller than Neptune, without implying Earth-like conditions.
+
+**Transit:** The passage of a planet across the face of its star as seen by an observer.
+
+**Transmission spectroscopy:** Measurement of starlight filtered through a planet's atmosphere during transit.
+
+**Transit-timing variation:** A shift in the expected transit time caused by gravitational interactions or other effects.
+
+**True mass:** The actual mass of a planet, as opposed to a minimum mass inferred without knowing orbital inclination.
+
+## 27. References and further reading
+
+1. NASA Exoplanet Archive, **Confirmed Planets** — dated catalogue snapshot and continuously updated discovery records: https://exoplanetarchive.ipac.caltech.edu/
+2. NASA Science, **Exoplanet Exploration** — discovery methods, planet types and mission overview: https://science.nasa.gov/exoplanets/
+3. NASA Science, **TESS Reaches 1,000 Confirmed Exoplanets** — mission milestone and discovery context, 8 October 2026: https://science.nasa.gov/missions/tess/
+4. NASA Science, **Pandora Mission** — multiwavelength study of exoplanet atmospheres and host stars: https://science.nasa.gov/missions/pandora/
+5. NASA Science, **Webb's First Deep Exoplanet Atmosphere Results** — carbon dioxide and atmospheric chemistry in WASP-39 b: https://science.nasa.gov/missions/webb/
+6. NASA Science, **Webb and Exoplanet Atmospheres** — transmission and emission spectroscopy: https://science.nasa.gov/mission/webb/science/exoplanets/
+7. NASA Science, **TRAPPIST-1 System** — compact planetary system and atmospheric studies: https://science.nasa.gov/exoplanets/trappist-1/
+8. NASA Science, **Proxima Centauri b** — nearby exoplanet and host-star environment: https://science.nasa.gov/exoplanets/proxima-centauri-b/
+9. NASA Science, **Kepler-186 f** — Earth-sized planet in the habitable-zone region of a red dwarf: https://science.nasa.gov/exoplanets/kepler-186-f/
+10. NASA Science, **Kepler-452 b** — planet orbiting a Sun-like star: https://science.nasa.gov/exoplanets/kepler-452-b/
+11. NASA Science, **Kepler-16 b** — circumbinary planet discovery: https://science.nasa.gov/exoplanets/kepler-16-b/
+12. NASA Science, **TOI-700 System** — TESS-discovered planets and habitable-zone context: https://science.nasa.gov/exoplanets/toi-700/
+13. NASA Science, **WASP-39 b** — Webb atmospheric spectroscopy and molecular detections: https://science.nasa.gov/exoplanets/wasp-39-b/
+14. NASA Science, **HR 8799** — direct imaging of a multi-planet system: https://science.nasa.gov/exoplanets/hr-8799/
+15. NASA Science, **DS Tucanae A b: Hubble Observes Magnetic Channeling of Escaping Atmosphere** — new result, 24 December 2026: https://science.nasa.gov/missions/hubble/
+16. NASA Scientific Visualization Studio, **Kepler and TESS Survey Visualisations** — mission animations and survey context: https://svs.gsfc.nasa.gov/
+17. NASA Scientific Visualization Studio, **Gravitational Microlensing** — explanatory animation: https://svs.gsfc.nasa.gov/
+18. NASA/JPL Photojournal, **Kepler-62 f** — artist's concept and planetary context: https://photojournal.jpl.nasa.gov/
+19. NASA/JPL Photojournal, **Kepler-22 b** — artist's concept: https://photojournal.jpl.nasa.gov/
+20. NASA/JPL-Caltech, **Exoplanets in Our Galaxy** — population illustration: https://www.spitzer.caltech.edu/
+21. NASA/CXC/SAO, **HD 189733 b** — X-ray observations of a hot-Jupiter system: https://chandra.harvard.edu/photo/2013/hd189733/
+22. NASA/ESA/CSA/STScI, **WASP-121 b** — Hubble observations and atmospheric interpretation: https://science.nasa.gov/
+23. NASA/ESA/CSA/STScI, **55 Cancri e** — artist's concepts and atmospheric studies: https://science.nasa.gov/
+24. NASA/ESA/CSA/STScI, **JWST Direct Imaging of HR 8799** — planet detections and spectra: https://science.nasa.gov/
+25. NASA Science, **The Habitable Zone** — climate context and limits: https://science.nasa.gov/exoplanets/what-is-the-habitable-zone/
+26. NASA Science, **How Do We Find Exoplanets?** — transit, radial velocity, microlensing and direct imaging: https://science.nasa.gov/exoplanets/how-we-find-planets/
+27. Mayor, M. & Queloz, D. (1995), **A Jupiter-mass companion to a solar-type star**, Nature 378, 355–359.
+28. Wolszczan, A. & Frail, D. A. (1992), **A planetary system around the millisecond pulsar PSR1257+12**, Nature 355, 145–147.
+29. NASA, **The Exoplanet Population and Detection Biases** — Kepler occurrence-rate studies and survey selection: https://exoplanets.nasa.gov/
+30. ESA, **PLATO and Ariel mission science** — future exoplanet discovery and atmospheric characterisation: https://www.esa.int/Science_Exploration/Space_Science
+
+### Editorial and media record
+
+This is the third article in the GyanBhoomi Science Flagship Series. It is being written to the same standard as the completed Black Holes and Observable Universe articles. The article's image register, local asset caching, per-file verification, source-credit checks, GBHTML1 rendering and staging QA must all pass before it is marked review-ready.
+
