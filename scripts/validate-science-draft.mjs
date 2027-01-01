@@ -12,7 +12,8 @@ const EXPECTED_IMAGES = 25;
 const markdownRaw = await fs.readFile(DRAFT, "utf8");
 const htmlRaw = await fs.readFile(HTML_FILE, "utf8");
 const markdown = markdownRaw.replace(/^---\n[\s\S]*?\n---\n/, "");
-const plainText = markdown
+const articleMarkdown = markdown.split(/^### Editorial and media record$/m)[0];
+const plainText = articleMarkdown
   .replace(/^!\[[^\]]*\]\([^)]*\)$/gm, " ")
   .replace(/https?:\/\/\S+/g, " ")
   .replace(/\|/g, " ")
@@ -30,13 +31,14 @@ const images = imageTags.map((tag, index) => {
 });
 
 const uniqueUrls = new Set(images.map(image => image.src));
-const markdownImages = [...markdown.matchAll(/^!\[([^\]]*)\]\((https?:\/\/[^)]+)\)$/gm)].map(match => ({ alt: match[1], src: match[2] }));
+const markdownImages = [...articleMarkdown.matchAll(/^!\[([^\]]*)\]\((https?:\/\/[^)]+)\)$/gm)].map(match => ({ alt: match[1], src: match[2] }));
 const coverSrc = "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/outreach/migrated/2017/STScI-01EVT0DDGYZ1GTYH6B20175QN8.png?fit=clip&h=1415&w=2000";
 const bodyImages = images.filter(image => image.src !== coverSrc);
 const unmatchedBodyImages = bodyImages.filter(image => !markdownImages.some(markdownImage => markdownImage.src === image.src && markdownImage.alt === image.alt));
 const h1Count = (htmlRaw.match(/<h1\b/gi) || []).length;
 const h2Count = (htmlRaw.match(/<h2\b/gi) || []).length;
 const svgFound = /<svg\b|\.svg(?:[?#"']|$)/i.test(htmlRaw);
+const internalNotesLeaked = /Editorial status:|Editorial and media record|Staging QA run|Final review record/i.test(htmlRaw);
 
 if (!htmlRaw.startsWith("GBHTML1:")) throw new Error("Reader HTML is missing the GBHTML1 marker.");
 if (wordCount < 10000) throw new Error("Word target failed: " + wordCount + " words.");
@@ -50,6 +52,7 @@ if (!images.some(image => image.src === coverSrc)) throw new Error("The expected
 if (h1Count !== 1) throw new Error("Heading hierarchy failed: expected one H1, found " + h1Count + ".");
 if (h2Count < 25) throw new Error("Heading hierarchy failed: only " + h2Count + " H2 sections.");
 if (svgFound) throw new Error("SVG markup or SVG asset reference found; this series requires raster-only visuals.");
+if (internalNotesLeaked) throw new Error("Internal editorial QA notes must not appear in the public article HTML.");
 
 await fs.rm(OUT, { recursive: true, force: true });
 await fs.mkdir(ASSETS, { recursive: true });
@@ -143,6 +146,7 @@ await fs.writeFile(path.join(OUT, "asset-report.json"), JSON.stringify({
   h1Count,
   h2Count,
   svgFound,
+  internalNotesLeaked,
   assets: report
 }, null, 2), "utf8");
 
@@ -154,5 +158,6 @@ console.log(JSON.stringify({
   h1Count,
   h2Count,
   svgFound,
+  internalNotesLeaked,
   preview: "science-draft-preview/index.html"
 }, null, 2));
