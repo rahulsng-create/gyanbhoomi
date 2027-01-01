@@ -24,14 +24,14 @@ Policy: no SVG artwork. Do not count alternate crops, resolutions or file format
 | 14 | Detection | Swift X-ray image of MAXI J1820+070 | Same as #13 | NASA/Swift — X-ray observation |
 | 15 | Gravitational waves | Binary black-hole simulation, alternate viewing plane | https://science.nasa.gov/svs/swift-studies-gas-churning-monster-black-holes/ | F. Goicovic et al. 2016 — numerical simulation frame |
 | 16 | Gravitational waves | Camera view at 62% of light speed | https://science.nasa.gov/svs/beyond-the-brink-tracking-a-simulated-plunge-into-a-black-hole/ | NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulation |
-| 17 | EHT and shadows | Pulling back from a black hole and its lensed disk | https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/ | NASA Goddard Space Flight Center — scientific visualisation |
+| 17 | EHT and shadows | M87* radio image | https://www.eso.org/public/images/eso1907a/ | EHT Collaboration — reconstructed 1.3 mm radio image from interferometric observations |
 | 18 | EHT and shadows | Warped grid flyover | Same as #17 | NASA Goddard Space Flight Center — scientific visualisation |
-| 19 | Milky Way centre | Camera view at 69% of light speed | https://science.nasa.gov/svs/beyond-the-brink-tracking-a-simulated-plunge-into-a-black-hole/ | NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulation |
+| 19 | Milky Way centre | M87* and Sagittarius A* side-by-side | https://www.eso.org/public/images/eso2208-eht-mwd/ | EHT Collaboration/ESO — paired radio reconstructions of two black-hole shadows |
 | 20 | Galaxy evolution | Hubble image of the optical jet in M87 | https://science.nasa.gov/image-detail/m87-jet/ | NASA and the Hubble Heritage Team (STScI/AURA) — telescope observation |
 | 21 | Accretion states | Black-hole accretion disk and corona visualisation | https://science.nasa.gov/svs/nicer-charts-the-area-around-a-new-black-hole/ | NASA's Goddard Space Flight Center — scientific visualisation accompanying NICER research |
-| 22 | Tidal forces | Camera view at 76% of light speed | https://science.nasa.gov/svs/beyond-the-brink-tracking-a-simulated-plunge-into-a-black-hole/ | NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulation |
-| 23 | Accretion states | Close forward view at 99.2% of light speed | Same as #22 | NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulation |
-| 24 | Accretion states | Explanatory still of a simulated plunge through the event horizon | https://science.nasa.gov/svs/nasa-black-hole-visualization-takes-viewers-beyond-the-brink/ | NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — explanatory simulation |
+| 22 | Tidal forces | Star disrupted by a massive black hole | https://science.nasa.gov/svs/massive-black-hole-shreds-passing-star/ | NASA Goddard Space Flight Center/CI Lab — artist's rendering from a scientific visualisation |
+| 23 | Accretion states | Cygnus X-1 X-ray binary | https://commons.wikimedia.org/wiki/File:Chandra_image_of_Cygnus_X-1.jpg | NASA/CXC — Chandra X-ray observation; distributed via Wikimedia Commons |
+| 24 | Galaxy evolution | M87 jet multiwavelength composite | https://www.chandra.harvard.edu/photo/2026/m87/ | X-ray: NASA/CXC/Univ. Laval/C. Poitras et al.; IR: NASA/CSA/STScI; radio: NSF/NRAO/VLA; optical: NASA/ESA/STScI; processing: NASA/CXC/SAO/L. Frattare |
 | 25 | Accretion states | Possible oscillation of a corona and jet base | https://science.nasa.gov/svs/astronomers-track-jet-launch-fluctuating-x-rays-from-brink-of-active-black-hole/ | NASA/Aurore Simonnet, Sonoma State University — artist's concept of a proposed explanation, not a direct observation |
 
 ## Source and usage notes
@@ -47,8 +47,8 @@ Policy: no SVG artwork. Do not count alternate crops, resolutions or file format
 ## Build-time asset handling
 
 - The build script only enables remote-image materialisation for the exact Black Holes flagship title plus the existing legacy allowlist; it does not broaden remote caching for all articles.
-- Approved source hosts include NASA Science/SVS and the selected Chandra image host.
+- Approved source hosts include NASA Science/SVS, the ESO image CDN, Wikimedia Commons uploads and the selected Chandra image host.
 - Static images are fetched, MIME-checked, decoded and converted to WebP with a maximum 1800 × 1200 fit; GIFs remain animated.
 - Each successfully fetched file is written under the article's generated same-origin asset directory and the HTML URL is rewritten.
 - If a source returns an error or unexpected content type, the build logs the failure and retains the original URL; the article must not be declared release-ready until all 25 are successfully cached.
-- No binary image files have been committed into the staging branch in this environment because external binary download is unavailable in the current workspace. The production build is the intended cache-and-integrity step; no production deployment has been triggered.
+- No Black Holes-specific source image binaries are committed into the staging branch; the review workflow caches and verifies the remote sources in the preview artifact. No production deployment has been triggered.
