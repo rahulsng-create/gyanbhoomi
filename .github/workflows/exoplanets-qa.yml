@@ -1,0 +1,41 @@
+name: Exoplanets draft QA
+
+on:
+  push:
+    branches:
+      - content/science-flagship-series
+    paths:
+      - "drafts/science-flagship/exoplanets.md"
+      - "drafts/science-flagship/exoplanets.html"
+      - "drafts/science-flagship/exoplanets-visual-assets.md"
+      - "scripts/build-articles.mjs"
+      - "scripts/validate-science-draft.mjs"
+      - ".github/workflows/exoplanets-qa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exoplanets-review-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout staging branch
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install image validation dependency
+        run: npm install --no-save --no-audit --no-fund sharp@0.35.5
+      - name: Verify article content and cache every image
+        env:
+          ARTICLE_SLUG: exoplanets
+        run: node scripts/validate-science-draft.mjs
+      - name: Upload review preview and verified raster assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: exoplanets-review-preview
+          path: exoplanets-preview/
+          if-no-files-found: error
+          retention-days: 14
