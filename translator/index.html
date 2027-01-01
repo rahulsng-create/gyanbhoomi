@@ -328,7 +328,7 @@ const historyKey="gb_translator_history_v1";
 const historyHost=document.getElementById("gbTranslationHistory");
  const historySearch=document.getElementById("gbTranslationHistorySearch");
 function readTranslationHistory(){try{const v=JSON.parse(localStorage.getItem(historyKey)||"[]");if(!Array.isArray(v))return[];return v.filter(item=>item&&typeof item==="object"&&!Array.isArray(item)&&typeof item.source==="string"&&item.source.trim()&&typeof item.result==="string"&&item.result.trim()&&typeof item.from==="string"&&Object.prototype.hasOwnProperty.call(names,item.from)&&typeof item.to==="string"&&Object.prototype.hasOwnProperty.call(names,item.to)&&item.from!==item.to).slice(0,20).map(item=>({...item,at:Number.isFinite(Number(item.at))?Number(item.at):0}));}catch(e){return[]}}
-function saveTranslationHistory(items){try{localStorage.setItem(historyKey,JSON.stringify(items.slice(0,20)))}catch(e){}}
+function saveTranslationHistory(items){try{localStorage.setItem(historyKey,JSON.stringify(items.slice(0,20)));return true}catch(e){console.warn("GyanBhoomi translation history could not be saved:",e);return false}}
 function renderTranslationHistory(){
  if(!historyHost)return;
  const query=(historySearch?.value||"").trim().toLocaleLowerCase();const items=readTranslationHistory().filter(item=>!query||[item.source,item.result,names[item.from]||item.from,names[item.to]||item.to].join(" ").toLocaleLowerCase().includes(query));historyHost.replaceChildren();
@@ -346,7 +346,7 @@ function renderTranslationHistory(){
 }
 function addTranslationToHistory(source,result,from,to){
  const items=readTranslationHistory().filter(x=>!(x.source===source&&x.result===result&&x.from===from&&x.to===to));
- items.unshift({source,result,from,to,at:Date.now()});saveTranslationHistory(items);renderTranslationHistory();
+ items.unshift({source,result,from,to,at:Date.now()});const saved=saveTranslationHistory(items);renderTranslationHistory();if(!saved)say("Translation completed, but browser storage is unavailable. This translation was not saved to history.");
 }
 document.getElementById("gbExportTranslationHistory")?.addEventListener("click",()=>{
  const items=readTranslationHistory();
@@ -359,7 +359,7 @@ document.getElementById("gbExportTranslationHistory")?.addEventListener("click",
  say("Translation history exported");
 });
 historySearch?.addEventListener("input",renderTranslationHistory);
- document.getElementById("gbClearTranslationHistory")?.addEventListener("click",()=>{saveTranslationHistory([]);renderTranslationHistory();say("Translation history cleared");});
+ document.getElementById("gbClearTranslationHistory")?.addEventListener("click",()=>{if(saveTranslationHistory([])){renderTranslationHistory();say("Translation history cleared");}else say("Could not clear translation history because browser storage is unavailable.");});
 renderTranslationHistory();
 
 try{const palette=localStorage.getItem("gb_site_palette");if(palette)document.documentElement.dataset.gbPalette=palette}catch(e){}
