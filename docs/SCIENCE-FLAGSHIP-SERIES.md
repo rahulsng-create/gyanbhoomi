@@ -1,10 +1,16 @@
 # GyanBhoomi Science Flagship Series
 
-Status: editorial production plan  
+Status: staged editorial production plan  
 Target: 19 original flagship articles  
 Content target: 10,000+ genuine words per article  
 Visual target: 25–30 relevant inline images per article, plus useful original diagrams, charts, GIFs and video clips  
 Exclusion: **The Human Brain** article is not part of this series.
+
+
+Progress as of 1 January 2027:
+- Article 1, **Black Holes**, has a substantive draft of approximately 11,000 words and a reader-ready `GBHTML1:` HTML draft in `drafts/science-flagship/`.
+- The draft contains 25 unique inline NASA raster-image references with alt text and captions. Local asset caching, file-integrity checks, complete credit/licensing review and final reader QA remain outstanding.
+- Articles 2–19 have not yet been drafted. No article has been moved into the approved content set.
 
 ## Editorial source of truth
 
