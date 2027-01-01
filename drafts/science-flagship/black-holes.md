@@ -119,13 +119,13 @@ The horizon is therefore a global causal boundary. Its definition depends on the
 ## 3. The geometry of a black hole
 
 
-![NASA simulation still showing the distorted background sky around a black hole during a camera plunge.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014576/Plunge_Rectilinear_Still_03528.jpg)
+![NASA all-sky simulation as a camera approaches a supermassive black hole, with the accretion disk and photon rings visible.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014585/1_BH_Viz_20_rg_019c.jpg)
 
-*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulated camera-plunge view.*
+*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — supercomputer simulation; the camera is still outside the event horizon.*
 
-![NASA visualisation still highlighting the photon-ring region around a black hole.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014576/Plunge_Zoom_Still_03607.jpg)
+![NASA all-sky simulation showing the camera approaching the far side of the photon rings around a black hole.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014585/2_BH_Viz_10rg_041c.jpg)
 
-*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulation frame; photon-ring structure is modelled.*
+*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulation illustrating photon rings, Doppler boosting and gravitational lensing.*
 
 
 
@@ -142,9 +142,9 @@ A real astrophysical environment adds complexity: magnetic fields, plasma, radia
 ## 4. The Schwarzschild radius and the meaning of compactness
 
 
-![NASA simulation frame showing a black-hole flyby and the distortion of the star field.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014576/FlyBy_Rectilinear_01787.jpg)
+![NASA simulation frame showing a warped Milky Way and background sky near a black hole.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014585/3_BH_Viz_9rg_051c.jpg)
 
-*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulated view, not telescope data.*
+*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulated view at 51% of light speed.*
 
 
 
@@ -371,9 +371,9 @@ The table is a schematic guide rather than a waveform plot. A detector records s
 
 *F. Goicovic et al. 2016 — numerical simulation frame; not a direct gravitational-wave detector image.*
 
-![NASA still illustrating time and frequency effects in a simulated black-hole plunge.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014576/Plunge_Times_Still_03900.jpg)
+![NASA simulation showing the disk and background sky increasingly distorted as the camera accelerates toward a black hole.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014585/4_BH_Viz_45rg_062c.jpg)
 
-*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulation graphic.*
+*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulated camera view at 62% of light speed.*
 
 
 
@@ -426,9 +426,9 @@ The images do not end the scientific work. Researchers continue to study polaris
 ## 13. Sagittarius A* and the Milky Way's centre
 
 
-![NASA all-sky simulation still showing a flyby around a black hole.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014576/14576_BHFlyBy_360_Still.jpg)
+![NASA all-sky simulation showing relativistic brightening and distortion of the accretion disk and star field.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014585/5_BH_Viz_41rg_069c.jpg)
 
-*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — 360-degree simulation still.*
+*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulation at 69% of light speed.*
 
 
 
@@ -468,9 +468,9 @@ The earliest known quasars challenge models of black-hole growth because some al
 ## 15. Tidal forces, time dilation and falling observers
 
 
-![NASA visualisation still showing the warped view of a black hole during a flyby.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014576/14576_BHFlyBy_Explain_Still.jpg)
+![NASA close-in simulation frame showing the brightened disk and photon-ring region near the event horizon.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014585/6_BH_Viz_3rg_076c.jpg)
 
-*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — explanatory simulation still.*
+*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulation at 76% of light speed.*
 
 
 
@@ -582,17 +582,17 @@ Gravitational-wave catalogues also have selection effects. A detector is more li
 ## 20C. Accretion states, spectra and variability
 
 
-![NASA simulation of soft X-ray emission from the inner accretion disk of a stellar-mass black hole.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a011200/a011206/image_disk000333.png)
+![NASA simulation detail showing a narrow forward view as a camera approaches the black hole at 99.2% of light speed.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014585/7_BH_Viz_012rg_0992c.jpg)
 
-*NASA Goddard Space Flight Center/J. Schnittman, J. Krolik and S. Noble — supercomputer simulation, not a direct image.*
+*NASA Goddard Space Flight Center/Jeremy Schnittman and Brian Powell — simulated view near the event horizon; not an observed photograph.*
 
-![NASA simulation of hard X-ray emission from a black-hole corona.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a011200/a011206/image_coro000333.png)
+![Pan-STARRS wide-field image identifying the active galaxy 1ES 1927+654, whose central black hole has shown unusual X-ray variability and jet activity.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014585/1ES1927_PanSTARRS_2160.jpg)
 
-*NASA Goddard Space Flight Center/J. Schnittman, J. Krolik and S. Noble — simulated high-energy emission.*
+*Pan-STARRS — survey image; the marked galaxy is the host system, not a resolved image of the black hole.*
 
-![NASA combined simulation of a black-hole accretion disk and corona.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a011200/a011206/image_both000333.png)
+![NASA artist's concept showing a possible oscillation of the corona and jet base above a supermassive black hole's accretion disk.](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014585/aurore_BH_Dwarf_corona_oscillation_ac.gif)
 
-*NASA Goddard Space Flight Center/J. Schnittman, J. Krolik and S. Noble — simulation combining disk and corona emission.*
+*NASA/Aurore Simonnet, Sonoma State University — artist's concept of one possible explanation for observed X-ray fluctuations; the proposed motion is not directly imaged.*
 
 
 
