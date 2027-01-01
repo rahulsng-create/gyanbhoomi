@@ -250,9 +250,9 @@ Direct imaging is not limited to taking a picture. A spectrum can reveal molecul
 
 *NASA/ESA/CSA/STScI — direct infrared observation of HR 8799 and its planets; the labelled points are detected sources, not artist's concepts.*
 
-![Hubble observation of the HR 8799 system, showing the star and directly imaged giant planets.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2008/01/STScI-01EVVHTT085Y6S77HAXK3TJ0H8.jpg?fit=clip&h=1230&w=2000)
+![Artist's concept of Kepler-62 e, a super-Earth-size planet near the inner part of its star's habitable zone.](https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA17004.jpg)
 
-*NASA/ESA — Hubble observation of HR 8799; the central starlight is suppressed to reveal faint companions.*
+*NASA/Ames/JPL-Caltech — artist's concept of Kepler-62 e; its actual surface, atmosphere and water inventory are unknown.*
 
 ![JWST spectrum of the directly imaged planet HR 8799 e, showing atmospheric features used to study its composition.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2025/03/STScI-01JQ502X86Q079GJA23K9AJCZ0.jpg?fit=clip&h=2000&w=2000)
 
