@@ -392,7 +392,7 @@ HD 189733 b is a famous hot Jupiter about 63 light-years away. It has been studi
 
 The super-Earth 55 Cancri e is an especially hot rocky planet on an orbit of less than one Earth day. Its dayside may contain molten rock, and its atmosphere has been the subject of competing interpretations. Some observations and models suggest that it may retain a volatile-rich atmosphere despite intense irradiation. Others explore how lava, outgassing and atmospheric escape interact. It is not correct to describe it simply as a permanent ocean of lava without acknowledging the uncertainties in its surface and atmospheric conditions.
 
-![Artist's concept of the extreme rocky exoplanet 55 Cancri e, a world on a very short orbit around its star.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/08/STScI-01G3HA1WWQ0B7VBRV531E7HRAW.png?fit=clip&h=2000&w=2000)
+![Artist's concept of the extreme rocky exoplanet 55 Cancri e, a world on a very short orbit around its star.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/05/STScI-01G3HA1WWQ0B7VBRV531E7HRAW.png?fit=clip&h=2000&w=2000)
 
 *NASA/JPL-Caltech — artist's concept of 55 Cancri e; the surface is inferred from its extreme irradiation and planetary models.*
 
@@ -400,9 +400,9 @@ The super-Earth 55 Cancri e is an especially hot rocky planet on an orbit of les
 
 *NASA/JPL-Caltech — conceptual visualisation of 55 Cancri e; it is not a photograph of the planet's surface.*
 
-![Comparison graphic illustrating the different possible surface and atmospheric environments of 55 Cancri e and LHS 3844 b.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/08/STScI-01G3HA022D0MKFFTZB56Q9NJY6.png?fit=clip&h=2000&w=2000)
+![Artist's concept of the hot rocky exoplanet LHS 3844 b, showing a dark, likely basaltic surface near its red dwarf star.](https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/05/STScI-01G3H9RE2N4V1867RDR71RN2VG.png?crop=faces%2Cfocalpoint&fit=clip&h=2160&w=3840)
 
-*NASA/JPL-Caltech — artist's comparison of two hot rocky exoplanets. The illustrated surface details are conceptual.*
+*NASA/ESA/CSA/Dani Player (STScI) — artist's concept of LHS 3844 b; the surface is inferred from thermal observations and models, not photographed.*
 
 These extreme planets help test physics. They reveal how gases behave at high temperatures, how winds transport energy, how clouds form from unusual materials and how stellar radiation removes atmospheres. The lessons are relevant to cooler planets too, because atmospheric chemistry and climate depend on the same underlying physics.
 
