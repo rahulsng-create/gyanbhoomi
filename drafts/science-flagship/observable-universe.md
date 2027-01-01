@@ -105,10 +105,6 @@ There are different horizons in cosmology, and they should not be treated as syn
 
 
 
-![Planck map of the cosmic microwave background across the full sky.](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia16/pia16873/PIA16873.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1800&w=3600)
-
-*ESA and the Planck Collaboration — full-sky CMB temperature map; colours encode tiny temperature fluctuations.*
-
 
 
 The universe is about 13.8 billion years old, but the present-day radius of the observable universe is roughly 46 billion light-years. At first this can appear to violate the speed of light. It does not. The apparent contradiction comes from mixing two different ideas: the time light has been travelling and the present-day distance to the region from which it was emitted.
@@ -240,10 +236,6 @@ A common mistake is to call every one of these distances “the edge of the univ
 ![NASA map of the cosmic microwave background showing tiny temperature variations across the full sky.](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia16/pia16873/PIA16873.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1800&w=3600)
 
 *ESA and the Planck Collaboration — full-sky CMB observation; colour represents temperature fluctuations.*
-
-![Planck map showing the reconstructed matter distribution across the observable universe.](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia16/pia16875/PIA16875.jpg?fit=clip&h=1800&w=3600)
-
-*ESA/NASA/JPL-Caltech — Planck lensing-based matter map; brightness and colour encode inferred mass distribution.*
 
 
 
