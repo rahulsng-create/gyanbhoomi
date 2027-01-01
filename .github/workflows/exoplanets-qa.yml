@@ -1,4 +1,4 @@
-name: Exoplanets draft QA
+name: Exoplanets draft QA # Batch verification trigger for the current staging draft
 
 on:
   push:
