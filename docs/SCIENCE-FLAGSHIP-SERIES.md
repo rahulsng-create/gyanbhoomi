@@ -32,18 +32,18 @@ The Venus article is a hierarchy reference, not a literal template to copy. Use 
 
 ### 3. Biology, human body and life sciences
 
-11. **DNA and Genetics: The Complete Science of Heredity** — Genes, chromosomes, mutations, inheritance and genetic engineering.
-12. **The Human Immune System: How the Body Defends Itself** — White blood cells, antibodies, immunity, vaccines and immune memory.
-13. **Human Evolution: The Scientific History of Humanity** — Early hominins, fossils, migration, natural selection and modern humans.
-14. **Microbiology: The Invisible World of Microorganisms** — Bacteria, viruses, fungi, archaea, beneficial microbes and disease.
+12. **DNA and Genetics: The Complete Science of Heredity** — Genes, chromosomes, mutations, inheritance and genetic engineering.
+13. **The Human Immune System: How the Body Defends Itself** — White blood cells, antibodies, immunity, vaccines and immune memory.
+14. **Human Evolution: The Scientific History of Humanity** — Early hominins, fossils, migration, natural selection and modern humans.
+15. **Microbiology: The Invisible World of Microorganisms** — Bacteria, viruses, fungi, archaea, beneficial microbes and disease.
 
 ### 4. Earth, climate and future science
 
-15. **Inside Planet Earth: Core, Mantle and Crust** — Earth's internal structure, magnetic field, tectonic plates and geology.
-16. **Climate Science: Global Warming and Earth's Changing Climate** — Greenhouse effect, climate systems, evidence, impacts and solutions.
-17. **Deep Ocean Science: Exploring Earth's Last Great Frontier** — Ocean zones, extreme pressure, hydrothermal vents and unexplored ecosystems.
-18. **Nuclear Fusion: The Science of the Sun on Earth** — Fusion reactions, plasma, tokamaks, energy potential and engineering challenges.
-19. **Nanotechnology: Engineering the World at Atomic Scale** — Nanomaterials, nanoparticles, medicine, electronics and future applications.
+16. **Inside Planet Earth: Core, Mantle and Crust** — Earth's internal structure, magnetic field, tectonic plates and geology.
+17. **Climate Science: Global Warming and Earth's Changing Climate** — Greenhouse effect, climate systems, evidence, impacts and solutions.
+18. **Deep Ocean Science: Exploring Earth's Last Great Frontier** — Ocean zones, extreme pressure, hydrothermal vents and unexplored ecosystems.
+19. **Nuclear Fusion: The Science of the Sun on Earth** — Fusion reactions, plasma, tokamaks, energy potential and engineering challenges.
+20. **Nanotechnology: Engineering the World at Atomic Scale** — Nanomaterials, nanoparticles, medicine, electronics and future applications.
 
 ## Required article structure
 
