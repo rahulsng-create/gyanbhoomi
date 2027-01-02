@@ -47,6 +47,7 @@ jobs:
           ];
           const readerRoot = path.join("_site", "reader", "articles");
           const entries = await fs.readdir(readerRoot);
+          const sitemap = await fs.readFile(path.join("_site", "sitemap.xml"), "utf8");
           const matches = targets.map(item => ({
             ...item,
             routes: entries.filter(name => name.startsWith(slugify(item.title) + "-"))
@@ -66,7 +67,10 @@ jobs:
                 .map(match => match[1])
                 .filter(src => src.includes("/assets/article-images/"));
               const remoteImages = [...html.matchAll(/<img\b[^>]*>/gi)].filter(match => { const src = match[0].match(/\bsrc=(?:"([^"]+)"|\x27([^\x27]+)\x27)/i); const url = src?.[1] || src?.[2] || ""; return /^https?:\/\//i.test(url) && !url.startsWith("https://thegyanbhoomi.com/assets/article-images/"); });
-              const canonical = html.includes("https://thegyanbhoomi.com/reader/articles/" + route + "/");
+              const canonicalUrl = "https://thegyanbhoomi.com/reader/articles/" + route + "/";
+              const canonical = html.includes(canonicalUrl);
+              const sitemapOccurrences = sitemap.split("<loc>" + canonicalUrl + "</loc>").length - 1;
+              if (sitemapOccurrences !== 1) throw new Error(item.title + ": canonical URL must appear exactly once in sitemap.xml, found " + sitemapOccurrences);
               if (h1 !== 1) throw new Error(item.title + ": expected exactly one H1, found " + h1);
               if (assetRefs.length !== item.images) throw new Error(item.title + ": expected " + item.images + " locally hosted visuals, found " + assetRefs.length);
               if (remoteImages.length) throw new Error(item.title + ": public article HTML still has remote image URLs.");
