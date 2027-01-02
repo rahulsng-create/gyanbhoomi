@@ -16,6 +16,7 @@ GBHTML1:
 <li><a href="#money-system-deep-dive">Money beyond its forms: monetary aggregates, bank balance sheets and settlement</a></li>
 <li><a href="#money-policy-transmission-and-history">Monetary history, central-bank mandates and the transmission of policy</a></li>
 <li><a href="#advanced-lab-money">Settlement, liquidity and trust in monetary architecture</a></li>
+<li><a href="#worked-model-money-settlement">Worked model: a payment across bank balance sheets</a></li>
 </ol></details>
 <section class="chapter" id="chapter-01"><div class="chapter-head"><span>01</span><h2>Why money emerged: exchange before modern currency</h2></div>
 <p>Money did not appear in one place at one moment as a fully formed invention. Across history, communities used a variety of arrangements to organise exchange, record obligations and transfer resources. The forms depended on local materials, social institutions, trade networks, political authority and the practical needs of the people using them.</p>
@@ -151,6 +152,14 @@ GBHTML1:
 <h3>Use a claim-and-risk matrix</h3>
 <p>For each instrument, record issuer, holder's legal claim, backing asset, redemption terms, transferability, settlement mechanism, principal risks and applicable safeguards. This prevents a common analytical error: treating all digital representations of value as interchangeable because they can be transferred electronically. Money's usefulness ultimately depends on trust in the issuer, reliable acceptance, stable purchasing power and enforceable settlement.</p>
 <p><strong>Learning point:</strong> the critical question is not whether money is physical or digital. It is what claim the holder owns, who stands behind it, and how the payment becomes final.</p>
+</section>
+<section id="worked-model-money-settlement"><h2>Worked model: how a bank payment settles across institutions</h2>
+<p>Imagine a customer at Bank A pays ₹10,000 to a supplier who banks with Bank B. Bank A reduces the customer's deposit liability by ₹10,000. Bank B increases the supplier's deposit liability by ₹10,000. Between the banks, a settlement asset must move or an agreed net obligation must be discharged through the payment-system arrangements. The customer sees a transfer, but the banking system must reconcile the corresponding claims.</p>
+<h3>What changes when the banks have offsetting payments?</h3>
+<p>If customers of Bank B also pay ₹8,000 to customers of Bank A during the same settlement cycle, the two banks' gross payment instructions total ₹18,000, but the net interbank position is only ₹2,000 in favour of Bank B. A net settlement system can reduce the amount of liquidity needed, while a real-time gross settlement system settles eligible transfers individually. Each design has trade-offs involving speed, liquidity needs, risk controls and operational resilience.</p>
+<h3>Why a shortage of reserves can matter</h3>
+<p>If Bank A does not have enough settlement liquidity when an obligation falls due, it may need to obtain funds in the interbank market, use eligible central-bank facilities or manage outgoing payments under system rules. A bank can have valuable long-term assets and still face a short-term payment problem. This is one reason liquidity management and solvency assessment are separate supervisory tasks.</p>
+<p><strong>Exercise:</strong> calculate the net position when Bank A owes ₹42 crore to Bank B but Bank B owes ₹31 crore to Bank A. The net obligation is ₹11 crore from A to B, assuming the system permits netting and no other restrictions apply. The example illustrates settlement arithmetic; actual payment systems use formal rules, collateral arrangements and legal protections.</p>
 </section>
 <section id="sources"><h2>Sources, references and further reading</h2>
 <ul>
