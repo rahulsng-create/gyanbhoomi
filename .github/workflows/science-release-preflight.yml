@@ -1,0 +1,91 @@
+name: Science flagship release preflight
+
+on:
+  push:
+    branches:
+      - content/science-flagship-series
+    paths:
+      - ".github/workflows/science-release-preflight.yml"
+      - "docs/SCIENCE-FLAGSHIP-SERIES.md"
+      - "scripts/build-articles.mjs"
+      - "scripts/validate-articles.mjs"
+      - "package.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  production-build-preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout staging branch
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install pinned site dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build the complete static site from approved Supabase content
+        run: npm run build
+      - name: Verify flagship routes, locally cached visuals and draft isolation
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs/promises";
+          import path from "node:path";
+
+          const slugify = value => String(value || "article")
+            .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")
+            .slice(0, 70) || "article";
+
+          const targets = [
+            { title: "Black Holes: The Most Mysterious Objects in the Universe", images: 25 },
+            { title: "The Observable Universe: Structure, Size and Mysteries", images: 25 },
+            { title: "Exoplanets: Worlds Beyond Our Solar System", images: 26 }
+          ];
+          const readerRoot = path.join("_site", "reader", "articles");
+          const entries = await fs.readdir(readerRoot);
+          const matches = targets.map(item => ({
+            ...item,
+            routes: entries.filter(name => name.startsWith(slugify(item.title) + "-"))
+          }));
+          const present = matches.filter(item => item.routes.length > 0);
+          if (present.length === 0) {
+            console.log("Baseline build passed. No flagship articles are approved in Supabase yet; flagship route checks will run once approved records are present.");
+          } else {
+            if (present.length !== targets.length || matches.some(item => item.routes.length !== 1)) {
+              throw new Error("Flagship release set is incomplete or has duplicate canonical routes: " + JSON.stringify(matches));
+            }
+            for (const item of matches) {
+              const route = item.routes[0];
+              const html = await fs.readFile(path.join(readerRoot, route, "index.html"), "utf8");
+              const h1 = (html.match(/<h1\b/gi) || []).length;
+              const assetRefs = [...html.matchAll(/(?:src|poster)=["']([^"']+)["']/gi)]
+                .map(match => match[1])
+                .filter(src => src.includes("/assets/article-images/"));
+              const remoteImages = [...html.matchAll(/<img\b[^>]*\bsrc=["']https?:\/\//gi)];
+              const canonical = html.includes("https://thegyanbhoomi.com/reader/articles/" + route + "/");
+              if (h1 !== 1) throw new Error(item.title + ": expected exactly one H1, found " + h1);
+              if (assetRefs.length !== item.images) throw new Error(item.title + ": expected " + item.images + " locally hosted visuals, found " + assetRefs.length);
+              if (remoteImages.length) throw new Error(item.title + ": public article HTML still has remote image URLs.");
+              if (!canonical) throw new Error(item.title + ": canonical route is missing or incorrect.");
+              console.log("Verified " + item.title + ": " + assetRefs.length + " local visuals at /reader/articles/" + route + "/");
+            }
+          }
+          try {
+            await fs.access(path.join("_site", "drafts"));
+            throw new Error("Draft source folder was copied into the public site output.");
+          } catch (error) {
+            if (error.code !== "ENOENT") throw error;
+          }
+          console.log("Draft isolation passed.");
+          NODE
+      - name: Upload non-production review build
+        uses: actions/upload-artifact@v4
+        with:
+          name: science-flagship-production-preflight
+          path: _site/
+          if-no-files-found: error
+          retention-days: 14
