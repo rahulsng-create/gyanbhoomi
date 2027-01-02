@@ -41,6 +41,15 @@ const ARTICLE_CONFIG = {
     expectedBodyImages: 24,
     coverSrc: "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2025/04/STScI-01JQSDXJ6079K1HM6D6FRER23B.tif?fit=clip&h=2000&w=2000"
   },
+  "quantum-physics": {
+    title: "Quantum Physics: Understanding the Strange World of Particles",
+    markdown: "drafts/science-flagship/quantum-physics.md",
+    html: "drafts/science-flagship/quantum-physics.html",
+    output: "quantum-physics-preview",
+    expectedImages: 25,
+    expectedBodyImages: 24,
+    coverSrc: "https://www.quantum.gov/wp-content/uploads/2025/07/19-0140-21.hr_-scaled-10.jpeg"
+  },
   "dark-matter-dark-energy": {
     title: "Dark Matter and Dark Energy: The Invisible Universe",
     markdown: "drafts/science-flagship/dark-matter-dark-energy.md",
@@ -81,8 +90,8 @@ const images = imageTags.map((tag, index) => {
 });
 
 const uniqueUrls = new Set(images.map(image => image.src));
-const markdownImages = [...articleMarkdown.matchAll(/^!\[([^\]]*)\]\((https?:\/\/[^)]+)\)$/gm)].map(match => ({ alt: match[1], src: match[2] }));
 const coverSrc = config.coverSrc;
+const markdownImages = [...articleMarkdown.matchAll(/^!\[([^\]]*)\]\((https?:\/\/[^)]+)\)$/gm)].map(match => ({ alt: match[1], src: match[2] })).filter(image => image.src !== coverSrc);
 const bodyImages = images.filter(image => image.src !== coverSrc);
 const unmatchedBodyImages = bodyImages.filter(image => !markdownImages.some(markdownImage => markdownImage.src === image.src && markdownImage.alt === image.alt));
 const h1Count = (htmlRaw.match(/<h1\b/gi) || []).length;
