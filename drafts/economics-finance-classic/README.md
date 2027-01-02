@@ -29,3 +29,18 @@
 - Verify claims, links, image availability, accessibility, duplicate headings, word count and visual count before proposing publication.
 - Preserve the existing article URL scheme and all unrelated website features.
 - Do not add records to public.articles or merge this branch into main until the user reviews and approves the finished set.
+
+## Draft files created
+
+- 01 — Understanding the Global Economy
+- 02 — Money: History, Evolution and the Modern Financial System
+- 03 — Inflation and Deflation
+- 04 — Stock Markets: How the Global Equity Market Works
+- 05 — Banking and the Financial System
+- 06 — International Trade and Globalisation
+- 07 — Personal Finance: Saving, Budgeting and Wealth Management
+- 08 — Cryptocurrency, Blockchain and the Future of Digital Finance
+- 09 — Government Finance, Taxation and Public Debt
+- 10 — Economic Development: Poverty, Inequality and Sustainable Growth
+
+These are first-pass structured editorial drafts, not publication-ready final articles. They still require substantial chapter expansion toward the 10,000+ genuine-word target, source-by-source fact checking, 25–30 distinct rights-checked visuals per article, data-backed charts, and final HTML/accessibility/link validation. This branch is intentionally separate from main and has not changed the live website or Supabase approved articles.
