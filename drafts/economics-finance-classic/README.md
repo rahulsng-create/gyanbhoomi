@@ -80,4 +80,4 @@ The exact source links, data definitions, vintages and limitations are recorded 
 - 09 — Government Finance, Taxation and Public Debt
 - 10 — Economic Development: Poverty, Inequality and Sustainable Growth
 
-**Latest automated-check note:** the validator workflow now supports manual runs as well as pushes. Run `Validate Economics & Finance Drafts` from GitHub Actions on branch `draft/economics-finance-classic-articles`; the latest commit still needs a successful run before the build gate can be marked passed.
+**Latest automated-check note:** the validator workflow now supports manual runs as well as pushes. Run `Validate Economics & Finance Drafts` from GitHub Actions on branch `draft/economics-finance-classic-articles`; the previous run passed on commit `3c3c3d`; the workflow action versions have since been upgraded to Node 24-compatible releases, so run it again on the newest branch head before final sign-off.
