@@ -9,7 +9,7 @@ const HTML_FILE = path.join(ROOT, "drafts/science-flagship/einstein-relativity.h
 const SOURCE_ASSETS = path.join(ROOT, "drafts/science-flagship");
 const OUT = path.join(ROOT, "einstein-relativity-review-preview");
 const ASSETS = path.join(OUT, "assets");
-const COVER = "https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/49/titanic/ligo20160211e.png?1455160282=";
+const COVER = "https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/49/jpg_original/ligo20160211e.jpg?1455160282=";
 
 const markdownRaw = await fs.readFile(DRAFT, "utf8");
 const htmlRaw = await fs.readFile(HTML_FILE, "utf8");
