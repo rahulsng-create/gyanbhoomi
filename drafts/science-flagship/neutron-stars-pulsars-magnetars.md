@@ -523,6 +523,50 @@ The Vela system provides a resolved view of how a rotating neutron star transfer
 
 This unlabelled view shows the same system without annotation, making the morphology of the compact nebula and jet easier to inspect. It is a separate image file from the labelled version, but both belong to the same Chandra observation set. Credit: NASA/CXC/University of Toronto/M. Durant et al. Source: https://chandra.harvard.edu/photo/2013/vela/more.html.
 
+![Chandra X-ray image of the Crab pulsar wind nebula](https://chandra.harvard.edu/photo/2008/crab/crab.jpg)
+
+X-ray image of the Crab Nebula powered by its central rapidly rotating neutron star. Credit: NASA/CXC/SAO/F. Seward et al.. Source: https://chandra.harvard.edu/photo/2008/crab/.
+
+
+![Four Chandra X-ray epochs showing changes in the Vela pulsar jet](https://chandra.harvard.edu/photo/2003/vela_pulsar/vela_pulsar_xray.jpg)
+
+Four observation epochs show the changing Vela pulsar jet; the frames are a time sequence, not four separate objects. Credit: NASA/CXC/PSU/G. Pavlov et al.. Source: https://chandra.harvard.edu/photo/2003/vela_pulsar/.
+
+
+![Wide-field optical view of the Vela supernova remnant](https://chandra.harvard.edu/photo/2013/vela/vela_optical.jpg)
+
+Optical wide-field view of the remnant associated with the Vela pulsar; not an X-ray image. Credit: Optical DSS/Davide De Martin (Skyfactory). Source: https://chandra.harvard.edu/photo/2013/vela/more.html.
+
+
+![Optical Vela supernova remnant image marking the Chandra X-ray field](https://chandra.harvard.edu/photo/2013/vela/vela_optical_xray_wide.jpg)
+
+Wide-field optical context with the Chandra field of view marked; companion context image to the optical-only view. Credit: Optical DSS/Davide De Martin (Skyfactory); Chandra field overlay. Source: https://chandra.harvard.edu/photo/2013/vela/more.html.
+
+
+![Multiwavelength image of supernova remnant 3C 58 and its central pulsar](https://chandra.harvard.edu/photo/2024/3c58/3c58_w11.jpg)
+
+3C 58 composite: Chandra X-rays and optical data; central pulsar powers a surrounding nebula. Credit: X-ray: NASA/CXC/ICE-CSIC/A. Marino et al.; Optical: SDSS; processing: NASA/CXC/SAO/J. Major. Source: https://chandra.harvard.edu/photo/2024/3c58/index.html.
+
+
+![Chandra X-ray image of 3C 58 showing the pulsar wind nebula](https://chandra.harvard.edu/photo/2024/3c58/3c58_w22.jpg)
+
+X-ray-only view of the pulsar wind nebula in 3C 58; wavelength component of the same observation set. Credit: NASA/CXC/ICE-CSIC/A. Marino et al.; processing: NASA/CXC/SAO. Source: https://chandra.harvard.edu/photo/2024/3c58/index.html.
+
+
+![Optical component of the 3C 58 field from the Digitized Sky Survey](https://chandra.harvard.edu/photo/2024/3c58/3c58_w33.jpg)
+
+Optical star-field component used in the 3C 58 composite; it does not itself show the neutron star. Credit: Digitized Sky Survey (SDSS). Source: https://chandra.harvard.edu/photo/2024/3c58/index.html.
+
+
+![Multiwavelength composite of runaway pulsar IGR J11014-6103 and its long jet](https://www.chandra.harvard.edu/photo/2014/igrj11014/igrj11014_w22.jpg)
+
+Composite showing the runaway pulsar and its extended jet; Chandra X-rays, radio and optical data are colour-coded. Credit: X-ray: NASA/CXC/ISDC/L. Pavan et al.; radio: CSIRO/ATNF/ATCA; optical: 2MASS/UMass/IPAC-Caltech/NASA/NSF. Source: https://www.chandra.harvard.edu/photo/2014/igrj11014/.
+
+
+![Chandra X-ray image of pulsar B1509-58 and its surrounding nebula](https://chandra.harvard.edu/photo/2001/1175/1175_blue.jpg)
+
+X-ray emission from the energetic nebula surrounding pulsar B1509-58. Credit: NASA/CXC/MIT/B. Gaensler et al.. Source: https://chandra.harvard.edu/photo/2001/1175/.
+
 ### Editorial and media record
 
 - Editorial status: in-progress article draft; not approved, not published.
