@@ -21,6 +21,9 @@ const cleanText = html.replace(/<script\b[\s\S]*?<\/script>/gi," ").replace(/<st
 const wordCount = cleanText.split(/\s+/).length;
 if (wordCount < 10000) throw new Error(`Article word-count QA failed: ${wordCount} words.`);
 if ((html.match(/<h2 id="chapter-/g)||[]).length < 25) throw new Error("Chapter hierarchy QA failed.");
+if ((html.match(/class="gb-antimatter-diagram"/g)||[]).length < 3) throw new Error("Original scientific diagram QA failed.");
+if ((html.match(/class="gb-anti-chart"/g)||[]).length < 2) throw new Error("Scientific chart QA failed.");
+if (/<svg\\b/i.test(html)) throw new Error("Inline SVG markup is not permitted.");
 if (!html.includes('class="article-cover"')) throw new Error("Missing cover image.");
 await fs.rm(outDir, { recursive: true, force: true });
 const imageDir = path.join(outDir, "images");
