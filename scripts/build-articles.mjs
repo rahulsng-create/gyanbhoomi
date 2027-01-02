@@ -182,7 +182,7 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
   }
   output += html.slice(last);
   if (isFlagship) {
-    const unresolvedRemoteImages = [...output.matchAll(/<img\b[^>]*src=[^>]*https:/gi)];
+    const unresolvedRemoteImages = [...output.matchAll(/<img\b[^>]*>/gi)].filter(match => { const src = match[0].match(/\bsrc=(?:"([^"]+)"|\x27([^\x27]+)\x27)/i); const url = src?.[1] || src?.[2] || ""; return /^https?:\/\//i.test(url) && !url.startsWith(`${SITE_URL}/assets/article-images/`); });
     if (nextIndex !== expectedFlagshipImages || unresolvedRemoteImages.length) {
       throw new Error(`Flagship image materialization failed for ${articleTitle}: cached ${nextIndex}/${expectedFlagshipImages}, unresolved remote images ${unresolvedRemoteImages.length}. Refusing to publish.`);
     }
