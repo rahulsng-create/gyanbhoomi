@@ -1,6 +1,7 @@
 name: Validate Economics & Finance Drafts
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - 'draft/economics-finance-classic-articles'
