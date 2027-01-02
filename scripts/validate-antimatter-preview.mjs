@@ -10,15 +10,15 @@ const source = await fs.readFile(articlePath, "utf8");
 const marker = "GBHTML1:";
 if (!source.startsWith(marker)) throw new Error("Antimatter article is missing the GyanBhoomi HTML marker.");
 const html = source.slice(marker.length);
-const images = [...html.matchAll(/<img\\b[^>]*src="([^"]+)"/gi)].map(m => m[1]);
+const images = [...html.matchAll(/<img\b[^>]*src="([^"]+)"/gi)].map(m => m[1]);
 const unique = [...new Set(images)];
 if (images.length !== 27 || unique.length !== 27) throw new Error(`Expected 27 distinct images including cover; found ${images.length} tags and ${unique.length} unique sources.`);
-if (/\\.svg(?:[?#]|$)/i.test(html)) throw new Error("SVG image source found; this article must use raster images only.");
-for (const match of html.matchAll(/<img\\b[^>]*>/gi)) {
-  if (!/\\balt="[^"]{8,}"/i.test(match[0])) throw new Error("Image missing meaningful alt text: " + match[0].slice(0, 160));
+if (/\.svg(?:[?#]|$)/i.test(html)) throw new Error("SVG image source found; this article must use raster images only.");
+for (const match of html.matchAll(/<img\b[^>]*>/gi)) {
+  if (!/\balt="[^"]{8,}"/i.test(match[0])) throw new Error("Image missing meaningful alt text: " + match[0].slice(0, 160));
 }
-const cleanText = html.replace(/<script\\b[\\s\\S]*?<\\/script>/gi," ").replace(/<style\\b[\\s\\S]*?<\\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&(?:[a-z]+|#\\d+);/gi," ").replace(/\\s+/g," ").trim();
-const wordCount = cleanText.split(/\\s+/).length;
+const cleanText = html.replace(/<script\b[\s\S]*?<\/script>/gi," ").replace(/<style\b[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&(?:[a-z]+|#\d+);/gi," ").replace(/\s+/g," ").trim();
+const wordCount = cleanText.split(/\s+/).length;
 if (wordCount < 10000) throw new Error(`Article word-count QA failed: ${wordCount} words.`);
 if ((html.match(/<h2 id="chapter-/g)||[]).length < 25) throw new Error("Chapter hierarchy QA failed.");
 if (!html.includes('class="article-cover"')) throw new Error("Missing cover image.");
@@ -53,7 +53,7 @@ async function fetchImage(url, index) {
   await fs.writeFile(path.join(imageDir,name),webp);
   localBySource.set(url,`images/${name}`);
   completed++;
-  process.stdout.write(`Validated ${completed}/${unique.length}: ${metadata.width}x${metadata.height} ${url}\\n`);
+  process.stdout.write(`Validated ${completed}/${unique.length}: ${metadata.width}x${metadata.height} ${url}\n`);
 }
 for (let offset=0; offset<unique.length; offset+=3) {
   await Promise.all(unique.slice(offset,offset+3).map((url,i)=>fetchImage(url,offset+i+1)));
@@ -91,5 +91,5 @@ await fs.writeFile(path.join(outDir,"QA-summary.txt"),[
   `Chapters: ${(html.match(/<h2 id="chapter-/g)||[]).length}`,
   "SVG sources: 0",
   "Production deployment: not performed"
-].join("\\n"),"utf8");
+].join("\n"),"utf8");
 console.log(`Preview generated: ${wordCount} words, ${completed} distinct images.`);
