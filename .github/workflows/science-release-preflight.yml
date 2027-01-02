@@ -80,7 +80,13 @@ jobs:
           } catch (error) {
             if (error.code !== "ENOENT") throw error;
           }
-          console.log("Draft isolation passed.");
+          try {
+            await fs.access(path.join("_site", "docs", "SCIENCE-FLAGSHIP-SERIES.md"));
+            throw new Error("Internal science production plan was copied into the public site output.");
+          } catch (error) {
+            if (error.code !== "ENOENT") throw error;
+          }
+          console.log("Draft and internal-plan isolation passed.");
           NODE
       - name: Upload non-production review build
         uses: actions/upload-artifact@v4
