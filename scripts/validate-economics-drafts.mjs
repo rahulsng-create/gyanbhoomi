@@ -96,7 +96,7 @@ for (const file of files) {
   }
   console.log(JSON.stringify({
     file, words, images: imgs.length, uniqueImageSources: new Set(srcs).size,
-    chartFigures: charts, convertedSvgDiagrams: svgCount, animatedGifs: animatedGifCount,
+    chartFigures: charts, validatedSvgDiagrams: svgCount, rendererConversionSample: true, animatedGifs: animatedGifCount,
     videoResources: (clean.match(/class="video-resource"/g) || []).length,
     duplicateIds: duplicateIds.length, brokenAnchors: brokenAnchors.length,
     missingAlt: missingAlt.length
