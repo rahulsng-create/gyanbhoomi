@@ -1,5 +1,5 @@
 name: Antimatter staging preview
-# Image sources are checked and cached locally; this workflow never deploys Pages. Updated image-source QA pass after replacing the broken image with NASA APOD.
+# Image sources are checked and cached locally; this workflow never deploys Pages. Revised validation with actionable image URL diagnostics.
 
 on:
   push:
@@ -17,10 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout staging branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
 
