@@ -10,6 +10,10 @@ on:
       - "drafts/science-flagship/observable-universe-visual-assets.md"
       - "scripts/validate-science-draft.mjs"
       - ".github/workflows/observable-universe-qa.yml"
+      - "drafts/science-flagship/observable-universe.md"
+      - "drafts/science-flagship/observable-universe.html"
+      - "drafts/science-flagship/observable-universe-visual-assets.md"
+      - "scripts/validate-science-draft.mjs"
   workflow_dispatch:
 
 permissions:
