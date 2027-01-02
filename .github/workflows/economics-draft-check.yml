@@ -9,6 +9,10 @@ on:
       - 'scripts/validate-economics-drafts.mjs'
       - '.github/workflows/economics-draft-check.yml'
 
+concurrency:
+  group: economics-draft-validation-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
