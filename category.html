@@ -86,16 +86,16 @@ const categories=["Science","Technology","History","Education","Health & Lifesty
 const params=new URLSearchParams(location.search);
 const category=params.get("category");
 const categorySubsections={
- "Science":["Astronomy & Space Science","Physics","Chemistry","Biology & Life Sciences","Earth Science","Environmental Science","Mathematics","Computer Science","Medicine & Health Science","Scientific Discoveries"],
- "Technology":["Artificial Intelligence","Computing & Software","Robotics & Automation","Electronics & Hardware","Internet & Networking","Cybersecurity","Space Technology","Biotechnology","Energy Technology","Emerging Technologies"],
- "History":["Ancient History","Medieval History","Modern History","World History","Indian History","Civilizations & Empires","Wars & Conflicts","Historical Personalities","Culture & Heritage","Archaeology"],
- "Education":["School Education","NCERT & Textbooks","General Knowledge","Competitive Exams","Learning Resources","Languages & Literature","Mathematics Education","Science Education","Quizzes & Practice","Higher Education"],
- "Health & Lifestyle":["Human Health","Nutrition & Diet","Fitness & Exercise","Mental Well-being","Sleep Science","Diseases & Prevention","Healthy Habits","Personal Care","Family & Parenting","Medical Science"],
- "Arts & Culture":["Visual Arts","Music","Dance","Cinema & Theatre","Literature & Poetry","Architecture","Languages","Traditions & Festivals","Crafts & Design","Cultural Heritage"],
- "Environment":["Climate Change","Ecosystems & Biodiversity","Forests","Oceans & Water","Pollution","Conservation","Renewable Energy","Sustainability","Natural Disasters","Environmental Policy"],
- "Civics & Constitution":["Indian Constitution","Fundamental Rights & Duties","Government & Institutions","Democracy & Elections","Law & Justice","Public Policy","Local Governance","Citizenship","Parliament & Judiciary","Civic Awareness"],
- "Economics & Finance":["Basic Economics","Macroeconomics","Microeconomics","Personal Finance","Banking","Investing & Markets","Business & Entrepreneurship","Public Finance","Trade & Global Economy","Financial Literacy"],
- "World Affairs":["International Relations","Countries & Regions","Geopolitics","Global Organizations","Diplomacy","World Economy","Conflicts & Security","Global Development","International Law","Current Affairs"],
+ "Science":["Astronomy","Space Exploration","Biology & Life Sciences","Earth Science","Technology","Physics","Chemistry","Mathematics","Computer Science","Medicine & Health Science","Scientific Discoveries"],
+ "Technology":["Artificial Intelligence","Computing & Software","Cybersecurity","Space Technology","Quantum Computing","Electronics & Hardware","Internet & Networking","Robotics & Automation","Biotechnology","Energy Technology"],
+ "History":["Indian History","Ancient History","Medieval History","Modern History","World History","Civilizations & Empires","Wars & Conflicts","Historical Personalities","Culture & Heritage","Archaeology"],
+ "Education":["NCERT & Textbooks","General Learning","School Education","General Knowledge","Competitive Exams","Learning Resources","Languages & Literature","Mathematics Education","Science Education","Quizzes & Practice","Higher Education"],
+ "Health & Lifestyle":["Sleep Science","Diseases & Prevention","Nutrition & Diet","Fitness & Exercise","Mental Well-being","Human Health","Healthy Habits","Personal Care","Family & Parenting","Medical Science"],
+ "Arts & Culture":["Cultural Heritage","Visual Arts","Music","Dance","Cinema & Theatre","Literature & Poetry","Architecture","Languages","Traditions & Festivals","Crafts & Design"],
+ "Environment":["Environmental Science","Physical Geography","Climate Change","Ecosystems & Biodiversity","Forests","Oceans & Water","Pollution","Conservation","Renewable Energy","Sustainability","Natural Disasters","Environmental Policy"],
+ "Civics & Constitution":["Indian Constitution","Government & Institutions","Fundamental Rights & Duties","Democracy & Elections","Law & Justice","Public Policy","Local Governance","Citizenship","Parliament & Judiciary","Civic Awareness"],
+ "Economics & Finance":["Investing & Markets","Basic Economics","Macroeconomics","Microeconomics","Personal Finance","Banking","Business & Entrepreneurship","Public Finance","Trade & Global Economy","Financial Literacy"],
+ "World Affairs":["Economics & Finance","History","Science","International Relations","Countries & Regions","Geopolitics","Global Organizations","Diplomacy","World Economy","Conflicts & Security","Global Development","International Law","Current Affairs"],
  "Other":["General Knowledge","Explainers","People & Ideas","Everyday Knowledge","Uncategorized"]
 };
 let selectedSubcategory=params.get("subcategory")||"";
