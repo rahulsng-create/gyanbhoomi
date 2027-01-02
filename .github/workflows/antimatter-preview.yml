@@ -4,11 +4,6 @@ on:
   push:
     branches:
       - content/antimatter-flagship
-    paths:
-      - 'drafts/science-flagship/antimatter.html'
-      - 'scripts/build-articles.mjs'
-      - 'scripts/validate-antimatter-preview.mjs'
-      - '.github/workflows/antimatter-preview.yml'
 
 permissions:
   contents: read
