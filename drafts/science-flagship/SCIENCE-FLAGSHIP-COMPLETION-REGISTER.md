@@ -26,7 +26,7 @@ The agreed series contains **19 articles total**, excluding Human Brain. The fir
 | 4 | Dark Matter and Dark Energy: The Invisible Universe | REVIEW-READY | 14,692-word staging draft; 25 distinct raster visuals; automated QA passed. Awaiting user review. |
 | 5 | Neutron Stars, Pulsars and Magnetars | REVIEW-READY | 10,839 words; 25 distinct raster URLs; one H1; 43 H2 sections; no SVG or leaked editorial notes. Image download, raster decoding, Markdown/HTML matching and preview generation passed. Awaiting user review; not published. |
 | 6 | Quantum Physics: Understanding the Strange World of Particles | INCOMPLETE — MANUSCRIPT STARTED | Substantive first manuscript committed; still below 10,000 words and needs 25–40 verified visuals, reader HTML and QA. |
-| 7 | Einstein's Theory of Relativity Explained | RESEARCH BRIEF ONLY | Full article and reader HTML not complete. |
+| 7 | Einstein's Theory of Relativity Explained | INCOMPLETE — STAGING DRAFT | 6,221-word manuscript and GBHTML1 reader draft created; 33 H2 sections; three unique source-page-verified raster assets including cover; source list and visual register started. Still below 10,000 words and 25–40 verified visuals; validator/preview QA not yet passed. Not published. |
 | 8 | Antimatter: The Opposite of Ordinary Matter | RESEARCH BRIEF ONLY | Full article and reader HTML not complete. |
 | 9 | The Four Fundamental Forces of Nature | RESEARCH BRIEF ONLY | Full article and reader HTML not complete. |
 | 10 | The Standard Model of Particle Physics | NOT STARTED | Full article not created. |
