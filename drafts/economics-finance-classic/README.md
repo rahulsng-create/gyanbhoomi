@@ -1,0 +1,31 @@
+# Economics & Finance — GyanBhoomi Classic Article Drafts
+
+**Status:** Editorial draft branch only. Nothing in this directory is connected to the approved-article publishing pipeline.
+
+**Design reference:** Approved GyanBhoomi Venus article (`ca4ddd5e-bb40-48dc-8bc7-638ea8eb5dd2`). Every article must retain its classic article identity, subtitle, prose introduction, cover figure and caption, quick-facts grid, lede, properties/characteristics tables, article TOC, numbered chapters, integrated figures, comparison tables, FAQ, glossary and source notes. Subject-specific structures may be added where useful.
+
+## Ten-article series
+
+1. Understanding the Global Economy — Economic Fundamentals
+2. Money: History, Evolution and the Modern Financial System — Economic Fundamentals / Banking & Financial Systems
+3. Inflation and Deflation: Causes, Effects and Economic Consequences — Economic Fundamentals
+4. Stock Markets: How the Global Equity Market Works — Financial Markets
+5. Banking and the Financial System — Banking & Financial Systems
+6. International Trade and Globalisation — International Economics
+7. Personal Finance: Saving, Budgeting and Wealth Management — Personal Finance & Investment
+8. Cryptocurrency, Blockchain and the Future of Digital Finance — Digital Finance
+9. Government Finance, Taxation and Public Debt — Public Finance & Taxation
+10. Economic Development: Poverty, Inequality and Sustainable Growth — Development Economics
+
+## Editorial gates
+
+- Build as GBHTML1 content using the exact class vocabulary already used by GyanBhoomi's classic articles.
+- Aim for 10,000+ substantive words per article; no padding or duplicated paragraphs.
+- Target 25–30 distinct, relevant, rights-checked images/illustrations per article, integrated at the point of explanation. Do not count decorative repeats.
+- Use source-grounded charts and clearly distinguish actual data, estimates and projections. Every chart needs units, period, source and definition.
+- Use properties/characteristics tables only where they clarify the subject; use student learning diagrams and comparison tables where relevant.
+- Add GIFs and short videos only when they teach something that a static visual cannot; verify rights, stability and relevance.
+- Cite authoritative sources in the body and a complete source/media section.
+- Verify claims, links, image availability, accessibility, duplicate headings, word count and visual count before proposing publication.
+- Preserve the existing article URL scheme and all unrelated website features.
+- Do not add records to public.articles or merge this branch into main until the user reviews and approves the finished set.
