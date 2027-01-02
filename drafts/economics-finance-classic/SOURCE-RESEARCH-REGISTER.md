@@ -116,7 +116,8 @@ The following chart slots were converted from illustrative teaching models into 
 
 - **Money and the modern financial system:** 82 of 104 central banks (79%) surveyed by the BIS were exploring retail CBDC, tokenised wholesale central bank money, or both in 2025. Source: BIS CPMI Brief 14 (published 18 December 2026). This combines two different forms of central-bank money innovation; it is not a measure of CBDC issuance.
 
-- **Inflation and deflation:** IMF global headline inflation projections: 4.7% in 2026 and 4.1% in 2027 (October 2026 WEO vintage; information available through 1 October 2026).
+- **Inflation and deflation:** IMF October 2026 WEO Table 1.1, World Consumer Prices annual average: 3.5% in 2025 (estimate), 4.4% in 2026 (projection) and 3.1% in 2027 (projection). This is the IMF's world aggregate, not a simple average of national CPI rates.
+
 - **Stock markets:** WFE reported global equity market capitalisation of US$151.94 trillion at end-2025, up 18.5% year on year. The 2024 comparison bar (about US$128.2 trillion) is calculated from the reported 2025 level and growth rate.
 - **Personal finance:** Global account ownership was 51% (2011), 74% (2021) and 79% (2024), as reported by the World Bank Global Findex Database 2025. Account ownership is access, not a measure of active or safe use.
 - **Cryptocurrency and blockchain:** FATF's 2026 survey reports that 73% (95/130) of respondents, excluding jurisdictions that prohibit or plan to prohibit VASPs entirely, required VASP licensing/registration; 58% (76/130) reported having licensed or registered a VASP in practice. FATF notes that survey responses are self-reported, not independently verified, and question-group denominators vary.
