@@ -34,22 +34,22 @@
 
 The research pass consulted primary institutional sources and regulators across the ten subjects. Direct source links are included in each article's references. Selected time-sensitive releases were opened and checked against the official publication pages. This is a broad source review, not a claim that every individual sentence or all media rights have passed final editorial verification.
 
-| Article | Approx. words | Images | Unique image URLs | Structural IDs / anchors |
-|---|---:|---:|---:|---|
-| 1. Understanding the Global Economy | 11,531 | 25 | 25 | Pass |
-| 2. Money: History, Evolution and the Modern Financial System | 10,206 | 25 | 25 | Pass |
-| 3. Inflation and Deflation | 10,184 | 25 | 25 | Pass |
-| 4. Stock Markets: How the Global Equity Market Works | 10,017 | 25 | 25 | Pass |
-| 5. Banking and the Financial System | 10,326 | 25 | 25 | Pass |
-| 6. International Trade and Globalisation | 10,045 | 25 | 25 | Pass |
-| 7. Personal Finance: Saving, Budgeting and Wealth Management | 10,312 | 25 | 25 | Pass |
-| 8. Cryptocurrency, Blockchain and the Future of Digital Finance | 10,339 | 25 | 25 | Pass |
-| 9. Government Finance, Taxation and Public Debt | 10,255 | 25 | 25 | Pass |
-| 10. Economic Development: Poverty, Inequality and Sustainable Growth | 10,100 | 25 | 25 | Pass |
+| Article | Visible body words (approx.) | Unique visuals | Statistical / worked chart | Process diagram | Structural IDs / anchors |
+|---|---:|---:|---:|---:|---|
+| 1. Understanding the Global Economy | 10,917 | 29 | 1 | 1 | Pass |
+| 2. Money: History, Evolution and the Modern Financial System | 10,397 | 29 | 1 | 1 | Pass |
+| 3. Inflation and Deflation | 10,399 | 29 | 1 | 1 | Pass |
+| 4. Stock Markets: How the Global Equity Market Works | 10,200 | 29 | 1 | 1 | Pass |
+| 5. Banking and the Financial System | 10,510 | 29 | 1 | 1 | Pass |
+| 6. International Trade and Globalisation | 10,207 | 29 | 1 | 1 | Pass |
+| 7. Personal Finance: Saving, Budgeting and Wealth Management | 10,513 | 29 | 1 | 1 | Pass |
+| 8. Cryptocurrency, Blockchain and the Future of Digital Finance | 10,463 | 29 | 1 | 1 | Pass |
+| 9. Government Finance, Taxation and Public Debt | 10,443 | 29 | 1 | 1 | Pass |
+| 10. Economic Development: Poverty, Inequality and Sustainable Growth | 10,278 | 29 | 1 | 1 | Pass |
 
-**Latest status:** All ten articles now exceed the 10,000-word target under the current HTML text-count method. Each has 25 distinct embedded images: the original cover/lead imagery plus 21–24 newly authored chapter-level concept diagrams. Every diagram is integrated into its corresponding chapter, has descriptive alternative text and is distinct within its article. The latest structural audit found no duplicate IDs, broken in-page anchors or missing image alt text.
+**Latest status:** All ten articles now exceed 10,000 visible body words under the current count method. Counts exclude the article TOC and source section, and include visible prose, headings, tables, FAQ, glossary and figure captions; they are approximate editorial counts, not a publisher word-count certification. Each article now has 29 distinct image sources: 23–26 original chapter-level concept maps, one custom analytical chart, one process diagram and one to four existing lead/cover images. Every image has descriptive alt text. The global-economy chart uses IMF October 2026 WEO projections; the other charts are explicitly labelled illustrative worked examples rather than observed country data. All SVG data URIs decode successfully, and a local Sharp smoke test confirmed the renderer's SVG-to-WebP conversion path. The latest structural audit found no duplicate IDs, broken in-page anchors, missing alt text or malformed SVG data URIs.
 
-**Remaining editorial and media work:** The newly added concept diagrams are original schematic illustrations, not 25 documentary photographs or independently sourced media assets. They do not replace the requested data-backed chart packages, source-labelled statistical graphics, rights-checked photographic imagery, or GIFs and short videos where they add real instructional value. The drafts still require source-by-source fact checking, image provenance/licensing review for any external media, a renderer/build validation, visual review on desktop and mobile, and live URL checks. No article should be described as publication-ready until these gates pass.
+**Remaining editorial and publication gates:** The 29-visual target is met with original educational diagrams, charts and existing lead imagery; these are not 29 documentary photographs per article. The series still needs more source-backed statistical charts where appropriate, final source-by-source fact checking, external-image provenance/licensing review, and GIFs or short videos only where they materially improve teaching. The full repository `npm run build` and article validator have not yet been executed against this branch, because the available Pages workflow deploys the selected ref and must not be dispatched on this draft branch as that would risk publishing draft content. A full renderer/build validation, desktop/mobile visual review and live URL checks remain before publication. Do not merge or approve these articles until those checks and user review are complete.
 
 **Research-source families:** IMF WEO and Fiscal Monitor; World Bank WDI and Global Findex; WTO Global Trade Outlook; UNCTAD Trade and Development Report; BIS monetary-system and digital-money research; ECB monetary aggregates; Bank of England money-creation explainer; FSB NBFI monitoring; FATF virtual-asset standards; RBI Financial Stability Report; SEBI investor education; ILOSTAT; UNDP Human Development Report; OPHI MPI methodology; OECD and IOSCO resources.
 
@@ -66,4 +66,4 @@ The research pass consulted primary institutional sources and regulators across 
 - 09 — Government Finance, Taxation and Public Debt
 - 10 — Economic Development: Poverty, Inequality and Sustainable Growth
 
-These remain editorial drafts, not publication-ready final articles. All ten now clear the 10,000-word target and contain 25 distinct embedded images, including chapter-specific original concept diagrams. Each includes multiple advanced subject-specific modules, worked models and distinct applied case studies. The latest structural check found no duplicate IDs or broken in-page anchors; all images have alt text. Data-backed chart packages, rights-cleared photographic media, GIFs/videos where useful, final fact checking, renderer validation and live URL checks remain outstanding. This branch is intentionally separate from main and has not changed the live website or Supabase approved articles.
+These remain editorial drafts, not publication-ready final articles. All ten now exceed 10,000 visible body words and contain 29 distinct visuals, including chapter-level concept maps, a chart, a process diagram and lead imagery. Each includes multiple advanced subject-specific modules, worked models and distinct applied case studies. The latest structural check found no duplicate IDs or broken in-page anchors; all images have alt text and all inline SVG data URIs decode. Full build/validator execution, source-by-source fact checking, external-image rights review, visual review and live URL checks remain outstanding. This branch is intentionally separate from main and has not changed the live website or Supabase approved articles.
