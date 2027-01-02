@@ -36,18 +36,18 @@ Counts are automated approximate text counts after removing HTML tags; final edi
 
 | Article | Approx. words | Embedded images | Tables |
 |---|---:|---:|---:|
-| 01 — 01 understanding the global economy.html | 7,623 | 4 | 7 |
-| 02 — 02 money history evolution modern financial system.html | 3,876 | 1 | 4 |
-| 03 — 03 inflation and deflation.html | 3,574 | 1 | 2 |
-| 04 — 04 stock markets global equity market.html | 3,085 | 1 | 2 |
-| 05 — 05 banking and financial system.html | 2,929 | 1 | 2 |
-| 06 — 06 international trade and globalisation.html | 2,618 | 1 | 2 |
-| 07 — 07 personal finance saving budgeting wealth management.html | 2,667 | 1 | 3 |
-| 08 — 08 cryptocurrency blockchain digital finance.html | 2,490 | 1 | 2 |
-| 09 — 09 government finance taxation public debt.html | 2,648 | 1 | 3 |
-| 10 — 10 economic development poverty inequality sustainable growth.html | 3,176 | 1 | 3 |
+| 01 — 01 understanding the global economy.html | 7,681 | 4 | 7 |
+| 02 — 02 money history evolution modern financial system.html | 4,567 | 1 | 4 |
+| 03 — 03 inflation and deflation.html | 4,358 | 1 | 2 |
+| 04 — 04 stock markets global equity market.html | 3,723 | 1 | 2 |
+| 05 — 05 banking and financial system.html | 3,390 | 1 | 2 |
+| 06 — 06 international trade and globalisation.html | 3,169 | 1 | 2 |
+| 07 — 07 personal finance saving budgeting wealth management.html | 3,211 | 1 | 3 |
+| 08 — 08 cryptocurrency blockchain digital finance.html | 3,049 | 1 | 2 |
+| 09 — 09 government finance taxation public debt.html | 3,198 | 1 | 3 |
+| 10 — 10 economic development poverty inequality sustainable growth.html | 3,763 | 1 | 3 |
 
-**Interpretation:** None of the ten drafts currently meets the 10,000-word or 25–30 distinct-visual target. Most have only a cover image at this stage. No GIF/video package has been added. These are transparent progress measurements, not a claim of completion.
+**Interpretation:** None of the ten drafts currently meets the 10,000-word or 25–30 distinct-visual target. Most still have only a cover image. No GIF/video package has been added. These are transparent progress measurements, not a claim of completion. A structural pass found no duplicate HTML IDs or broken in-page anchor targets in the ten current drafts.
 
 ## Draft files created
 
@@ -62,4 +62,4 @@ Counts are automated approximate text counts after removing HTML tags; final edi
 - 09 — Government Finance, Taxation and Public Debt
 - 10 — Economic Development: Poverty, Inequality and Sustainable Growth
 
-These remain editorial drafts, not publication-ready final articles. Article 1 has received an additional research-grounded expansion covering the dated IMF/WTO 2026–2027 outlook and a practical country-profile framework. All ten still require substantial chapter expansion toward 10,000+ genuine words, source-by-source fact checking, 25–30 distinct rights-checked visuals per article, data-backed charts, and final HTML/accessibility/link validation. This branch is intentionally separate from main and has not changed the live website or Supabase approved articles.
+These remain editorial drafts, not publication-ready final articles. Articles 1–10 have each received an additional subject-specific explanatory chapter. Article 1 also includes a dated IMF/WTO 2026–2027 outlook analysis with direct report links. A structural check found no duplicate IDs or broken in-page anchors in the current drafts. All ten still require substantial chapter expansion toward 10,000+ genuine words, source-by-source fact checking, 25–30 distinct rights-checked visuals per article, data-backed charts, and final HTML/accessibility/link validation. This branch is intentionally separate from main and has not changed the live website or Supabase approved articles.
