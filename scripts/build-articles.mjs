@@ -103,14 +103,21 @@ async function materializeInlineImages(html, articleId) {
  */
 async function materializeRemoteArticleImages(html, articleId, articleTitle = "") {
   const legacyRemoteImageArticles = new Set(["43d729d9-19a4-4a2c-937c-84044e150a40", "adb43f07-94ab-462a-8a04-ce08bef31081", "320b1896-eb34-45d0-bd22-e5e7ba7bf52f", "0b723418-f856-42fb-b6c6-8282a52c8b34"]);
-  const isBlackHolesFlagship = String(articleTitle).trim() === "Black Holes: The Most Mysterious Objects in the Universe";
-  const isObservableUniverseFlagship = String(articleTitle).trim() === "The Observable Universe: Structure, Size and Mysteries";
-  const isExoplanetsFlagship = String(articleTitle).trim() === "Exoplanets: Worlds Beyond Our Solar System";
-  if (!legacyRemoteImageArticles.has(String(articleId)) && !isBlackHolesFlagship && !isObservableUniverseFlagship && !isExoplanetsFlagship) return { html, imageCount: 0 };
+  const flagshipImageTargets = new Map([
+    ["Black Holes: The Most Mysterious Objects in the Universe", 25],
+    ["The Observable Universe: Structure, Size and Mysteries", 25],
+    ["Exoplanets: Worlds Beyond Our Solar System", 26]
+  ]);
+  const expectedFlagshipImages = flagshipImageTargets.get(String(articleTitle).trim());
+  const isFlagship = expectedFlagshipImages != null;
+  if (!legacyRemoteImageArticles.has(String(articleId)) && !isFlagship) return { html, imageCount: 0 };
   const imageDir = path.join(OUT, "assets", "article-images", slugify(articleId));
   const imageUrlBase = `${SITE_URL}/assets/article-images/${slugify(articleId)}`;
-  const pattern = /\b(src|poster)=([\"'])(https:\/\/(?:assets\.science\.nasa\.gov|images-assets\.nasa\.gov|svs\.gsfc\.nasa\.gov|science\.nasa\.gov|lambda\.gsfc\.nasa\.gov|photojournal\.jpl\.nasa\.gov|spitzer\.caltech\.edu|chandra\.harvard\.edu|d2pn8kiwq2w21t\.cloudfront\.net|cdn\.eso\.org|commons\.wikimedia\.org|upload\.wikimedia\.org|raw\.githubusercontent\.com)\/[^\"']+)\2/gi;
+  const pattern = /\b(src|poster)=([\"'])(https:\/\/(?:assets\.science\.nasa\.gov|images-assets\.nasa\.gov|svs\.gsfc\.nasa\.gov|science\.nasa\.gov|lambda\.gsfc\.nasa\.gov|photojournal\.jpl\.nasa\.gov|(?:www\.)?spitzer\.caltech\.edu|(?:www\.)?chandra\.harvard\.edu|d2pn8kiwq2w21t\.cloudfront\.net|cdn\.eso\.org|commons\.wikimedia\.org|upload\.wikimedia\.org|raw\.githubusercontent\.com)\/[^\"']+)\2/gi;
   const matches = [...html.matchAll(pattern)];
+  if (isFlagship && matches.filter(match => match[1].toLowerCase() === "src").length !== expectedFlagshipImages) {
+    throw new Error(`Flagship image source coverage failed for ${articleTitle}: expected ${expectedFlagshipImages} supported image URLs, found ${matches.filter(match => match[1].toLowerCase() === "src").length}. Refusing to publish.`);
+  }
   if (!matches.length) return { html, imageCount: 0 };
 
   await fs.mkdir(imageDir, { recursive: true });
@@ -150,6 +157,9 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
         await fs.writeFile(path.join(imageDir, filename), outputBytes);
         return `${imageUrlBase}/${filename}`;
       } catch (error) {
+        if (isFlagship) {
+          throw new Error(`Flagship image could not be locally materialized for ${articleTitle}: ${url} — ${error.message}`);
+        }
         console.warn("Could not locally materialize remote article image:", url, error.message);
         return url;
       }
@@ -171,6 +181,12 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
     last = match.index + match[0].length;
   }
   output += html.slice(last);
+  if (isFlagship) {
+    const unresolvedRemoteImages = [...output.matchAll(/<img\b[^>]*src=[^>]*https:/gi)];
+    if (nextIndex !== expectedFlagshipImages || unresolvedRemoteImages.length) {
+      throw new Error(`Flagship image materialization failed for ${articleTitle}: cached ${nextIndex}/${expectedFlagshipImages}, unresolved remote images ${unresolvedRemoteImages.length}. Refusing to publish.`);
+    }
+  }
   return { html: output, imageCount: nextIndex };
 }
 
@@ -449,6 +465,7 @@ for (const entry of entries) {
     ".github",
     "scripts",
     ".build-cache",
+    "drafts",
     "package.json",
     "package-lock.json"
   ].includes(name)) continue;
