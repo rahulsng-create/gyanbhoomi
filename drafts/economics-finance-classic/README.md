@@ -32,24 +32,26 @@
 
 ## Research and content audit — 2 January 2027
 
-The research pass consulted primary institutional sources and regulators across the ten subjects. Direct source links are included in each article's references. Selected time-sensitive releases were opened and checked against the official publication pages. This is a broad source review, not a claim that every individual sentence or all media rights have passed final editorial verification.
+The research pass consulted primary institutional sources and regulators across the ten subjects. The numerical charts are tied to named publication vintages and source links in their figure captions. Forecasts and estimates are labelled; explanatory diagrams are explicitly identified as conceptual rather than measured data.
 
-| Article | Visible body words (approx.) | Unique visuals | Statistical / worked chart | Process diagram | Structural IDs / anchors |
-|---|---:|---:|---:|---:|---|
-| 1. Understanding the Global Economy | 10,917 | 29 | 1 | 1 | Pass |
-| 2. Money: History, Evolution and the Modern Financial System | 10,397 | 29 | 1 | 1 | Pass |
-| 3. Inflation and Deflation | 10,399 | 29 | 1 | 1 | Pass |
-| 4. Stock Markets: How the Global Equity Market Works | 10,200 | 29 | 1 | 1 | Pass |
-| 5. Banking and the Financial System | 10,510 | 29 | 1 | 1 | Pass |
-| 6. International Trade and Globalisation | 10,207 | 29 | 1 | 1 | Pass |
-| 7. Personal Finance: Saving, Budgeting and Wealth Management | 10,513 | 29 | 1 | 1 | Pass |
-| 8. Cryptocurrency, Blockchain and the Future of Digital Finance | 10,463 | 29 | 1 | 1 | Pass |
-| 9. Government Finance, Taxation and Public Debt | 10,443 | 29 | 1 | 1 | Pass |
-| 10. Economic Development: Poverty, Inequality and Sustainable Growth | 10,278 | 29 | 1 | 1 | Pass |
+| Article | Visible body words (approx.) | Unique visuals | Chart / diagram figures | Animated GIFs | Video resources | Structural IDs / anchors |
+|---|---:|---:|---:|---:|---:|---|
+| 1. Understanding the Global Economy | 11,712 | 30 | 4 | 1 | 1 | Pass |
+| 2. Money: History, Evolution and the Modern Financial System | 11,065 | 30 | 2 | 1 | 1 | Pass |
+| 3. Inflation and Deflation | 10,993 | 29 | 2 | 0 | 1 | Pass |
+| 4. Stock Markets: How the Global Equity Market Works | 10,846 | 29 | 2 | 0 | 1 | Pass |
+| 5. Banking and the Financial System | 11,122 | 29 | 2 | 0 | 1 | Pass |
+| 6. International Trade and Globalisation | 10,824 | 29 | 2 | 0 | 1 | Pass |
+| 7. Personal Finance: Saving, Budgeting and Wealth Management | 11,128 | 29 | 2 | 0 | 1 | Pass |
+| 8. Cryptocurrency, Blockchain and the Future of Digital Finance | 11,107 | 29 | 2 | 0 | 1 | Pass |
+| 9. Government Finance, Taxation and Public Debt | 11,062 | 29 | 2 | 0 | 1 | Pass |
+| 10. Economic Development: Poverty, Inequality and Sustainable Growth | 10,926 | 30 | 3 | 1 | 1 | Pass |
 
-**Latest status:** All ten articles now exceed 10,000 visible body words under the current count method. Counts exclude the article TOC and source section, and include visible prose, headings, tables, FAQ, glossary and figure captions; they are approximate editorial counts, not a publisher word-count certification. Each article now has 29 distinct image sources: 23–26 original chapter-level concept maps, one custom analytical chart, one process diagram and one to four existing lead/cover images. Every image has descriptive alt text. The global-economy chart uses IMF October 2026 WEO projections; the other charts are explicitly labelled illustrative worked examples rather than observed country data. All SVG data URIs decode successfully, and a local Sharp smoke test confirmed the renderer's SVG-to-WebP conversion path. The latest structural audit found no duplicate IDs, duplicate chapter headings, repeated substantive paragraphs, broken in-page anchors, missing image alt text or malformed SVG data URIs. All 29 image sources in each article are distinct.
+**Content and visual status:** All ten articles exceed 10,000 visible body words under the current approximate count method. Every article contains 29–30 unique image sources, with descriptive alt text. The series now includes original chapter-level diagrams, explanatory charts, data-backed charts and worked examples. The global-economy article includes IMF October 2026 growth and inflation outlook charts; the banking article includes the FSB 2025 NBFI asset-share indicator; the trade article includes WTO 2026–2027 merchandise and services trade forecasts; and the development article includes the UNDP 2025 HDI progress comparison. Three original animated GIF learning loops are integrated (global economy, money system and development). Each article has one curated external video-explainer link; these open on the original publisher's platform rather than embedding a third-party player.
 
-**Remaining editorial and publication gates:** The 29-visual target is met with original educational diagrams, charts and existing lead imagery; these are not 29 documentary photographs per article. The series still needs more source-backed statistical charts where appropriate, final source-by-source fact checking, external-image provenance/licensing review, and GIFs or short videos only where they materially improve teaching. The full repository `npm run build` and article validator have not yet been executed against this branch, because the available Pages workflow deploys the selected ref and must not be dispatched on this draft branch as that would risk publishing draft content. A full renderer/build validation, desktop/mobile visual review and live URL checks remain before publication. Do not merge or approve these articles until those checks and user review are complete.
+**Structural and renderer validation:** A dedicated, non-deploying GitHub Actions workflow now checks word counts, image counts, unique image sources, chart figures, source-markup IDs and anchors, image alt text, SVG-to-WebP conversion and animated GIF decoding. The production renderer explicitly accepts inline SVG data images and converts them to WebP; GIF data is retained as GIF during inline-image materialisation. The workflow is currently being used to identify and correct any issues in the validation harness. Do not treat a pending or failed run as a pass.
+
+**Remaining publication gates:** Most visuals are original educational schematics rather than documentary photography; the existing external photo assets still require asset-by-asset provenance and licence review. Video links are external learning resources, not embedded players. Final source-by-source fact checking, external link availability checks, visual QA at desktop and mobile sizes, and full production-renderer review remain required. The Pages deployment workflow must not be dispatched on this draft branch because it deploys to production. No article is publication-ready until the remaining gates pass.
 
 **Research-source families:** IMF WEO and Fiscal Monitor; World Bank WDI and Global Findex; WTO Global Trade Outlook; UNCTAD Trade and Development Report; BIS monetary-system and digital-money research; ECB monetary aggregates; Bank of England money-creation explainer; FSB NBFI monitoring; FATF virtual-asset standards; RBI Financial Stability Report; SEBI investor education; ILOSTAT; UNDP Human Development Report; OPHI MPI methodology; OECD and IOSCO resources.
 
