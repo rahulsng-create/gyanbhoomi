@@ -501,6 +501,10 @@ BAO does not directly measure the equation of state of dark energy. It measures 
 
 *ESA/Euclid Consortium/NASA — Euclid observation of Abell 2390; the cluster's mass bends and magnifies the light of background galaxies.*
 
+![Euclid's view of diffuse intracluster light in Abell 2390, showing stars stripped from galaxies inside the cluster.](https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2024/05/euclid_views_intracluster_light_in_abell_2390/26078610-1-eng-GB/Euclid_views_intracluster_light_in_Abell_2390.jpg)
+
+*ESA/Euclid Consortium — intracluster light in Abell 2390; diffuse stars trace the cluster environment and help astronomers study how galaxies and mass assemble.*
+
 ## 28. Supernovae, redshift and the distance ladder
 
 A Type Ia supernova is not a perfect standard candle, but its peak luminosity can be standardised using measurable properties of its light curve and colour. By comparing the standardised luminosity with the observed brightness, astronomers estimate the distance. The redshift of the host galaxy provides information about how much the universe expanded while the light travelled.
