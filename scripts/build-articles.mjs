@@ -1050,6 +1050,34 @@ body.gb-night .meta,body.gb-night footer{color:#b3c8bd}
 .gb-article-layout .body .gb-biography-dashboard td,.gb-article-layout .body .gb-biography-dashboard th{padding:11px 12px;border:1px solid #47776c}
 .gb-article-layout .body .gb-biography-dashboard li{margin:7px 0}
 @media(max-width:700px){.gb-article-layout .body .gb-biography-dashboard .gb-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gb-article-layout .body .gb-biography-dashboard{padding:15px}}
+
+/* Original non-SVG Antimatter diagrams and charts. */
+.body .gb-antimatter-diagram{margin:24px 0;padding:18px;border:1px solid #d7e4dc;border-radius:16px;background:linear-gradient(145deg,#f7fbf8,#edf5f0);color:#183b32}
+.body .gb-antimatter-diagram h3{margin:0 0 8px;color:#123f36}
+.body .gb-antimatter-diagram .diagram-note{margin:0 0 14px;color:#60736a;font-size:.9rem}
+.body .gb-antiparticle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.body .gb-antiparticle-card{padding:14px;border:1px solid #c9d9ce;border-radius:12px;background:#fff;min-width:0}
+.body .gb-antiparticle-card strong{display:block;color:#174f43;font-size:1.05rem;margin-bottom:4px}
+.body .gb-antiparticle-card .particle-mark{display:inline-grid;place-items:center;min-width:46px;height:42px;margin:4px 0 8px;padding:0 8px;border-radius:10px;background:#e8f1eb;color:#164d40;font-size:1.25rem;font-weight:800}
+.body .gb-antiparticle-card .anti-mark{background:#fff1dd;color:#7b4d12}
+.body .gb-antihydrogen-visual{position:relative;min-height:210px;display:grid;place-items:center;overflow:hidden;border-radius:13px;background:radial-gradient(circle at center,#fff 0 17%,#edf5f0 18% 100%)}
+.body .gb-antihydrogen-orbit{width:190px;height:150px;border:2px dashed #6e9c88;border-radius:50%;display:grid;place-items:center;transform:rotate(-18deg)}
+.body .gb-antihydrogen-core{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:#174f43;color:#fff;font-weight:800;box-shadow:0 5px 18px #174f4333}
+.body .gb-antihydrogen-positron{position:absolute;top:24px;right:calc(50% - 98px);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e9b85f;color:#55370b;font-weight:900;box-shadow:0 3px 12px #8b641d44}
+.body .gb-antihydrogen-label{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#466258;font-size:.88rem}
+.body .gb-antimatter-flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch;gap:6px}
+.body .gb-antimatter-step{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100px;padding:10px 6px;text-align:center;border:1px solid #cbdad0;border-radius:11px;background:#fff;color:#24483e;font-size:.82rem;font-weight:700}
+.body .gb-antimatter-step small{display:block;margin-top:5px;color:#66786f;font-size:.72rem;font-weight:500}
+.body .gb-antimatter-arrow{display:grid;place-items:center;color:#b7832d;font-size:1.35rem;font-weight:900}
+.body .gb-anti-chart{margin:20px 0;padding:18px;border:1px solid #d7e4dc;border-radius:15px;background:#f7fbf8;color:#183b32}
+.body .gb-anti-chart h3{margin:0 0 7px;color:#123f36}
+.body .gb-anti-chart .chart-subtitle{margin:0 0 16px;color:#64766d;font-size:.88rem}
+.body .gb-anti-chart .chart-row{display:grid;grid-template-columns:minmax(150px,1fr) minmax(120px,2fr) auto;gap:10px;align-items:center;margin:12px 0}
+.body .gb-anti-chart .chart-track{height:17px;border-radius:99px;background:#e3ece6;overflow:hidden}
+.body .gb-anti-chart .chart-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#3e806d,#e0ad4c)}
+.body .gb-anti-chart .chart-value{white-space:nowrap;font-weight:800;color:#214f41;font-variant-numeric:tabular-nums}
+.body .gb-anti-chart .chart-foot{margin:12px 0 0;color:#65776e;font-size:.82rem}
+@media(max-width:680px){.body .gb-antiparticle-grid{grid-template-columns:1fr}.body .gb-antimatter-flow{grid-template-columns:1fr}.body .gb-antimatter-step{min-height:62px}.body .gb-antimatter-arrow{transform:rotate(90deg)}.body .gb-anti-chart .chart-row{grid-template-columns:1fr auto}.body .gb-anti-chart .chart-track{grid-column:1 / -1;grid-row:2}}
 </style>
 <link rel="stylesheet" href="${SITE_URL}/assets/gb-responsive-experience.css?v=1">
 </head>
