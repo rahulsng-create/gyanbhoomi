@@ -43,11 +43,11 @@ for (const file of files) {
   });
   const text = decode(clean.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim());
   const words = text.split(/\s+/).filter(Boolean).length;
-  const ids = [...clean.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]);
-  const anchors = [...clean.matchAll(/href=["']#([^"']+)["']/g)].map(m => m[1]);
+  const ids = [...raw.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]);
+  const anchors = [...raw.matchAll(/href=["']#([^"']+)["']/g)].map(m => m[1]);
   const imgs = [...clean.matchAll(/<img\b[^>]*>/gi)].map(m => m[0]);
   const srcs = [...clean.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(m => m[1]);
-  const charts = (clean.match(/id=["']chart-/g) || []).length;
+  const charts = (raw.match(/id=["']chart-/g) || []).length;
   const duplicateIds = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
   const brokenAnchors = [...new Set(anchors.filter(id => !ids.includes(id)))];
   const missingAlt = imgs.filter(tag => !/\balt=["'][^"']*["']/.test(tag));
