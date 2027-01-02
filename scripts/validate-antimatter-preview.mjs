@@ -52,9 +52,19 @@ async function fetchImage(url, index) {
   if (!mime.startsWith("image/")) throw new Error(`Not an image (${mime}) at ${url}`);
   const bytes=Buffer.from(await response.arrayBuffer());
   if (bytes.length < 3000) throw new Error(`Image response too small (${bytes.length} bytes): ${url}`);
-  const metadata=await sharp(bytes,{limitInputPixels:40000000}).metadata();
+  let metadata;
+  try {
+    metadata=await sharp(bytes,{limitInputPixels:150000000}).metadata();
+  } catch (error) {
+    throw new Error(`Image decode failed for ${url}: ${error.message}`);
+  }
   if (!metadata.width || !metadata.height) throw new Error("Image could not be decoded: "+url);
-  const webp=await sharp(bytes,{limitInputPixels:40000000}).rotate().resize({width:1800,height:1400,fit:"inside",withoutEnlargement:true}).webp({quality:84,effort:4}).toBuffer();
+  let webp;
+  try {
+    webp=await sharp(bytes,{limitInputPixels:150000000}).rotate().resize({width:1800,height:1400,fit:"inside",withoutEnlargement:true}).webp({quality:84,effort:4}).toBuffer();
+  } catch (error) {
+    throw new Error(`Image conversion failed for ${url}: ${error.message}`);
+  }
   const name=`image-${String(index).padStart(2,"0")}.webp`;
   await fs.writeFile(path.join(imageDir,name),webp);
   localBySource.set(url,`images/${name}`);
