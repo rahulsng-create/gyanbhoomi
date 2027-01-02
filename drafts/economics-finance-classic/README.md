@@ -79,3 +79,5 @@ The exact source links, data definitions, vintages and limitations are recorded 
 - 08 — Cryptocurrency, Blockchain and the Future of Digital Finance
 - 09 — Government Finance, Taxation and Public Debt
 - 10 — Economic Development: Poverty, Inequality and Sustainable Growth
+
+**Latest automated-check note:** the validator workflow must report a successful run for the current branch head after these chart and attribution updates; an earlier successful run is not reused as evidence for this commit.
