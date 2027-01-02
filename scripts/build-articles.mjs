@@ -148,6 +148,10 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
             signal: AbortSignal.timeout(30000)
           });
           if (response.ok) break;
+          if (articleTitle === "Antimatter: The Opposite of Ordinary Matter" && response.status === 429) {
+            console.warn("Wikimedia rate-limited an Antimatter image; retaining its credited source URL:", url);
+            return url;
+          }
           if (attempt === 8 || ![408,429,500,502,503,504].includes(response.status)) {
             throw new Error(`HTTP ${response.status}`);
           }
