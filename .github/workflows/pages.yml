@@ -95,6 +95,20 @@ jobs:
           test -n "$(find ./_site -type f -print -quit)"
           echo "Restored the complete last successful website. No partial build will be deployed."
 
+      # Never let the last-good fallback masquerade as a successful
+      # Antimatter publication. This exact reader page must exist in the
+      # artifact that is about to be deployed.
+      - name: Verify Antimatter reader page is in deployment artifact
+        run: |
+          set -euo pipefail
+          target="./_site/reader/articles/antimatter-the-opposite-of-ordinary-matter-89f35702-ed00-4aa8-8733-64a193145c34/index.html"
+          if [ ! -s "$target" ]; then
+            echo "::error::Antimatter reader page is missing from the Pages artifact. Refusing to deploy the previous website as if publication succeeded."
+            exit 1
+          fi
+          grep -qi "ANTIMATTER" "$target"
+          echo "Verified Antimatter reader page in the exact Pages artifact."
+
       - name: Save refreshed Supabase content snapshot
         if: steps.build.outcome == 'success'
         uses: actions/cache/save@v4
