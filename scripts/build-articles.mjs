@@ -481,6 +481,9 @@ for (const entry of entries) {
   );
 }
 
+// Keep the internal science-series production plan out of the public website output.
+await fs.rm(path.join(OUT, "docs", "SCIENCE-FLAGSHIP-SERIES.md"), { force: true });
+
 // Generate Android-friendly raster PWA icons from the single branded SVG source.
 const pwaIconSource = path.join(ROOT, "assets", "gyanbhoomi-app-icon.svg");
 const pwaIconOutput = path.join(OUT, "assets");
