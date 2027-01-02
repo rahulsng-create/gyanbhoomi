@@ -348,6 +348,47 @@ When an illustration shows a grid bending into a funnel, ask what dimensions are
 
 When a headline says a new experiment “proves Einstein right,” ask which prediction was tested, at what precision, and under what assumptions. A clock comparison tests gravitational redshift in a particular regime. A binary pulsar tests strong-field orbital dynamics. A gravitational-wave observation tests the dynamics of compact mergers. No single experiment tests every consequence of the theory. Precision, independent methods and transparent uncertainty are what make the overall evidence powerful.
 
+
+## 35. The equivalence principle in laboratory experiments
+
+The equivalence principle is not merely a story about an elevator. It has several experimentally distinguishable forms. The weak equivalence principle concerns the universality of free fall: test bodies with different composition should fall in the same way when non-gravitational influences are controlled. The Einstein equivalence principle includes this universality together with local Lorentz invariance and local position invariance for non-gravitational experiments. Different formulations are useful because they separate assumptions that can be tested.
+
+Modern experiments compare the free fall of materials with different compositions, use torsion balances, track lunar motion, or compare clocks and other physical processes under changing gravitational conditions. The results constrain possible violations to very small levels. A violation would be profound: it could indicate that gravity couples differently to different forms of matter or that new fields influence physical constants.
+
+The principle also clarifies what “locally” means. A freely falling laboratory can remove the uniform part of a gravitational field at one event, but it cannot remove tidal gradients across an extended laboratory. If two test masses are separated, the difference in their free-fall paths can reveal curvature. This is why gravity gradiometers and precision satellite measurements can map variations in Earth's gravitational field. They are not detecting a simple downward pull alone; they measure spatial changes in the gravitational environment.
+
+## 36. Gravitational lensing as a tool for weighing the universe
+
+Lensing provides a way to infer mass even when much of that mass is dark. In a strong-lensing system, a foreground galaxy or cluster can produce arcs, multiple images or an Einstein ring when the background source, lens and observer are aligned suitably. The angular scale and shape of the images depend on the lens mass distribution and on distances determined by cosmology. Modelling the system can therefore estimate how mass is distributed in the foreground object.
+
+Weak gravitational lensing is subtler. The shape of an individual distant galaxy is affected by its own structure and orientation, so the lensing distortion is usually too small to interpret in isolation. Astronomers instead measure statistical patterns across large samples. By averaging over many galaxies and correcting for instrumental effects, they can infer the coherent shear produced by foreground matter.
+
+These methods are powerful but not assumption-free. The inferred mass depends on source redshifts, the geometry of the lens, the distribution of matter along the line of sight and the model used to describe the system. Lensing measurements are therefore combined with galaxy dynamics, X-ray observations of hot gas and cosmic microwave background data. Agreement between independent methods is more persuasive than a single dramatic image.
+
+## 37. The practical relativistic bookkeeping behind satellite navigation
+
+A navigation satellite does not simply broadcast its latitude and longitude. It transmits a carefully timed signal containing information that lets a receiver solve for its distance from the satellite. The receiver estimates its own position by combining signals from several satellites and accounting for their orbital locations, clock offsets and propagation delays. Because radio waves travel at a finite speed, a timing error of one microsecond corresponds to a range error of roughly 300 metres before other parts of the solution are considered.
+
+The satellite clock rate is affected by orbital motion, gravitational potential, orbital eccentricity and perturbations. The familiar net figure of about 38 microseconds per day is a useful summary for the standard GPS orbit relative to a clock on the geoid, not a universal constant for every satellite at every instant. Operational systems use detailed models and continuous monitoring. Relativistic corrections also include periodic terms associated with orbital eccentricity and the Sagnac effect arising from Earth's rotation and the coordinate system used.
+
+GPS is one member of a wider family of global navigation satellite systems. Other systems have their own orbital configurations, time scales and engineering implementations, but they face the same underlying relativistic physics. The broader lesson is that a theory can become invisible infrastructure: a phone user need not calculate a Lorentz transformation, because the engineering system has already incorporated the physics.
+
+## 38. Relativity in astrophysical compact objects
+
+Compact objects provide conditions where relativistic corrections are not small. Around a neutron star, strong gravity changes the paths of photons, the observed pulse profiles and the relation between surface emission and distant measurements. The star's rotation can influence the surrounding geometry, and magnetic fields shape the plasma that emits radiation. Interpreting observations requires general relativity together with nuclear physics, radiative transfer and plasma physics.
+
+For black holes, the geometry depends on mass and angular momentum, and potentially on charge in the ideal mathematical solution. Astrophysical black holes are expected to have negligible net electric charge because surrounding plasma rapidly neutralizes large charge imbalances. Rotation is therefore especially important. It changes the location of the event horizon and introduces frame-dragging effects. Accretion disks and jets are shaped by a combination of gravity, magnetic fields and high-energy plasma processes.
+
+Relativity does not by itself explain every detail of an accretion disk or jet. The field equations describe the gravitational geometry, while magnetohydrodynamics and radiation physics describe much of the surrounding material. This division matters when reading claims about black-hole images: the observed light is emitted by hot matter outside the horizon and then propagated through curved spacetime. The image is a joint product of the source environment and gravitational lensing.
+
+## 39. Why a successful theory still invites new tests
+
+A theory can be extraordinarily successful and still be incomplete. General relativity does not include a complete quantum description of gravity, and cosmological observations raise questions about dark matter and dark energy whose underlying physical nature is not fully known. Some approaches modify gravity on very large scales or in extreme environments; others add new matter or fields while keeping Einstein's equations. These possibilities are tested against the same body of observations.
+
+Researchers look for consistency across different kinds of evidence. A deviation in the orbital decay of a binary pulsar, a mismatch in a gravitational-wave signal, a systematic clock anomaly or a discrepancy in cosmological structure growth could point toward new physics. But every apparent discrepancy must first be examined for measurement error, astrophysical modelling uncertainty, selection effects and assumptions in the analysis.
+
+The process is demanding because a new theory must do more than explain one anomaly. It should reproduce the successful predictions of relativity in the regimes where those predictions have already been confirmed, while making distinct predictions in a new regime. This is the correspondence requirement in practice: new physics must explain why the older theory worked so well. That is how scientific progress extends a framework rather than replacing it with an unconstrained speculation.
+
 ## Conclusion: a more connected universe
 
 Einstein's theories changed the meaning of distance, duration and gravity. Special relativity showed that measurements of space and time depend on relative motion while preserving invariant physical laws and the vacuum speed of light. General relativity connected gravity to spacetime geometry and explained phenomena ranging from planetary precession to gravitational waves. Neither theory makes reality subjective; both make precise claims that can be checked.
