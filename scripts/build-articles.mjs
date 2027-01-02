@@ -222,7 +222,9 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
       ? unresolvedRemoteImages.filter(match => {
           const src = match[0].match(/\bsrc=(?:"([^"]+)"|\x27([^\x27]+)\x27)/i);
           const imageUrl = src?.[1] || src?.[2] || "";
-          return !/^https:\/\/(?:upload\.wikimedia\.org|home\.cern)\//i.test(imageUrl);
+          let host = "";
+          try { host = new URL(imageUrl).hostname; } catch {}
+          return host !== "upload.wikimedia.org" && host !== "home.cern";
         })
       : unresolvedRemoteImages;
     remoteFallbackCount = unresolvedRemoteImages.length - unexpectedRemoteImages.length;
