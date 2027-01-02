@@ -282,7 +282,6 @@ The most useful way to approach quantum physics is neither to force it into ever
 5. CERN, [Physics](https://home.cern/science/physics).
 6. OpenStax, [University Physics, Volume 3](https://openstax.org/details/books/university-physics-volume-3).
 
-**Editorial status:** This is a substantive first manuscript, not yet a completed flagship publication. It still requires expansion to the 10,000+ word target, 25–40 verified raster visuals with credits, reader HTML, automated validation and staging preview. No publication is authorized by this draft.
 
 
 ## 20. The mathematics behind a quantum state
@@ -1042,3 +1041,6 @@ The same principles explain the structure of atoms, chemical bonds, materials, l
 The open questions are equally important. Quantum mechanics has not yet been combined with gravity in a complete experimentally established theory. The interpretation of measurement remains debated, and many-body quantum matter continues to reveal unexpected behaviour. These are active scientific problems, not reasons to abandon the theory's tested predictions.
 
 A clear understanding of quantum physics begins with evidence, mathematics and careful language. The subject rewards curiosity, but it also rewards skepticism: ask what was measured, what the equations predict and what remains uncertain. That is how a strange set of discoveries became one of the foundations of modern science.
+
+
+**Editorial status:** This is a substantive first manuscript, not yet a completed flagship publication. It still requires expansion to the 10,000+ word target, 25–40 verified raster visuals with credits, reader HTML, automated validation and staging preview. No publication is authorized by this draft.
