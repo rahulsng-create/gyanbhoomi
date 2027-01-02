@@ -1,0 +1,38 @@
+name: Antimatter staging preview
+# Image sources are checked and cached locally; this workflow never deploys Pages. Revised validation with actionable image URL diagnostics.
+
+on:
+  push:
+    branches:
+      - content/antimatter-flagship
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout staging branch
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Validate article and download every image
+        run: node scripts/validate-antimatter-preview.mjs
+
+      - name: Upload private staging preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: antimatter-staging-preview
+          path: _antimatter_preview/
+          retention-days: 7
