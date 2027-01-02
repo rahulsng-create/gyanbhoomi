@@ -30,3 +30,5 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Validate draft articles and renderer image conversion
         run: node scripts/validate-economics-drafts.mjs
+      - name: Run full non-deploying article build and validator
+        run: npm run build
