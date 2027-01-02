@@ -106,14 +106,16 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
   const flagshipImageTargets = new Map([
     ["Black Holes: The Most Mysterious Objects in the Universe", 25],
     ["The Observable Universe: Structure, Size and Mysteries", 25],
-    ["Exoplanets: Worlds Beyond Our Solar System", 26]
+    ["Exoplanets: Worlds Beyond Our Solar System", 26],
+    ["Neutron Stars, Pulsars and Magnetars: Matter at the Edge of Physics", 25],
+    ["Dark Matter and Dark Energy: The Invisible Universe", 25]
   ]);
   const expectedFlagshipImages = flagshipImageTargets.get(String(articleTitle).trim());
   const isFlagship = expectedFlagshipImages != null;
   if (!legacyRemoteImageArticles.has(String(articleId)) && !isFlagship) return { html, imageCount: 0 };
   const imageDir = path.join(OUT, "assets", "article-images", slugify(articleId));
   const imageUrlBase = `${SITE_URL}/assets/article-images/${slugify(articleId)}`;
-  const pattern = /\b(src|poster)=([\"'])(https:\/\/(?:assets\.science\.nasa\.gov|images-assets\.nasa\.gov|svs\.gsfc\.nasa\.gov|science\.nasa\.gov|lambda\.gsfc\.nasa\.gov|photojournal\.jpl\.nasa\.gov|(?:www\.)?spitzer\.caltech\.edu|(?:www\.)?chandra\.harvard\.edu|d2pn8kiwq2w21t\.cloudfront\.net|cdn\.eso\.org|commons\.wikimedia\.org|upload\.wikimedia\.org|raw\.githubusercontent\.com)\/[^\"']+)\2/gi;
+  const pattern = /\b(src|poster)=([\"'])(https:\/\/(?:assets\.science\.nasa\.gov|images-assets\.nasa\.gov|svs\.gsfc\.nasa\.gov|science\.nasa\.gov|lambda\.gsfc\.nasa\.gov|photojournal\.jpl\.nasa\.gov|(?:www\.)?spitzer\.caltech\.edu|(?:www\.)?chandra\.harvard\.edu|d2pn8kiwq2w21t\.cloudfront\.net|cdn\.eso\.org|commons\.wikimedia\.org|upload\.wikimedia\.org|raw\.githubusercontent\.com|storage\.noirlab\.edu|noirlab\.edu|www\.esa\.int|cdn\.esahubble\.org|energy\.gov|www\.chandra\.cfa\.harvard\.edu|planck\.ipac\.caltech\.edu)\/[^\"']+)\2/gi;
   const matches = [...html.matchAll(pattern)];
   if (isFlagship && matches.filter(match => match[1].toLowerCase() === "src").length !== expectedFlagshipImages) {
     throw new Error(`Flagship image source coverage failed for ${articleTitle}: expected ${expectedFlagshipImages} supported image URLs, found ${matches.filter(match => match[1].toLowerCase() === "src").length}. Refusing to publish.`);
