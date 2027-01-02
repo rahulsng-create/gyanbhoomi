@@ -47,7 +47,7 @@ Policy: no SVG artwork. Do not count alternate crops, resolutions or file format
 ## Build-time asset handling
 
 - The build script only enables remote-image materialisation for the exact Black Holes flagship title plus the existing legacy allowlist; it does not broaden remote caching for all articles.
-- Approved source hosts include NASA Science/SVS, the ESO image CDN, Wikimedia Commons uploads and the selected Chandra image host.
+- Approved source hosts include NASA Science/SVS, the ESO image CDN and the Chandra image host.
 - Static images are fetched, MIME-checked, decoded and converted to WebP with a maximum 1800 × 1200 fit; GIFs remain animated.
 - Each successfully fetched file is written under the article's generated same-origin asset directory and the HTML URL is rewritten.
 - If a source returns an error or unexpected content type, the build logs the failure and retains the original URL; the article must not be declared release-ready until all 25 are successfully cached.
