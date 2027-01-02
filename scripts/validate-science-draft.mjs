@@ -37,8 +37,8 @@ const ARTICLE_CONFIG = {
     markdown: "drafts/science-flagship/neutron-stars-pulsars-magnetars.md",
     html: "drafts/science-flagship/neutron-stars-pulsars-magnetars.html",
     output: "neutron-stars-pulsars-magnetars-preview",
-    expectedImages: 7,
-    expectedBodyImages: 6,
+    expectedImages: 9,
+    expectedBodyImages: 8,
     coverSrc: "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2025/04/STScI-01JQSDXJ6079K1HM6D6FRER23B.tif?fit=clip&h=2000&w=2000"
   },
   "dark-matter-dark-energy": {
