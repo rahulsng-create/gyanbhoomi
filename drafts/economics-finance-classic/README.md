@@ -40,7 +40,7 @@ The current text-count audit excludes the article TOC and non-content markup. Th
 Every article now contains at least one source-backed statistical chart with the period, unit, source and method identified in its caption. Other charts and chapter diagrams remain clearly labelled as illustrative or conceptual rather than measured data.
 
 - Global economy: IMF October 2026 WEO growth and inflation estimates/projections; WTO October 2026 trade-volume forecasts.
-- Money and financial system: BIS 2024 central-bank digital-currency survey (85 of 93 central banks exploring retail CBDCs, wholesale CBDCs or both).
+- Money and financial system: BIS 2025 survey (82 of 104 central banks, 79%, exploring retail CBDC, tokenised wholesale central bank money, or both).
 - Inflation: IMF October 2026 global headline inflation projections (4.7% for 2026; 4.1% for 2027).
 - Stock markets: WFE global equity market capitalisation of US$151.94 trillion at end-2025, up 18.5% year on year. The 2024 comparison is explicitly marked as calculated.
 - Banking: FSB 2026 NBFI assets of US$298.1 trillion and 52.5% of global financial assets in 2025.
