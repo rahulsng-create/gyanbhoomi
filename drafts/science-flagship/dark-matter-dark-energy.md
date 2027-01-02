@@ -3,7 +3,7 @@ title: "Dark Matter and Dark Energy: The Invisible Universe"
 category: "Science"
 subcategory: "Cosmology and Astrophysics"
 content_type: "Flagship article"
-status: "editorial-draft"
+status: "review-ready-draft"
 canonical_pattern: "/reader/articles/<article-name-id>/"
 word_target: 10000
 visual_target: "25–40 distinct, relevant raster visuals"
