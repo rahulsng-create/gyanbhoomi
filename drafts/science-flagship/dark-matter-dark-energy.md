@@ -571,9 +571,9 @@ Dark matter also influences the future. It will remain part of gravitationally b
 
 The most responsible statement is that the future is conditional. A cosmological constant predicts continued acceleration and a Big Freeze-like outcome. Other dark-energy models predict different histories. Better measurements of the expansion rate and growth of structure will narrow the possibilities.
 
-![The expansion history of the universe illustrated through observations and cosmological models.](https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2001/04/STScI-01EVT9P8M421RX0CRB3AZAFE43.jpg)
+![Hubble image of MACS J0717 with the inferred dark-matter mass overlay extending into a surrounding filament.](https://cdn.esahubble.org/archives/images/large/heic1215a.jpg)
 
-*NASA/ESA and contributing researchers — conceptual illustration of cosmic expansion; future scenarios depend on the physical behaviour of dark energy.*
+*NASA/ESA, Harald Ebeling and Jean-Paul Kneib — Hubble mass map of MACS J0717; the blue overlay traces a dark-matter filament inferred from gravitational lensing.*
 
 ## 33. Common misconceptions about the invisible universe
 
