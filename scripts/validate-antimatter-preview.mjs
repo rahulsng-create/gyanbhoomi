@@ -32,17 +32,20 @@ const localBySource = new Map();
 let completed = 0;
 async function fetchImage(url, index) {
   let response;
-  for (let attempt=1; attempt<=4; attempt++) {
+  for (let attempt=1; attempt<=6; attempt++) {
     try {
       response = await fetch(url, {
-        headers: { Accept: "image/avif,image/webp,image/png,image/jpeg,*/*", "User-Agent": "GyanBhoomiAntimatterPreview/1.0 (educational article)" },
+        headers: { Accept: "image/avif,image/webp,image/png,image/jpeg,*/*", "User-Agent": "GyanBhoomiAntimatterPreview/1.0 (educational article; contact: editorial@thegyanbhoomi.com)" },
         signal: AbortSignal.timeout(60000)
       });
       if (response.ok) break;
-      if (attempt===4 || ![408,429,500,502,503,504].includes(response.status)) throw new Error(`HTTP ${response.status} while fetching image ${url}`);
+      if (![408,429,500,502,503,504].includes(response.status) || attempt===6) {
+        throw new Error(`HTTP ${response.status} while fetching image ${url}`);
+      }
+      await new Promise(resolve=>setTimeout(resolve,Math.min(30000,attempt*5000)));
     } catch (error) {
-      if (attempt===4) throw error;
-      await new Promise(resolve=>setTimeout(resolve,attempt*2500));
+      if (attempt===6 || !/fetch failed|timeout|network|HTTP (408|429|500|502|503|504)/i.test(error.message)) throw error;
+      await new Promise(resolve=>setTimeout(resolve,Math.min(30000,attempt*5000)));
     }
   }
   const mime=(response.headers.get("content-type")||"").split(";")[0].toLowerCase();
@@ -58,8 +61,9 @@ async function fetchImage(url, index) {
   completed++;
   process.stdout.write(`Validated ${completed}/${unique.length}: ${metadata.width}x${metadata.height} ${url}\n`);
 }
-for (let offset=0; offset<unique.length; offset+=3) {
-  await Promise.all(unique.slice(offset,offset+3).map((url,i)=>fetchImage(url,offset+i+1)));
+for (let index=0; index<unique.length; index++) {
+  await fetchImage(unique[index],index+1);
+  if (index < unique.length-1) await new Promise(resolve=>setTimeout(resolve,1200));
 }
 let previewBody=html;
 for (const [url,local] of localBySource) previewBody=previewBody.split(url).join(local);
