@@ -2797,7 +2797,7 @@ main #ask #askResults{
 <p id="htmlImportStatus" class="muted" aria-live="polite"></p>
 <label for="articleImageFiles">Add images and illustrations (multiple files)</label><input id="articleImageFiles" type="file" accept="image/*,.svg,.avif,.webp,.gif,.bmp,.tif,.tiff" multiple><p id="imageImportStatus" class="muted" aria-live="polite">Images are embedded in your article and published in web-friendly formats.</p>
  <button type="button" id="useArticleTemplate">✦ Insert Universal Article Structure</button>
-<p class="muted">Use our professional article structure as a starting point. Add unlimited sections, detailed explanations, illustrations, diagrams, infographics and tables as your topic requires.</p>
+<p class="muted">Choose Economics &amp; Finance to insert its dedicated article structure, or use the universal structure for other subjects. Adapt headings to the topic and remove all instructions before submission.</p>
 <textarea id="content" required minlength="30" placeholder="Write your article (at least 30 characters)…"></textarea><button id="submitBtn">Submit for review</button><div id="submitStatus" class="status"></div></form></div></section>
 <section id="admin" class="tab hidden">
  <header class="gb-admin-brandbar">
@@ -3228,6 +3228,70 @@ function biographyTemplate(){
 }
 let importedArticleHTML="";
  $("useArticleTemplate").addEventListener("click",()=>{
+ if($("category").value==="Economics & Finance"){
+  const economicsTemplate=`
+ARTICLE FORMAT: Economics & Finance encyclopedia article
+TITLE:
+SUBTITLE:
+SUBSECTION:
+SCOPE: [India / Global / comparative / historical — specify where relevant]
+
+1. INTRODUCTION
+[Define the topic, explain why it matters, and state the scope.]
+
+2. KEY FACTS AT A GLANCE
+[Verified figures, units, geography, period and source. Include only facts useful for this topic.]
+
+3. BACKGROUND AND HISTORICAL DEVELOPMENT
+[Origins, milestones, evolution and relevant economic context.]
+
+4. CORE CONCEPTS AND DEFINITIONS
+[Explain essential terminology, principles, assumptions and distinctions.]
+
+5. HOW IT WORKS
+[Explain the economic or financial mechanism step by step. Identify participants, institutions, flows and incentives.]
+
+6. MAIN COMPONENTS, TYPES OR MODELS
+[Organise the subject into meaningful categories and explain each.]
+
+7. DATA, INDICATORS AND MEASUREMENT
+[Explain relevant indicators such as GDP, CPI, interest rates, market capitalisation, tax revenue or public debt. State definitions, units, dates, methodology and source.]
+
+8. REAL-WORLD EXAMPLES AND CASE STUDIES
+[Use verified examples from India and other regions where relevant. Identify the period and context.]
+
+9. ECONOMIC AND SOCIAL IMPACT
+[Explain implications for households, businesses, governments, markets and international relations, as relevant.]
+
+10. BENEFITS, LIMITATIONS, RISKS AND CRITICISMS
+[Present evidence and trade-offs fairly. Explain risks without giving personalised financial advice.]
+
+11. COMPARISONS AND VISUAL EXPLANATIONS
+[Use accurate comparison tables, charts, timelines, process diagrams or maps where they materially improve understanding. Include labels, units and source notes.]
+
+12. RECENT DEVELOPMENTS AND FUTURE OUTLOOK
+[Separate verified developments from forecasts, scenarios and opinion. Date all time-sensitive claims.]
+
+13. KEY TAKEAWAYS
+[Summarise the most important conclusions.]
+
+14. GLOSSARY AND FREQUENTLY ASKED QUESTIONS
+[Define important terms and answer common reader questions.]
+
+15. REFERENCES AND FURTHER READING
+[Prioritise official statistics, central banks, regulators, finance ministries, stock exchanges, international organisations, peer-reviewed research and other authoritative sources.]
+
+FINAL EDITORIAL CHECK
+[Verify every figure, unit, date, definition and source. Distinguish facts from estimates and forecasts. Remove unsupported claims and placeholders. Ensure visuals are relevant, credited, accessible and placed beside the text they explain. Check mobile readability and internal links.]
+`;
+  const content=$("content");
+  if(content.value.trim()&&!confirm("Insert the Economics & Finance article structure after your existing content?"))return;
+  content.value=content.value.trim()?content.value.trim()+"\\n\\n"+economicsTemplate:economicsTemplate;
+  content.dispatchEvent(new Event("input",{bubbles:true}));
+  $("htmlImportStatus").textContent="Economics & Finance article structure inserted. Adapt the sections to the topic and remove all instructions before submission.";
+  content.focus();
+  return;
+ }
  if($("category").value==="Biography"){
   const content=$("content");
   if(content.value.trim()&&!confirm("Insert the GyanBhoomi mandatory biography structure after your existing content?"))return;
@@ -4489,12 +4553,14 @@ function gbClassifyArticleCategory(mainCategory,title,content,existingCategory="
   ["Citizenship",/\b(citizenship|citizen|citizens)\b/]
  ],
  "Economics & Finance":[
-  ["Investing & Markets",/\b(invest|investment|investing|stock market|share market|gold price|silver price|mutual fund|equity|commodity)\b/],
-  ["Banking",/\b(bank|banking|interest rate|loan|credit|central bank|rbi)\b/],
-  ["Personal Finance",/\b(personal finance|budget|saving|savings|insurance|tax planning)\b/],
-  ["Business & Entrepreneurship",/\b(business|entrepreneur|startup|company|corporation|industry)\b/],
-  ["Trade & Global Economy",/\b(trade|brics|global economy|international trade|export|import|tariff)\b/],
-  ["Basic Economics",/\b(economics|economic|inflation|gdp|supply|demand|fiscal|monetary)\b/]
+  ["Digital Finance",/\b(cryptocurrency|crypto currency|bitcoin|blockchain|stablecoin|central bank digital currency|cbdc|digital currency|digital finance|fintech|decentralized finance|decentralised finance|upi)\b/],
+  ["Public Finance & Taxation",/\b(public finance|taxation|tax policy|tax revenue|government budget|public expenditure|fiscal deficit|budget deficit|public debt|national debt|government borrowing|direct tax|indirect tax)\b/],
+  ["Development Economics",/\b(development economics|economic development|poverty|income inequality|wealth inequality|human development|human development index|hdi|sustainable growth|inclusive growth|economic disparities)\b/],
+  ["International Economics",/\b(international economics|international trade|world trade|trade agreement|trade agreements|globalisation|globalization|global economy|world economy|balance of payments|foreign exchange|exchange rate|exports?|imports?|tariffs?|brics)\b/],
+  ["Banking & Financial Systems",/\b(banking|bank|banks|central bank|reserve bank|rbi|commercial bank|deposit|deposits|loan|loans|credit|interest rate|payment system|monetary system)\b/],
+  ["Personal Finance & Investment",/\b(personal finance|financial planning|household finance|budgeting|budget|saving|savings|insurance|retirement|pension|wealth management|emergency fund|tax planning)\b/],
+  ["Financial Markets",/\b(stock market|share market|stock exchange|equity market|bond market|securities market|investment|investing|mutual fund|equity|commodity|gold price|silver price|ipo|market capitalisation|market capitalization|derivatives)\b/],
+  ["Economic Fundamentals",/\b(economics|economic|macroeconomics|microeconomics|inflation|deflation|gdp|gross domestic product|recession|economic growth|unemployment|productivity|supply|demand|opportunity cost|monetary policy|fiscal policy)\b/]
  ],
  "World Affairs":[
   ["Economics & Finance",/\b(brics|trade|global economy|world economy|economic cooperation|finance|currency)\b/],
