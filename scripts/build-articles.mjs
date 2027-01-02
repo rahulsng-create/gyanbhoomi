@@ -109,14 +109,15 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
     ["Exoplanets: Worlds Beyond Our Solar System", 26],
     ["Neutron Stars, Pulsars and Magnetars: Matter at the Edge of Physics", 25],
     ["Dark Matter and Dark Energy: The Invisible Universe", 25],
-    ["Quantum Physics: Understanding the Strange World of Particles", 25]
+    ["Quantum Physics: Understanding the Strange World of Particles", 25],
+    ["Einstein's Theory of Relativity Explained", 15]
   ]);
   const expectedFlagshipImages = flagshipImageTargets.get(String(articleTitle).trim());
   const isFlagship = expectedFlagshipImages != null;
   if (!legacyRemoteImageArticles.has(String(articleId)) && !isFlagship) return { html, imageCount: 0 };
   const imageDir = path.join(OUT, "assets", "article-images", slugify(articleId));
   const imageUrlBase = `${SITE_URL}/assets/article-images/${slugify(articleId)}`;
-  const pattern = /\b(src|poster)=([\"'])(https:\/\/(?:assets\.science\.nasa\.gov|images-assets\.nasa\.gov|svs\.gsfc\.nasa\.gov|science\.nasa\.gov|lambda\.gsfc\.nasa\.gov|photojournal\.jpl\.nasa\.gov|(?:www\.)?spitzer\.caltech\.edu|(?:www\.)?chandra\.harvard\.edu|(?:www\.)?chandra\.si\.edu|d2pn8kiwq2w21t\.cloudfront\.net|cdn\.eso\.org|commons\.wikimedia\.org|upload\.wikimedia\.org|raw\.githubusercontent\.com|storage\.noirlab\.edu|noirlab\.edu|www\.esa\.int|cdn\.esahubble\.org|(?:www\.)?quantum\.gov|energy\.gov|www\.chandra\.cfa\.harvard\.edu|planck\.ipac\.caltech\.edu)\/[^\"']+)\2/gi;
+  const pattern = /\b(src|poster)=([\"'])(https:\/\/(?:assets\.science\.nasa\.gov|images-assets\.nasa\.gov|svs\.gsfc\.nasa\.gov|science\.nasa\.gov|lambda\.gsfc\.nasa\.gov|photojournal\.jpl\.nasa\.gov|(?:www\.)?spitzer\.caltech\.edu|(?:www\.)?chandra\.harvard\.edu|(?:www\.)?chandra\.si\.edu|d2pn8kiwq2w21t\.cloudfront\.net|cdn\.eso\.org|commons\.wikimedia\.org|upload\.wikimedia\.org|raw\.githubusercontent\.com|storage\.noirlab\.edu|noirlab\.edu|www\.esa\.int|cdn\.esahubble\.org|(?:www\.)?quantum\.gov|(?:www\.)?nist\.gov|(?:www\.)?ligo\.caltech\.edu|energy\.gov|www\.chandra\.cfa\.harvard\.edu|planck\.ipac\.caltech\.edu)\/[^\"']+)\2/gi;
   const matches = [...html.matchAll(pattern)];
   if (isFlagship && matches.filter(match => match[1].toLowerCase() === "src").length !== expectedFlagshipImages) {
     throw new Error(`Flagship image source coverage failed for ${articleTitle}: expected ${expectedFlagshipImages} supported image URLs, found ${matches.filter(match => match[1].toLowerCase() === "src").length}. Refusing to publish.`);
@@ -197,6 +198,35 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
   return { html: output, imageCount: nextIndex };
 }
 
+// Materialize original GyanBhoomi relativity diagrams from committed PNG sources.
+async function materializeLocalArticleImages(html, articleId, articleTitle = "") {
+  if (String(articleTitle).trim() !== "Einstein's Theory of Relativity Explained") return { html, imageCount: 0 };
+  const sourceDir = path.join(ROOT, "drafts", "science-flagship", "einstein-relativity-assets");
+  const imageDir = path.join(OUT, "assets", "article-images", slugify(articleId));
+  const imageUrlBase = `${SITE_URL}/assets/article-images/${slugify(articleId)}`;
+  const pattern = /\bsrc=(["'])einstein-relativity-assets\/([^"']+)\1/gi;
+  let output = "", last = 0, index = 0;
+  const cache = new Map();
+  for (const match of html.matchAll(pattern)) {
+    const relative = match[2];
+    let filename = cache.get(relative);
+    if (!filename) {
+      const sourcePath = path.resolve(sourceDir, relative);
+      if (!sourcePath.startsWith(path.resolve(sourceDir) + path.sep)) throw new Error("Invalid local article image path");
+      const bytes = await fs.readFile(sourcePath);
+      const webp = await sharp(bytes, { limitInputPixels: 40000000 }).rotate().resize({ width: 1800, height: 1200, fit: "inside", withoutEnlargement: true }).webp({ quality: 88, effort: 4 }).toBuffer();
+      await fs.mkdir(imageDir, { recursive: true });
+      filename = `original-diagram-${String(++index).padStart(2, "0")}.webp`;
+      await fs.writeFile(path.join(imageDir, filename), webp);
+      cache.set(relative, filename);
+    }
+    output += html.slice(last, match.index) + `src="${imageUrlBase}/${filename}"`;
+    last = match.index + match[0].length;
+  }
+  output += html.slice(last);
+  if (index !== 11) throw new Error(`Einstein relativity diagram QA failed: expected 11 local diagrams, materialized ${index}.`);
+  return { html: output, imageCount: index };
+}
 // Convert locally hosted SVG artwork to raster WEBP files before publishing.
 async function rasterizeLocalSvgAssets(html, articleId) {
   let index = 0;
@@ -534,6 +564,7 @@ for (const article of publishedArticles) {
   const description = shortDescription(article.content, title);
   const materialized = await materializeInlineImages(cleanContent(article.content), id);
   const hosted = await materializeRemoteArticleImages(materialized.html, id, title);
+  const localDiagrams = await materializeLocalArticleImages(hosted.html, id, title);
   if (id === "43d729d9-19a4-4a2c-937c-84044e150a40") {
     const unresolvedNasaImageUrls = [...hosted.html.matchAll(/<img\b[^>]*\bsrc=["'](https:\/\/assets\.science\.nasa\.gov[^"']+)["']/gi)].map(match => match[1]);
     if (unresolvedNasaImageUrls.length) console.warn(`Mars article retains ${unresolvedNasaImageUrls.length} NASA image URL(s) that could not be locally materialized; continuing the site build.`);
@@ -545,21 +576,22 @@ for (const article of publishedArticles) {
       throw new Error(`Uranus image QA failed: expected at least 40 locally stored images, got ${hosted.imageCount}. Refusing to publish a broken image-heavy article.`);
     }
   }
-  const rasterized = await rasterizeLocalSvgAssets(hosted.html, id);
+  const rasterized = await rasterizeLocalSvgAssets(localDiagrams.html, id);
   const flagshipImageTargets = {
     "Black Holes: The Most Mysterious Objects in the Universe": 25,
     "The Observable Universe: Structure, Size and Mysteries": 25,
-    "Exoplanets: Worlds Beyond Our Solar System": 26
+    "Exoplanets: Worlds Beyond Our Solar System": 26,
+    "Einstein's Theory of Relativity Explained": 26
   };
   const expectedFlagshipImages = flagshipImageTargets[title.trim()] || 0;
   if (expectedFlagshipImages) {
     const imageTags = [...rasterized.html.matchAll(/<img\b[^>]*>/gi)].map(match => match[0]);
     const missingAlt = imageTags.filter(tag => !/\balt=["'][^"']+["']/i.test(tag));
     const containsSvg = /<svg\b|\.svg(?:[?#"']|$)/i.test(rasterized.html);
-    if (hosted.imageCount !== expectedFlagshipImages || imageTags.length !== expectedFlagshipImages || missingAlt.length || containsSvg) {
-      throw new Error(`Science flagship image QA failed for "${title}": expected ${expectedFlagshipImages} locally cached raster images with alt text and no SVG; cached=${hosted.imageCount}, tags=${imageTags.length}, missingAlt=${missingAlt.length}, containsSvg=${containsSvg}. Refusing to publish an incomplete flagship article.`);
+    if (hosted.imageCount + localDiagrams.imageCount !== expectedFlagshipImages || imageTags.length !== expectedFlagshipImages || missingAlt.length || containsSvg) {
+      throw new Error(`Science flagship image QA failed for "${title}": expected ${expectedFlagshipImages} locally cached raster images with alt text and no SVG; cached=${hosted.imageCount + localDiagrams.imageCount}, tags=${imageTags.length}, missingAlt=${missingAlt.length}, containsSvg=${containsSvg}. Refusing to publish an incomplete flagship article.`);
     }
-    console.log(`Science flagship image QA passed for "${title}": ${hosted.imageCount} raster assets cached locally.`);
+    console.log(`Science flagship image QA passed for "${title}": ${hosted.imageCount + localDiagrams.imageCount} raster assets cached locally.`);
   }
   // Repair compact chapter indexes from older submissions where chapter numbers
   // were concatenated to the previous title (for example, "Environment02. Earth's Formation").
