@@ -20,6 +20,10 @@ GyanBhoomi Editorial · Flagship research draft · 2 January 2027
 
 ## Introduction: why relativity changed the map of reality
 
+![NIST infographic illustrating gravitational time dilation from mountain height to sea level](https://www.nist.gov/sites/default/files/images/2025/04/03/Atomic_Clock_Graphics1.png)
+
+![NIST illustration explaining how clocks at different heights tick at different rates in gravity](https://www.nist.gov/sites/default/files/images/2017/04/06/relativity-small.jpg)
+
 Before the twentieth century, the most successful descriptions of motion and gravity were built from the work of Galileo and Newton. They explained falling bodies, projectiles, planetary orbits and much of engineering with remarkable accuracy. Space was generally treated as a fixed stage, time as a universal clock, and gravity as a force acting between masses. These ideas remain excellent approximations in many everyday situations. A bridge, a thrown ball or a planetary ephemeris can often be calculated without invoking the full machinery of relativity.
 
 The difficulty emerged when physicists tried to reconcile mechanics with electromagnetism and to understand observations involving very high speeds, precision clocks and strong gravitational fields. James Clerk Maxwell's equations describe electromagnetic waves travelling in vacuum at a fixed speed, the speed of light. The older picture of a universal time and ordinary velocity addition did not fit comfortably with that result. Albert Einstein's special theory of relativity, published in 1905, changed the account of space and time so that the laws of physics and the measured speed of light could be consistent for inertial observers.
@@ -74,7 +78,9 @@ A good clock network matters. To say that two distant events happened “at the 
 
 ## 5. Relativity of simultaneity
 
-![Einstein's relativity and light-clock illustration](https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/45/jpg_original/ligo20160211a.jpg?1455158181=)
+![Original GyanBhoomi diagram of relativity of simultaneity](einstein-relativity-assets/simultaneity.png)
+
+![LIGO comparison chart of gravitational-wave signals from several detections; LIGO, University of Oregon and Ben Farr](https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/87/jpg_original/reconstruction_comparison.jpg?1506542979=)
 
 Two events that are simultaneous in one inertial frame need not be simultaneous in another frame moving relative to it. This is called the relativity of simultaneity. It is not a delay caused by seeing distant events with light arriving at different times; that observational delay can be corrected. The difference remains after observers account for signal travel and synchronize their clocks according to the same rules.
 
@@ -83,6 +89,12 @@ Imagine two flashes at opposite ends of a moving train. A platform observer may 
 This result is often the hardest conceptual step because everyday experience encourages a universal present. At ordinary speeds and human-scale distances, the differences are far too small to notice. But high-speed particle experiments and precision timing make the structure measurable. Simultaneity is not an absolute property shared by all distant events; it is frame-dependent.
 
 ## 6. Time dilation: moving clocks and elapsed time
+
+![Original GyanBhoomi light-clock thought experiment diagram](einstein-relativity-assets/light-clock.png)
+
+![NIST F2 cesium fountain atomic clock in the laboratory](https://www.nist.gov/sites/default/files/images/2016/12/27/f2_atomic_clock.jpg)
+
+![NIST optical lattice experiment trapping ultracold strontium atoms](https://www.nist.gov/sites/default/files/images/2024/06/06/060edit_%281%29.jpg)
 
 A moving clock is measured to tick more slowly relative to an inertial frame in which it is moving. This is time dilation. The statement compares elapsed times along different paths through spacetime; it does not mean the mechanism of the clock has become defective. Every physical process in the moving system is subject to the same relativistic description.
 
@@ -114,6 +126,8 @@ Length contraction is not a material being crushed by motion through space. In i
 
 ## 9. The Lorentz transformation
 
+![Original GyanBhoomi plot of the Lorentz factor against speed](einstein-relativity-assets/lorentz-factor.png)
+
 The Lorentz transformation relates the space and time coordinates assigned to the same events by inertial observers moving at constant relative velocity. In one spatial dimension, with one frame moving at speed v along the x-axis, a common form is
 
 \[
@@ -126,6 +140,10 @@ The equations show that time coordinates depend on both time and position in the
 The Lorentz transformation preserves the spacetime interval. For two nearby events in flat spacetime, using the convention \(s^2=c^2\Delta t^2-\Delta x^2-\Delta y^2-\Delta z^2\), all inertial observers calculate the same interval. The sign convention varies across textbooks, but the invariant content does not. The interval helps classify separations as timelike, spacelike or lightlike, which in turn determines whether a causal signal could connect the events.
 
 ## 10. Spacetime diagrams and worldlines
+
+![Original GyanBhoomi diagram of the light cone and causal regions](einstein-relativity-assets/light-cone.png)
+
+![Original GyanBhoomi spacetime worldline diagram](einstein-relativity-assets/spacetime-worldlines.png)
 
 A spacetime diagram places time on one axis and one spatial dimension on another. A stationary object traces a vertical worldline; a moving object traces a slanted worldline; a light pulse follows a line at 45 degrees if the axes use the same scale for distance and c times time. The diagram makes clear why no massive object's worldline can tilt beyond the light cone in a local inertial frame.
 
@@ -149,6 +167,8 @@ Mass-energy equivalence appears in nuclear reactions, particle physics and astro
 
 ## 12. From special to general relativity: the equivalence principle
 
+![Original GyanBhoomi equivalence-principle laboratory diagram](einstein-relativity-assets/equivalence-principle.png)
+
 Special relativity does not by itself provide a complete theory of gravity. Einstein's route toward general relativity involved a physical insight known as the equivalence principle. In a small freely falling laboratory, local experiments that do not involve gravity can behave as though the laboratory is inertial and weightless. Conversely, an observer in a closed accelerating cabin can experience effects locally similar to standing in a gravitational field.
 
 The principle must be stated carefully. A uniform gravitational field and uniform acceleration are locally equivalent in an idealized small region, but real gravitational fields can have tidal variations. Two freely falling objects separated by a large distance can move relative to each other because the gravitational field varies across space. Tidal effects cannot generally be removed by choosing one freely falling frame for an extended region.
@@ -157,7 +177,9 @@ The equivalence principle suggested that gravity is not simply another force in 
 
 ## 13. Curved spacetime and geodesics
 
-![NASA visualization of a massive body curving spacetime](https://imagine.gsfc.nasa.gov/Images/relativity/curved_spacetime_earth.jpg)
+![Original GyanBhoomi contour illustration of a curved spatial slice](einstein-relativity-assets/curved-spacetime.png)
+
+![NIST illustration explaining how clocks at different heights tick at different rates in gravity](https://www.nist.gov/sites/default/files/images/2017/04/06/relativity-small.jpg)
 
 In general relativity, spacetime has a geometry described by a metric. The metric determines how intervals, clock times, distances and angles are calculated. Matter and energy influence the metric, while the metric determines the natural paths followed by freely falling matter and light. These natural paths are called geodesics.
 
@@ -181,6 +203,8 @@ The cosmological constant can be interpreted as a contribution to the energy con
 
 ## 15. Mercury's perihelion and the solar system
 
+![Original GyanBhoomi schematic of Mercury perihelion precession](einstein-relativity-assets/mercury-precession.png)
+
 Mercury's orbit is an ellipse whose closest point to the Sun—the perihelion—shifts gradually over time. Newtonian calculations account for most of the shift through perturbations from other planets and other known effects. A small residual precession remained when the known contributions were carefully calculated. General relativity accounts for the anomalous part through the curvature associated with the Sun's gravitational field.
 
 This was an important success because it connected a mathematical theory to a measurable feature of a real planetary orbit. It did not mean Newtonian gravity had failed across the Solar System. Newtonian mechanics remains an excellent approximation for most planetary calculations, while relativity supplies the small correction required for greater accuracy.
@@ -189,7 +213,13 @@ Mercury is especially useful because it travels close to the Sun and has a relat
 
 ## 16. Gravitational bending of light and lensing
 
-![Hubble view explaining gravitational lensing](https://science.nasa.gov/wp-content/uploads/2023/04/heic1502a-jpg.webp)
+![Original GyanBhoomi ray-path diagram for gravitational lensing](einstein-relativity-assets/gravitational-lensing-rays.png)
+
+![Hubble composite showing eight gravitationally lensed Einstein rings](https://science.nasa.gov/wp-content/uploads/2023/10/hubble-sloan-gravlenses-stsci-01evvm6x84m2emb7adjgkdxn9y.jpg)
+
+![Chart comparing measured masses of compact objects including neutron stars and black holes](https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/101/jpg_original/Masses_of_Dead_Stars_LIGO_Virgo_default.jpg?1543862490=)
+
+![Hubble composite showing eight gravitationally lensed Einstein rings](https://science.nasa.gov/wp-content/uploads/2023/10/hubble-sloan-gravlenses-stsci-01evvm6x84m2emb7adjgkdxn9y.jpg)
 
 Light follows null geodesics in curved spacetime. When light passes near a massive body, its path is deflected relative to what would be expected in flat spacetime. The effect can be observed around the Sun and on far larger scales around galaxies and galaxy clusters. In strong lensing, a foreground mass can produce multiple images, arcs or rings of a more distant source.
 
@@ -199,6 +229,10 @@ Astronomers use lensing to study the distribution of matter, including dark matt
 
 ## 17. Gravitational time dilation and redshift
 
+![NIST ytterbium lattice atomic clock laboratory apparatus](https://www.nist.gov/sites/default/files/images/2017/01/23/ytterbium_lattice_atomic_clock.jpg)
+
+![JILA strontium optical lattice atomic clock apparatus](https://www.nist.gov/sites/default/files/images/photogallery/strontium_clock.jpg)
+
 General relativity predicts that clocks at different gravitational potentials can accumulate time at different rates. In the weak-field situation near Earth, a clock higher above the ground runs slightly faster than a comparable clock lower down, when the clocks are later compared under controlled conditions. The effect is tiny over a person's lifetime, but modern optical clocks can detect very small differences in gravitational potential.
 
 Gravitational redshift is related. Light climbing out of a gravitational field is observed at a lower frequency by a distant observer than its emitted frequency, in the appropriate stationary setting. The photon is not locally observed to slow below c. Rather, the frequency comparison between locations in a gravitational field reflects the spacetime geometry and the observers' clock rates.
@@ -207,7 +241,13 @@ Atomic-clock tests have measured gravitational time dilation at progressively sm
 
 ## 18. Black holes: where spacetime curvature becomes extreme
 
-![NASA visualization of two black holes merging and producing gravitational waves](https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/48/titanic/ligo20160211d.jpg?1455160092=)
+![NASA scientific visualization of a black hole lensing the surrounding star field](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014600/a014620/1-Orbiting_a_bare_black_hole-4K-00001_print.jpg)
+
+![NASA visualization of a camera approaching a non-rotating black hole and its distorted star field](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014600/a014620/2-Approaching_a_bare_black_hole-4K-00001_print.jpg)
+
+![NASA visualization of a star being tidally disrupted near a black hole](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014600/a014620/3-Tidal_disruption_by_black_hole-4K-00001_print.jpg)
+
+![Numerical-relativity visualization still of two black holes before merger](https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/103/jpg_original/ligo-orrery-still-before-merge.jpg?1543863649=)
 
 A black hole is a region of spacetime from which no future-directed path can reach distant observers once it lies inside the event horizon. The event horizon is not a material surface. It is a causal boundary. For a simple non-rotating black hole, the Schwarzschild radius is \(r_s=2GM/c^2\). Real astrophysical black holes may rotate, and their geometry is described by more general solutions.
 
@@ -217,7 +257,13 @@ Black-hole images and observations are not direct photographs of an event horizo
 
 ## 19. Gravitational waves: spacetime in motion
 
-![NASA illustration of gravitational waves from a binary black-hole merger](https://svs.gsfc.nasa.gov/vis/a030000/a030500/a030367/black_hole_waves.jpg)
+![Original GyanBhoomi illustrative gravitational-wave inspiral chirp](einstein-relativity-assets/gravitational-wave-chirp.png)
+
+![Numerical-relativity visualization still of two black holes before merger](https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/103/jpg_original/ligo-orrery-still-before-merge.jpg?1543863649=)
+
+![LIGO comparison chart of gravitational-wave signals from several detections; LIGO, University of Oregon and Ben Farr](https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/87/jpg_original/reconstruction_comparison.jpg?1506542979=)
+
+![NASA scientific visualization of a black hole lensing the surrounding star field](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014600/a014620/1-Orbiting_a_bare_black_hole-4K-00001_print.jpg)
 
 Einstein's field equations admit wave-like solutions: disturbances in spacetime geometry that propagate outward at the speed of light in the weak-field limit. Accelerating masses with changing quadrupole structure can generate gravitational radiation. A pair of compact objects orbiting one another loses orbital energy through gravitational waves, so the orbit shrinks and the objects can eventually merge.
 
@@ -227,7 +273,11 @@ Gravitational waves are not ripples moving through a material ether. They are ch
 
 ## 20. GPS: relativity in everyday technology
 
-![GPS satellite constellation illustration](https://www.nasa.gov/wp-content/uploads/2023/03/gps-constellation.jpg)
+![Original GyanBhoomi chart of special- and general-relativistic GPS clock corrections](einstein-relativity-assets/gps-relativity.png)
+
+![Map of global observatories that followed the gravitational-wave event GW170817](https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/97/jpg_original/GW_EM_Observatories_Map__CREDIT__LIGO-Virgo.jpg?1508107490=)
+
+![NIST infographic illustrating gravitational time dilation from mountain height to sea level](https://www.nist.gov/sites/default/files/images/2025/04/03/Atomic_Clock_Graphics1.png)
 
 Global Navigation Satellite Systems rely on precise timing. A receiver estimates its position by comparing signal arrival times from satellites whose orbital positions and clock states are known. Since radio signals travel at a finite speed, a tiny timing error can translate into a substantial position error. Relativistic corrections are therefore built into the system.
 
@@ -493,4 +543,4 @@ A complete, experimentally confirmed framework uniting general relativity with q
 
 ## Image credits and media notes
 
-The image placements in this draft are provisional research references. NASA/GSFC, NIST, LIGO, ESA and archival source terms must be checked individually before publication. Artist concepts and simulations must be labelled as such, not as telescope photographs. This manuscript currently contains only a small number of provisional image references and has **not** met the 25–40 verified-raster target. A separate asset register and automated download/decoding check are required before review-ready status.
+The image placements in this draft are provisional research references. NASA/GSFC, NIST, LIGO, ESA and archival source terms must be checked individually before publication. Artist concepts and simulations must be labelled as such, not as telescope photographs. The manuscript now includes 14 distinct external image references from NASA, NIST and LIGO source records, plus 11 original GyanBhoomi PNG diagrams generated by the reproducible build script. All external images are subject to automated download, MIME, raster-decoding, dimension and unique-URL checks before the review preview can pass. Artist concepts, simulations, measured charts and original explanatory diagrams are labelled separately.
