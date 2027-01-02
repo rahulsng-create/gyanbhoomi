@@ -25,7 +25,7 @@ The agreed series contains **19 articles total**, excluding Human Brain. The fir
 | 3 | Exoplanets: Worlds Beyond Our Solar System | LIVE | Published in the initial science release. |
 | 4 | Dark Matter and Dark Energy: The Invisible Universe | REVIEW-READY | 14,692-word staging draft; 25 distinct raster visuals; automated QA passed. Awaiting user review. |
 | 5 | Neutron Stars, Pulsars and Magnetars | LIVE | 10,839 words; 25 distinct raster URLs; one H1; 43 H2 sections; QA passed. Approved and published on 2 January 2027. |
-| 6 | Quantum Physics: Understanding the Strange World of Particles | INCOMPLETE — MANUSCRIPT STARTED | Substantive first manuscript committed; still below 10,000 words and needs 25–40 verified visuals, reader HTML and QA. |
+| 6 | Quantum Physics: Understanding the Strange World of Particles | LIVE | 18,995-word QA report; 25 unique verified raster visuals; 93 H2 sections; one H1; no SVG or leaked editorial notes. Reader HTML approved and inserted into Supabase for publication. |
 | 7 | Einstein's Theory of Relativity Explained | RESEARCH BRIEF ONLY | Full article and reader HTML not complete. |
 | 8 | Antimatter: The Opposite of Ordinary Matter | RESEARCH BRIEF ONLY | Full article and reader HTML not complete. |
 | 9 | The Four Fundamental Forces of Nature | RESEARCH BRIEF ONLY | Full article and reader HTML not complete. |
