@@ -179,7 +179,6 @@ The equivalence principle suggested that gravity is not simply another force in 
 
 ![Original GyanBhoomi contour illustration of a curved spatial slice](einstein-relativity-assets/curved-spacetime.png)
 
-![NIST illustration explaining how clocks at different heights tick at different rates in gravity](https://www.nist.gov/sites/default/files/images/2017/04/06/relativity-small.jpg)
 
 In general relativity, spacetime has a geometry described by a metric. The metric determines how intervals, clock times, distances and angles are calculated. Matter and energy influence the metric, while the metric determines the natural paths followed by freely falling matter and light. These natural paths are called geodesics.
 
@@ -219,7 +218,6 @@ Mercury is especially useful because it travels close to the Sun and has a relat
 
 ![Chart comparing measured masses of compact objects including neutron stars and black holes](https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/101/jpg_original/Masses_of_Dead_Stars_LIGO_Virgo_default.jpg?1543862490=)
 
-![Hubble composite showing eight gravitationally lensed Einstein rings](https://science.nasa.gov/wp-content/uploads/2023/10/hubble-sloan-gravlenses-stsci-01evvm6x84m2emb7adjgkdxn9y.jpg)
 
 Light follows null geodesics in curved spacetime. When light passes near a massive body, its path is deflected relative to what would be expected in flat spacetime. The effect can be observed around the Sun and on far larger scales around galaxies and galaxy clusters. In strong lensing, a foreground mass can produce multiple images, arcs or rings of a more distant source.
 
@@ -259,11 +257,8 @@ Black-hole images and observations are not direct photographs of an event horizo
 
 ![Original GyanBhoomi illustrative gravitational-wave inspiral chirp](einstein-relativity-assets/gravitational-wave-chirp.png)
 
-![Numerical-relativity visualization still of two black holes before merger](https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/103/jpg_original/ligo-orrery-still-before-merge.jpg?1543863649=)
 
-![LIGO comparison chart of gravitational-wave signals from several detections; LIGO, University of Oregon and Ben Farr](https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/87/jpg_original/reconstruction_comparison.jpg?1506542979=)
 
-![NASA scientific visualization of a black hole lensing the surrounding star field](https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014600/a014620/1-Orbiting_a_bare_black_hole-4K-00001_print.jpg)
 
 Einstein's field equations admit wave-like solutions: disturbances in spacetime geometry that propagate outward at the speed of light in the weak-field limit. Accelerating masses with changing quadrupole structure can generate gravitational radiation. A pair of compact objects orbiting one another loses orbital energy through gravitational waves, so the orbit shrinks and the objects can eventually merge.
 
@@ -277,7 +272,6 @@ Gravitational waves are not ripples moving through a material ether. They are ch
 
 ![Map of global observatories that followed the gravitational-wave event GW170817](https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/97/jpg_original/GW_EM_Observatories_Map__CREDIT__LIGO-Virgo.jpg?1508107490=)
 
-![NIST infographic illustrating gravitational time dilation from mountain height to sea level](https://www.nist.gov/sites/default/files/images/2025/04/03/Atomic_Clock_Graphics1.png)
 
 Global Navigation Satellite Systems rely on precise timing. A receiver estimates its position by comparing signal arrival times from satellites whose orbital positions and clock states are known. Since radio signals travel at a finite speed, a tiny timing error can translate into a substantial position error. Relativistic corrections are therefore built into the system.
 
