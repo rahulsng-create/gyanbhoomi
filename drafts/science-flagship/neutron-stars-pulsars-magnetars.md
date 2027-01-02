@@ -62,6 +62,10 @@ A useful mental image is not a pile of tiny hard spheres. Neutrons and protons a
 
 ## 3. Mass, radius, density and the meaning of “extreme”
 
+![Neutron-star scale compared with a city, NASA scientific visualization](https://science.nasa.gov/wp-content/uploads/2023/04/2017_02_NICER_NeutronStar_SanFrancisco_Final_0000_print.jpg)
+
+
+
 A typical neutron star can contain around one to a little over two solar masses within a radius of roughly a dozen kilometres, although individual values vary and measurements carry uncertainties. The phrase “city-sized” is a useful scale comparison, not a claim that all neutron stars have exactly the same radius. A more massive neutron star is generally more compact, but the relationship depends on the equation of state.
 
 The average density is difficult to imagine. A volume comparable to a sugar cube would contain an extraordinary amount of mass if filled with neutron-star matter. Popular descriptions sometimes quote a mountain-sized mass for a sugar-cube volume. Such comparisons are illustrations of scale, not practical samples that could be cut out and carried to Earth. Matter removed from the star would no longer be supported by the same pressure and gravitational environment; it would decompress and transform.
@@ -71,6 +75,10 @@ The surface gravity is immense. An object dropped near the surface would acceler
 The mass and radius together are especially valuable. A mass measurement alone constrains the star, but a radius estimate adds information about how compressible the matter is. A set of reliable mass-radius measurements can rule out some equations of state and favour others. This is why missions such as NASA's NICER use X-ray pulse shapes to infer the sizes of neutron stars. The result is not a direct ruler measurement: it is an inference from photons, timing, models of hot surface regions and instrument calibration.
 
 ## 4. Inside a neutron star: crust, outer core and deep interior
+
+![Schematic visualization of a neutron-star interior](https://science.nasa.gov/wp-content/uploads/2023/04/2017_02_NICER_NeutronStar_Interior_Final_450_print.jpg)
+
+
 
 The outermost atmosphere is extremely thin compared with the star's radius. Beneath it lies a solid crust. In the outer crust, nuclei form a lattice immersed in a sea of electrons. As depth and density increase, nuclei become increasingly neutron-rich. At a theoretical transition called neutron drip, neutrons begin to leave nuclei and move through the lattice. Deeper still, the inner crust contains nuclei, free neutrons and electrons.
 
@@ -110,6 +118,10 @@ Rotation gradually evolves. A pulsar loses rotational energy as it emits radiati
 
 ## 8. Pulsars: the lighthouse effect and its limits
 
+![Lighthouse pulsar multiwavelength composite](https://www.chandra.si.edu/photo/2026/lighthouse/lighthouse_w22.jpg)
+
+
+
 A pulsar is identified by periodic emission. In the widely used lighthouse picture, radiation is beamed around the magnetic poles. The magnetic axis is not necessarily aligned with the rotation axis. As the star spins, the beam sweeps through space. If Earth lies within the beam's path, telescopes detect a pulse each time it crosses our line of sight.
 
 The lighthouse model is useful, but it is not a literal rotating lamp attached to a rigid star. Pulsar magnetospheres are complex plasma environments shaped by strong magnetic fields and relativistic particles. Radio emission mechanisms remain an area of research. Different emission regions and viewing geometries produce different pulse profiles.
@@ -136,6 +148,10 @@ These tests are powerful but not unlimited. Each system has its own geometry, co
 
 ## 11. Magnetic fields and the neutron-star magnetosphere
 
+![Lighthouse pulsar X-ray data component](https://www.chandra.si.edu/photo/2026/lighthouse/lighthouse_w66.jpg)
+
+
+
 Neutron stars possess strong magnetic fields. The field is anchored in the highly conducting stellar material and interacts with charged particles in the surrounding magnetosphere. The magnetic field can channel particles, shape emission and influence how the star loses rotational energy.
 
 The surface magnetic field of ordinary radio pulsars is often estimated from their spin period and spin-down rate using simplified assumptions. This is an inference, not a direct measurement of the field at every point. The geometry may be more complicated than a simple dipole, and the relationship between observed spin-down and field strength depends on the magnetosphere.
@@ -145,6 +161,10 @@ Magnetic fields can evolve through several processes: Ohmic dissipation, Hall dr
 The magnetosphere is not empty space. It contains charged particles and electromagnetic fields. In pulsars, electric fields can accelerate particles to high energies, producing radiation across the electromagnetic spectrum. The exact locations and mechanisms of radio, X-ray and gamma-ray emission remain active topics of theoretical and observational work.
 
 ## 12. Magnetars: when magnetic energy powers the show
+
+![Lighthouse pulsar radio data component](https://www.chandra.si.edu/photo/2026/lighthouse/lighthouse_w33.jpg)
+
+
 
 Magnetars are a special class of neutron stars whose extremely strong magnetic fields are thought to power much of their distinctive high-energy activity. They can emit bursts of X-rays and gamma rays, show long-lived outbursts and, rarely, giant flares. Their magnetic fields are estimated to be far stronger than those of ordinary pulsars.
 
@@ -173,6 +193,10 @@ The merger can eject neutron-rich matter. As unstable nuclei undergo radioactive
 The 2017 event GW170817 was a landmark multi-messenger observation: gravitational waves from a neutron-star merger were followed by electromagnetic signals, including a gamma-ray burst and a kilonova. It connected compact-object mergers to heavy-element production and provided a new way to measure cosmic distances. The event also demonstrated why coordinated observatories matter: no single instrument captured the full story.
 
 ## 15. NICER, IXPE and the modern observing toolkit
+
+![Lighthouse pulsar optical data component](https://www.chandra.si.edu/photo/2026/lighthouse/lighthouse_w55.jpg)
+
+
 
 NASA's Neutron star Interior Composition Explorer, NICER, operates on the International Space Station and measures X-rays from neutron stars. Its timing and spectral capabilities allow researchers to study pulsations from hot surface regions. General-relativistic light bending affects how much of the surface is visible at different rotational phases. By modelling the pulse profile, researchers can constrain mass and radius.
 
