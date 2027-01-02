@@ -41,13 +41,13 @@ Every article now contains at least one source-backed statistical chart with the
 
 - Global economy: IMF October 2026 WEO growth and inflation estimates/projections; WTO October 2026 trade-volume forecasts.
 - Money and financial system: BIS 2025 survey (82 of 104 central banks, 79%, exploring retail CBDC, tokenised wholesale central bank money, or both).
-- Inflation: IMF October 2026 global headline inflation projections (4.7% for 2026; 4.1% for 2027).
+- Inflation: IMF October 2026 WEO Table 1.1, World Consumer Prices annual average: 3.5% (2025 estimate), 4.4% (2026 projection) and 3.1% (2027 projection).
 - Stock markets: WFE global equity market capitalisation of US$151.94 trillion at end-2025, up 18.5% year on year. The 2024 comparison is explicitly marked as calculated.
 - Banking: FSB 2026 NBFI assets of US$298.1 trillion and 52.5% of global financial assets in 2025.
 - International trade: WTO October 2026 merchandise and commercial-services trade forecasts.
 - Personal finance: World Bank Global Findex account ownership of 51% (2011), 74% (2021) and 79% (2024).
 - Cryptocurrency: FATF 2026 VASP licensing/registration requirements versus implementation data.
-- Government finance: IMF Fiscal Monitor April 2026 world general-government gross-debt estimates and projections (Table 1.2); the source vintage and government perimeter are stated.
+- Government finance: IMF Fiscal Monitor April 2026 global public debt: just under 94% of GDP in 2025 (estimate), projected to reach 100% by 2029.
 - Economic development: UNDP Human Development Report 2026 global HDI increase of 0.001 in 2025 versus an approximate 0.005 annual increase before 2020.
 
 The exact source links, data definitions, vintages and limitations are recorded in [SOURCE-RESEARCH-REGISTER.md](./SOURCE-RESEARCH-REGISTER.md) and in the individual figure captions.
