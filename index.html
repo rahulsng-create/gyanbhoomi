@@ -3286,7 +3286,7 @@ FINAL EDITORIAL CHECK
 `;
   const content=$("content");
   if(content.value.trim()&&!confirm("Insert the Economics & Finance article structure after your existing content?"))return;
-  content.value=content.value.trim()?content.value.trim()+"\\n\\n"+economicsTemplate:economicsTemplate;
+  content.value=content.value.trim()?content.value.trim()+"\n\n"+economicsTemplate:economicsTemplate;
   content.dispatchEvent(new Event("input",{bubbles:true}));
   $("htmlImportStatus").textContent="Economics & Finance article structure inserted. Adapt the sections to the topic and remove all instructions before submission.";
   content.focus();
@@ -4560,7 +4560,7 @@ function gbClassifyArticleCategory(mainCategory,title,content,existingCategory="
   ["Banking & Financial Systems",/\b(banking|bank|banks|central bank|reserve bank|rbi|commercial bank|deposit|deposits|loan|loans|credit|interest rate|payment system|monetary system)\b/],
   ["Personal Finance & Investment",/\b(personal finance|financial planning|household finance|budgeting|budget|saving|savings|insurance|retirement|pension|wealth management|emergency fund|tax planning)\b/],
   ["Financial Markets",/\b(stock market|share market|stock exchange|equity market|bond market|securities market|investment|investing|mutual fund|equity|commodity|gold price|silver price|ipo|market capitalisation|market capitalization|derivatives)\b/],
-  ["Economic Fundamentals",/\b(economics|economic|macroeconomics|microeconomics|inflation|deflation|gdp|gross domestic product|recession|economic growth|unemployment|productivity|supply|demand|opportunity cost|monetary policy|fiscal policy)\b/]
+  ["Economic Fundamentals",/\b(economics|economic|macroeconomics|microeconomics|inflation|deflation|gdp|gross domestic product|recession|economic growth|unemployment|productivity|supply|demand|opportunity cost|monetary policy|fiscal policy|money|barter|medium of exchange|store of value)\b/]
  ],
  "World Affairs":[
   ["Economics & Finance",/\b(brics|trade|global economy|world economy|economic cooperation|finance|currency)\b/],
