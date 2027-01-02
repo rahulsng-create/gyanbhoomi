@@ -40,6 +40,10 @@ A useful principle is the correspondence idea: a newer theory should agree with 
 
 ## 2. Blackbody radiation and Planck's energy quantum
 
+![A scientist holding a small superconducting radio-frequency cavity used in quantum research](https://www.quantum.gov/wp-content/uploads/2025/07/19-0140-21.hr_-scaled-10.jpeg)
+
+*A scientist holding a small superconducting radio-frequency cavity used in quantum research. Fermilab / U.S. Department of Energy; image supplied in the National Quantum Initiative federal image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
+
 A blackbody is an idealized object that absorbs all incident electromagnetic radiation and emits a spectrum determined by its temperature. Real objects can approximate this behaviour, and the spectrum of thermal radiation can be measured with great precision. Classical theory could not correctly reproduce the observed distribution at all wavelengths. In particular, its prediction at high frequencies led to an unphysical divergence known as the ultraviolet catastrophe.
 
 In 1900, Max Planck found a mathematical description that matched the spectrum by introducing a new assumption: the exchange of energy between matter and radiation involved discrete amounts related to frequency. The energy of an elementary quantum was proportional to frequency, expressed as E = hν, where h is Planck's constant and ν is frequency. Planck initially treated this as a successful theoretical device, but the idea became a foundation of quantum theory.
@@ -64,6 +68,10 @@ The transition from one atomic energy level to another can involve absorption or
 
 ## 5. Matter waves: de Broglie's proposal
 
+![Scanning-tunnelling-microscope image of coupled quantum dots, showing concentric electron-density rings](https://www.quantum.gov/wp-content/uploads/2025/07/XK10390B_editor_suggestion_graphic_no_axes-9.png)
+
+*Scanning-tunnelling-microscope image of coupled quantum dots, showing concentric electron-density rings. U.S. Department of Energy / Argonne National Laboratory; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
+
 In 1924, Louis de Broglie proposed that matter, like light, has wave properties. The wavelength associated with a particle of momentum p is λ = h/p. For everyday objects, the wavelength is far too small to detect in ordinary experiments. For electrons, atoms and some larger molecules under suitable conditions, wave behaviour can be measured.
 
 Electron diffraction provided compelling evidence. When electrons pass through a crystal, the regularly arranged atoms scatter the electron waves and produce patterns analogous to the diffraction of X-rays. The experiment shows that the wave description is not merely a mathematical trick for light. It is a feature of matter.
@@ -71,6 +79,10 @@ Electron diffraction provided compelling evidence. When electrons pass through a
 The de Broglie relation is central to electron microscopes. Because electrons can have wavelengths much shorter than visible light, electron-based instruments can resolve details below the limits of conventional optical microscopy, subject to practical limits such as lens aberrations, sample preparation and radiation damage.
 
 ## 6. Wavefunctions and probability amplitudes
+
+![Conceptual diagram of information exchange between magnons and microwave photons in a coupled quantum system](https://www.quantum.gov/wp-content/uploads/2025/07/Photon-magnon-image-9.png)
+
+*Conceptual diagram of information exchange between magnons and microwave photons in a coupled quantum system. Argonne National Laboratory; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
 
 In non-relativistic quantum mechanics, the state of a system is commonly represented by a wavefunction, often written ψ. The wavefunction is generally complex-valued: it can contain both magnitude and phase. It is not usually a directly observable material wave sloshing through space. Instead, it is a mathematical object from which probabilities for measurement outcomes can be calculated.
 
@@ -82,6 +94,10 @@ A wavefunction is not a licence to invent arbitrary outcomes. Its evolution and 
 
 ## 7. Superposition and interference
 
+![Quantum processor unit photographed in the Advanced Quantum Testbed](https://www.quantum.gov/wp-content/uploads/2025/07/AQT-quantum-processor-unit-Credit_-Advanced-Quantum-Testbed_Berkeley-Lab-scaled-7.jpg)
+
+*Quantum processor unit photographed in the Advanced Quantum Testbed. Advanced Quantum Testbed / Berkeley Lab; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
+
 A quantum state can be a superposition of different possible measurement outcomes. If a system can be prepared in a state represented by a combination of two alternatives, the theory assigns amplitudes to those alternatives. Interference occurs when the alternatives remain coherent and can contribute to the same observed result.
 
 The double-slit experiment is a famous illustration. When particles such as electrons are sent toward a barrier with two open slits and detected on a screen, an interference pattern can build up over many detections. Each detection is localized, but the distribution of many detections reflects the wave-like structure of the quantum state. If reliable information about which slit each particle passes through becomes available, the interference is reduced or disappears, depending on the physical arrangement.
@@ -91,6 +107,10 @@ It is misleading to say that a particle is simply a tiny ball secretly choosing 
 Superposition also appears in atoms, molecules, spin systems and quantum devices. It is not restricted to a particle being in two places. It can involve different energy states, spin orientations relative to a measurement axis, paths through an interferometer or other mathematically defined alternatives.
 
 ## 8. Measurement, observables and the uncertainty principle
+
+![Barium trapped-ion crystal used in experimental quantum information research](https://www.quantum.gov/wp-content/uploads/2025/07/AFRL_2_DSC_0528-scaled-10.jpg)
+
+*Barium trapped-ion crystal used in experimental quantum information research. Air Force Research Laboratory; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
 
 A measurement in quantum mechanics is a physical process that couples a system to an apparatus and produces an outcome. An observable is represented mathematically by an operator. The possible outcomes are linked to the operator's eigenvalues, and the state determines the probabilities of obtaining them. Real measurements require careful attention to apparatus design, calibration, noise and the interaction between the measured system and its environment.
 
@@ -110,6 +130,10 @@ The equation predicts deterministic evolution of the quantum state between measu
 
 ## 10. Spin, identical particles and the Pauli exclusion principle
 
+![Quantum sensor research associated with precision measurement](https://www.quantum.gov/wp-content/uploads/2025/07/quantum-sensors-atacama_telescope-9.jpg)
+
+*Quantum sensor research associated with precision measurement. National Quantum Initiative image gallery; source credit shown in gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
+
 Spin is an intrinsic quantum property associated with angular momentum. It is not literally a tiny sphere rotating about an axis. Particles can have different spin values, and measurements along a chosen direction produce outcomes constrained by the particle's spin representation. For electrons, spin is one-half, and a measurement along an axis yields one of two possible results.
 
 Particles are also classified as bosons or fermions according to their quantum statistics. Fermions, including electrons, protons and neutrons, obey the Pauli exclusion principle: identical fermions cannot occupy the same quantum state. This principle is essential to the structure of atoms, the periodic table, the stability of ordinary matter and the behaviour of dense astrophysical objects.
@@ -117,6 +141,10 @@ Particles are also classified as bosons or fermions according to their quantum s
 Bosons, including photons, can occupy the same quantum state in large numbers. This enables phenomena such as coherent laser light and Bose–Einstein condensation under suitable conditions. The distinction between fermions and bosons is rooted in the symmetry properties of multi-particle quantum states and is deeply connected to relativistic quantum field theory.
 
 ## 11. Entanglement and Bell's theorem
+
+![Quantum metrology research equipment on an integrated photonics platform at NASA Glenn](https://www.quantum.gov/wp-content/uploads/2025/07/GRC-2023-C-01725-scaled-10.jpg)
+
+*Quantum metrology research equipment on an integrated photonics platform at NASA Glenn. NASA Glenn Research Center; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
 
 Entanglement is a form of quantum correlation in which the state of a composite system cannot be represented as a product of independent states for its parts. Measurements on separated components can show correlations stronger than those allowed by broad classes of local hidden-variable theories.
 
@@ -127,6 +155,10 @@ Entanglement does not allow controllable faster-than-light messaging. Although m
 Entanglement is not merely philosophical. It is a resource in quantum information science, including quantum teleportation protocols, some quantum communication schemes and approaches to quantum computing. These applications require carefully prepared states, controlled operations and error management.
 
 ## 12. Quantum tunnelling
+
+![Researcher working with a dilution refrigerator for low-temperature quantum experiments](https://www.quantum.gov/wp-content/uploads/2025/07/LMF3746-xx-9.jpg)
+
+*Researcher working with a dilution refrigerator for low-temperature quantum experiments. Lawrence Berkeley National Laboratory; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
 
 Quantum tunnelling occurs when a quantum system has a non-zero probability of being detected beyond a potential barrier that a classical particle with the same energy could not cross. The wavefunction penetrates into and through the barrier, and the transmission probability depends strongly on barrier width, height and particle properties.
 
@@ -144,6 +176,10 @@ Quantum field theory underlies the Standard Model of particle physics, which des
 
 ## 14. Decoherence and the emergence of classical behaviour
 
+![Topological magnet material studied for quantum properties](https://www.quantum.gov/wp-content/uploads/2025/07/PF7323_figure_h-scaled-10.jpg)
+
+*Topological magnet material studied for quantum properties. U.S. Department of Energy research contributor; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
+
 Quantum systems interact with their surroundings. These interactions can entangle a system with many environmental degrees of freedom and make interference between certain alternatives practically unobservable. This process is called decoherence. It helps explain why stable, large-scale records and familiar classical behaviour emerge in everyday environments.
 
 Decoherence is not by itself a universally agreed solution to every aspect of the measurement problem. It explains why some superpositions become difficult to observe and why certain states are robust, but interpretations differ about how to understand individual outcomes. It is important to distinguish the well-tested physics of environmental interactions from philosophical conclusions about what the quantum state represents.
@@ -159,6 +195,10 @@ Copenhagen-family approaches emphasize the role of measurement arrangements and 
 Other approaches explore objective collapse, relational descriptions and information-centred perspectives. Each has conceptual strengths and challenges. Experiments can constrain models that make additional predictions, but many interpretive differences remain difficult to distinguish empirically. Quantum theory does not establish that human consciousness causes physical reality, and such claims should not be presented as scientific consensus.
 
 ## 16. Quantum computing, communication and sensing
+
+![Trapped-ion quantum computing experimental apparatus](https://www.quantum.gov/wp-content/uploads/2025/07/AFRL_1_DSC_0602-2-9.jpg)
+
+*Trapped-ion quantum computing experimental apparatus. Air Force Research Laboratory; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
 
 Quantum information science studies how quantum states can encode, process and transmit information. A quantum bit, or qubit, is a physical system whose state can involve superpositions of two basis states. A collection of qubits can become entangled, creating correlations that have no direct classical equivalent.
 
@@ -257,6 +297,10 @@ This language scales from a single spin to atoms, molecules and quantum fields. 
 
 ## 21. Operators, eigenstates and expectation values
 
+![Laboratory preparation for quantum key distribution experiments](https://www.quantum.gov/wp-content/uploads/2025/07/2020-P01652-scaled-10.jpg)
+
+*Laboratory preparation for quantum key distribution experiments. Oak Ridge and Los Alamos National Laboratories; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
+
 An observable is represented by a Hermitian operator. Hermitian operators have real eigenvalues, matching the requirement that the outcomes of ideal measurements of ordinary physical quantities are real numbers. If a state is an eigenstate of an observable, an ideal measurement of that observable returns its corresponding eigenvalue with certainty. If it is a superposition of eigenstates, the possible outcomes are weighted by the Born rule.
 
 The expectation value is the statistical mean that would be obtained by repeating the same preparation and measurement many times. It is not necessarily the result of a single measurement. For an observable A and normalized state |ψ⟩, the expectation value is written ⟨A⟩ = ⟨ψ|A|ψ⟩. A measurement on one system produces one outcome; the expectation value describes the average across an ensemble of identically prepared systems.
@@ -277,6 +321,10 @@ Modern versions use electrons, neutrons, atoms, molecules and single photons. Th
 
 ## 23. Stern–Gerlach experiments and the meaning of spin
 
+![Diamond crystal research for engineered electron-spin quantum information](https://www.quantum.gov/wp-content/uploads/2025/07/joe.heremans.diamond.spin_.qubit_-scaled-10.jpg)
+
+*Diamond crystal research for engineered electron-spin quantum information. Argonne National Laboratory; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
+
 The Stern–Gerlach experiment sends a beam of neutral atoms through a region with a non-uniform magnetic field. Instead of forming a continuous smear corresponding to every possible vertical magnetic moment, the beam separates into discrete components. The result provided evidence for space quantization and became central to the development of quantum descriptions of angular momentum.
 
 For a spin-one-half particle, a measurement along a chosen axis has two possible outcomes, conventionally called spin-up and spin-down relative to that axis. The labels do not mean that the particle is a tiny spinning top pointing in one of two classical directions. Spin is intrinsic angular momentum, described by quantum operators and represented by a two-dimensional state space for a spin-one-half particle.
@@ -286,6 +334,10 @@ A state prepared as spin-up along one axis is generally a superposition of spin-
 Spin has practical importance. Electron spin contributes to magnetism, spin-dependent chemistry and technologies such as spintronics. Nuclear spins are central to nuclear magnetic resonance and magnetic resonance imaging. Spin states in atoms, ions, defects in solids and superconducting circuits are also used as candidate qubits.
 
 ## 24. Identical particles and why matter has structure
+
+![Close-up of a quantum photonic wafer with patterned design cells](https://www.quantum.gov/wp-content/uploads/2025/07/AFRL_5_DSC02404-scaled-10.jpg)
+
+*Close-up of a quantum photonic wafer with patterned design cells. Air Force Research Laboratory; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
 
 In classical mechanics, two identical-looking particles can in principle be tracked and labelled as individual objects. Quantum mechanics treats truly identical particles differently: exchanging them does not create a new physically distinguishable arrangement. The total state must have a definite exchange symmetry. Bosonic states are symmetric under exchange, while fermionic states are antisymmetric.
 
@@ -319,6 +371,10 @@ Tunnelling also appears in Josephson junctions, where superconducting pairs can 
 
 ## 27. Superconductivity and macroscopic quantum phenomena
 
+![Precision Kibble balance used in modern electrical and mass metrology](https://www.quantum.gov/wp-content/uploads/2025/07/wattbalance_rsi_cover-1-scaled-10.jpg)
+
+*Precision Kibble balance used in modern electrical and mass metrology. National Institute of Standards and Technology; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
+
 Superconductivity is a state of certain materials in which electrical resistance vanishes below a critical temperature and magnetic fields are expelled or strongly modified according to the material and geometry. The conventional microscopic explanation involves electrons forming correlated Cooper pairs through interactions with the lattice, then forming a collective quantum state. The phenomenon demonstrates that quantum behaviour can have observable consequences at scales much larger than an individual atom.
 
 A superconductor is not simply a perfect classical conductor. Its response includes characteristic magnetic behaviour, quantized magnetic flux in appropriate structures and coherent quantum phases. The Josephson effect arises when superconducting condensates are coupled across a weak link. A current can flow through the junction with a relationship to the phase difference between the superconducting states.
@@ -328,6 +384,10 @@ Superconducting circuits use Josephson junctions to create artificial quantum sy
 Superconductivity also enables powerful magnets used in medical imaging and particle accelerators. SQUIDs—superconducting quantum interference devices—can detect extremely small magnetic signals. The same broad family of quantum effects therefore connects fundamental condensed-matter physics with medical instruments, laboratory measurements and quantum information processors.
 
 ## 28. Lasers, LEDs and the quantum origin of light technologies
+
+![Three-dimensional optical-lattice atomic clock apparatus at JILA](https://www.quantum.gov/wp-content/uploads/2025/07/17jila003_3d_strontium_atomic_clock-scaled-10.jpg)
+
+*Three-dimensional optical-lattice atomic clock apparatus at JILA. JILA / NIST; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
 
 Atoms and solids have quantized energy structures. When a system moves from a higher energy state to a lower one, it can emit a photon whose energy corresponds to the difference between the states. Absorption occurs when a photon supplies the required energy for a transition. These processes are the basis for understanding many light-emitting and light-detecting technologies.
 
@@ -349,6 +409,10 @@ In solids, atoms form periodic structures and electron states organize into ener
 
 ## 30. Quantum optics and the single photon
 
+![Illustration of extracting useful quantum information from noisy experimental data](https://www.quantum.gov/wp-content/uploads/2025/07/Excavating-Quantum-Information-Buried-in-Noise_CPA-CS_M-Otten-6.jpg)
+
+*Illustration of extracting useful quantum information from noisy experimental data. Argonne National Laboratory; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
+
 Quantum optics studies the interaction of light with matter when the quantized nature of the electromagnetic field matters. In a classical description, light is represented by electromagnetic fields. In quantum optics, the field has modes whose energy is quantized, and photons are excitations of those modes. The quantum state of light can be a number state, coherent state, squeezed state or another state with distinctive statistical properties.
 
 A single-photon source aims to emit one photon at a time into a desired mode with high probability and low background. Such sources can be based on atoms, ions, semiconductor quantum dots, colour centres in diamond and other systems. The quality of a source is assessed through properties such as brightness, purity, indistinguishability and collection efficiency.
@@ -358,6 +422,10 @@ Single-photon detectors convert individual photon arrivals into measurable elect
 Squeezed light is a quantum state in which noise in one field quadrature is reduced below the vacuum level at the expense of increased noise in a complementary quadrature. It is used in precision measurement, including gravitational-wave detection, where reducing quantum noise can improve sensitivity over selected frequency ranges. The result illustrates how quantum effects can be engineered to improve measurement rather than merely impose limits.
 
 ## 31. Quantum teleportation and what is actually transported
+
+![Gold-on-alumina microfabricated ion trap used to confine and manipulate ions](https://www.quantum.gov/wp-content/uploads/2025/07/15pml031_ion-trap_composite_hr_bottom_only-6.jpg)
+
+*Gold-on-alumina microfabricated ion trap used to confine and manipulate ions. NIST; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
 
 Quantum teleportation is a protocol for transferring an unknown quantum state from one system to another using shared entanglement and classical communication. The name can sound like science fiction, but the protocol does not transport matter, a person or an object from one place to another. It transfers the state information under well-defined quantum rules.
 
@@ -389,6 +457,10 @@ Research explores surface codes, bosonic codes, trapped-ion systems, superconduc
 
 ## 34. The main physical platforms for quantum computers
 
+![Neutral-atom qubit array configured as a distributed quantum-computing network node](https://www.quantum.gov/wp-content/uploads/2025/07/neutral-atom-network-node-6.jpg)
+
+*Neutral-atom qubit array configured as a distributed quantum-computing network node. National Science Foundation quantum research program; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
+
 There is no single universally best way to build a qubit. A useful platform must provide controllable quantum states, reliable operations, measurable outputs and sufficient isolation from noise. Different technologies make different trade-offs between coherence, speed, connectivity, manufacturability, operating temperature and integration.
 
 **Superconducting circuits** use engineered electrical circuits with Josephson junctions. They can be controlled rapidly with microwave pulses and fabricated using techniques related to semiconductor manufacturing. They generally require cryogenic refrigeration and careful management of crosstalk, material defects and control wiring.
@@ -407,6 +479,10 @@ Comparisons should be made using application-specific metrics rather than one he
 
 ## 35. Quantum cryptography and post-quantum cryptography are different
 
+![Photon-source laboratory apparatus for entanglement experiments](https://www.quantum.gov/wp-content/uploads/2025/07/DSC08134-6.jpg)
+
+*Photon-source laboratory apparatus for entanglement experiments. NASA Glenn Research Center; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
+
 Quantum cryptography and post-quantum cryptography are related to the security implications of quantum computing, but they are not the same technology. Quantum key distribution uses quantum states, often photons, to establish shared secret keys under defined assumptions. Its security analysis can show that certain eavesdropping attempts introduce detectable disturbances, although real implementations must handle device imperfections, authentication and side channels.
 
 Post-quantum cryptography refers to classical cryptographic algorithms designed to resist attacks by both classical and future quantum computers. These algorithms run on ordinary computers and communicate over conventional networks. They do not require quantum channels, entangled photons or quantum processors. Standardization work evaluates candidate algorithms against known cryptanalytic techniques and implementation constraints.
@@ -416,6 +492,10 @@ The distinction matters for practical security planning. A quantum computer capa
 Security also depends on operational practices: key management, software updates, authentication, endpoint security and protection against implementation vulnerabilities. No single physical principle eliminates every attack surface.
 
 ## 36. How quantum experiments are designed and tested
+
+![Quantum-dot materials prepared for nanoscale optical and electronic research](https://www.quantum.gov/wp-content/uploads/2025/07/PF6035_research_h-6.jpg)
+
+*Quantum-dot materials prepared for nanoscale optical and electronic research. U.S. Department of Energy research contributor; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
 
 Quantum experiments require a chain of preparation, control, isolation, measurement and statistical analysis. Researchers first define the system and the observable they want to test. They prepare a state using lasers, microwave pulses, electric fields, magnetic fields, optical elements or other interactions. The system is then allowed to evolve, sometimes under deliberately controlled perturbations, before a measurement is made.
 
@@ -671,6 +751,10 @@ These effects are used in spectroscopy, magnetometry, atomic trapping and quantu
 
 ## 54. Atomic clocks and precision timekeeping
 
+![Superconducting qubit used for quantum sensing, shown beside a coin for scale](https://www.quantum.gov/wp-content/uploads/2025/07/17-0125-01-6.jpg)
+
+*Superconducting qubit used for quantum sensing, shown beside a coin for scale. National Institute of Standards and Technology; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
+
 An atomic clock uses a well-defined transition frequency in atoms or ions as a reference for measuring time. The stability of atomic energy differences makes them exceptionally reliable oscillators. Microwave atomic clocks have long been central to time standards, while optical clocks use higher-frequency transitions and can achieve extraordinary fractional stability under carefully controlled conditions.
 
 An atomic clock does not count the orbit of an electron around a nucleus. It compares an electromagnetic oscillator with a transition between quantum states. Feedback systems adjust the oscillator to remain aligned with the atomic reference. The clock's performance depends on the quality of the transition, control of environmental shifts, laser stability and measurement methods.
@@ -678,6 +762,10 @@ An atomic clock does not count the orbit of an electron around a nucleus. It com
 Precision clocks are important for navigation, telecommunications, power-grid synchronization, scientific tests and defining time standards. Comparisons between clocks at different heights can also test gravitational time dilation, connecting quantum measurement technology with general relativity.
 
 ## 55. Magnetic resonance and medical imaging
+
+![Entangled-photon source with sorting optics separating signal and idler channels](https://www.quantum.gov/wp-content/uploads/2025/07/DSC08101-6.jpg)
+
+*Entangled-photon source with sorting optics separating signal and idler channels. NASA Glenn Research Center; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
 
 Nuclear magnetic resonance occurs when nuclei with magnetic moments interact with an external magnetic field and radiofrequency radiation. The allowed spin states have slightly different energies, and a radiofrequency pulse can drive transitions between them. The resulting signals reveal information about the chemical and physical environment of the nuclei.
 
@@ -711,6 +799,10 @@ Quantum criticality is a complex area, and not every unusual material property i
 
 ## 59. Quantum simulation: using one system to understand another
 
+![Laser and optical equipment used in nitrogen-vacancy diamond quantum sensing research](https://www.quantum.gov/wp-content/uploads/2025/07/Walsworth-lab-lasers-scaled-6.jpg)
+
+*Laser and optical equipment used in nitrogen-vacancy diamond quantum sensing research. Harvard / Walsworth laboratory; National Quantum Initiative image gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
+
 Many quantum systems are difficult to simulate with ordinary computers because the amount of information needed to represent a general many-body state grows rapidly. A quantum simulator uses a controllable physical system to reproduce selected features of a target model. The simulator might use ultracold atoms to study lattice models, trapped ions to explore spin interactions or photons to investigate transport and entanglement.
 
 A simulator is not automatically a universal quantum computer. It may be specialized for a particular family of Hamiltonians or observables. Its reliability depends on how accurately the engineered system represents the target model, how well it is calibrated and whether the measured results can be independently checked.
@@ -718,6 +810,10 @@ A simulator is not automatically a universal quantum computer. It may be special
 Quantum simulation can help explore magnetism, high-temperature superconductivity, chemical reactions and nonequilibrium dynamics. It is particularly valuable when a model is well defined but difficult to solve by conventional numerical methods. The goal is to produce new physical understanding, not simply to claim a speed advantage.
 
 ## 60. Quantum sensing in navigation and geophysics
+
+![Visualization of collective spin-chain dynamics in a quantum many-body system](https://www.quantum.gov/wp-content/uploads/2025/07/1_full-5.png)
+
+*Visualization of collective spin-chain dynamics in a quantum many-body system. National Quantum Initiative image gallery; research image credit listed by gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
 
 Quantum sensors use controlled quantum states to measure physical quantities. Atomic interferometers can measure acceleration and rotation, while atomic clocks provide precise timing references. Spin-based sensors can detect magnetic fields, and superconducting devices can measure very small changes in magnetic flux or photon energy.
 
@@ -892,6 +988,10 @@ When a quantum dot absorbs light, it can create an electron-hole pair. When the 
 Quantum dots can also act as sources of single photons or host spin states that are investigated as qubits. Their performance depends on material quality, charge noise, optical collection, coherence and device integration. The fact that a nanostructure has discrete energy levels does not automatically make it a useful quantum computer; controlled preparation, gates and readout are also required.
 
 ## 80. Quantum physics in astronomy
+
+![Diamond sample emitting fluorescence during quantum-defect research](https://www.quantum.gov/wp-content/uploads/2025/07/20241030_Diamond_Composite_Diamond_Enhanced-5.jpg)
+
+*Diamond sample emitting fluorescence during quantum-defect research. National Quantum Initiative image gallery; research image credit listed by gallery. Source: https://www.quantum.gov/quantum-image-gallery/*
 
 Astronomers use quantum physics to interpret the light and particles received from space. Atomic and molecular transitions produce spectral lines that reveal the composition, temperature, density and motion of astronomical objects. The populations of quantum energy levels influence which lines are bright or weak, while Doppler shifts reveal relative motion.
 
