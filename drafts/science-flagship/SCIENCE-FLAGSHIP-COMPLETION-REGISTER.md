@@ -24,7 +24,7 @@ The agreed series contains **19 articles total**, excluding Human Brain. The fir
 | 2 | The Observable Universe: Structure, Size and Mysteries | LIVE | Published in the initial science release. |
 | 3 | Exoplanets: Worlds Beyond Our Solar System | LIVE | Published in the initial science release. |
 | 4 | Dark Matter and Dark Energy: The Invisible Universe | REVIEW-READY | 14,692-word staging draft; 25 distinct raster visuals; automated QA passed. Awaiting user review. |
-| 5 | Neutron Stars, Pulsars and Magnetars | INCOMPLETE | Full draft and reader HTML exist; word-count gate met; current verified visual set is only 7, below the 25 minimum. Latest image/structure QA run passed, but visual requirement is not met. |
+| 5 | Neutron Stars, Pulsars and Magnetars | INCOMPLETE | Full draft and reader HTML exist; word-count gate met; current visual register contains 18 distinct raster files (including several wavelength/time-sequence components that are explicitly identified as related products), still below the 25 minimum. The expanded image-validation workflow is running; article remains incomplete and unpublished. |
 | 6 | Quantum Physics: Understanding the Strange World of Particles | INCOMPLETE — MANUSCRIPT STARTED | Substantive first manuscript committed; still below 10,000 words and needs 25–40 verified visuals, reader HTML and QA. |
 | 7 | Einstein's Theory of Relativity Explained | RESEARCH BRIEF ONLY | Full article and reader HTML not complete. |
 | 8 | Antimatter: The Opposite of Ordinary Matter | RESEARCH BRIEF ONLY | Full article and reader HTML not complete. |
