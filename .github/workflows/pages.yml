@@ -28,6 +28,11 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Generate original Einstein relativity diagrams
+        run: |
+          python -m pip install --disable-pip-version-check matplotlib numpy
+          python scripts/generate-relativity-diagrams.py
+
       - name: Restore Supabase content snapshot cache
         uses: actions/cache/restore@v4
         with:
