@@ -1,0 +1,38 @@
+name: Science flagship draft QA
+
+on:
+  push:
+    branches:
+      - content/science-flagship-series
+    paths:
+      - ".github/workflows/science-draft-qa.yml"
+      - "drafts/science-flagship/black-holes.md"
+      - "drafts/science-flagship/black-holes.html"
+      - "drafts/science-flagship/black-holes-visual-assets.md"
+      - "scripts/validate-science-draft.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  black-holes-review-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout staging branch
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install image validation dependency
+        run: npm install --no-save --no-audit --no-fund sharp@0.35.5
+      - name: Verify article content and cache every image
+        run: node scripts/validate-science-draft.mjs
+      - name: Upload review preview and verified raster assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: black-holes-review-preview
+          path: science-draft-preview/
+          if-no-files-found: error
+          retention-days: 14

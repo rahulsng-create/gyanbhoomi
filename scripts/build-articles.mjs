@@ -101,12 +101,23 @@ async function materializeInlineImages(html, articleId) {
  * This avoids reader-side hotlink/CDN failures and gives every article a
  * stable same-origin image URL, just like embedded images in the Sun article.
  */
-async function materializeRemoteArticleImages(html, articleId) {
-  if (!["43d729d9-19a4-4a2c-937c-84044e150a40", "adb43f07-94ab-462a-8a04-ce08bef31081", "320b1896-eb34-45d0-bd22-e5e7ba7bf52f", "0b723418-f856-42fb-b6c6-8282a52c8b34"].includes(String(articleId))) return { html, imageCount: 0 };
+async function materializeRemoteArticleImages(html, articleId, articleTitle = "") {
+  const legacyRemoteImageArticles = new Set(["43d729d9-19a4-4a2c-937c-84044e150a40", "adb43f07-94ab-462a-8a04-ce08bef31081", "320b1896-eb34-45d0-bd22-e5e7ba7bf52f", "0b723418-f856-42fb-b6c6-8282a52c8b34"]);
+  const flagshipImageTargets = new Map([
+    ["Black Holes: The Most Mysterious Objects in the Universe", 25],
+    ["The Observable Universe: Structure, Size and Mysteries", 25],
+    ["Exoplanets: Worlds Beyond Our Solar System", 26]
+  ]);
+  const expectedFlagshipImages = flagshipImageTargets.get(String(articleTitle).trim());
+  const isFlagship = expectedFlagshipImages != null;
+  if (!legacyRemoteImageArticles.has(String(articleId)) && !isFlagship) return { html, imageCount: 0 };
   const imageDir = path.join(OUT, "assets", "article-images", slugify(articleId));
   const imageUrlBase = `${SITE_URL}/assets/article-images/${slugify(articleId)}`;
-  const pattern = /\b(src|poster)=(["'])(https:\/\/(?:assets\.science\.nasa\.gov|images-assets\.nasa\.gov|svs\.gsfc\.nasa\.gov|science\.nasa\.gov|photojournal\.jpl\.nasa\.gov|commons\.wikimedia\.org)\/[^"']+)\2/gi;
+  const pattern = /\b(src|poster)=([\"'])(https:\/\/(?:assets\.science\.nasa\.gov|images-assets\.nasa\.gov|svs\.gsfc\.nasa\.gov|science\.nasa\.gov|lambda\.gsfc\.nasa\.gov|photojournal\.jpl\.nasa\.gov|(?:www\.)?spitzer\.caltech\.edu|(?:www\.)?chandra\.harvard\.edu|d2pn8kiwq2w21t\.cloudfront\.net|cdn\.eso\.org|commons\.wikimedia\.org|upload\.wikimedia\.org|raw\.githubusercontent\.com)\/[^\"']+)\2/gi;
   const matches = [...html.matchAll(pattern)];
+  if (isFlagship && matches.filter(match => match[1].toLowerCase() === "src").length !== expectedFlagshipImages) {
+    throw new Error(`Flagship image source coverage failed for ${articleTitle}: expected ${expectedFlagshipImages} supported image URLs, found ${matches.filter(match => match[1].toLowerCase() === "src").length}. Refusing to publish.`);
+  }
   if (!matches.length) return { html, imageCount: 0 };
 
   await fs.mkdir(imageDir, { recursive: true });
@@ -118,15 +129,19 @@ async function materializeRemoteArticleImages(html, articleId) {
     const task = (async () => {
       try {
         let response;
-        for (let attempt = 1; attempt <= 2; attempt++) {
+        for (let attempt = 1; attempt <= 4; attempt++) {
           response = await fetch(url.replace(/&amp;/g, "&"), {
-            headers: { Accept: "image/avif,image/webp,image/png,image/jpeg,image/gif,*/*" },
+            headers: {
+              Accept: "image/avif,image/webp,image/png,image/jpeg,image/gif,*/*",
+              "User-Agent": "GyanBhoomiSciencePublisher/1.0 (educational article build)"
+            },
             signal: AbortSignal.timeout(30000)
           });
           if (response.ok) break;
-          if (attempt === 2 || ![408,429,500,502,503,504].includes(response.status)) {
+          if (attempt === 4 || ![408,429,500,502,503,504].includes(response.status)) {
             throw new Error(`HTTP ${response.status}`);
           }
+          await new Promise(resolve => setTimeout(resolve, attempt * 2000));
         }
         const mime = (response.headers.get("content-type") || "").split(";")[0].toLowerCase();
         if (!mime.startsWith("image/")) throw new Error(`Unexpected content type: ${mime || "unknown"}`);
@@ -146,6 +161,9 @@ async function materializeRemoteArticleImages(html, articleId) {
         await fs.writeFile(path.join(imageDir, filename), outputBytes);
         return `${imageUrlBase}/${filename}`;
       } catch (error) {
+        if (isFlagship) {
+          throw new Error(`Flagship image could not be locally materialized for ${articleTitle}: ${url} — ${error.message}`);
+        }
         console.warn("Could not locally materialize remote article image:", url, error.message);
         return url;
       }
@@ -155,8 +173,8 @@ async function materializeRemoteArticleImages(html, articleId) {
   };
 
   // Keep network concurrency modest so the build remains reliable.
-  for (let offset = 0; offset < matches.length; offset += 5) {
-    await Promise.all(matches.slice(offset, offset + 5).map(match => resolveImage(match[3])));
+  for (let offset = 0; offset < matches.length; offset += 3) {
+    await Promise.all(matches.slice(offset, offset + 3).map(match => resolveImage(match[3])));
   }
 
   let output = "";
@@ -167,6 +185,12 @@ async function materializeRemoteArticleImages(html, articleId) {
     last = match.index + match[0].length;
   }
   output += html.slice(last);
+  if (isFlagship) {
+    const unresolvedRemoteImages = [...output.matchAll(/<img\b[^>]*>/gi)].filter(match => { const src = match[0].match(/\bsrc=(?:"([^"]+)"|\x27([^\x27]+)\x27)/i); const url = src?.[1] || src?.[2] || ""; return /^https?:\/\//i.test(url) && !url.startsWith(`${SITE_URL}/assets/article-images/`); });
+    if (nextIndex !== expectedFlagshipImages || unresolvedRemoteImages.length) {
+      throw new Error(`Flagship image materialization failed for ${articleTitle}: cached ${nextIndex}/${expectedFlagshipImages}, unresolved remote images ${unresolvedRemoteImages.length}. Refusing to publish.`);
+    }
+  }
   return { html: output, imageCount: nextIndex };
 }
 
@@ -445,6 +469,7 @@ for (const entry of entries) {
     ".github",
     "scripts",
     ".build-cache",
+    "drafts",
     "package.json",
     "package-lock.json"
   ].includes(name)) continue;
@@ -455,6 +480,9 @@ for (const entry of entries) {
     { recursive: true }
   );
 }
+
+// Keep the internal science-series production plan out of the public website output.
+await fs.rm(path.join(OUT, "docs", "SCIENCE-FLAGSHIP-SERIES.md"), { force: true });
 
 // Generate Android-friendly raster PWA icons from the single branded SVG source.
 const pwaIconSource = path.join(ROOT, "assets", "gyanbhoomi-app-icon.svg");
@@ -502,7 +530,7 @@ for (const article of publishedArticles) {
   const fullText = plainText(article.content);
   const description = shortDescription(article.content, title);
   const materialized = await materializeInlineImages(cleanContent(article.content), id);
-  const hosted = await materializeRemoteArticleImages(materialized.html, id);
+  const hosted = await materializeRemoteArticleImages(materialized.html, id, title);
   if (id === "43d729d9-19a4-4a2c-937c-84044e150a40") {
     const unresolvedNasaImageUrls = [...hosted.html.matchAll(/<img\b[^>]*\bsrc=["'](https:\/\/assets\.science\.nasa\.gov[^"']+)["']/gi)].map(match => match[1]);
     if (unresolvedNasaImageUrls.length) console.warn(`Mars article retains ${unresolvedNasaImageUrls.length} NASA image URL(s) that could not be locally materialized; continuing the site build.`);
@@ -515,6 +543,21 @@ for (const article of publishedArticles) {
     }
   }
   const rasterized = await rasterizeLocalSvgAssets(hosted.html, id);
+  const flagshipImageTargets = {
+    "Black Holes: The Most Mysterious Objects in the Universe": 25,
+    "The Observable Universe: Structure, Size and Mysteries": 25,
+    "Exoplanets: Worlds Beyond Our Solar System": 26
+  };
+  const expectedFlagshipImages = flagshipImageTargets[title.trim()] || 0;
+  if (expectedFlagshipImages) {
+    const imageTags = [...rasterized.html.matchAll(/<img\b[^>]*>/gi)].map(match => match[0]);
+    const missingAlt = imageTags.filter(tag => !/\balt=["'][^"']+["']/i.test(tag));
+    const containsSvg = /<svg\b|\.svg(?:[?#"']|$)/i.test(rasterized.html);
+    if (hosted.imageCount !== expectedFlagshipImages || imageTags.length !== expectedFlagshipImages || missingAlt.length || containsSvg) {
+      throw new Error(`Science flagship image QA failed for "${title}": expected ${expectedFlagshipImages} locally cached raster images with alt text and no SVG; cached=${hosted.imageCount}, tags=${imageTags.length}, missingAlt=${missingAlt.length}, containsSvg=${containsSvg}. Refusing to publish an incomplete flagship article.`);
+    }
+    console.log(`Science flagship image QA passed for "${title}": ${hosted.imageCount} raster assets cached locally.`);
+  }
   // Repair compact chapter indexes from older submissions where chapter numbers
   // were concatenated to the previous title (for example, "Environment02. Earth's Formation").
   // Only run inside articles that explicitly contain a chapter index; wording is preserved.

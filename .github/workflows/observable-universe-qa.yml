@@ -1,0 +1,44 @@
+name: Observable Universe draft QA
+
+on:
+  push:
+    branches:
+      - content/science-flagship-series
+    paths:
+      - "drafts/science-flagship/observable-universe.md"
+      - "drafts/science-flagship/observable-universe.html"
+      - "drafts/science-flagship/observable-universe-visual-assets.md"
+      - "scripts/validate-science-draft.mjs"
+      - ".github/workflows/observable-universe-qa.yml"
+      - "drafts/science-flagship/observable-universe.md"
+      - "drafts/science-flagship/observable-universe.html"
+      - "drafts/science-flagship/observable-universe-visual-assets.md"
+      - "scripts/validate-science-draft.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  observable-universe-review-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout staging branch
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install image validation dependency
+        run: npm install --no-save --no-audit --no-fund sharp@0.35.5
+      - name: Verify article content and cache every image
+        env:
+          ARTICLE_SLUG: observable-universe
+        run: node scripts/validate-science-draft.mjs
+      - name: Upload review preview and verified raster assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: observable-universe-review-preview
+          path: observable-universe-preview/
+          if-no-files-found: error
+          retention-days: 14
