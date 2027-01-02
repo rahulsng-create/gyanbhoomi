@@ -251,7 +251,7 @@ The CMB also provides a test of dark energy even though the radiation was emitte
 
 *ESA/Planck Collaboration — full-sky microwave observations; the CMB pattern is a map of tiny temperature variations, not a photograph of dark matter.*
 
-![A later Planck presentation of the cosmic microwave background and the primordial fluctuations used in cosmological parameter analysis.](https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2021/02/die_urspruenge_des_universums_verstehen_planck/23163432-1-eng-GB/Die_Urspruenge_des_universums_verstehen_Planck.jpg)
+![A later Planck presentation of the cosmic microwave background and the primordial fluctuations used in cosmological parameter analysis.](https://planck.ipac.caltech.edu/system/avm_image_sqls/binaries/19/titanic/planck13-002a.jpg?1366073568=)
 
 *ESA/Planck Collaboration — CMB data visualisation; the measured anisotropies constrain the matter content and geometry of the universe.*
 
