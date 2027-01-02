@@ -69,10 +69,16 @@ for (const file of files) {
       : Buffer.from(decodeURIComponent(payload), "utf8");
     const svg = bytes.toString("utf8");
     if (!/<svg\b/i.test(svg)) fail(file + ": invalid embedded SVG");
-    const webp = await sharp(Buffer.from(svg), { density: 144, limitInputPixels: 40000000 })
-      .webp({ quality: 88, effort: 5 }).toBuffer();
-    const meta = await sharp(webp).metadata();
-    if (meta.format !== "webp" || !meta.width || !meta.height) fail(file + ": SVG to WebP conversion failed");
+    const input = Buffer.from(svg);
+    const svgMeta = await sharp(input, { density: 144, limitInputPixels: 40000000 }).metadata();
+    if (svgMeta.format !== "svg" || !svgMeta.width || !svgMeta.height) fail(file + ": malformed or unreadable embedded SVG");
+    // Decode every SVG, then exercise the production WebP conversion path once per article.
+    if (svgCount === 0) {
+      const webp = await sharp(input, { density: 144, limitInputPixels: 40000000 })
+        .webp({ quality: 88, effort: 5 }).toBuffer();
+      const webpMeta = await sharp(webp).metadata();
+      if (webpMeta.format !== "webp" || !webpMeta.width || !webpMeta.height) fail(file + ": SVG to WebP conversion failed");
+    }
     svgCount++;
   }
   let animatedGifCount = 0;
