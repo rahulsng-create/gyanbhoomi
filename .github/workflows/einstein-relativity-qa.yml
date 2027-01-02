@@ -1,0 +1,48 @@
+name: Einstein relativity article QA and preview
+
+on:
+  push:
+    branches:
+      - content/science-flagship-series
+    paths:
+      - "drafts/science-flagship/einstein-relativity.md"
+      - "drafts/science-flagship/einstein-relativity.html"
+      - "drafts/science-flagship/einstein-relativity-visual-assets.md"
+      - "scripts/generate-relativity-diagrams.py"
+      - "scripts/validate-relativity-draft.mjs"
+      - ".github/workflows/einstein-relativity-qa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  relativity-review-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout staging branch
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install raster generation and validation dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install matplotlib==3.10.8
+          npm install --no-save --no-audit --no-fund sharp@0.35.5
+      - name: Generate original scientific PNG diagrams
+        run: python scripts/generate-relativity-diagrams.py
+      - name: Download, decode, verify and cache every visual
+        run: node scripts/validate-relativity-draft.mjs
+      - name: Upload self-contained reader review preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: einstein-relativity-review-preview
+          path: einstein-relativity-review-preview/
+          if-no-files-found: error
+          retention-days: 14
