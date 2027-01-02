@@ -3,7 +3,7 @@ title: "Exoplanets: Worlds Beyond Our Solar System"
 category: "Science"
 subcategory: "Astronomy and Planetary Science"
 content_type: "Flagship article"
-status: "editorial-draft"
+status: "approved-for-publication"
 canonical_pattern: "/reader/articles/<article-name-id>/"
 word_target: 10000
 visual_target: "25–40 distinct, relevant, rights-cleared raster visuals"
