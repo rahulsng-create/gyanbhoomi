@@ -567,6 +567,40 @@ Composite showing the runaway pulsar and its extended jet; Chandra X-rays, radio
 
 X-ray emission from the energetic nebula surrounding pulsar B1509-58. Credit: NASA/CXC/MIT/B. Gaensler et al.. Source: https://chandra.harvard.edu/photo/2001/1175/.
 
+![Multiwavelength composite of the MSH 15-52 pulsar wind nebula and supernova remnant](https://www.chandra.harvard.edu/photo/2025/msh1552/msh1552_w22.jpg)
+
+Composite of MSH 15-52 combining X-ray, radio and H-alpha data. Credit: X-ray: NASA/CXC/Univ. of Hong Kong/S. Zhang et al.; Radio: ATNF/CSIRO/ATCA; H-alpha: UK STFC/Royal Observatory Edinburgh; processing: NASA/CXC/SAO/N. Wolk. Source: https://www.chandra.harvard.edu/photo/2025/msh1552/index.html.
+
+
+![Radio component of the MSH 15-52 pulsar wind nebula](https://www.chandra.harvard.edu/photo/2025/msh1552/msh1552_w33.jpg)
+
+Radio component of the MSH 15-52 dataset; it traces structures distinct from the X-ray-emitting particles. Credit: ATNF/CSIRO/ATCA. Source: https://www.chandra.harvard.edu/photo/2025/msh1552/index.html.
+
+
+![H-alpha optical emission component around MSH 15-52](https://www.chandra.harvard.edu/photo/2025/msh1552/msh1552_w55.jpg)
+
+H-alpha component showing optical emission associated with the supernova debris field. Credit: UK STFC/Royal Observatory Edinburgh. Source: https://www.chandra.harvard.edu/photo/2025/msh1552/index.html.
+
+
+![Chandra X-ray image of supernova remnant RCW 103 with a central neutron-star candidate](https://chandra.harvard.edu/photo/2007/rcw103/rcw103.jpg)
+
+Chandra X-ray image of RCW 103; the bright central source is considered the likely compact remnant. Credit: NASA/CXC/Penn State/G. Garmire et al.. Source: https://chandra.harvard.edu/photo/2007/rcw103/.
+
+
+![Scientific illustration of a neutron star associated with the 3C 58 study](https://chandra.harvard.edu/photo/2024/3c58/3c58_illus_525.jpg)
+
+Scientific illustration accompanying the 3C 58 neutron-star study; conceptual illustration, not an observation. Credit: ICE-CSIC/D. Futselaar/Marino et al.. Source: https://chandra.harvard.edu/photo/2024/3c58/index.html.
+
+
+![Four-colour Chandra X-ray image of pulsar B1509-58 and its supernova remnant](https://chandra.harvard.edu/photo/2001/1175/1175_comp_full.jpg)
+
+Wider-field four-colour X-ray image of B1509-58 and its surrounding remnant. Credit: NASA/CXC/MIT/B. Gaensler et al.. Source: https://chandra.harvard.edu/photo/2001/1175/more.html.
+
+
+![High-energy X-ray band image of pulsar B1509-58](https://chandra.harvard.edu/photo/2001/1175/1175_red.jpg)
+
+One energy-resolved Chandra view of B1509-58; energy bands are components of the same observation, not separate objects. Credit: NASA/CXC/MIT/B. Gaensler et al.. Source: https://chandra.harvard.edu/photo/2001/1175/more.html.
+
 ### Editorial and media record
 
 - Editorial status: in-progress article draft; not approved, not published.
