@@ -1,64 +1,55 @@
 # Einstein's Theory of Relativity — Visual Asset Register
 
-Status: **INCOMPLETE — 3 unique source-page-verified raster assets identified; 25–40 required.** No asset is considered publication-ready until the workflow downloads and decodes it, checks dimensions, and records the final locally cached output. All items are illustrative/observational as classified below. No SVG.
+Status: **25 body visuals specified (14 externally sourced raster images + 11 original GyanBhoomi PNG diagrams), plus one cover.** The review gate remains incomplete until the CI workflow successfully downloads and decodes every external image, generates every diagram, checks image uniqueness and dimensions, and uploads a self-contained preview.
 
-| # | Subject | Raster URL | Credit | Source page | Classification / use |
-|---:|---|---|---|---|---|
-| 1 | Spacetime curvature around the Sun and Earth (cover) | https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/49/titanic/ligo20160211e.jpg?1455160282= | T. Pyle/Caltech/MIT/LIGO Lab | https://www.ligo.caltech.edu/LA/image/ligo20160211e | Conceptual artwork. Green grid is an explanatory analogy, not a literal sheet. |
-| 2 | First LIGO binary-black-hole signal and model comparison | https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/45/jpg_original/ligo20160211a.jpg?1455158181= | Caltech/MIT/LIGO Lab | https://www.ligo.caltech.edu/LA/image/ligo20160211a | Scientific chart comparing Hanford and Livingston data with predicted waveforms. |
-| 3 | Simulated merger of two black holes with gravitational lensing | https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/48/titanic/ligo20160211d.jpg?1455160092= | SXS (Simulating eXtreme Spacetimes) Project | https://www.ligo.caltech.edu/LA/image/ligo20160211d | Numerical-relativity simulation still; not a telescope photograph. |
+## Cover
 
-## Required expansion plan (not yet sourced or counted)
+| Asset | Raster URL | Credit | Source record | Classification |
+|---|---|---|---|---|
+| Cover — Massive Bodies Warp Space-Time | https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/49/titanic/ligo20160211e.png?1455160282= | T. Pyle/Caltech/MIT/LIGO Lab | https://www.ligo.caltech.edu/MIT/image/ligo20160211e | Conceptual artwork showing the Sun and Earth on a green grid. The grid is an analogy, not a literal sheet. |
 
-The remaining visual set should be built from distinct, directly relevant raster files, each with its own source page, credit, caption and use classification:
+## External source images (14)
 
-1. Historical portrait of Einstein (public-domain archival source).
-2. Michelson–Morley interferometer apparatus or archival plate.
-3. Electromagnetic wave / Maxwell field illustration.
-4. Light-clock thought experiment diagram.
-5. Relativity of simultaneity spacetime diagram.
-6. Time-dilation Lorentz-factor plot.
-7. Atmospheric muon observation or experiment graphic.
-8. Hafele–Keating airborne atomic-clock experiment.
-9. Length-contraction diagram.
-10. Lorentz transformation / light-cone diagram.
-11. Minkowski spacetime diagram.
-12. Mass–energy conversion in nuclear fusion illustration.
-13. Equivalence-principle elevator diagram.
-14. Geodesic illustration that avoids the literal-rubber-sheet misconception.
-15. Einstein field equation explanatory figure.
-16. Mercury perihelion precession diagram.
-17. 1919 Eddington eclipse archival plate.
-18. Modern gravitational-lensing observation.
-19. Gravitational redshift / atomic clock comparison.
-20. NIST/JILA optical lattice clock photograph.
-21. Black-hole shadow / EHT observation.
-22. Schwarzschild geometry or event-horizon explanatory illustration.
-23. LIGO interferometer facility photograph.
-24. GPS satellite constellation or atomic-clock illustration.
-25. Gravitational-wave detector network map.
-26. Binary neutron-star merger multi-messenger observation.
-27. Expanding-universe spacetime diagram.
+| # | Subject | Raster URL | Credit | Official source record / classification |
+|---:|---|---|---|---|
+| 1 | LIGO gravitational-wave signal reconstruction | https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/87/jpg_original/reconstruction_comparison.jpg?1506542979= | LIGO/University of Oregon/Ben Farr | https://www.ligo.caltech.edu/image/ligo20170927d — measured detector data and waveform comparison chart. |
+| 2 | Relativity and clocks at different heights | https://www.nist.gov/sites/default/files/images/2017/04/06/relativity-small.jpg | Loel Barr/NIST | https://www.nist.gov/image/relativity-smalljpg — explanatory illustration. |
+| 3 | Eight Hubble Einstein rings | https://science.nasa.gov/wp-content/uploads/2023/10/hubble-sloan-gravlenses-stsci-01evvm6x84m2emb7adjgkdxn9y.jpg | NASA, ESA, and SLACS Survey team | https://science.nasa.gov/image-detail/hubble-sloan-gravlenses-stsci-01evvm6x84m2emb7adjgkdxn9y/ — Hubble observations, composite gallery. |
+| 4 | Binary black-hole merger still | https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/103/jpg_original/ligo-orrery-still-before-merge.jpg?1543863649= | Teresita Ramirez/Geoffrey Lovelace/SXS Collaboration/LIGO-Virgo Collaboration | https://www.ligo.caltech.edu/image/ligo20181203b — numerical-relativity visualization, not a photograph. |
+| 5 | Black-hole gravitational lensing view | https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014600/a014620/1-Orbiting_a_bare_black_hole-4K-00001_print.jpg | Robert Hurt/Caltech-IPAC; NASA/JPL production | https://science.nasa.gov/svs/isolated-black-hole-visualization/ — scientific visualization; simplified optical model. |
+| 6 | Relativistic clock-rate infographic | https://www.nist.gov/sites/default/files/images/2025/04/03/Atomic_Clock_Graphics1.png | J. Wang/NIST | https://www.nist.gov/image/atomic-clocks-and-science-general-relativity — explanatory infographic. |
+| 7 | NIST-F2 cesium fountain clock | https://www.nist.gov/sites/default/files/images/2016/12/27/f2_atomic_clock.jpg | NIST | https://www.nist.gov/image/f2atomicclockjpg — laboratory photograph. |
+| 8 | Optical lattice with ultracold strontium atoms | https://www.nist.gov/sites/default/files/images/2024/06/06/060edit_%281%29.jpg | K. Palubicki/NIST | https://www.nist.gov/image/atomic-clock-optical-lattice — laboratory photograph of the optical lattice experiment. |
+| 9 | Ytterbium lattice atomic clock | https://www.nist.gov/sites/default/files/images/2017/01/23/ytterbium_lattice_atomic_clock.jpg | Burrus/NIST | https://www.nist.gov/image/ytterbiumlatticeatomicclockjpg — laboratory photograph. |
+| 10 | JILA strontium optical lattice clock | https://www.nist.gov/sites/default/files/images/photogallery/strontium_clock.jpg | Ye group and Baxley/JILA | https://www.nist.gov/image/strontiumclockjpg — composite laboratory photograph. |
+| 11 | Compact-object mass distribution | https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/101/jpg_original/Masses_of_Dead_Stars_LIGO_Virgo_default.jpg?1543862490= | LIGO/Virgo/Northwestern University/Frank Elavsky | https://www.ligo.caltech.edu/image/ligo20181203a — scientific data chart comparing compact-object masses. |
+| 12 | Global electromagnetic observatories that followed GW170817 | https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/97/jpg_original/GW_EM_Observatories_Map__CREDIT__LIGO-Virgo.jpg?1508107490= | LIGO-Virgo | https://www.ligo.caltech.edu/image/ligo20171016e — observatory map for multi-messenger follow-up. |
+| 13 | View while approaching a non-rotating black hole | https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014600/a014620/2-Approaching_a_bare_black_hole-4K-00001_print.jpg | Robert Hurt/Caltech-IPAC; NASA/JPL production | https://science.nasa.gov/svs/isolated-black-hole-visualization/ — scientific visualization; simplified optical model. |
+| 14 | Tidal disruption near a black hole | https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014600/a014620/3-Tidal_disruption_by_black_hole-4K-00001_print.jpg | Robert Hurt/Caltech-IPAC; NASA/JPL production | https://science.nasa.gov/svs/isolated-black-hole-visualization/ — scientific visualization of a star's tidal disruption. |
 
-These are targets, not approved URLs. Do not duplicate one image under several names, use screenshots of source pages, or count multiple crops of the same source observation as independent visuals merely to meet the numeric target.
+## Original GyanBhoomi raster diagrams (11)
 
-## Rights and editorial handling
+These PNGs are generated reproducibly by `scripts/generate-relativity-diagrams.py`. They are original explanatory schematics, not sourced observations or measured experimental data.
 
-- LIGO image pages identify their creator/credit; follow the LIGO image-use policy and retain the supplied credit.
-- Simulations and artwork must be labelled as such. Never describe them as direct observations.
-- Historical archival images require a verified rights statement at the source record.
-- NASA, NIST and ESA materials still require their specific usage terms and named credits to be checked.
-- The final validator must verify HTTP success, image MIME type, raster decoding, dimensions, uniqueness, Markdown/HTML mapping and local caching before the visual gate can pass.
+| # | Output PNG | Placement / scientific purpose |
+|---:|---|---|
+| 15 | `einstein-relativity-assets/light-cone.png` | Causal structure; timelike, lightlike and spacelike separation. |
+| 16 | `einstein-relativity-assets/light-clock.png` | Light-clock thought experiment illustrating time dilation. |
+| 17 | `einstein-relativity-assets/lorentz-factor.png` | Lorentz factor as speed approaches the vacuum speed of light. |
+| 18 | `einstein-relativity-assets/simultaneity.png` | Conceptual illustration of frame-dependent simultaneity. |
+| 19 | `einstein-relativity-assets/spacetime-worldlines.png` | Worldlines for departure, travel and reunion. |
+| 20 | `einstein-relativity-assets/equivalence-principle.png` | Local equivalence principle and limits from tidal gradients. |
+| 21 | `einstein-relativity-assets/curved-spacetime.png` | Contour illustration of a curved spatial slice; not a literal rubber sheet. |
+| 22 | `einstein-relativity-assets/gravitational-lensing-rays.png` | Schematic light-path deflection by a foreground gravitational lens. |
+| 23 | `einstein-relativity-assets/gravitational-wave-chirp.png` | Illustrative inspiral chirp; explicitly not detector data. |
+| 24 | `einstein-relativity-assets/gps-relativity.png` | Approximate special- and general-relativistic GPS clock-rate contributions. |
+| 25 | `einstein-relativity-assets/mercury-precession.png` | Exaggerated schematic of perihelion precession. |
 
-## Additional provisional placements — not verified or counted
+## Rights, credits and final gate
 
-The manuscript currently also references these four candidate raster URLs. They must not be treated as verified until direct download, MIME inspection, raster decoding, dimensions and source-credit checks pass:
-
-| Candidate | Subject | Candidate raster URL | Source page / credit status |
-|---|---|---|---|
-| P1 | Curved-spacetime visualization near Earth | https://imagine.gsfc.nasa.gov/Images/relativity/curved_spacetime_earth.jpg | NASA Imagine source page: https://imagine.gsfc.nasa.gov/science/toolbox/gwaves1.html. Exact asset availability and image credit still need automated confirmation. |
-| P2 | Hubble gravitational-lensing image | https://science.nasa.gov/wp-content/uploads/2023/04/heic1502a-jpg.webp | NASA Hubble gravitational-lenses explainer: https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-gravitational-lenses/. Confirm exact image/source match and credit before use. |
-| P3 | Gravitational-wave simulation still | https://svs.gsfc.nasa.gov/vis/a030000/a030500/a030367/black_hole_waves.jpg | NASA SVS candidate; the current direct URL was not verified. Replace with a confirmed download from the relevant SVS record if unavailable. |
-| P4 | GPS satellite constellation illustration | https://www.nasa.gov/wp-content/uploads/2023/03/gps-constellation.jpg | NASA candidate; exact asset availability, original credit and usage terms still need confirmation. |
-
-Current manuscript media count: six inline image references plus one cover reference (seven distinct URL strings). Only the three LIGO image files in rows 1–3 above have been opened from their official source records and confirmed as raster images in this research pass. The remaining four candidates are unverified and must not be represented as passed. The target is still 25–40 verified unique raster files; at least 18 additional assets remain to be sourced, checked and placed contextually.
+- NASA imagery is used with the credit and usage terms attached to each individual NASA asset record. Artist concepts and simulations are labelled as such.
+- NIST image records specify their credits; the final article must retain those credits.
+- LIGO's image-use policy applies; keep the image-specific credit lines above.
+- The build downloads all external images, checks HTTP status and image MIME type, decodes raster dimensions, converts them to WebP for the preview, and checks that the preview contains no remote image references.
+- The generated diagrams are PNG files; no SVG is used.
+- Do not describe the article as publication-ready until the automated workflow passes and the preview has been visually inspected.
