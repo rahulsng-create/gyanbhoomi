@@ -33,7 +33,7 @@ Research cutoff: 2 January 2027.
 | 22 | Euclid intracluster light in Abell 2390 | [Raster asset](https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2024/05/euclid_views_intracluster_light_in_abell_2390/26078610-1-eng-GB/Euclid_views_intracluster_light_in_Abell_2390.jpg) | ESA/Euclid Consortium | [Source page](ESA Euclid — intracluster light in Abell 2390) | Observation of diffuse intracluster starlight. |
 | 23 | Supernova distance–redshift diagram | [Raster asset](https://storage.noirlab.edu/media/archives/images/publicationjpg/noirlab2401c.jpg) | NOIRLab/NSF/AURA and contributing supernova teams | [Source page](NOIRLab — supernova cosmology results) | Measured supernova distance-redshift data with model comparisons. |
 | 24 | Cosmic expansion explanatory illustration | [Raster asset](https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2001/04/STScI-01EVT9P8M421RX0CRB3AZAFE43.jpg) | NASA/ESA and contributing researchers | [Source page](NASA Hubble — dark energy and cosmic expansion) | Conceptual explanatory illustration; not a telescope photograph. |
-| 25 | MACS J0717 Hubble mass-map detail | [Raster asset](https://cdn.esahubble.org/archives/images/large/heic1215a.jpg) | NASA/ESA, Harald Ebeling and Jean-Paul Kneib | [Source page](ESA/Hubble — MACS J0717) | Hubble mass map with a lensing-inferred dark-matter filament. |
+| 25 | MACS J0717 Hubble mass-map detail | [Raster asset](https://cdn.esahubble.org/archives/images/publicationjpg/heic1215a.jpg) | NASA/ESA, Harald Ebeling and Jean-Paul Kneib | [Source page](ESA/Hubble — MACS J0717) | Hubble mass map with a lensing-inferred dark-matter filament. |
 
 ## Rights, credit and use notes
 
