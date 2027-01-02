@@ -62,7 +62,7 @@ A useful mental image is not a pile of tiny hard spheres. Neutrons and protons a
 
 ## 3. Mass, radius, density and the meaning of “extreme”
 
-![Neutron-star scale compared with a city, NASA scientific visualization](https://science.nasa.gov/wp-content/uploads/2023/04/2017_02_NICER_NeutronStar_SanFrancisco_Final_0000_print.jpg)
+![Neutron-star scale compared with a city, NASA scientific visualization](https://assets.science.nasa.gov/content/dam/science/cds/svs/a020000/a020200/a020267/2017_02_NICER_NeutronStar_SanFrancisco_Final_0000_print.jpg)
 
 
 
@@ -76,7 +76,7 @@ The mass and radius together are especially valuable. A mass measurement alone c
 
 ## 4. Inside a neutron star: crust, outer core and deep interior
 
-![Schematic visualization of a neutron-star interior](https://science.nasa.gov/wp-content/uploads/2023/04/2017_02_NICER_NeutronStar_Interior_Final_450_print.jpg)
+![Schematic visualization of a neutron-star interior](https://assets.science.nasa.gov/content/dam/science/cds/svs/a020000/a020200/a020267/2017_02_NICER_NeutronStar_Interior_Final_450_print.jpg)
 
 
 
