@@ -75,9 +75,23 @@ for (const file of files) {
     if (meta.format !== "webp" || !meta.width || !meta.height) fail(file + ": SVG to WebP conversion failed");
     svgCount++;
   }
+  let animatedGifCount = 0;
+  for (const src of srcs.filter(value => value.startsWith("data:image/gif"))) {
+    const comma = src.indexOf(",");
+    if (comma < 0) fail(file + ": malformed GIF data URI");
+    const header = src.slice(0, comma).toLowerCase();
+    const payload = src.slice(comma + 1);
+    const bytes = header.includes(";base64")
+      ? Buffer.from(payload, "base64")
+      : Buffer.from(decodeURIComponent(payload), "utf8");
+    const meta = await sharp(bytes, { animated: true }).metadata();
+    if (meta.format !== "gif" || (meta.pages || 1) < 2) fail(file + ": embedded GIF is not animated or cannot be decoded");
+    animatedGifCount++;
+  }
   console.log(JSON.stringify({
     file, words, images: imgs.length, uniqueImageSources: new Set(srcs).size,
-    chartFigures: charts, convertedSvgDiagrams: svgCount,
+    chartFigures: charts, convertedSvgDiagrams: svgCount, animatedGifs: animatedGifCount,
+    videoResources: (clean.match(/class="video-resource"/g) || []).length,
     duplicateIds: duplicateIds.length, brokenAnchors: brokenAnchors.length,
     missingAlt: missingAlt.length
   }));
