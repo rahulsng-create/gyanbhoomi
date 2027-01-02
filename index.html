@@ -4406,11 +4406,129 @@ $("askButton").addEventListener("click",askGyanBhoomi);
 $("askInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();askGyanBhoomi()}});
 
 
+
+/* GyanBhoomi automatic article taxonomy: classify at submission and again at approval. */
+function gbClassifyArticleCategory(mainCategory,title,content,existingCategory=""){
+ const main=String(mainCategory||"").trim();
+ if(!main)return "";
+ if(main==="Biography")return "Biography";
+ const text=(String(title||"")+" "+String(content||"").replace(/^GBHTML1:/," ").replace(/<[^>]*>/g," ").replace(/&nbsp;|&#160;/gi," ")).toLowerCase();
+ const rules={
+ "Science":[
+  ["Astronomy",/\b(astronomy|astronomical|planet|planets|moon|moons|sun|solar system|star|stars|galaxy|galaxies|black hole|exoplanet|universe|cosmology|asteroid|comet|dwarf planet)\b/],
+  ["Space Exploration",/\b(space exploration|spacecraft|space mission|space agency|rocket|launch vehicle|satellite|space station|isro|nasa|voyager|mars rover|astronaut)\b/],
+  ["Biology & Life Sciences",/\b(biology|biological|human body|brain|cell|cells|genetics|dna|evolution|organism|species|anatomy|physiology|microbiology)\b/],
+  ["Earth Science",/\b(earth science|geology|geological|tectonic|volcano|earthquake|rocks|minerals|atmosphere|oceanography|weather|climate system)\b/],
+  ["Physics",/\b(physics|quantum mechanics|relativity|thermodynamics|electromagnetism|particle physics|nuclear physics)\b/],
+  ["Chemistry",/\b(chemistry|chemical|molecule|molecules|periodic table|reaction|elements|compound)\b/],
+  ["Mathematics",/\b(mathematics|mathematical|algebra|geometry|calculus|statistics|probability|theorem)\b/],
+  ["Computer Science",/\b(computer science|algorithm|programming|machine learning|artificial intelligence|quantum computing|software)\b/],
+  ["Medicine & Health Science",/\b(medicine|medical|disease|diseases|tuberculosis|infection|health science|diagnosis|treatment|pathogen)\b/]
+ ],
+ "Technology":[
+  ["Artificial Intelligence",/\b(artificial intelligence|\bai\b|machine learning|deep learning|generative ai|large language model)\b/],
+  ["Cybersecurity",/\b(cybersecurity|cyber security|hacking|malware|ransomware|encryption|data breach|phishing)\b/],
+  ["Quantum Computing",/\b(quantum computing|quantum computer|qubit|qubits)\b/],
+  ["Computing & Software",/\b(computer|computing|software|operating system|programming|processor|microprocessor|database|cloud computing)\b/],
+  ["Space Technology",/\b(satellite|navigation system|navic|gps|spacecraft|rocket|space technology|voyager|space mission)\b/],
+  ["Robotics & Automation",/\b(robot|robotics|automation|autonomous system|industrial robot)\b/],
+  ["Electronics & Hardware",/\b(electronics|semiconductor|chip|microchip|circuit|hardware|sensor)\b/],
+  ["Internet & Networking",/\b(internet|networking|telecommunications|5g|wifi|web|broadband)\b/]
+ ],
+ "History":[
+  ["Indian History",/\b(india|indian|mughal|maurya|gupta|indus valley|freedom struggle|independence movement)\b/],
+  ["Ancient History",/\b(ancient|prehistoric|mesopotamia|egyptian|roman empire|greek|indus valley|harappa|maurya|gupta)\b/],
+  ["Medieval History",/\b(medieval|middle ages|mughal|ottoman|feudal|renaissance)\b/],
+  ["Modern History",/\b(modern history|colonial|industrial revolution|world war|20th century|21st century|independence)\b/],
+  ["World History",/\b(world history|civilization|civilisation|empire|global history|historical overview)\b/],
+  ["Wars & Conflicts",/\b(war|wars|battle|conflict|invasion|revolution|military campaign)\b/],
+  ["Historical Personalities",/\b(biography|life of|born|historical figure|leader|ruler|king|queen|emperor)\b/],
+  ["Archaeology",/\b(archaeology|archaeological|excavation|artifact|artefact|fossil|ancient site)\b/]
+ ],
+ "Education":[
+  ["NCERT & Textbooks",/\b(ncert|textbook|school book|class [1-9]|class 10|class 11|class 12|syllabus)\b/],
+  ["General Knowledge",/\b(general knowledge|gk|quiz|trivia|facts)\b/],
+  ["Competitive Exams",/\b(competitive exam|upsc|ssc|neet|jee|entrance exam|exam preparation)\b/],
+  ["Languages & Literature",/\b(language|grammar|literature|linguistics|vocabulary|poetry|novel)\b/],
+  ["Science Education",/\b(science education|science lesson|scientific learning)\b/],
+  ["Mathematics Education",/\b(math lesson|mathematics education|maths education)\b/]
+ ],
+ "Health & Lifestyle":[
+  ["Sleep Science",/\b(sleep|sleeping|circadian|insomnia|dream|dreams)\b/],
+  ["Diseases & Prevention",/\b(disease|diseases|infection|infectious|tuberculosis|cancer|diabetes|prevention|vaccine|vaccination)\b/],
+  ["Nutrition & Diet",/\b(nutrition|diet|food|foods|nutrient|vitamin|mineral|calorie|protein|fibre|fiber)\b/],
+  ["Fitness & Exercise",/\b(fitness|exercise|workout|strength training|cardio|physical activity)\b/],
+  ["Mental Well-being",/\b(mental health|stress|anxiety|depression|well-being|wellbeing|mindfulness)\b/],
+  ["Human Health",/\b(human health|health|body|medical|anatomy|physiology)\b/],
+  ["Family & Parenting",/\b(parenting|baby|infant|child care|pregnancy|family)\b/]
+ ],
+ "Arts & Culture":[
+  ["Cultural Heritage",/\b(heritage|culture|cultural|tradition|traditions|festival|folklore)\b/],
+  ["Music",/\b(music|musician|song|singer|instrument|composer)\b/],
+  ["Cinema & Theatre",/\b(cinema|film|movie|actor|actress|theatre|theater|bollywood)\b/],
+  ["Literature & Poetry",/\b(literature|poetry|poem|poet|novel|novelist|author|writer)\b/],
+  ["Visual Arts",/\b(art|painting|sculpture|artist|visual arts|drawing)\b/],
+  ["Architecture",/\b(architecture|architect|building|monument|design)\b/],
+  ["Dance",/\b(dance|dancer|choreography|classical dance)\b/]
+ ],
+ "Environment":[
+  ["Physical Geography",/\b(geography|equator|latitude|longitude|continent|mountain|river|landform|earth's surface)\b/],
+  ["Climate Change",/\b(climate change|global warming|greenhouse gas|carbon emissions)\b/],
+  ["Ecosystems & Biodiversity",/\b(ecosystem|biodiversity|wildlife|species|habitat|food web)\b/],
+  ["Forests",/\b(forest|forests|deforestation|afforestation)\b/],
+  ["Oceans & Water",/\b(ocean|sea|water|river|lake|watershed|hydrology)\b/],
+  ["Pollution",/\b(pollution|pollutant|air quality|plastic waste|contamination)\b/],
+  ["Conservation",/\b(conservation|protected area|national park|endangered|restoration)\b/],
+  ["Renewable Energy",/\b(renewable energy|solar energy|wind energy|hydropower|geothermal)\b/]
+ ],
+ "Civics & Constitution":[
+  ["Indian Constitution",/\b(constitution|constitutional|fundamental rights|fundamental duties|directive principles)\b/],
+  ["Government & Institutions",/\b(government|parliament|legislature|delimitation|election commission|cabinet|institution)\b/],
+  ["Law & Justice",/\b(law|legal|justice|court|judiciary|supreme court|high court|bill|act)\b/],
+  ["Democracy & Elections",/\b(democracy|election|electoral|voting|political party)\b/],
+  ["Citizenship",/\b(citizenship|citizen|citizens)\b/]
+ ],
+ "Economics & Finance":[
+  ["Investing & Markets",/\b(invest|investment|investing|stock market|share market|gold price|silver price|mutual fund|equity|commodity)\b/],
+  ["Banking",/\b(bank|banking|interest rate|loan|credit|central bank|rbi)\b/],
+  ["Personal Finance",/\b(personal finance|budget|saving|savings|insurance|tax planning)\b/],
+  ["Business & Entrepreneurship",/\b(business|entrepreneur|startup|company|corporation|industry)\b/],
+  ["Trade & Global Economy",/\b(trade|brics|global economy|international trade|export|import|tariff)\b/],
+  ["Basic Economics",/\b(economics|economic|inflation|gdp|supply|demand|fiscal|monetary)\b/]
+ ],
+ "World Affairs":[
+  ["Economics & Finance",/\b(brics|trade|global economy|world economy|economic cooperation|finance|currency)\b/],
+  ["History",/\b(history|historical|founded|established|origins|evolution)\b/],
+  ["Conflicts & Security",/\b(nuclear threat|nuclear weapons|war|conflict|security|terrorism|arms race|defence|defense)\b/],
+  ["Science",/\b(science|scientific|nuclear|technology|climate|space)\b/],
+  ["International Relations",/\b(international relations|diplomacy|foreign policy|bilateral|multilateral|treaty)\b/],
+  ["Global Organizations",/\b(united nations|world bank|imf|who|international organization|global organization)\b/],
+  ["Geopolitics",/\b(geopolitics|geopolitical|strategic|superpower|regional power)\b/]
+ ],
+ "Other":[["General Knowledge",/\b(fact|facts|knowledge|explainer|guide|overview)\b/]]
+ };
+ const allowed=(categorySubsections[main]||[]);
+ const existing=String(existingCategory||"").split(" • ").map(v=>v.trim()).filter(Boolean);
+ const existingSubject=existing[0]===main?existing[1]:"";
+ if(existingSubject&&allowed.includes(existingSubject))return existingCategory;
+ const hit=(rules[main]||[]).find(([name,pattern])=>pattern.test(text));
+ const subject=hit?.[0]||"Needs Editorial Review";
+ return [main,subject,...(existing[0]===main?existing.slice(2):[])].join(" • ");
+}
+function gbClassifyArticlePath(main,title,content,additional=[]){
+ const values=[main,...additional].map(v=>String(v||"").trim()).filter(Boolean);
+ const unique=[...new Set(values)];
+ return unique.map(v=>{
+  if(v.includes(" • "))return gbClassifyArticleCategory(v.split(" • ")[0],title,content,v);
+  return gbClassifyArticleCategory(v,title,content,v);
+ }).join(" • ");
+}
+
 $("submitForm").onsubmit=async e=>{
  e.preventDefault();
  const category=$("category").value;
  const extraCategories=String($("additionalCategories")?.value||"").split(/[,;|•]/).map(v=>v.trim()).filter(Boolean);
- const articleCategory=[...new Set([category,...extraCategories].filter(Boolean))].join(" • ");
+ const articleCategory=gbClassifyArticlePath(category,$("title").value.trim(),importedArticleHTML||$("content").value.trim(),extraCategories);
  const contentValue=importedArticleHTML?HTML_MARKER+importedArticleHTML:$("content").value.trim();
  if(category==="Biography"){
   const audit=biographySectionAudit(contentValue);
@@ -4435,7 +4553,7 @@ async function loadPending(){ if(!(await requireAdminSession())){$("pendingArtic
   if(!audit.valid){alert("This biography does not meet the mandatory GyanBhoomi hierarchy. Please edit it to add: "+audit.missing.join(", ")+".");return;}
  }
  b.disabled=true;
- let {error}=await db.from("articles").update({status:b.dataset.status}).eq("id",article.dataset.id);if(error){alert("Update failed: "+error.message);b.disabled=false}else{article.remove();if(!$("pendingArticles").querySelector("[data-id]"))$("pendingArticles").textContent=gbText("pendingEmpty")}})}
+ const pendingCategory=article.querySelector(".meta")?.textContent.split("·").slice(1).join("·").trim()||"";const pendingTitle=article.querySelector("h3")?.textContent||"";const pendingBody=article.querySelector(".article-body")?.innerHTML||"";const classifiedCategory=b.dataset.status==="approved"?gbClassifyArticlePath(pendingCategory.split(" • ")[0]||pendingCategory,pendingTitle,pendingBody,pendingCategory.split(" • ").slice(1)):pendingCategory;let {error}=await db.from("articles").update({status:b.dataset.status,...(b.dataset.status==="approved"?{category:classifiedCategory}:{})}).eq("id",article.dataset.id);if(error){alert("Update failed: "+error.message);b.disabled=false}else{article.remove();if(!$("pendingArticles").querySelector("[data-id]"))$("pendingArticles").textContent=gbText("pendingEmpty")}})}
 async function loadManagedArticles(){
  const box=$("manageArticlesList");
  if(!box)return;
