@@ -34,20 +34,22 @@
 
 The research pass consulted primary institutional sources and regulators across the ten subjects. Direct source links are included in each article's references. Selected time-sensitive releases were opened and checked against the official publication pages. This is a broad source review, not a claim that every individual sentence or all media rights have passed final editorial verification.
 
-| Article | Approx. words | Images | Tables | Structural IDs / anchors |
+| Article | Approx. words | Images | Unique image URLs | Structural IDs / anchors |
 |---|---:|---:|---:|---|
-| 1. 01 understanding the global economy.html | 8,595 | 4 | 7 | Pass |
-| 2. 02 money history evolution modern financial system.html | 5,452 | 1 | 4 | Pass |
-| 3. 03 inflation and deflation.html | 5,122 | 1 | 2 | Pass |
-| 4. 04 stock markets global equity market.html | 4,424 | 1 | 2 | Pass |
-| 5. 05 banking and financial system.html | 4,489 | 1 | 2 | Pass |
-| 6. 06 international trade and globalisation.html | 4,254 | 1 | 2 | Pass |
-| 7. 07 personal finance saving budgeting wealth management.html | 4,218 | 1 | 3 | Pass |
-| 8. 08 cryptocurrency blockchain digital finance.html | 4,108 | 1 | 2 | Pass |
-| 9. 09 government finance taxation public debt.html | 4,215 | 1 | 3 | Pass |
-| 10. 10 economic development poverty inequality sustainable growth.html | 5,010 | 1 | 3 | Pass |
+| 1. Understanding the Global Economy | 10,081 | 4 | 4 | Pass |
+| 2. Money: History, Evolution and the Modern Financial System | 7,213 | 1 | 1 | Pass |
+| 3. Inflation and Deflation | 6,869 | 1 | 1 | Pass |
+| 4. Stock Markets: How the Global Equity Market Works | 6,092 | 1 | 1 | Pass |
+| 5. Banking and the Financial System | 6,112 | 1 | 1 | Pass |
+| 6. International Trade and Globalisation | 5,859 | 1 | 1 | Pass |
+| 7. Personal Finance: Saving, Budgeting and Wealth Management | 5,762 | 1 | 1 | Pass |
+| 8. Cryptocurrency, Blockchain and the Future of Digital Finance | 5,709 | 1 | 1 | Pass |
+| 9. Government Finance, Taxation and Public Debt | 5,783 | 1 | 1 | Pass |
+| 10. Economic Development: Poverty, Inequality and Sustainable Growth | 6,680 | 1 | 1 | Pass |
 
-**Not yet complete:** Every article remains below 10,000 words. The 25–30 distinct, rights-checked visual target is not met; most articles currently have one image, and the first article has four. No final chart package, GIFs or short videos have been integrated. The final editorial word count, media provenance/licensing review, live URL checks and renderer validation remain outstanding.
+**Latest status:** The first article now exceeds the 10,000-word target. Articles 2–10 have received additional non-duplicative subject-specific advanced chapters and applied case studies, but remain below the word target. Counts are approximate HTML text counts and must be rechecked after final editing. All ten passed a structural check for duplicate IDs and broken in-page anchors; every current image has alt text.
+
+**Not yet complete:** Articles 2–10 need further substantive expansion to 10,000+ words. The 25–30 distinct, rights-checked visual target remains unmet in every article: article 1 has four distinct images and each other article has one. Data-backed chart packages, additional diagrams, rights-cleared visual media, GIFs/videos where genuinely useful, final source-by-source fact checking, image provenance/licensing review, renderer validation and live URL checks remain outstanding. No article should be described as publication-ready until these gates pass.
 
 **Research-source families:** IMF WEO and Fiscal Monitor; World Bank WDI and Global Findex; WTO Global Trade Outlook; UNCTAD Trade and Development Report; BIS monetary-system and digital-money research; ECB monetary aggregates; Bank of England money-creation explainer; FSB NBFI monitoring; FATF virtual-asset standards; RBI Financial Stability Report; SEBI investor education; ILOSTAT; UNDP Human Development Report; OPHI MPI methodology; OECD and IOSCO resources.
 
@@ -64,4 +66,4 @@ The research pass consulted primary institutional sources and regulators across 
 - 09 — Government Finance, Taxation and Public Debt
 - 10 — Economic Development: Poverty, Inequality and Sustainable Growth
 
-These remain editorial drafts, not publication-ready final articles. Articles 1–10 have each received an additional subject-specific explanatory chapter. Article 1 also includes a dated IMF/WTO 2026–2027 outlook analysis with direct report links. A structural check found no duplicate IDs or broken in-page anchors in the current drafts. All ten still require substantial chapter expansion toward 10,000+ genuine words, source-by-source fact checking, 25–30 distinct rights-checked visuals per article, data-backed charts, and final HTML/accessibility/link validation. This branch is intentionally separate from main and has not changed the live website or Supabase approved articles.
+These remain editorial drafts, not publication-ready final articles. Each article now has multiple advanced subject-specific modules and a distinct applied case study. Article 1 also includes a dated IMF/WTO 2026–2027 outlook analysis with direct report links. The latest structural check found no duplicate IDs or broken in-page anchors; all current images have alt text. Articles 2–10 still need substantial expansion, and all ten need the planned visual packages, rights review and final rendering checks. This branch is intentionally separate from main and has not changed the live website or Supabase approved articles.
