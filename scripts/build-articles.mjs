@@ -134,19 +134,21 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
     const task = (async () => {
       try {
         let response;
-        for (let attempt = 1; attempt <= 4; attempt++) {
+        for (let attempt = 1; attempt <= 8; attempt++) {
           response = await fetch(url.replace(/&amp;/g, "&"), {
             headers: {
               Accept: "image/avif,image/webp,image/png,image/jpeg,image/gif,*/*",
-              "User-Agent": "GyanBhoomiSciencePublisher/1.0 (educational article build)"
+              "User-Agent": "Mozilla/5.0 (compatible; GyanBhoomiSciencePublisher/1.0; educational article build)"
             },
             signal: AbortSignal.timeout(30000)
           });
           if (response.ok) break;
-          if (attempt === 4 || ![408,429,500,502,503,504].includes(response.status)) {
+          if (attempt === 8 || ![408,429,500,502,503,504].includes(response.status)) {
             throw new Error(`HTTP ${response.status}`);
           }
-          await new Promise(resolve => setTimeout(resolve, attempt * 2000));
+          const retryAfter = Number(response.headers.get("retry-after") || 0);
+          const waitMs = retryAfter > 0 ? Math.min(retryAfter * 1000, 60000) : Math.min(attempt * 5000, 30000);
+          await new Promise(resolve => setTimeout(resolve, waitMs));
         }
         const mime = (response.headers.get("content-type") || "").split(";")[0].toLowerCase();
         if (!mime.startsWith("image/")) throw new Error(`Unexpected content type: ${mime || "unknown"}`);
@@ -177,9 +179,15 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
     return task;
   };
 
-  // Keep network concurrency modest so the build remains reliable.
-  for (let offset = 0; offset < matches.length; offset += 3) {
-    await Promise.all(matches.slice(offset, offset + 3).map(match => resolveImage(match[3])));
+  // Wikimedia and other public image hosts may rate-limit burst downloads.
+  // Flagship articles are fetched sequentially to avoid 429 responses; other
+  // legacy article image batches retain modest concurrency.
+  const batchSize = isFlagship ? 1 : 3;
+  for (let offset = 0; offset < matches.length; offset += batchSize) {
+    await Promise.all(matches.slice(offset, offset + batchSize).map(match => resolveImage(match[3])));
+    if (isFlagship && offset + batchSize < matches.length) {
+      await new Promise(resolve => setTimeout(resolve, 1500));
+    }
   }
 
   let output = "";
