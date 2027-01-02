@@ -74,7 +74,7 @@ A good clock network matters. To say that two distant events happened “at the 
 
 ## 5. Relativity of simultaneity
 
-![Einstein's relativity and light-clock illustration](https://www.nist.gov/sites/default/files/images/2024/07/01/Einstein%20relativity%20clock.jpg)
+![Einstein's relativity and light-clock illustration](https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/45/jpg_original/ligo20160211a.jpg?1455158181=)
 
 Two events that are simultaneous in one inertial frame need not be simultaneous in another frame moving relative to it. This is called the relativity of simultaneity. It is not a delay caused by seeing distant events with light arriving at different times; that observational delay can be corrected. The difference remains after observers account for signal travel and synchronize their clocks according to the same rules.
 
@@ -207,7 +207,7 @@ Atomic-clock tests have measured gravitational time dilation at progressively sm
 
 ## 18. Black holes: where spacetime curvature becomes extreme
 
-![NASA visualization of two black holes merging and producing gravitational waves](https://svs.gsfc.nasa.gov/vis/a030000/a030500/a030367/black_hole_waves.jpg)
+![NASA visualization of two black holes merging and producing gravitational waves](https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/48/titanic/ligo20160211d.jpg?1455160092=)
 
 A black hole is a region of spacetime from which no future-directed path can reach distant observers once it lies inside the event horizon. The event horizon is not a material surface. It is a causal boundary. For a simple non-rotating black hole, the Schwarzschild radius is \(r_s=2GM/c^2\). Real astrophysical black holes may rotate, and their geometry is described by more general solutions.
 
