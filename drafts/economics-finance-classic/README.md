@@ -36,20 +36,20 @@ The research pass consulted primary institutional sources and regulators across 
 
 | Article | Approx. words | Images | Unique image URLs | Structural IDs / anchors |
 |---|---:|---:|---:|---|
-| 1. Understanding the Global Economy | 10,953 | 4 | 4 | Pass |
-| 2. Money: History, Evolution and the Modern Financial System | 8,099 | 1 | 1 | Pass |
-| 3. Inflation and Deflation | 7,748 | 1 | 1 | Pass |
-| 4. Stock Markets: How the Global Equity Market Works | 6,944 | 1 | 1 | Pass |
-| 5. Banking and the Financial System | 6,982 | 1 | 1 | Pass |
-| 6. International Trade and Globalisation | 6,713 | 1 | 1 | Pass |
-| 7. Personal Finance: Saving, Budgeting and Wealth Management | 6,604 | 1 | 1 | Pass |
-| 8. Cryptocurrency, Blockchain and the Future of Digital Finance | 6,512 | 1 | 1 | Pass |
-| 9. Government Finance, Taxation and Public Debt | 6,603 | 1 | 1 | Pass |
-| 10. Economic Development: Poverty, Inequality and Sustainable Growth | 7,526 | 1 | 1 | Pass |
+| 1. Understanding the Global Economy | 11,531 | 25 | 25 | Pass |
+| 2. Money: History, Evolution and the Modern Financial System | 10,206 | 25 | 25 | Pass |
+| 3. Inflation and Deflation | 10,184 | 25 | 25 | Pass |
+| 4. Stock Markets: How the Global Equity Market Works | 10,017 | 25 | 25 | Pass |
+| 5. Banking and the Financial System | 10,326 | 25 | 25 | Pass |
+| 6. International Trade and Globalisation | 10,045 | 25 | 25 | Pass |
+| 7. Personal Finance: Saving, Budgeting and Wealth Management | 10,312 | 25 | 25 | Pass |
+| 8. Cryptocurrency, Blockchain and the Future of Digital Finance | 10,339 | 25 | 25 | Pass |
+| 9. Government Finance, Taxation and Public Debt | 10,255 | 25 | 25 | Pass |
+| 10. Economic Development: Poverty, Inequality and Sustainable Growth | 10,100 | 25 | 25 | Pass |
 
-**Latest status:** The first article remains above the 10,000-word target. A further expansion pass added two distinct advanced analysis chapters to each article, followed by one additional subject-specific chapter to each article. Articles 2–10 remain below the word target. Counts are approximate HTML text counts from the latest branch snapshot. All ten passed a structural check for duplicate IDs and broken in-page anchors; every current image has alt text.
+**Latest status:** All ten articles now exceed the 10,000-word target under the current HTML text-count method. Each has 25 distinct embedded images: the original cover/lead imagery plus 21–24 newly authored chapter-level concept diagrams. Every diagram is integrated into its corresponding chapter, has descriptive alternative text and is distinct within its article. The latest structural audit found no duplicate IDs, broken in-page anchors or missing image alt text.
 
-**Not yet complete:** Articles 2–10 need further substantive expansion to 10,000+ words. The 25–30 distinct, rights-checked visual target remains unmet in every article: article 1 has four distinct images and each other article has one. Data-backed chart packages, additional diagrams, rights-cleared visual media, GIFs/videos where genuinely useful, final source-by-source fact checking, image provenance/licensing review, renderer validation and live URL checks remain outstanding. No article should be described as publication-ready until these gates pass.
+**Remaining editorial and media work:** The newly added concept diagrams are original schematic illustrations, not 25 documentary photographs or independently sourced media assets. They do not replace the requested data-backed chart packages, source-labelled statistical graphics, rights-checked photographic imagery, or GIFs and short videos where they add real instructional value. The drafts still require source-by-source fact checking, image provenance/licensing review for any external media, a renderer/build validation, visual review on desktop and mobile, and live URL checks. No article should be described as publication-ready until these gates pass.
 
 **Research-source families:** IMF WEO and Fiscal Monitor; World Bank WDI and Global Findex; WTO Global Trade Outlook; UNCTAD Trade and Development Report; BIS monetary-system and digital-money research; ECB monetary aggregates; Bank of England money-creation explainer; FSB NBFI monitoring; FATF virtual-asset standards; RBI Financial Stability Report; SEBI investor education; ILOSTAT; UNDP Human Development Report; OPHI MPI methodology; OECD and IOSCO resources.
 
@@ -66,4 +66,4 @@ The research pass consulted primary institutional sources and regulators across 
 - 09 — Government Finance, Taxation and Public Debt
 - 10 — Economic Development: Poverty, Inequality and Sustainable Growth
 
-These remain editorial drafts, not publication-ready final articles. Each article now has multiple advanced subject-specific modules, worked models, distinct applied case studies and additional specialist analysis chapters. Article 1 also includes a dated IMF/WTO 2026–2027 outlook analysis with direct report links. The latest structural check found no duplicate IDs or broken in-page anchors; all current images have alt text. Articles 2–10 still need substantial expansion, and all ten need the planned visual packages, rights review and final rendering checks. This branch is intentionally separate from main and has not changed the live website or Supabase approved articles.
+These remain editorial drafts, not publication-ready final articles. All ten now clear the 10,000-word target and contain 25 distinct embedded images, including chapter-specific original concept diagrams. Each includes multiple advanced subject-specific modules, worked models and distinct applied case studies. The latest structural check found no duplicate IDs or broken in-page anchors; all images have alt text. Data-backed chart packages, rights-cleared photographic media, GIFs/videos where useful, final fact checking, renderer validation and live URL checks remain outstanding. This branch is intentionally separate from main and has not changed the live website or Supabase approved articles.
