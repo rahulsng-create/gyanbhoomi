@@ -36,18 +36,18 @@ The research pass consulted primary institutional sources and regulators across 
 
 | Article | Approx. words | Images | Unique image URLs | Structural IDs / anchors |
 |---|---:|---:|---:|---|
-| 1. Understanding the Global Economy | 10,081 | 4 | 4 | Pass |
-| 2. Money: History, Evolution and the Modern Financial System | 7,213 | 1 | 1 | Pass |
-| 3. Inflation and Deflation | 6,869 | 1 | 1 | Pass |
-| 4. Stock Markets: How the Global Equity Market Works | 6,092 | 1 | 1 | Pass |
-| 5. Banking and the Financial System | 6,112 | 1 | 1 | Pass |
-| 6. International Trade and Globalisation | 5,859 | 1 | 1 | Pass |
-| 7. Personal Finance: Saving, Budgeting and Wealth Management | 5,762 | 1 | 1 | Pass |
-| 8. Cryptocurrency, Blockchain and the Future of Digital Finance | 5,709 | 1 | 1 | Pass |
-| 9. Government Finance, Taxation and Public Debt | 5,783 | 1 | 1 | Pass |
-| 10. Economic Development: Poverty, Inequality and Sustainable Growth | 6,680 | 1 | 1 | Pass |
+| 1. Understanding the Global Economy | 10,953 | 4 | 4 | Pass |
+| 2. Money: History, Evolution and the Modern Financial System | 8,099 | 1 | 1 | Pass |
+| 3. Inflation and Deflation | 7,748 | 1 | 1 | Pass |
+| 4. Stock Markets: How the Global Equity Market Works | 6,944 | 1 | 1 | Pass |
+| 5. Banking and the Financial System | 6,982 | 1 | 1 | Pass |
+| 6. International Trade and Globalisation | 6,713 | 1 | 1 | Pass |
+| 7. Personal Finance: Saving, Budgeting and Wealth Management | 6,604 | 1 | 1 | Pass |
+| 8. Cryptocurrency, Blockchain and the Future of Digital Finance | 6,512 | 1 | 1 | Pass |
+| 9. Government Finance, Taxation and Public Debt | 6,603 | 1 | 1 | Pass |
+| 10. Economic Development: Poverty, Inequality and Sustainable Growth | 7,526 | 1 | 1 | Pass |
 
-**Latest status:** The first article now exceeds the 10,000-word target. Articles 2–10 have received additional non-duplicative subject-specific advanced chapters and applied case studies, but remain below the word target. Counts are approximate HTML text counts and must be rechecked after final editing. All ten passed a structural check for duplicate IDs and broken in-page anchors; every current image has alt text.
+**Latest status:** The first article remains above the 10,000-word target. A further expansion pass added two distinct advanced analysis chapters to each article, followed by one additional subject-specific chapter to each article. Articles 2–10 remain below the word target. Counts are approximate HTML text counts from the latest branch snapshot. All ten passed a structural check for duplicate IDs and broken in-page anchors; every current image has alt text.
 
 **Not yet complete:** Articles 2–10 need further substantive expansion to 10,000+ words. The 25–30 distinct, rights-checked visual target remains unmet in every article: article 1 has four distinct images and each other article has one. Data-backed chart packages, additional diagrams, rights-cleared visual media, GIFs/videos where genuinely useful, final source-by-source fact checking, image provenance/licensing review, renderer validation and live URL checks remain outstanding. No article should be described as publication-ready until these gates pass.
 
@@ -66,4 +66,4 @@ The research pass consulted primary institutional sources and regulators across 
 - 09 — Government Finance, Taxation and Public Debt
 - 10 — Economic Development: Poverty, Inequality and Sustainable Growth
 
-These remain editorial drafts, not publication-ready final articles. Each article now has multiple advanced subject-specific modules and a distinct applied case study. Article 1 also includes a dated IMF/WTO 2026–2027 outlook analysis with direct report links. The latest structural check found no duplicate IDs or broken in-page anchors; all current images have alt text. Articles 2–10 still need substantial expansion, and all ten need the planned visual packages, rights review and final rendering checks. This branch is intentionally separate from main and has not changed the live website or Supabase approved articles.
+These remain editorial drafts, not publication-ready final articles. Each article now has multiple advanced subject-specific modules, worked models, distinct applied case studies and additional specialist analysis chapters. Article 1 also includes a dated IMF/WTO 2026–2027 outlook analysis with direct report links. The latest structural check found no duplicate IDs or broken in-page anchors; all current images have alt text. Articles 2–10 still need substantial expansion, and all ten need the planned visual packages, rights review and final rendering checks. This branch is intentionally separate from main and has not changed the live website or Supabase approved articles.
