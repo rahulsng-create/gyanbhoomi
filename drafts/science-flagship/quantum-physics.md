@@ -592,7 +592,6 @@ The best summary is that quantum physics is neither magic nor a failed version o
 11. Griffiths, D. J. and Schroeter, D. F., *Introduction to Quantum Mechanics*.
 12. Nielsen, M. A. and Chuang, I. L., *Quantum Computation and Quantum Information*.
 
-**Editorial status:** This expanded manuscript is still not a completed flagship publication. It must pass the requested 10,000+ word count, receive 25–40 verified raster visuals with credits and captions, be converted into the GyanBhoomi reader HTML hierarchy, and pass the image/HTML QA preview before review or publication.
 
 
 ## 40. A historical timeline: how quantum theory developed
