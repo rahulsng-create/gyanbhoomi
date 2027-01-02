@@ -32,6 +32,15 @@ const ARTICLE_CONFIG = {
     expectedBodyImages: 25,
     coverSrc: "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/tess/news/2026/all-sky-2025/TESS_both_bin4_planets_3870x1950.png?fit=clip&h=1950&w=2048"
   },
+  "neutron-stars-pulsars-magnetars": {
+    title: "Neutron Stars, Pulsars and Magnetars: Matter at the Edge of Physics",
+    markdown: "drafts/science-flagship/neutron-stars-pulsars-magnetars.md",
+    html: "drafts/science-flagship/neutron-stars-pulsars-magnetars.html",
+    output: "neutron-stars-pulsars-magnetars-preview",
+    expectedImages: 7,
+    expectedBodyImages: 6,
+    coverSrc: "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2025/04/STScI-01JQSDXJ6079K1HM6D6FRER23B.tif?fit=clip&h=2000&w=2000"
+  },
   "dark-matter-dark-energy": {
     title: "Dark Matter and Dark Energy: The Invisible Universe",
     markdown: "drafts/science-flagship/dark-matter-dark-energy.md",
