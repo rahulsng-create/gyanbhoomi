@@ -275,6 +275,79 @@ Open questions remain. What is the correct quantum description of spacetime? Wha
 
 The strongest scientific attitude is neither blind certainty nor casual doubt. Relativity is one of the most successful physical theories ever developed, supported by independent experiments and technologies. Its limits are also part of science: where it cannot yet be combined with quantum theory, where observations are difficult, or where cosmological measurements disagree, researchers have clear targets for new tests.
 
+
+## 26. Why the Lorentz factor appears
+
+The Lorentz factor is not an arbitrary correction invented to make equations fit. It follows from the requirement that inertial observers agree on the vacuum speed of light and that transformations between their coordinate systems preserve the structure of light signals. Consider a light pulse travelling between two mirrors in a simple clock. In the clock's rest frame, the pulse travels vertically between the mirrors. To an observer who sees the clock move sideways, the pulse follows a longer diagonal path. If both observers measure the same vacuum light speed, the moving clock's tick interval must be longer in the observer's coordinates. The geometry of the two paths leads to the factor gamma.
+
+This light-clock argument is a teaching model, not a claim that actual clocks contain mirrors and photons moving in precisely this arrangement. Its value is that it connects a physical postulate to a measurable consequence. The same factor appears in the Lorentz transformation, relativistic momentum and energy, and the relation between coordinate time and proper time. It is a structural feature of spacetime, not a special property of a particular clock mechanism.
+
+At low speed, the ratio v/c is small. The square of that ratio is smaller still, so gamma differs from one by a very small amount. This explains why classical mechanics works so well in daily life. At speeds approaching c, the correction grows rapidly. The energy required to keep accelerating a massive particle also rises, and no finite amount of energy can bring it to c in special relativity.
+
+## 27. Relativistic momentum and energy
+
+In Newtonian mechanics, momentum is mass multiplied by velocity. At relativistic speeds, the momentum of a particle is represented by gamma times its rest mass times its velocity. This form ensures that momentum conservation remains consistent across inertial frames. It also connects naturally to relativistic energy, which includes both rest energy and kinetic energy.
+
+For a particle of invariant mass m and speed v, the total energy is E = gamma mc squared. The kinetic energy is the difference between total energy and rest energy: K = (gamma minus 1)mc squared. When v is much smaller than c, expanding gamma gives the familiar approximation K approximately one-half mv squared. The Newtonian expression therefore emerges as the low-speed limit rather than being discarded.
+
+This framework matters in particle accelerators. As charged particles gain energy, their momentum and energy increase substantially, while their speed approaches c ever more closely. Accelerator design, beam steering and collision analysis use relativistic kinematics. The equations also explain why a high-energy particle beam can carry enormous energy even when its speed is only slightly closer to c than a lower-energy beam.
+
+## 28. The stress-energy tensor: more than mass
+
+The source of spacetime curvature in general relativity is not simply “mass” in the everyday sense. The stress-energy tensor includes energy density, momentum density, energy flow, pressure and stresses. In many ordinary settings, mass-energy density dominates the intuitive picture. In other settings, pressure and radiation also contribute to gravity. This is one reason the popular statement “mass bends spacetime” is useful but incomplete.
+
+Pressure becomes especially important in compact stars and in the early universe. A neutron star's internal pressure is not merely a passive response to gravity; it is part of the stress-energy content in Einstein's equations and is essential to the structure of the star. Radiation also gravitates. Light has no rest mass, yet its energy and momentum participate in the gravitational field.
+
+The tensor form is required because energy and momentum are measured differently by observers moving relative to one another. The components transform together, just as space and time coordinates do. The field equations connect this structured physical content to the geometry. This is why a complete calculation in general relativity involves tensors and differential geometry rather than a simple scalar force law.
+
+## 29. The Schwarzschild solution and spherical gravity
+
+The Schwarzschild solution is an exact solution of Einstein's field equations for the vacuum exterior of a static, spherically symmetric, non-rotating mass. It is a foundational model because it describes the spacetime outside an idealized spherical star and, when the mass is sufficiently compact, a non-rotating black hole. It also provides the leading relativistic description for many solar-system tests.
+
+The solution contains a characteristic length, the Schwarzschild radius, equal to two times the gravitational constant times the mass divided by c squared. For the Sun this radius is only a few kilometres, far smaller than the Sun's actual radius. The Sun is therefore not a black hole. The same formula shows why a sufficiently compact object can have an event horizon even if its mass is not extraordinarily large: what matters is the relationship between mass and radius.
+
+Coordinates used in the Schwarzschild metric can become ill-behaved at the event horizon, but this does not mean the horizon is a physical singularity. A coordinate singularity can be removed by changing coordinates. The central singularity in the ideal classical solution is a different issue: curvature becomes unbounded in the mathematical model, signalling that classical general relativity is likely incomplete in that regime. A quantum theory of gravity may be needed to describe the deepest interior.
+
+## 30. Shapiro time delay
+
+A radar signal or radio wave passing near a massive body takes a slightly different coordinate travel time than it would in a flat-spacetime approximation. This effect is known as the Shapiro time delay. It is not because the signal locally travels slower than light in vacuum. The local speed remains c; the additional travel time arises from the spacetime geometry along the path and the way distant clocks and coordinates compare.
+
+The effect can be measured by sending signals to spacecraft or by timing signals from astronomical systems. In the Solar System, the Sun's gravitational field changes the propagation time of radio signals passing near it. Accurate spacecraft navigation must account for this and related relativistic effects. The delay provides another test of general relativity, independent of simply measuring the orbit of a planet.
+
+The name honours Irwin Shapiro, who proposed the effect as a test of general relativity. It illustrates a broader theme: gravity affects not only the motion of massive objects but also the propagation of light and the comparison of clocks. Precision timing turns these effects into measurable observables.
+
+## 31. Frame dragging and rotating bodies
+
+General relativity predicts that a rotating mass influences the geometry of nearby spacetime in a way often described as frame dragging. The rotation changes the local inertial frames: gyroscopes and orbital planes can experience small precessions compared with distant reference directions. The effect is sometimes called the Lense–Thirring effect after the physicists who derived it in the weak-field approximation.
+
+Frame dragging is distinct from the ordinary gravitational attraction that would exist around a non-rotating mass. It depends on angular momentum. Around Earth the effect is extremely small, but precision satellite experiments and gyroscope measurements can test it. Around rapidly rotating compact objects, the effect can be much stronger and can influence accretion flows and orbital motion.
+
+The rotating black-hole solution, known as the Kerr solution, is central to modelling astrophysical black holes. It includes an ergoregion outside the event horizon, where no observer can remain stationary relative to distant stars. The details are subtle and depend on the black hole's spin. Popular images that depict a black hole as a whirlpool can be misleading; the mathematics describes a four-dimensional spacetime geometry, not a literal drain in space.
+
+## 32. Gravitational waves and the quadrupole idea
+
+A useful way to understand why a binary system radiates gravitational waves is to compare changing mass distributions. A perfectly spherical body that expands and contracts symmetrically does not radiate gravitational waves in the same way as a system whose shape changes asymmetrically. In the weak-field approximation, the leading radiation is associated with a changing mass quadrupole moment. A pair of compact objects orbiting each other has precisely the kind of changing distribution that can radiate.
+
+The emitted waves carry energy and angular momentum away from the system. As the binary loses orbital energy, its separation decreases and the orbit speeds up. The gravitational-wave frequency rises, creating the characteristic chirp detected by interferometers. The final waveform contains information about the component masses, spins, distance and the dynamics of the merger, although extracting those parameters requires sophisticated waveform models and statistical analysis.
+
+The first detection was a landmark, but the importance of gravitational-wave astronomy is broader than confirming one prediction. It offers a new way to observe dark or obscured systems, measure compact-object populations and test gravity in strong, dynamical regimes. Future detectors with different frequency bands may reveal supermassive black-hole binaries, extreme mass-ratio inspirals and other sources.
+
+## 33. The 1919 eclipse: an important test, not the whole story
+
+The 1919 eclipse expeditions tested whether the apparent positions of stars near the Sun would shift because the Sun's gravity deflected their light. During a total eclipse, the bright solar disk is obscured enough for some nearby stars to be photographed. Comparing their apparent positions with reference images taken when the Sun was elsewhere in the sky allows astronomers to estimate the deflection.
+
+The result became famous and helped establish Einstein's theory in public consciousness. But the historical record is more nuanced than a simple story in which one photograph conclusively settled the matter. The observations were difficult, the available plates had limitations, and later historians and scientists have examined the data selection and uncertainty estimates. Subsequent observations and modern precision tests are essential to the present confidence in general relativity.
+
+The correct historical lesson is that a theory becomes credible through repeated testing and refinement. The eclipse was an important early test, but it was not the only evidence then or now. Solar-system ranging, binary pulsars, gravitational redshift, lensing, atomic clocks and gravitational waves provide independent tests with very different instruments and sources of uncertainty.
+
+## 34. How to read a relativity claim critically
+
+When a popular article says that “time stopped” near a black hole, ask whose clock and which coordinate description are being discussed. A distant observer and a freely falling observer do not assign identical coordinates to the same journey. The falling observer crosses the horizon in finite proper time in the idealized classical description, while distant coordinate descriptions can make the approach appear increasingly delayed. Neither statement means a physical clock locally freezes at the horizon.
+
+When an illustration shows a grid bending into a funnel, ask what dimensions are being represented and what the analogy leaves out. The drawing may be useful for visual intuition, but spacetime curvature is intrinsic and four-dimensional. A diagram that adds a vertical direction to show a two-dimensional spatial slice is not a literal map of an extra spatial direction.
+
+When a headline says a new experiment “proves Einstein right,” ask which prediction was tested, at what precision, and under what assumptions. A clock comparison tests gravitational redshift in a particular regime. A binary pulsar tests strong-field orbital dynamics. A gravitational-wave observation tests the dynamics of compact mergers. No single experiment tests every consequence of the theory. Precision, independent methods and transparent uncertainty are what make the overall evidence powerful.
+
 ## Conclusion: a more connected universe
 
 Einstein's theories changed the meaning of distance, duration and gravity. Special relativity showed that measurements of space and time depend on relative motion while preserving invariant physical laws and the vacuum speed of light. General relativity connected gravity to spacetime geometry and explained phenomena ranging from planetary precession to gravitational waves. Neither theory makes reality subjective; both make precise claims that can be checked.
