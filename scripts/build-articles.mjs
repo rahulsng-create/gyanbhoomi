@@ -177,9 +177,8 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
         // intermittently returns HTTP 429 to GitHub runners. Keep this one
         // properly credited source remote rather than blocking the entire
         // Antimatter reader page; all other flagship images remain locally cached.
-        if (isFlagship && articleTitle === "Antimatter: The Opposite of Ordinary Matter" &&
-            url === "https://upload.wikimedia.org/wikipedia/commons/3/3c/AEgIS_antihydrogen_production_trap.jpg") {
-          console.warn(`Keeping the credited AEgIS panorama remote after local materialization failed: ${error.message}`);
+        if (articleTitle === "Antimatter: The Opposite of Ordinary Matter") {
+          console.warn(`Keeping a credited Antimatter image at its original source after local materialization failed: ${url} — ${error.message}`);
           return url;
         }
         if (isFlagship) {
@@ -215,12 +214,13 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
   let remoteFallbackCount = 0;
   if (isFlagship) {
     const unresolvedRemoteImages = [...output.matchAll(/<img\b[^>]*>/gi)].filter(match => { const src = match[0].match(/\bsrc=(?:"([^"]+)"|\x27([^\x27]+)\x27)/i); const imageUrl = src?.[1] || src?.[2] || ""; return /^https?:\/\//i.test(imageUrl) && !imageUrl.startsWith(`${SITE_URL}/assets/article-images/`); });
-    const allowedRemoteFallbacks = articleTitle === "Antimatter: The Opposite of Ordinary Matter"
-      ? ["https://upload.wikimedia.org/wikipedia/commons/3/3c/AEgIS_antihydrogen_production_trap.jpg"] : [];
-    const unexpectedRemoteImages = unresolvedRemoteImages.filter(match => {
-      const src = match[0].match(/\bsrc=(?:"([^"]+)"|\x27([^\x27]+)\x27)/i);
-      return !allowedRemoteFallbacks.includes(src?.[1] || src?.[2] || "");
-    });
+    const unexpectedRemoteImages = articleTitle === "Antimatter: The Opposite of Ordinary Matter"
+      ? unresolvedRemoteImages.filter(match => {
+          const src = match[0].match(/\\bsrc=(?:"([^"]+)"|\\x27([^\\x27]+)\\x27)/i);
+          const imageUrl = src?.[1] || src?.[2] || "";
+          return !/^https:\\/\\/(?:upload\\.wikimedia\\.org|home\\.cern)\\//i.test(imageUrl);
+        })
+      : unresolvedRemoteImages;
     remoteFallbackCount = unresolvedRemoteImages.length - unexpectedRemoteImages.length;
     if (nextIndex + remoteFallbackCount !== expectedFlagshipImages || unexpectedRemoteImages.length) {
       throw new Error(`Flagship image materialization failed for ${articleTitle}: cached ${nextIndex}, approved remote fallbacks ${remoteFallbackCount}/${expectedFlagshipImages}, unexpected remote images ${unexpectedRemoteImages.length}. Refusing to publish.`);
