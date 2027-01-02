@@ -107,6 +107,7 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
     ["Black Holes: The Most Mysterious Objects in the Universe", 25],
     ["The Observable Universe: Structure, Size and Mysteries", 25],
     ["Exoplanets: Worlds Beyond Our Solar System", 26],
+    ["Neutron Stars, Pulsars and Magnetars: Matter at the Edge of Physics", 25],
     ["Dark Matter and Dark Energy: The Invisible Universe", 25]
   ]);
   const expectedFlagshipImages = flagshipImageTargets.get(String(articleTitle).trim());
