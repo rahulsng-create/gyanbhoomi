@@ -6,7 +6,7 @@ Status: **25 body visuals specified (14 externally sourced raster images + 11 or
 
 | Asset | Raster URL | Credit | Source record | Classification |
 |---|---|---|---|---|
-| Cover — Massive Bodies Warp Space-Time | https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/49/titanic/ligo20160211e.png?1455160282= | T. Pyle/Caltech/MIT/LIGO Lab | https://www.ligo.caltech.edu/MIT/image/ligo20160211e | Conceptual artwork showing the Sun and Earth on a green grid. The grid is an analogy, not a literal sheet. |
+| Cover — Massive Bodies Warp Space-Time | https://www.ligo.caltech.edu/system/avm_image_sqls/binaries/49/jpg_original/ligo20160211e.jpg?1455160282= | T. Pyle/Caltech/MIT/LIGO Lab | https://www.ligo.caltech.edu/MIT/image/ligo20160211e | Conceptual artwork showing the Sun and Earth on a green grid. The grid is an analogy, not a literal sheet. |
 
 ## External source images (14)
 
