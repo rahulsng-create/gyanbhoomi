@@ -1,6 +1,6 @@
 # Neutron Stars, Pulsars and Magnetars — Visual Asset Register
 
-Status: initial source-verified set; **7 distinct assets identified**. Target remains 25–40. Do not claim the visual gate passed until 25 unique, accessible raster assets have been checked and credited. No SVG.
+Status: source-verified set; **9 distinct raster files identified**. The target remains 25–40, and this article is still incomplete. Target remains 25–40. Do not claim the visual gate passed until 25 unique, accessible raster assets have been checked and credited. No SVG.
 
 | # | Subject | Raster source | Credit | Source page | Caption / classification |
 |---:|---|---|---|---|---|
@@ -11,6 +11,8 @@ Status: initial source-verified set; **7 distinct assets identified**. Target re
 | 5 | Lighthouse pulsar optical component | [Image](https://www.chandra.si.edu/photo/2026/lighthouse/lighthouse_w55.jpg) | 2MASS/UMass/IPAC-Caltech/NASA/NSF; see source page | [Source](https://www.chandra.si.edu/photo/2026/lighthouse/) | Optical starfield component. |
 | 6 | Neutron star scale illustration | [Image](https://assets.science.nasa.gov/content/dam/science/cds/svs/a020000/a020200/a020267/2017_02_NICER_NeutronStar_SanFrancisco_Final_0000_print.jpg) | NASA Goddard Space Flight Center; animator Walt Feimer | [Source](https://science.nasa.gov/svs/neutron-star-animations/) | Scientific visualization comparing neutron-star scale with San Francisco. |
 | 7 | Neutron-star interior schematic | [Image](https://assets.science.nasa.gov/content/dam/science/cds/svs/a020000/a020200/a020267/2017_02_NICER_NeutronStar_Interior_Final_450_print.jpg) | NASA Goddard Space Flight Center; animator Walt Feimer | [Source](https://science.nasa.gov/svs/neutron-star-animations/) | Stylized scientific visualization; internal layers are schematic, not a photograph. |
+| 8 | Vela pulsar and jet, labelled X-ray view | [Image](https://chandra.harvard.edu/photo/2013/vela/vela_labeled.jpg) | NASA/CXC/University of Toronto/M. Durant et al. | [Source](https://chandra.harvard.edu/photo/2013/vela/more.html) | Chandra X-ray image with pulsar and jet annotations. |
+| 9 | Vela pulsar and compact nebula, unlabelled X-ray view | [Image](https://chandra.harvard.edu/photo/2013/vela/vela.jpg) | NASA/CXC/University of Toronto/M. Durant et al. | [Source](https://chandra.harvard.edu/photo/2013/vela/more.html) | Separate raster file from the labelled view, same observation set; not counted as a separate discovery. |
 
 ## Rights and editorial handling
 - NASA-hosted assets and Chandra/ESA/2MASS/CSIRO composites retain their named creator and mission credits; check each source page's image-use terms before publication.
