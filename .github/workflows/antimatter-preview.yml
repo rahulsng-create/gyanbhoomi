@@ -1,5 +1,5 @@
 name: Antimatter staging preview
-# Image sources are checked and cached locally; this workflow never deploys Pages.
+# Image sources are checked and cached locally; this workflow never deploys Pages. Updated image-source QA pass.
 
 on:
   push:
