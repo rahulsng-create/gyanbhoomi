@@ -39,14 +39,14 @@ async function fetchImage(url, index) {
         signal: AbortSignal.timeout(60000)
       });
       if (response.ok) break;
-      if (attempt===4 || ![408,429,500,502,503,504].includes(response.status)) throw new Error(`HTTP ${response.status}`);
+      if (attempt===4 || ![408,429,500,502,503,504].includes(response.status)) throw new Error(`HTTP ${response.status} while fetching image ${url}`);
     } catch (error) {
       if (attempt===4) throw error;
       await new Promise(resolve=>setTimeout(resolve,attempt*2500));
     }
   }
   const mime=(response.headers.get("content-type")||"").split(";")[0].toLowerCase();
-  if (!mime.startsWith("image/")) throw new Error(`Not an image (${mime}): ${url}`);
+  if (!mime.startsWith("image/")) throw new Error(`Not an image (${mime}) at ${url}`);
   const bytes=Buffer.from(await response.arrayBuffer());
   if (bytes.length < 3000) throw new Error(`Image response too small (${bytes.length} bytes): ${url}`);
   const metadata=await sharp(bytes,{limitInputPixels:40000000}).metadata();
