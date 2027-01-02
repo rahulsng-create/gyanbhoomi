@@ -25,7 +25,8 @@
 - [BIS: Fundamentals of money in the modern economy](https://www.bis.org/speeches/20250805-fundamentals-money-its-origin-concept-and-operation-modern-economy.htm) — bank deposits, lending and monetary creation.
 - [BIS: Wholesale central bank money and technological innovation](https://www.bis.org/publications/wholesale-central-bank-money-context-technological-innovation) — two-tier monetary system and settlement assets.
 - [BIS Committee on Payments and Market Infrastructures](https://www.bis.org/cpmi/) — payment and settlement infrastructure.
-- [BIS CBDC resources](https://www.bis.org/about/bisih/topics/cbdc.htm) — CBDC research and design issues.
+- [BIS CBDC report](https://www.bis.org/publications/central-bank-digital-currencies) — CBDC design and financial-stability considerations.
+- [BIS 2024 survey on CBDCs and crypto](https://www.bis.org/publications/paper-159-advancing-tandem-results-2024-bis-survey-central-bank-digital-currencies-and-crypto) — survey evidence published in August 2025.
 - [IMF Data](https://data.imf.org/) — monetary, financial and external-sector data and metadata.
 
 ### 3. Inflation and Deflation
@@ -47,7 +48,7 @@
 - [BIS Basel Process](https://www.bis.org/about/basel-process) — international standards and national implementation.
 - [IMF Data](https://data.imf.org/) — Financial Soundness Indicators and financial-system datasets.
 - [BIS Statistics](https://www.bis.org/statistics/) — international banking and credit statistics.
-- [Reserve Bank of India](https://www.rbi.org.in/) — Indian banking regulation, financial stability and payment-system publications; cite the exact dated report/circular in the article rather than the homepage.
+- [Reserve Bank of India](https://www.rbi.org.in/financialeducation/) — Indian banking regulation, financial stability and payment-system publications; cite the exact dated report/circular in the article rather than the homepage.
 
 ### 6. International Trade and Globalisation
 - [WTO Global Trade Statistics](https://www.wto.org/English/res_e/statis_e/statis_e.htm) — trade data and definitions.
@@ -59,7 +60,8 @@
 ### 7. Personal Finance: Saving, Budgeting and Wealth Management
 - [OECD PISA 2022 Financial Literacy Framework](https://www.oecd.org/en/publications/pisa-2022-assessment-and-analytical-framework_dfe0bf9c-en/full-report/component-4.html) — budgeting, saving, borrowing, risk and financial decision-making.
 - [World Bank Global Findex](https://www.worldbank.org/en/publication/globalfindex) — financial inclusion, payments, saving and borrowing.
-- [SEBI Investor Education](https://investor.sebi.gov.in/) — India-specific securities-market education and fraud awareness.
+- [SEBI Investor Education Reading Material](https://investor.sebi.gov.in/iematerial.html) — India-specific securities-market education and fraud awareness.
+- [SEBI investment considerations](https://investor.sebi.gov.in/investment-thingsbeforeinv.html) — risk, horizon, diversification and due diligence.
 - [RBI](https://www.rbi.org.in/) — Indian banking, consumer protection and financial education; use exact circulars or official publications.
 - [OECD Financial Education](https://www.oecd.org/financial/education/) — international financial-literacy policy resources.
 
@@ -68,7 +70,7 @@
 - [FSB 2025 thematic review](https://www.fsb.org/2025/10/thematic-review-on-fsb-global-regulatory-framework-for-crypto-asset-activities/) — implementation progress and gaps.
 - [FATF 2026 targeted update on virtual assets/VASPs](https://www.fatf-gafi.org/en/publications/Fatfrecommendations/targeted-updated-virtualassets-vasps-2026.html) — implementation gaps and emerging risks.
 - [BIS Annual Economic Report 2025](https://www.bis.org/publ/arpdf/ar2025e.htm) — monetary and financial-system innovation research.
-- [IMF Fintech](https://www.imf.org/en/Topics/fintech) — digital finance and policy analysis.
+- [IMF Digital Payments and Finance](https://www.imf.org/en/topics/digital-payments-and-finance) — digital payments, crypto-assets, stablecoins and interoperability.
 
 ### 9. Government Finance, Taxation and Public Debt
 - [IMF Fiscal Monitor October 2026](https://www.imf.org/external/datamapper/datasets/FM) — fiscal developments, debt and risks; note IMF staff estimates and metadata.
