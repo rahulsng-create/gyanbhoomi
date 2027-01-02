@@ -590,7 +590,8 @@ for (const article of publishedArticles) {
     "Black Holes: The Most Mysterious Objects in the Universe": 25,
     "The Observable Universe: Structure, Size and Mysteries": 25,
     "Exoplanets: Worlds Beyond Our Solar System": 26,
-    "Einstein's Theory of Relativity Explained": 26
+    "Einstein's Theory of Relativity Explained": 26,
+    "Antimatter: The Opposite of Ordinary Matter": 27
   };
   const expectedFlagshipImages = flagshipImageTargets[title.trim()] || 0;
   if (expectedFlagshipImages) {
