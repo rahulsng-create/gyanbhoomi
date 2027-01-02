@@ -1075,6 +1075,7 @@ body.gb-night .meta,body.gb-night footer{color:#b3c8bd}
 .body .gb-anti-chart .chart-row{display:grid;grid-template-columns:minmax(150px,1fr) minmax(120px,2fr) auto;gap:10px;align-items:center;margin:12px 0}
 .body .gb-anti-chart .chart-track{height:17px;border-radius:99px;background:#e3ece6;overflow:hidden}
 .body .gb-anti-chart .chart-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#3e806d,#e0ad4c)}
+.body .gb-anti-chart .chart-fill-electron{width:18%}.body .gb-anti-chart .chart-fill-proton{width:99%}.body .gb-anti-chart .chart-fill-2017{width:100%}.body .gb-anti-chart .chart-fill-2026{width:1%}
 .body .gb-anti-chart .chart-value{white-space:nowrap;font-weight:800;color:#214f41;font-variant-numeric:tabular-nums}
 .body .gb-anti-chart .chart-foot{margin:12px 0 0;color:#65776e;font-size:.82rem}
 @media(max-width:680px){.body .gb-antiparticle-grid{grid-template-columns:1fr}.body .gb-antimatter-flow{grid-template-columns:1fr}.body .gb-antimatter-step{min-height:62px}.body .gb-antimatter-arrow{transform:rotate(90deg)}.body .gb-anti-chart .chart-row{grid-template-columns:1fr auto}.body .gb-anti-chart .chart-track{grid-column:1 / -1;grid-row:2}}
