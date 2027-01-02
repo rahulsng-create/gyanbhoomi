@@ -4507,10 +4507,9 @@ function gbClassifyArticleCategory(mainCategory,title,content,existingCategory="
  ],
  "Other":[["General Knowledge",/\b(fact|facts|knowledge|explainer|guide|overview)\b/]]
  };
- const allowed=(categorySubsections[main]||[]);
  const existing=String(existingCategory||"").split(" • ").map(v=>v.trim()).filter(Boolean);
  const existingSubject=existing[0]===main?existing[1]:"";
- if(existingSubject&&allowed.includes(existingSubject))return existingCategory;
+ if(existingSubject)return existingCategory;
  const hit=(rules[main]||[]).find(([name,pattern])=>pattern.test(text));
  const subject=hit?.[0]||"Needs Editorial Review";
  return [main,subject,...(existing[0]===main?existing.slice(2):[])].join(" • ");
