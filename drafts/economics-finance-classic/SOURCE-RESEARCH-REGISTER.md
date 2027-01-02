@@ -118,7 +118,8 @@ The following chart slots were converted from illustrative teaching models into 
 - **Inflation and deflation:** IMF global headline inflation projections: 4.7% in 2026 and 4.1% in 2027 (October 2026 WEO vintage; information available through 1 October 2026).
 - **Stock markets:** WFE reported global equity market capitalisation of US$151.94 trillion at end-2025, up 18.5% year on year. The 2024 comparison bar (about US$128.2 trillion) is calculated from the reported 2025 level and growth rate.
 - **Personal finance:** Global account ownership was 51% (2011), 74% (2021) and 79% (2024), as reported by the World Bank Global Findex Database 2025. Account ownership is access, not a measure of active or safe use.
-- **Cryptocurrency and blockchain:** FATF's 2026 survey reports that 73% of respondents (95/130) required VASP licensing/registration and 58% (76/130) had licensed or registered a VASP in practice. These are different implementation measures.
+- **Cryptocurrency and blockchain:** FATF's 2026 survey reports that 73% (95/130) of respondents, excluding jurisdictions that prohibit or plan to prohibit VASPs entirely, required VASP licensing/registration; 58% (76/130) reported having licensed or registered a VASP in practice. FATF notes that survey responses are self-reported, not independently verified, and question-group denominators vary.
+
 - **Government finance:** IMF Fiscal Monitor April 2026: global public debt was just under 94% of GDP in 2025 and projected to reach 100% by 2029. The 2025 figure is an estimate; 2029 is a projection. The chart marks the 2025 bar at the 94% threshold solely as a visual ceiling because the published summary says “just under 94%.”
 
 - **Banking:** FSB reports NBFI assets of US$298.1 trillion, 52.5% of global financial assets, in 2025; NBFI grew 9.7% versus 4.8% for banks.
