@@ -52,14 +52,14 @@ main{width:min(1160px,calc(100% - 40px));margin:28px auto 60px}
 @media(max-width:420px){.hero{min-height:285px}.hero-inner{min-height:285px}.hero-copy{padding:20px 12px}.hero h1{font-size:34px}.cover{height:190px}}
 </style>
 
-<style id="science-subsections-style">
-.science-subsections{margin:22px 0 18px;padding:20px;border:1px solid #47776c;border-radius:20px;background:linear-gradient(145deg,#123d39,#0b2d30);box-shadow:0 10px 26px #0002}
-.science-subsections-heading p{margin:6px 0 14px;color:#c2d5ce;font-size:14px}
-.science-subsection-list{display:flex;flex-wrap:wrap;gap:9px}
-.science-subsection{border:1px solid #6a9384;border-radius:999px;background:#0b302d;color:#e9eee7;padding:10px 15px;font:700 13px/1.3 system-ui;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
-.science-subsection:hover{transform:translateY(-1px);border-color:#e9bd62}
-.science-subsection[aria-pressed="true"]{background:#e9bd62;border-color:#e9bd62;color:#17382e}
-@media(max-width:680px){.science-subsections{padding:16px}.science-subsection-list{gap:7px}.science-subsection{padding:9px 12px;font-size:12px}}
+<style id="category-subsections-style">
+.category-subsections{margin:22px 0 18px;padding:20px;border:1px solid #47776c;border-radius:20px;background:linear-gradient(145deg,#123d39,#0b2d30);box-shadow:0 10px 26px #0002}
+.category-subsections-heading p{margin:6px 0 14px;color:#c2d5ce;font-size:14px}
+.category-subsection-list{display:flex;flex-wrap:wrap;gap:9px}
+.category-subsection{border:1px solid #6a9384;border-radius:999px;background:#0b302d;color:#e9eee7;padding:10px 15px;font:700 13px/1.3 system-ui;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
+.category-subsection:hover{transform:translateY(-1px);border-color:#e9bd62}
+.category-subsection[aria-pressed="true"]{background:#e9bd62;border-color:#e9bd62;color:#17382e}
+@media(max-width:680px){.category-subsections{padding:16px}.category-subsection-list{gap:7px}.category-subsection{padding:9px 12px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -67,9 +67,9 @@ main{width:min(1160px,calc(100% - 40px));margin:28px auto 60px}
 <main>
 <a class="back" href="./">← Back to Knowledge Library</a>
 <section class="hero"><div class="hero-inner"><div class="hero-copy"><div class="kicker">EXPLORE BY INTEREST</div><h1 id="categoryTitle">Category</h1><p id="categoryDescription">Explore published articles in this section, newest first.</p></div><div class="hero-collage" id="heroCollage" aria-label="Featured images from this section"><div class="hero-tile">✦</div><div class="hero-tile">✦</div><div class="hero-tile">✦</div></div></div></section>
-<section id="scienceSubsections" class="science-subsections" aria-label="Science subsections" hidden>
- <div class="science-subsections-heading"><span class="kicker">EXPLORE SCIENCE BY SUBJECT</span><p>Choose a field to discover its articles.</p></div>
- <div class="science-subsection-list" id="scienceSubsectionList"></div>
+<section id="categorySubsections" class="category-subsections" aria-label="Category subsections" hidden>
+ <div class="category-subsections-heading"><span class="kicker" id="subsectionKicker">EXPLORE BY SUBJECT</span><p>Choose a subject to discover related articles. Select All to see the complete section.</p></div>
+ <div class="category-subsection-list" id="categorySubsectionList"></div>
 </section>
 <div id="status" class="status" aria-live="polite">Loading articles…</div>
 <section id="articles" class="grid" aria-live="polite"></section>
@@ -85,28 +85,44 @@ if(!window.supabase||typeof window.supabase.createClient!=="function"){document.
 const categories=["Science","Technology","History","Education","Health & Lifestyle","Arts & Culture","Environment","Civics & Constitution","Economics & Finance","World Affairs","Other"];
 const params=new URLSearchParams(location.search);
 const category=params.get("category");
-const scienceSubjects=["Astronomy & Space Science","Physics","Chemistry","Biology & Life Sciences","Earth Science","Environmental Science","Mathematics","Computer Science","Medicine & Health Science","Scientific Discoveries"]; 
-let selectedScienceSubject=params.get("subcategory")||"";
-
+const categorySubsections={
+ "Science":["Astronomy & Space Science","Physics","Chemistry","Biology & Life Sciences","Earth Science","Environmental Science","Mathematics","Computer Science","Medicine & Health Science","Scientific Discoveries"],
+ "Technology":["Artificial Intelligence","Computing & Software","Robotics & Automation","Electronics & Hardware","Internet & Networking","Cybersecurity","Space Technology","Biotechnology","Energy Technology","Emerging Technologies"],
+ "History":["Ancient History","Medieval History","Modern History","World History","Indian History","Civilizations & Empires","Wars & Conflicts","Historical Personalities","Culture & Heritage","Archaeology"],
+ "Education":["School Education","NCERT & Textbooks","General Knowledge","Competitive Exams","Learning Resources","Languages & Literature","Mathematics Education","Science Education","Quizzes & Practice","Higher Education"],
+ "Health & Lifestyle":["Human Health","Nutrition & Diet","Fitness & Exercise","Mental Well-being","Sleep Science","Diseases & Prevention","Healthy Habits","Personal Care","Family & Parenting","Medical Science"],
+ "Arts & Culture":["Visual Arts","Music","Dance","Cinema & Theatre","Literature & Poetry","Architecture","Languages","Traditions & Festivals","Crafts & Design","Cultural Heritage"],
+ "Environment":["Climate Change","Ecosystems & Biodiversity","Forests","Oceans & Water","Pollution","Conservation","Renewable Energy","Sustainability","Natural Disasters","Environmental Policy"],
+ "Civics & Constitution":["Indian Constitution","Fundamental Rights & Duties","Government & Institutions","Democracy & Elections","Law & Justice","Public Policy","Local Governance","Citizenship","Parliament & Judiciary","Civic Awareness"],
+ "Economics & Finance":["Basic Economics","Macroeconomics","Microeconomics","Personal Finance","Banking","Investing & Markets","Business & Entrepreneurship","Public Finance","Trade & Global Economy","Financial Literacy"],
+ "World Affairs":["International Relations","Countries & Regions","Geopolitics","Global Organizations","Diplomacy","World Economy","Conflicts & Security","Global Development","International Law","Current Affairs"],
+ "Other":["General Knowledge","Explainers","People & Ideas","Everyday Knowledge","Uncategorized"]
+};
+let selectedSubcategory=params.get("subcategory")||"";
 const title=document.getElementById("categoryTitle"),desc=document.getElementById("categoryDescription"),status=document.getElementById("status"),box=document.getElementById("articles"),more=document.getElementById("loadMore");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const icons={"Science":"🔬","Technology":"💻","History":"🏛️","Education":"📚","Health & Lifestyle":"🌿","Arts & Culture":"🎨","Environment":"🌍","Civics & Constitution":"⚖️","Economics & Finance":"📈","World Affairs":"🌐","Other":"✨"};
 if(!categories.includes(category)){title.textContent="Category not found";desc.textContent="Choose a section from the GyanBhoomi Knowledge Library.";status.textContent="Please return to the Knowledge Library and select a category.";return;}
-title.textContent=category;desc.textContent=category==="Science"?"Explore science articles across major scientific disciplines. Choose a subject below to narrow your discovery.":"Browse published "+category+" articles. Newest articles appear first.";document.title=category+" | GyanBhoomi";
-const scienceSection=document.getElementById("scienceSubsections"),scienceList=document.getElementById("scienceSubsectionList");
-if(category==="Science"&&scienceSection&&scienceList){
- scienceSection.hidden=false;
- const subjects=["All Science",...scienceSubjects];
- scienceList.innerHTML=subjects.map(subject=>'<button type="button" class="science-subsection" data-subject="'+esc(subject)+'" aria-pressed="'+String((selectedScienceSubject||"All Science")===subject)+'">'+(subject==="All Science"?"✦ All Science":subject)+'</button>').join("");
- scienceList.addEventListener("click",event=>{
+title.textContent=category;desc.textContent="Science"===category?"Explore science articles across major scientific disciplines. Choose a subject below to narrow your discovery.":"Browse published "+category+" articles by subject. Newest articles appear first.";document.title=category+" | GyanBhoomi";
+const subsectionSection=document.getElementById("categorySubsections"),subsectionList=document.getElementById("categorySubsectionList"),subsectionKicker=document.getElementById("subsectionKicker");
+const subjects=categorySubsections[category]||[];
+if(subjects.length&&subsectionSection&&subsectionList){
+ subsectionSection.hidden=false;
+ subsectionKicker.textContent="EXPLORE "+category.toUpperCase()+" BY SUBJECT";
+ const options=["All "+category,...subjects];
+ if(selectedSubcategory&&!subjects.includes(selectedSubcategory))selectedSubcategory="";
+ const renderSubsections=()=>{subsectionList.innerHTML=options.map(subject=>'<button type="button" class="category-subsection" data-subject="'+esc(subject)+'" aria-pressed="'+String((selectedSubcategory||"All "+category)===subject)+'">'+(subject==="All "+category?"✦ All "+esc(category):esc(subject))+'</button>').join("");};
+ renderSubsections();
+ subsectionList.addEventListener("click",event=>{
   const button=event.target.closest("[data-subject]");if(!button)return;
-  selectedScienceSubject=button.dataset.subject==="All Science"?"":button.dataset.subject;
-  params.delete("subcategory");if(selectedScienceSubject)params.set("subcategory",selectedScienceSubject);
+  selectedSubcategory=button.dataset.subject==="All "+category?"":button.dataset.subject;
+  if(selectedSubcategory)params.set("subcategory",selectedSubcategory);else params.delete("subcategory");
   history.replaceState(null,"",location.pathname+"?"+params.toString());
-  scienceList.querySelectorAll("[data-subject]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+  renderSubsections();
   load(true);
  });
 }
+
 let offset=0,loading=false,hasMore=false;
 const plain=raw=>{const s=String(raw||"");if(s.startsWith("GBHTML1:")){const d=new DOMParser().parseFromString(s.slice(8),"text/html");const nodes=[...d.querySelectorAll("p")].filter(p=>!p.closest("nav,aside,header,footer,.toc,.explore,.quick-facts,.gb-facts")&&!p.closest("figure")&&(p.textContent||"").trim().length>45);const text=(nodes[0]?.textContent||d.body.textContent||"").replace(/\s+/g," ").trim();return text.replace(/^(?:GyanBhoomi|जी|Contents|Explore this article)\s*/i,"").trim();}return s.replace(/\s+/g," ").trim();};
 const image=raw=>{const s=String(raw||"");if(!s.startsWith("GBHTML1:"))return "";const d=new DOMParser().parseFromString(s.slice(8),"text/html");return d.querySelector('img[src^="data:image/"],img[src^="https://"]')?.getAttribute("src")||"";};
@@ -115,7 +131,7 @@ const slug=v=>String(v||"article").normalize("NFKD").replace(/[\u0300-\u036f]/g,
 function card(a){const p=plain(a.content),img=image(a.content),url="./articles/"+slug(a.title)+"-"+slug(a.id)+"/",primary=String(a.category||category).split(/[•|,;]/)[0].trim();return '<article class="card">'+(img?'<img class="cover" src="'+esc(img)+'" alt="" loading="lazy">':'<div class="cover-placeholder">'+(icons[primary]||"📖")+'</div>')+'<div class="content"><div class="meta">'+esc(primary)+' · '+(a.created_at?new Date(a.created_at).toLocaleDateString():"")+'</div><h2>'+esc(a.title)+'</h2><div class="author">By '+esc(a.author_name||"GyanBhoomi Editorial Team")+'</div><p class="excerpt">'+esc(p.slice(0,230))+(p.length>230?"…":"")+'</p><a class="read" href="'+url+'">Read article →</a></div></article>';}
 async function load(reset=false){if(loading)return;if(reset){offset=0;box.innerHTML="";status.textContent="Loading articles…";}loading=true;more.disabled=true;more.textContent="Loading…";
 try{const db=window.gyanBhoomiDB||(window.supabase?.createClient("https://opqgrhfweyppcxvzkttp.supabase.co","sb_publishable_M6SPrnOO7UFsBgG7qjlYHQ_d1tA1YAn",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}));if(!db)throw new Error("Article service is unavailable. Please refresh.");
-let query=db.from("articles").select("id,title,author_name,category,content,created_at").eq("status","approved").ilike("category",category==="Science"?"Science%":"%"+category+"%");if(category==="Science"&&selectedScienceSubject)query=query.ilike("category","%"+selectedScienceSubject+"%");const {data,error}=await query.order("created_at",{ascending:false}).range(offset,offset+5);if(error)throw error;
+let query=db.from("articles").select("id,title,author_name,category,content,created_at").eq("status","approved").ilike("category","%"+category+"%");if(selectedSubcategory)query=query.ilike("category","%"+selectedSubcategory+"%");const {data,error}=await query.order("created_at",{ascending:false}).range(offset,offset+5);if(error)throw error;
 const rows=data||[];offset+=rows.length;hasMore=rows.length===6;if(offset===rows.length)paintHeroCollage(rows);if(rows.length)box.insertAdjacentHTML("beforeend",rows.map(card).join(""));status.textContent=offset+" published article"+(offset===1?"":"s");
 if(!offset){box.innerHTML='<div class="empty">No published articles in this category yet. Please check back soon.</div>';status.textContent="";}
 more.hidden=!hasMore;
