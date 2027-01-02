@@ -458,6 +458,20 @@ async function fetchDatabaseSnapshot() {
     if (page.length < articlePageSize) break;
   }
 
+  // Explicitly verify the newly approved Antimatter flagship record.
+  // The normal paginated feed has previously completed successfully while
+  // omitting this record, which produced a false-green deployment with no page.
+  const antimatterId = "89f35702-ed00-4aa8-8733-64a193145c34";
+  if (!articles.some(article => String(article.id) === antimatterId)) {
+    const directUrl = `${SUPABASE_URL}/rest/v1/articles?select=id,title,author_name,category,content,created_at&id=eq.${antimatterId}&status=eq.approved&limit=1`;
+    const directRows = await fetchSupabasePage(directUrl, "Antimatter flagship verification", headers);
+    if (directRows.length !== 1 || String(directRows[0].id) !== antimatterId) {
+      throw new Error("Antimatter is approved in the database console but is not visible to the public production article feed. Refusing to deploy a site without its reader page.");
+    }
+    articles.unshift(directRows[0]);
+    console.log("Recovered Antimatter from its direct approved-record lookup.");
+  }
+
   const dictionaryEntries = [];
   const pageSize = 500;
   for (let offset = 0; ; offset += pageSize) {
@@ -551,6 +565,9 @@ const { articles, dictionaryEntries } = await loadDatabaseSnapshot();
 const REMOVED_ARTICLE_IDS = new Set(["07cf6268-2ce5-44b9-a7ad-647063d6b335"]);
 const LEGACY_SOLAR_SYSTEM_ARTICLE_ID = "af159c83-756a-4152-96ca-bf36c2fafcb3";
 const publishedArticles = articles.filter(article => !REMOVED_ARTICLE_IDS.has(String(article.id)));
+if (!publishedArticles.some(article => String(article.id) === "89f35702-ed00-4aa8-8733-64a193145c34")) {
+  throw new Error("Antimatter approved record is missing from the production article set; refusing to publish a misleading successful build.");
+}
 // Restore the complete reviewed ISRO chapter from its repository recovery source.
 const isroSourceHtml = await fs.readFile(path.join(ROOT, "scripts", "data", "isro-article.html"), "utf8");
 const isroArticle = publishedArticles.find(article => String(article.id) === "c7764b9b-6867-4a59-8a43-10913e87b71d");
