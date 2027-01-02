@@ -129,15 +129,19 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
     const task = (async () => {
       try {
         let response;
-        for (let attempt = 1; attempt <= 2; attempt++) {
+        for (let attempt = 1; attempt <= 4; attempt++) {
           response = await fetch(url.replace(/&amp;/g, "&"), {
-            headers: { Accept: "image/avif,image/webp,image/png,image/jpeg,image/gif,*/*" },
+            headers: {
+              Accept: "image/avif,image/webp,image/png,image/jpeg,image/gif,*/*",
+              "User-Agent": "GyanBhoomiSciencePublisher/1.0 (educational article build)"
+            },
             signal: AbortSignal.timeout(30000)
           });
           if (response.ok) break;
-          if (attempt === 2 || ![408,429,500,502,503,504].includes(response.status)) {
+          if (attempt === 4 || ![408,429,500,502,503,504].includes(response.status)) {
             throw new Error(`HTTP ${response.status}`);
           }
+          await new Promise(resolve => setTimeout(resolve, attempt * 2000));
         }
         const mime = (response.headers.get("content-type") || "").split(";")[0].toLowerCase();
         if (!mime.startsWith("image/")) throw new Error(`Unexpected content type: ${mime || "unknown"}`);
@@ -169,8 +173,8 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
   };
 
   // Keep network concurrency modest so the build remains reliable.
-  for (let offset = 0; offset < matches.length; offset += 5) {
-    await Promise.all(matches.slice(offset, offset + 5).map(match => resolveImage(match[3])));
+  for (let offset = 0; offset < matches.length; offset += 3) {
+    await Promise.all(matches.slice(offset, offset + 3).map(match => resolveImage(match[3])));
   }
 
   let output = "";
