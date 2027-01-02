@@ -1,4 +1,5 @@
 name: Einstein relativity article QA and preview
+run-name: Einstein relativity preview - ${{ github.sha }}
 
 on:
   push:
