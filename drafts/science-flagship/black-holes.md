@@ -3,7 +3,7 @@ title: "Black Holes: The Most Mysterious Objects in the Universe"
 category: "Science"
 subcategory: "Astronomy and Astrophysics"
 content_type: "Flagship article"
-status: "review-ready-draft"
+status: "approved-for-publication"
 canonical_pattern: "/reader/articles/<article-name-id>/"
 word_target: 10000
 visual_target: "25–40 distinct, relevant raster visuals"
