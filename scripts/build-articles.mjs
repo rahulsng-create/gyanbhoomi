@@ -216,9 +216,9 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
     const unresolvedRemoteImages = [...output.matchAll(/<img\b[^>]*>/gi)].filter(match => { const src = match[0].match(/\bsrc=(?:"([^"]+)"|\x27([^\x27]+)\x27)/i); const imageUrl = src?.[1] || src?.[2] || ""; return /^https?:\/\//i.test(imageUrl) && !imageUrl.startsWith(`${SITE_URL}/assets/article-images/`); });
     const unexpectedRemoteImages = articleTitle === "Antimatter: The Opposite of Ordinary Matter"
       ? unresolvedRemoteImages.filter(match => {
-          const src = match[0].match(/\\bsrc=(?:"([^"]+)"|\\x27([^\\x27]+)\\x27)/i);
+          const src = match[0].match(/\bsrc=(?:"([^"]+)"|\x27([^\x27]+)\x27)/i);
           const imageUrl = src?.[1] || src?.[2] || "";
-          return !/^https:\\/\\/(?:upload\\.wikimedia\\.org|home\\.cern)\\//i.test(imageUrl);
+          return !/^https:\/\/(?:upload\.wikimedia\.org|home\.cern)\//i.test(imageUrl);
         })
       : unresolvedRemoteImages;
     remoteFallbackCount = unresolvedRemoteImages.length - unexpectedRemoteImages.length;
