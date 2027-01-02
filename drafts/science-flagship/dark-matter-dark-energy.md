@@ -481,7 +481,7 @@ The correct conclusion is balanced. The cosmological constant remains the simple
 
 *NOIRLab/NSF/AURA — Mayall 4-metre telescope at Kitt Peak, home of DESI.*
 
-![A second view of the Mayall telescope and DESI instrument installation.](https://storage.noirlab.edu/media/archives/images/wallpaper3/noirlab-mayall-desi-2.jpg)
+![A second view of the Mayall telescope and DESI instrument installation.](https://noirlab.edu/public/media/archives/images/large/oirab-mayall-desi-2.jpg)
 
 *NOIRLab/NSF/AURA — telescope facility image; DESI uses thousands of fibre-positioned optical fibres to collect spectra simultaneously.*
 
