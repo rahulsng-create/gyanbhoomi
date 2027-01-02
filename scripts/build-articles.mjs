@@ -158,7 +158,7 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
         let outputBytes = bytes;
         let extension = mime === "image/gif" ? "gif" : "webp";
         if (mime !== "image/gif") {
-          outputBytes = await sharp(bytes, { limitInputPixels: 40000000 })
+          outputBytes = await sharp(bytes, { limitInputPixels: 150000000 })
             .rotate()
             .resize({ width: 1800, height: 1200, fit: "inside", withoutEnlargement: true })
             .webp({ quality: 84, effort: 4 })
