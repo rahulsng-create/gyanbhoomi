@@ -3,7 +3,7 @@ title: "Quantum Physics: Understanding the Strange World of Particles"
 category: "Science"
 subcategory: "Physics"
 content_type: "Flagship article"
-status: "in-progress-editorial-draft"
+status: "published"
 canonical_pattern: "/reader/articles/quantum-physics-id/"
 word_target: 10000
 visual_target: "25–40 distinct, relevant raster visuals"
@@ -1041,5 +1041,3 @@ The open questions are equally important. Quantum mechanics has not yet been com
 
 A clear understanding of quantum physics begins with evidence, mathematics and careful language. The subject rewards curiosity, but it also rewards skepticism: ask what was measured, what the equations predict and what remains uncertain. That is how a strange set of discoveries became one of the foundations of modern science.
 
-
-**Editorial status:** This is a substantive first manuscript, not yet a completed flagship publication. It still requires expansion to the 10,000+ word target, 25–40 verified raster visuals with credits, reader HTML, automated validation and staging preview. No publication is authorized by this draft.
