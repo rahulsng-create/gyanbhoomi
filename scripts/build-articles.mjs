@@ -111,7 +111,7 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
     ["Dark Matter and Dark Energy: The Invisible Universe", 25],
     ["Quantum Physics: Understanding the Strange World of Particles", 25],
     ["Einstein's Theory of Relativity Explained", 15],
-    ["Antimatter: The Opposite of Ordinary Matter", 27]
+    ["Antimatter: The Opposite of Ordinary Matter", 26]
   ]);
   const expectedFlagshipImages = flagshipImageTargets.get(String(articleTitle).trim());
   const isFlagship = expectedFlagshipImages != null;
