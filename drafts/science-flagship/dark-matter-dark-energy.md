@@ -105,11 +105,11 @@ The strength of the dark-matter case comes from agreement between methods that d
 
 The phrase “weighing the invisible” is therefore a useful shorthand, but it should not be taken literally. Astronomers do not place a galaxy on a scale. They infer the gravitational field from observable effects and compare it with the predictions of candidate models. The mass distribution is reconstructed with uncertainties, resolution limits and assumptions. The resulting maps are scientific inferences, not direct photographs of dark matter particles.
 
-![Comparison of Hubble and Webb observations used to map the dark matter distribution in the COSMOS field.](https://www.nasa.gov/wp-content/uploads/2026/01/e1b-pia26703-new.jpg?w=1024)
+![Comparison of Hubble and Webb observations used to map the dark matter distribution in the COSMOS field.](https://d2pn8kiwq2w21t.cloudfront.net/original_images/e1a-PIA26703_new.jpg)
 
 *NASA/STScI/A. Pagan — comparison of Hubble and Webb views of the same dark-matter structure; the blue map is inferred from gravitational lensing, not directly photographed material.*
 
-![A detailed view of a dark-matter filament and connected clusters in the Webb COSMOS map.](https://www.nasa.gov/wp-content/uploads/2026/01/e1c-pia26703-new.jpg?w=1024)
+![A detailed view of a dark-matter filament and connected clusters in the Webb COSMOS map.](https://d2pn8kiwq2w21t.cloudfront.net/original_images/e1b-PIA26703_new.jpg)
 
 *NASA/STScI/A. Pagan — annotated detail from the 2026 Webb map; labels and colour overlays are explanatory visualisation.*
 
