@@ -513,6 +513,16 @@ A diagram of the interior should therefore be labelled as a schematic. A simulat
 These distinctions do not weaken the story. They show how science advances: measurements constrain models, models make predictions, and new observations test those predictions. Neutron stars are compelling precisely because they have answered some questions while making the next set of questions sharper.
 
 
+## 35. The Vela pulsar: a neutron star driving a particle jet
+
+![Chandra X-ray image of the Vela pulsar with the central pulsar and its jet labelled](https://chandra.harvard.edu/photo/2013/vela/vela_labeled.jpg)
+
+The Vela system provides a resolved view of how a rotating neutron star transfers energy to its surroundings. Chandra observations identify the compact pulsar and an extended X-ray jet. The labels are annotations on the image, not additional observed structures. Credit: NASA/CXC/University of Toronto/M. Durant et al. Source: https://chandra.harvard.edu/photo/2013/vela/more.html.
+
+![Chandra X-ray image of the Vela pulsar and its surrounding compact nebula](https://chandra.harvard.edu/photo/2013/vela/vela.jpg)
+
+This unlabelled view shows the same system without annotation, making the morphology of the compact nebula and jet easier to inspect. It is a separate image file from the labelled version, but both belong to the same Chandra observation set. Credit: NASA/CXC/University of Toronto/M. Durant et al. Source: https://chandra.harvard.edu/photo/2013/vela/more.html.
+
 ### Editorial and media record
 
 - Editorial status: in-progress article draft; not approved, not published.
