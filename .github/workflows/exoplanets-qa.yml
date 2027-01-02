@@ -6,6 +6,10 @@ on:
       - content/science-flagship-series
     paths:
       - ".github/workflows/exoplanets-qa.yml"
+      - "drafts/science-flagship/exoplanets.md"
+      - "drafts/science-flagship/exoplanets.html"
+      - "drafts/science-flagship/exoplanets-visual-assets.md"
+      - "scripts/validate-science-draft.mjs"
   workflow_dispatch:
 
 permissions:
