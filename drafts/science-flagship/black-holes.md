@@ -579,7 +579,7 @@ Gravitational-wave catalogues also have selection effects. A detector is more li
 
 
 
-![Chandra X-ray image of the black-hole binary Cygnus X-1.](https://upload.wikimedia.org/wikipedia/commons/2/21/Chandra_image_of_Cygnus_X-1.jpg)
+![Chandra X-ray image of the black-hole binary Cygnus X-1.](https://chandra.harvard.edu/photo/2011/cygx1/cygx1_xray.jpg)
 
 *NASA/CXC — Chandra X-ray image of Cygnus X-1; the displayed colour represents X-ray intensity, not visible-light colour.*
 
