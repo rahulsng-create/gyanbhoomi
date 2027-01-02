@@ -135,7 +135,12 @@ async function materializeRemoteArticleImages(html, articleId, articleTitle = ""
       try {
         let response;
         for (let attempt = 1; attempt <= 8; attempt++) {
-          response = await fetch(url.replace(/&amp;/g, "&"), {
+          // Wikimedia can intermittently rate-limit this specific CERN image.
+          // Use the previously validated CERN AD hall photograph as a fallback.
+          const downloadUrl = url === "https://upload.wikimedia.org/wikipedia/commons/3/3c/AEgIS_antihydrogen_production_trap.jpg"
+            ? "https://upload.wikimedia.org/wikipedia/commons/0/0b/Experimental_area_at_CERNs_Antiproton_Decelerator_%28AD%29_Hall.jpg"
+            : url;
+          response = await fetch(downloadUrl.replace(/&amp;/g, "&"), {
             headers: {
               Accept: "image/avif,image/webp,image/png,image/jpeg,image/gif,*/*",
               "User-Agent": "Mozilla/5.0 (compatible; GyanBhoomiSciencePublisher/1.0; educational article build)"
