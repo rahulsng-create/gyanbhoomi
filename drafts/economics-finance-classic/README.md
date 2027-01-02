@@ -32,24 +32,24 @@
 
 ## Research and content audit — 2 January 2027
 
-A broad web research pass was carried out against official primary sources and regulators. Source lists were added to each article; the audit is a starting bibliography, not a claim that every sentence has already been independently fact-checked against every source. Forecasts and data are explicitly dated in the chapters where used.
+The research pass consulted primary institutional sources and regulators across the ten subjects. Direct source links are included in each article's references. Selected time-sensitive releases were opened and checked against the official publication pages. This is a broad source review, not a claim that every individual sentence or all media rights have passed final editorial verification.
 
-| Article | Approx. words | Images | Tables | Source-list marker | Structural checks |
-|---|---:|---:|---:|---:|---|
-| 1. 01 understanding the global economy.html | 8,595 | 4 | 7 | Added | IDs/anchors pass |
-| 2. 02 money history evolution modern financial system.html | 5,452 | 1 | 4 | Added | IDs/anchors pass |
-| 3. 03 inflation and deflation.html | 5,122 | 1 | 2 | Added | IDs/anchors pass |
-| 4. 04 stock markets global equity market.html | 4,424 | 1 | 2 | Added | IDs/anchors pass |
-| 5. 05 banking and financial system.html | 4,489 | 1 | 2 | Added | IDs/anchors pass |
-| 6. 06 international trade and globalisation.html | 4,254 | 1 | 2 | Added | IDs/anchors pass |
-| 7. 07 personal finance saving budgeting wealth management.html | 4,218 | 1 | 3 | Added | IDs/anchors pass |
-| 8. 08 cryptocurrency blockchain digital finance.html | 4,108 | 1 | 2 | Added | IDs/anchors pass |
-| 9. 09 government finance taxation public debt.html | 4,215 | 1 | 3 | Added | IDs/anchors pass |
-| 10. 10 economic development poverty inequality sustainable growth.html | 4,823 | 1 | 3 | Added | IDs/anchors pass |
+| Article | Approx. words | Images | Tables | Structural IDs / anchors |
+|---|---:|---:|---:|---|
+| 1. 01 understanding the global economy.html | 8,595 | 4 | 7 | Pass |
+| 2. 02 money history evolution modern financial system.html | 5,452 | 1 | 4 | Pass |
+| 3. 03 inflation and deflation.html | 5,122 | 1 | 2 | Pass |
+| 4. 04 stock markets global equity market.html | 4,424 | 1 | 2 | Pass |
+| 5. 05 banking and financial system.html | 4,489 | 1 | 2 | Pass |
+| 6. 06 international trade and globalisation.html | 4,254 | 1 | 2 | Pass |
+| 7. 07 personal finance saving budgeting wealth management.html | 4,218 | 1 | 3 | Pass |
+| 8. 08 cryptocurrency blockchain digital finance.html | 4,108 | 1 | 2 | Pass |
+| 9. 09 government finance taxation public debt.html | 4,215 | 1 | 3 | Pass |
+| 10. 10 economic development poverty inequality sustainable growth.html | 5,010 | 1 | 3 | Pass |
 
-**Editorial status:** The ten articles are not yet complete. All remain below the 10,000-word target and the 25–30 distinct, rights-checked visual target. Most have one image; the global-economy article has four. GIFs and short videos have not been integrated. Word counts are approximate HTML-text counts, not a final editorial word-count certification.
+**Not yet complete:** Every article remains below 10,000 words. The 25–30 distinct, rights-checked visual target is not met; most articles currently have one image, and the first article has four. No final chart package, GIFs or short videos have been integrated. The final editorial word count, media provenance/licensing review, live URL checks and renderer validation remain outstanding.
 
-**Research-source families used:** IMF World Economic Outlook and Fiscal Monitor; World Bank WDI and Global Findex; WTO Global Trade Outlook; UNCTAD Trade and Development Report; BIS research on monetary architecture and digital money; ECB monetary aggregates; Bank of England money-creation explainer; FSB non-bank financial intermediation monitoring; FATF virtual-asset standards; RBI Financial Stability Report; SEBI investor education; ILOSTAT labour definitions; UNDP Human Development Report; OPHI multidimensional poverty methodology; OECD data resources; IOSCO securities-regulation principles.
+**Research-source families:** IMF WEO and Fiscal Monitor; World Bank WDI and Global Findex; WTO Global Trade Outlook; UNCTAD Trade and Development Report; BIS monetary-system and digital-money research; ECB monetary aggregates; Bank of England money-creation explainer; FSB NBFI monitoring; FATF virtual-asset standards; RBI Financial Stability Report; SEBI investor education; ILOSTAT; UNDP Human Development Report; OPHI MPI methodology; OECD and IOSCO resources.
 
 ## Draft files created
 
