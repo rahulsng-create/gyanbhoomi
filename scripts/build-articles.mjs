@@ -204,7 +204,7 @@ async function materializeLocalArticleImages(html, articleId, articleTitle = "")
   const sourceDir = path.join(ROOT, "drafts", "science-flagship", "einstein-relativity-assets");
   const imageDir = path.join(OUT, "assets", "article-images", slugify(articleId));
   const imageUrlBase = `${SITE_URL}/assets/article-images/${slugify(articleId)}`;
-  const pattern = /\\bsrc=(["'])einstein-relativity-assets\\/([^"']+)\\1/gi;
+  const pattern = /\bsrc=(["'])einstein-relativity-assets\/([^"']+)\1/gi;
   let output = "", last = 0, index = 0;
   const cache = new Map();
   for (const match of html.matchAll(pattern)) {
