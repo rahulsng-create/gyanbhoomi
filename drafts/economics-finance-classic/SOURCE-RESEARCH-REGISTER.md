@@ -119,7 +119,8 @@ The following chart slots were converted from illustrative teaching models into 
 - **Stock markets:** WFE reported global equity market capitalisation of US$151.94 trillion at end-2025, up 18.5% year on year. The 2024 comparison bar (about US$128.2 trillion) is calculated from the reported 2025 level and growth rate.
 - **Personal finance:** Global account ownership was 51% (2011), 74% (2021) and 79% (2024), as reported by the World Bank Global Findex Database 2025. Account ownership is access, not a measure of active or safe use.
 - **Cryptocurrency and blockchain:** FATF's 2026 survey reports that 73% of respondents (95/130) required VASP licensing/registration and 58% (76/130) had licensed or registered a VASP in practice. These are different implementation measures.
-- **Government finance:** IMF Fiscal Monitor April 2026 Table 1.2: world general-government gross debt was estimated at 93.9% of GDP in 2025 and projected at 95.3% (2026), 97.2% (2027), 98.8% (2028), 100.0% (2029), 101.2% (2030) and 102.3% (2031). This is a specific IMF vintage and government perimeter, not external debt or broader public-sector debt.
+- **Government finance:** IMF Fiscal Monitor April 2026: global public debt was just under 94% of GDP in 2025 and projected to reach 100% by 2029. The 2025 figure is an estimate; 2029 is a projection. The chart marks the 2025 bar at the 94% threshold solely as a visual ceiling because the published summary says “just under 94%.”
+
 - **Banking:** FSB reports NBFI assets of US$298.1 trillion, 52.5% of global financial assets, in 2025; NBFI grew 9.7% versus 4.8% for banks.
 - **International trade:** WTO October 2026 volume forecasts: merchandise 3.9% (2026) and 4.1% (2027); commercial services 3.3% (2026) and 6.4% (2027).
 - **Economic development:** UNDP Human Development Report 2026 reports a 0.001 global HDI increase in 2025 versus an approximate 0.005 annual increase before 2020.
