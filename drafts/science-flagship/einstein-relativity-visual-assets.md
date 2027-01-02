@@ -49,3 +49,16 @@ These are targets, not approved URLs. Do not duplicate one image under several n
 - Historical archival images require a verified rights statement at the source record.
 - NASA, NIST and ESA materials still require their specific usage terms and named credits to be checked.
 - The final validator must verify HTTP success, image MIME type, raster decoding, dimensions, uniqueness, Markdown/HTML mapping and local caching before the visual gate can pass.
+
+## Additional provisional placements — not verified or counted
+
+The manuscript currently also references these four candidate raster URLs. They must not be treated as verified until direct download, MIME inspection, raster decoding, dimensions and source-credit checks pass:
+
+| Candidate | Subject | Candidate raster URL | Source page / credit status |
+|---|---|---|---|
+| P1 | Curved-spacetime visualization near Earth | https://imagine.gsfc.nasa.gov/Images/relativity/curved_spacetime_earth.jpg | NASA Imagine source page: https://imagine.gsfc.nasa.gov/science/toolbox/gwaves1.html. Exact asset availability and image credit still need automated confirmation. |
+| P2 | Hubble gravitational-lensing image | https://science.nasa.gov/wp-content/uploads/2023/04/heic1502a-jpg.webp | NASA Hubble gravitational-lenses explainer: https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-gravitational-lenses/. Confirm exact image/source match and credit before use. |
+| P3 | Gravitational-wave simulation still | https://svs.gsfc.nasa.gov/vis/a030000/a030500/a030367/black_hole_waves.jpg | NASA SVS candidate; the current direct URL was not verified. Replace with a confirmed download from the relevant SVS record if unavailable. |
+| P4 | GPS satellite constellation illustration | https://www.nasa.gov/wp-content/uploads/2023/03/gps-constellation.jpg | NASA candidate; exact asset availability, original credit and usage terms still need confirmation. |
+
+Current manuscript media count: six inline image references plus one cover reference (seven distinct URL strings). Only the three LIGO image files in rows 1–3 above have been opened from their official source records and confirmed as raster images in this research pass. The remaining four candidates are unverified and must not be represented as passed. The target is still 25–40 verified unique raster files; at least 18 additional assets remain to be sourced, checked and placed contextually.
