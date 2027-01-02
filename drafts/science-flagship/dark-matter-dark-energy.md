@@ -139,7 +139,7 @@ Cluster mergers are particularly informative because the different components re
 
 A cluster is not always in equilibrium. Mergers, turbulence, magnetic fields, cosmic rays and non-thermal pressure can complicate the analysis. X-ray mass estimates can be biased if the gas is not fully supported by thermal pressure. Lensing measurements have their own uncertainties, including projection effects and the geometry of background sources. The most reliable mass estimates combine several methods rather than relying on a single indicator.
 
-![A multiwavelength view of the Bullet Cluster, combining visible galaxies, X-ray gas and an inferred dark-matter distribution.](https://assets.science.nasa.gov/content/dam/science/missions/webb/science/2025/06/STScI-01JXZT6J549HZCW2FWHZ4VSX11.png)
+![A multiwavelength view of the Bullet Cluster, combining visible galaxies, X-ray gas and an inferred dark-matter distribution.](https://www.chandra.cfa.harvard.edu/photo/2025/bullet/bullet.jpg)
 
 *NASA/ESA/CSA and contributing observatories — multiwavelength Bullet Cluster view; coloured overlays identify different measured or inferred components.*
 
